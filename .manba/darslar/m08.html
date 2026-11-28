@@ -1,0 +1,592 @@
+<!--meta
+{
+  "lead": "«Loyiha 70% tayyor» degan gapni har bir loyiha rahbari eshitgan — va ko‘pincha o‘sha «70%» oylar davomida 70% bo‘lib qolaveradi. Bu darsda loyihaning oxirgi, tasdiqlangan shaklini yig‘ishni, uni elektron portallarga to‘g‘ri joylashtirishni, texnik topshiriqni o‘lchanadigan talablar bilan yozishni va kalendar rejani kritik yo‘l usulida tuzishni o‘rganasiz. Monitoringni esa «his-tuyg‘u» bilan emas, o‘zlashtirilgan qiymat (EVM) raqamlari bilan olib borasiz.",
+  "goals": [
+    "loyihaning yakuniy hujjatlar paketini (TIA, biznes-reja, pasport, bazaviy reja) va uning tarkibini ayta olasiz",
+    "texnik, iqtisodiy va moliyaviy monitoringni farqlab, EVM ko‘rsatkichlarini (CV, SV, CPI, SPI, EAC, VAC, TCPI) hisoblay va talqin qila olasiz",
+    "loyihani elektron portallarga topshirishning texnik talablari va xavfsizlik qoidalarini qo‘llay olasiz",
+    "texnik topshiriq tuzilmasini bilasiz va funksional/nofunksional talablarni o‘lchanadigan shaklda yoza olasiz",
+    "kalendar rejani tuzib, kritik yo‘l usuli (CPM) bilan erta/kech muddatlar va zaxira vaqtlarini topa olasiz",
+    "PERT usulida muddatning kutilgan qiymati va uni bajarish ehtimolini baholay olasiz"
+  ],
+  "z": "Reja — raqam, monitoring — raqam",
+  "pyto": "Bu darsdagi Gantt-quruvchiga o‘z loyihangiz ishlarini kiriting: qaysi ishlar kritik yo‘lda ekanini ko‘rasiz. Kritik yo‘ldagi bir kunlik kechikish — butun loyihaning bir kunlik kechikishi."
+}
+-->
+<div class="hook"><b class="q">«Loyiha 70% tayyor» — bu nimani anglatadi?</b><p>Bankda DLP tizimini joriy etish loyihasi. Olti oy o‘tdi, rahbar yig‘ilishda «70% tayyor» deydi. Lekin kimning 70% i? Pulning 70% i sarflanganmi? Rejadagi ishlarning 70% i bajarilganmi? Yoki shunchaki «taxminan ko‘p qismi»mi? Oradan uch oy o‘tib, byudjet tugaydi, ishning esa yarmi qoladi. Bunday syurprizlardan himoyalanish uchun loyihaning <b>yakuniy rejasi</b> aniq bo‘lishi va <b>monitoring</b> raqamlar bilan olib borilishi kerak.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Loyiha pasporti","d":"Loyihaning asosiy parametrlari (maqsad, natija, muddat, byudjet, ijrochilar, KPI) bir-ikki sahifada jamlangan rasmiy hujjat."},
+   {"t":"Texnik-iqtisodiy monitoring","d":"Loyihaning texnik natijalari (talablar, sifat, muddat) va iqtisodiy samarasini (xarajat, KPI) reja bilan muntazam solishtirish."},
+   {"t":"EVM (o‘zlashtirilgan qiymat usuli)","d":"Doira, muddat va xarajatni bitta pul o‘lchovida birlashtirib, loyiha holatini va prognozini beradigan monitoring usuli."},
+   {"t":"PV, EV, AC","d":"PV — reja bo‘yicha shu sanagacha bajarilishi kerak bo‘lgan ish qiymati; EV — haqiqatda bajarilgan ishning rejadagi qiymati; AC — haqiqatda sarflangan pul."},
+   {"t":"CPI va SPI","d":"Xarajat (EV/AC) va jadval (EV/PV) samaradorligi indekslari. 1 dan kichik — yomon: qimmatga tushyapti yoki kechikyapti."},
+   {"t":"Texnik topshiriq (TZ)","d":"Yaratiladigan tizim yoki bajariladigan ishga qo‘yiladigan talablar, ishlar tarkibi, nazorat va qabul tartibini belgilovchi hujjat."},
+   {"t":"Nofunksional talab","d":"Tizim «nima qiladi» emas, «qanday sifatda qiladi» degan talab: unumdorlik, ishonchlilik, xavfsizlik, qulaylik."},
+   {"t":"Gantt diagrammasi","d":"Ishlar vaqt o‘qida gorizontal chiziqlar bilan ko‘rsatiladigan kalendar reja (Genri Gantt, XX asr boshi)."},
+   {"t":"Kritik yo‘l (CPM)","d":"Tarmoq grafigidagi eng uzun ishlar zanjiri; u loyihaning eng qisqa muddatini belgilaydi. Kritik ishlarning zaxira vaqti nolga teng."},
+   {"t":"PERT","d":"Ish davomiyligini uch baho bilan aniqlash: kutilgan qiymat (O + 4M + P)/6, standart chetlanish (P − O)/6."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Oxirgi shakl" data-sub="8.1-mavzu">
+  <h2>Loyihalarning oxirgi shakli</h2>
+  <p class="lead-p">Loyiha g‘oyadan boshlanib, bir necha marta qayta yoziladi. <b>Oxirgi (yakuniy) shakl</b> — bu barcha kelishuvlardan o‘tgan, tasdiqlangan va «muzlatilgan» versiya: u moliyalashtirish qarori, shartnoma va keyingi monitoringning asosi bo‘ladi.</p>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Loyihaning oxirgi shakli</strong> — texnik, iqtisodiy, moliyaviy va tashkiliy jihatdan asoslangan, manfaatdor tomonlar tomonidan tasdiqlangan hujjatlar paketi va uning tarkibidagi bazaviy reja (doira, kalendar reja, xarajatlar). Shu paytdan loyiha «reja» emas, <b>majburiyat</b>ga aylanadi.</p></div>
+
+  <h3>Yakuniy paket tarkibi</h3>
+  <div class="table-wrap"><div class="cap">8.1-jadval. Innovatsion loyihaning yakuniy hujjatlar paketi</div>
+  <table><thead><tr><th>Bo‘lim</th><th>Mazmuni</th><th>Javob beradigan savol</th></tr></thead><tbody>
+    <tr><td>Rezyume (executive summary)</td><td>1–2 sahifada: muammo, yechim, bozor, natija, summa</td><td>Bir daqiqada nimani tushunish kerak?</td></tr>
+    <tr><td>TIA: texnik qism</td><td>Texnologiya, arxitektura, TRL, texnik topshiriq, muqobillar</td><td>Texnik jihatdan bajariladimi?</td></tr>
+    <tr><td>TIA: iqtisodiy qism</td><td>Bozor (TAM–SAM–SOM), raqobat, narx, sotuv yoki samara prognozi</td><td>Kimga va qancha foyda?</td></tr>
+    <tr><td>TIA: moliyaviy qism</td><td>Smeta, moliyalashtirish manbalari, pul oqimi, NPV, IRR, qoplash muddati, sezgirlik</td><td>Pul yetadimi va qaytadimi?</td></tr>
+    <tr><td>Tashkiliy reja</td><td>Jamoa, RACI, boshqaruv tuzilmasi, hamkorlar</td><td>Kim qiladi va kim javob beradi?</td></tr>
+    <tr><td>Kalendar reja</td><td>Bosqichlar, ishlar, nazorat nuqtalari, kritik yo‘l</td><td>Qachon tugaydi?</td></tr>
+    <tr><td>Xavflar reyestri</td><td>Xavflar, ehtimollik × ta’sir, choralar, egalari</td><td>Nima xalaqit berishi mumkin?</td></tr>
+    <tr><td>Monitoring rejasi</td><td>KPI, hisobot davriyligi, EVM ko‘rsatkichlari, chegaraviy qiymatlar</td><td>Rejadan og‘ishni qanday sezamiz?</td></tr>
+  </tbody></table></div>
+
+  <h3>Monitoringning uch o‘lchovi</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-asbob:</div><h4>Texnik</h4><p>Talablar bajarilishi, natijalar sifati, sinov natijalari, TRL o‘sishi, nazorat nuqtalari.</p></div>
+    <div class="feature"><div class="ic">:ik-grafik:</div><h4>Iqtisodiy</h4><p>Xarajat samaradorligi, KPI (masalan, MTTD, insidentlar soni), kutilgan samaraning ro‘yobga chiqishi.</p></div>
+    <div class="feature"><div class="ic">:ik-tanga:</div><h4>Moliyaviy</h4><p>Smeta ijrosi, pul oqimi, grant mablag‘laridan <b>maqsadli</b> foydalanish, moliyaviy hisobot va audit.</p></div>
+  </div>
+
+  <h3>EVM: «70% tayyor»ni raqamga aylantirish</h3>
+  <p>O‘zlashtirilgan qiymat usuli (Earned Value Management) loyihaga uchta savol beradi va har biriga pulda javob oladi:</p>
+  <div class="table-wrap"><div class="cap">8.2-jadval. EVM ko‘rsatkichlari</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Talqin</th></tr></thead><tbody>
+    <tr><td>PV (Planned Value)</td><td>BAC × reja bo‘yicha bajarilish ulushi</td><td>Shu sanagacha qancha ish <b>bajarilishi kerak edi</b></td></tr>
+    <tr><td>EV (Earned Value)</td><td>BAC × haqiqiy bajarilish ulushi</td><td>Qancha ish <b>bajarildi</b> (rejadagi narxda)</td></tr>
+    <tr><td>AC (Actual Cost)</td><td>Buxgalteriya ma’lumoti</td><td>Qancha pul <b>sarflandi</b></td></tr>
+    <tr><td>CV / SV</td><td>EV − AC / EV − PV</td><td>Manfiy: byudjetdan oshish / kechikish</td></tr>
+    <tr><td>CPI / SPI</td><td>EV / AC / EV / PV</td><td>&lt; 1 — yomon, &gt; 1 — yaxshi</td></tr>
+    <tr><td>EAC</td><td>BAC / CPI</td><td>Shu tempda loyiha jami qanchaga tushadi</td></tr>
+    <tr><td>ETC / VAC</td><td>EAC − AC / BAC − EAC</td><td>Yana qancha kerak / yakunda qancha og‘ish</td></tr>
+    <tr><td>TCPI</td><td>(BAC − EV) / (BAC − AC)</td><td>Byudjetga sig‘ish uchun qolgan ishda talab qilinadigan samaradorlik</td></tr>
+  </tbody></table></div>
+  <p><b>Misol (shartli):</b> DLP loyihasi, BAC = 800 mln so‘m, 12 oy. 6-oy oxirida reja bo‘yicha 50% (PV = 400), haqiqatda 42,5% bajarilgan (EV = 340), sarflangan AC = 380. Demak: CV = −40, SV = −60, CPI ≈ 0,89, SPI = 0,85, EAC ≈ 894 mln, VAC ≈ −94 mln, TCPI ≈ 1,10. Loyiha <b>ham qimmatga tushyapti, ham kechikyapti</b>; qolgan ishni rejadagidan 10% samaraliroq bajarmasa, byudjetga sig‘maydi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 640 240" role="img" aria-label="PV, EV va AC egri chiziqlari">
+      <g font-family="Manrope, sans-serif" font-size="12">
+        <line x1="50" y1="200" x2="620" y2="200" stroke="currentColor" stroke-opacity=".5"/><line x1="50" y1="20" x2="50" y2="200" stroke="currentColor" stroke-opacity=".5"/>
+        <path d="M50,200 C150,195 220,170 300,130 S480,40 600,30" fill="none" stroke="#6366F1" stroke-width="3"/>
+        <path d="M50,200 C150,197 220,180 300,147" fill="none" stroke="#10B981" stroke-width="3"/>
+        <path d="M50,200 C150,194 220,172 300,135" fill="none" stroke="#F43F5E" stroke-width="3" stroke-dasharray="6 4"/>
+        <line x1="300" y1="20" x2="300" y2="200" stroke="currentColor" stroke-dasharray="3 4" stroke-opacity=".6"/>
+        <text x="304" y="214" fill="currentColor">bugun (6-oy)</text>
+        <text x="520" y="52" fill="#6366F1" font-weight="700">PV (reja)</text>
+        <text x="310" y="158" fill="#10B981" font-weight="700">EV = 340</text>
+        <text x="310" y="122" fill="#F43F5E" font-weight="700">AC = 380</text>
+        <text x="235" y="118" fill="#6366F1" font-weight="700">PV = 400</text>
+        <text x="600" y="22" fill="currentColor" text-anchor="end" opacity=".8">BAC = 800</text>
+        <text x="40" y="24" fill="currentColor" text-anchor="end" opacity=".8">mln</text><text x="620" y="214" fill="currentColor" text-anchor="end" opacity=".8">vaqt</text>
+      </g>
+    </svg>
+    <figcaption><b>8.1-rasm.</b> EVM: EV egri chizig‘i PV dan past — kechikish (SV &lt; 0), AC dan past — byudjetdan oshish (CV &lt; 0)</figcaption>
+  </figure>
+
+  <h3>Simulyator: EVM monitoring paneli</h3>
+  <p>Loyiha ma’lumotlarini kiriting — panel indekslarni hisoblaydi, holatni «svetofor» bilan ko‘rsatadi va xulosa beradi. Loyiha qo‘mitasi yig‘ilishida aynan shunday slayd ko‘rsatiladi.</p>
+  <div class="card" id="m08-evm">
+    <style>
+      #m08-evm .m08e-in{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+      @media (max-width:680px){#m08-evm .m08e-in{grid-template-columns:repeat(2,1fr)}}
+      #m08-evm label{display:block;font-size:.8rem;font-weight:600;color:var(--text-2)}
+      #m08-evm input{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:9px;border:1px solid rgba(127,127,127,.35);background:var(--surface-2);color:inherit;font:600 .95rem var(--f-mono)}
+      #m08-evm .m08e-t{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+      @media (max-width:680px){#m08-evm .m08e-t{grid-template-columns:repeat(2,1fr)}}
+      #m08-evm .m08e-t div{padding:10px;border-radius:12px;background:var(--surface-2);text-align:center;border-top:4px solid rgba(127,127,127,.3)}
+      #m08-evm .m08e-t div.g{border-top-color:#10B981}
+      #m08-evm .m08e-t div.a{border-top-color:#F59E0B}
+      #m08-evm .m08e-t div.r{border-top-color:#F43F5E}
+      #m08-evm .m08e-t b{display:block;font:700 1.1rem var(--f-mono)}
+      #m08-evm .m08e-t small{color:var(--text-2)}
+      #m08-evm .m08e-bars{margin-top:12px}
+      #m08-evm .m08e-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font:600 .82rem var(--f-mono)}
+      #m08-evm .m08e-bar span{width:30px}
+      #m08-evm .m08e-bar div{flex:1;height:14px;border-radius:7px;background:rgba(127,127,127,.15);overflow:hidden}
+      #m08-evm .m08e-bar i{display:block;height:100%;border-radius:7px;transition:width .4s}
+      #m08-evm .m08e-vd{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(var(--accent-rgb),.08);font-size:.93rem}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: EVM paneli (mln so‘m)</h4>
+    <div class="m08e-in">
+      <div><label>BAC (byudjet)</label><input data-k="bac" type="number" value="800"></div>
+      <div><label>Reja bo‘yicha, %</label><input data-k="pv" type="number" value="50"></div>
+      <div><label>Haqiqatda bajarildi, %</label><input data-k="ev" type="number" value="42.5"></div>
+      <div><label>AC (sarflandi)</label><input data-k="ac" type="number" value="380"></div>
+    </div>
+    <div class="m08e-t">
+      <div class="m08e-cpi"><small>CPI</small><b>—</b></div>
+      <div class="m08e-spi"><small>SPI</small><b>—</b></div>
+      <div class="m08e-cv"><small>CV / SV</small><b>—</b></div>
+      <div class="m08e-eac"><small>EAC / VAC</small><b>—</b></div>
+    </div>
+    <div class="m08e-bars">
+      <div class="m08e-bar"><span>PV</span><div><i class="m08e-b1" style="background:#6366F1"></i></div><em class="m08e-l1"></em></div>
+      <div class="m08e-bar"><span>EV</span><div><i class="m08e-b2" style="background:#10B981"></i></div><em class="m08e-l2"></em></div>
+      <div class="m08e-bar"><span>AC</span><div><i class="m08e-b3" style="background:#F43F5E"></i></div><em class="m08e-l3"></em></div>
+    </div>
+    <div class="m08e-vd"></div>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn sm m08e-p" data-v="800,50,42.5,380">DLP (6-oy)</button><button type="button" class="btn sm m08e-p" data-v="500,40,45,200">Ilgarilab ketgan</button><button type="button" class="btn sm m08e-p" data-v="1200,60,60,700">Tejamkor, o‘z vaqtida</button><button type="button" class="btn sm m08e-p" data-v="300,80,50,260">Inqiroz</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-evm'); if(!w) return;
+    var I={}; Array.prototype.forEach.call(w.querySelectorAll('input'),function(x){ I[x.getAttribute('data-k')]=x; x.addEventListener('input',calc); });
+    function n(k){ var v=parseFloat(I[k].value); return isNaN(v)?0:v; }
+    function cls(x){ return x>=0.95?'g':(x>=0.9?'a':'r'); }
+    function f(x,d){ return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toString().replace('.',','); }
+    function calc(){
+      var bac=n('bac'), pv=bac*n('pv')/100, ev=bac*n('ev')/100, ac=n('ac');
+      var cpi=ac>0?ev/ac:0, spi=pv>0?ev/pv:0, eac=cpi>0?bac/cpi:0, vac=bac-eac, tcpi=(bac-ac)!==0?(bac-ev)/(bac-ac):0;
+      function tile(c,txt,k){ var d=w.querySelector(c); d.className=c.slice(1)+' '+k; d.querySelector('b').textContent=txt; }
+      tile('.m08e-cpi',f(cpi,2),cls(cpi)); tile('.m08e-spi',f(spi,2),cls(spi));
+      tile('.m08e-cv',f(ev-ac,1)+' / '+f(ev-pv,1),(ev-ac>=0&&ev-pv>=0)?'g':((ev-ac<0&&ev-pv<0)?'r':'a'));
+      tile('.m08e-eac',Math.round(eac)+' / '+Math.round(vac),vac>=0?'g':(vac>-0.05*bac?'a':'r'));
+      var mx=Math.max(pv,ev,ac,1);
+      [[pv,1],[ev,2],[ac,3]].forEach(function(p){ w.querySelector('.m08e-b'+p[1]).style.width=(p[0]/mx*100)+'%'; w.querySelector('.m08e-l'+p[1]).textContent=f(p[0],1); });
+      var t=[];
+      if(cpi<0.9) t.push(':ik-ogoh: Xarajat samaradorligi past: har 1 so‘mga atigi '+f(cpi,2)+' so‘mlik ish bajarilyapti.');
+      else if(cpi<1) t.push('Xarajatlar biroz rejadan yuqori (CPI '+f(cpi,2)+').'); else t.push(':ik-ok: Xarajatlar nazorat ostida (CPI '+f(cpi,2)+').');
+      if(spi<0.9) t.push(':ik-ogoh: Jadvaldan jiddiy orqada (SPI '+f(spi,2)+'): kritik yo‘ldagi ishlarni tekshiring.');
+      else if(spi<1) t.push('Ozroq kechikish bor (SPI '+f(spi,2)+').'); else t.push(':ik-ok: Jadval bajarilyapti yoki ilgarilab ketgan (SPI '+f(spi,2)+').');
+      t.push('Prognoz: shu tempda loyiha <b>'+Math.round(eac)+'</b> mln so‘mga tushadi ('+(vac>=0?'tejash ':'oshish ')+Math.abs(Math.round(vac))+' mln). TCPI = '+f(tcpi,2)+(tcpi>1.1?' — qolgan ishni bunchalik samarali bajarish real emas: byudjetni qayta ko‘rib chiqish yoki doirani qisqartirish kerak.':''));
+      w.querySelector('.m08e-vd').innerHTML=t.join('<br>');
+    }
+    Array.prototype.forEach.call(w.querySelectorAll('.m08e-p'),function(b){ b.addEventListener('click',function(){ var v=b.getAttribute('data-v').split(','); ['bac','pv','ev','ac'].forEach(function(k,i){ I[k].value=v[i]; }); calc(); }); });
+    calc();
+  })();
+  </script>
+
+  <div class="callout note"><span class="ct">RAG holati</span><p>Holat hisobotlarida ko‘pincha «svetofor» ishlatiladi: <b>yashil</b> — reja bo‘yicha, <b>sariq</b> — og‘ish bor, lekin rahbar o‘zi hal qiladi, <b>qizil</b> — qo‘mita yoki homiy qarori kerak. Chegaralar (masalan, CPI &lt; 0,9 — qizil) monitoring rejasida <b>oldindan</b> kelishiladi.</p></div>
+
+  <div class="w-quiz" data-title="EVM bo‘yicha tez tekshiruv"><script type="application/json">
+  [{"q":"PV = 200, EV = 180, AC = 150. Qaysi xulosa to‘g‘ri?","o":["Kechikish bor, lekin byudjet tejalmoqda","Ham kechikish, ham byudjetdan oshish","Ilgarilab ketgan va tejamkor","Ilgarilab ketgan, lekin qimmat"],"a":0,"e":"SV = −20 (kechikish), CV = +30 (tejash). SPI = 0,9; CPI = 1,2."},
+   {"q":"BAC = 1 000, CPI = 0,8. EAC = ?","o":["1 250","800","1 000","1 800"],"a":0,"e":"EAC = BAC / CPI = 1 000 / 0,8."},
+   {"q":"TCPI = 1,25 nimani bildiradi?","o":["Byudjetga sig‘ish uchun qolgan ishni 25% samaraliroq bajarish kerak","Loyiha 25% tejamkor","25% ish qoldi","Loyiha 25% kechikdi"],"a":0,"e":"TCPI — qolgan ish uchun zarur xarajat samaradorligi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Elektron joylashtirish" data-sub="8.2-mavzu">
+  <h2>Loyihalarni saytlarga elektron joylashtirish</h2>
+  <p class="lead-p">Bugun deyarli hech bir tanlov qog‘oz papkani qabul qilmaydi. Grant arizasi, tender taklifi, IT Park rezidentligi, investor uchun ma’lumotlar xonasi (data room) — hammasi <b>elektron platformalar</b> orqali. Loyihani portalga joylashtirish — alohida ish bosqichi: uni ham rejalashtirish, ham xavfsiz bajarish kerak.</p>
+
+  <h3>Qayerga joylashtiriladi?</h3>
+  <div class="table-wrap"><div class="cap">8.3-jadval. Elektron platformalar turlari (umumiy tavsif)</div>
+  <table><thead><tr><th>Platforma</th><th>Nima joylashtiriladi</th><th>Xususiyati</th></tr></thead><tbody>
+    <tr><td>Milliy innovatsion tanlovlar tizimi (Innovatsion rivojlanish agentligi)</td><td>Ilmiy, amaliy va innovatsion loyiha arizalari</td><td>Shakllar e’longa ilova qilinadi, ekspertiza bosqichma-bosqich</td></tr>
+    <tr><td>IT Park onlayn xizmatlari</td><td>Rezidentlik arizasi, inkubatsiya va akseleratsiya dasturlariga ariza</td><td>Kompaniya va loyiha ma’lumotlari, pitch materiallari</td></tr>
+    <tr><td>Davlat xaridlari elektron platformasi</td><td>Tender va tanlov takliflari</td><td>ERI bilan imzo, qat’iy muddat, texnik va narx takliflari alohida</td></tr>
+    <tr><td>Yevropa Komissiyasining Funding &amp; Tenders portali</td><td>Horizon Europe va Erasmus+ markazlashgan tanlovlari arizalari</td><td>EU Login hisobi, tashkilotning PIC kodi, shablonlar, muddat Bryussel vaqti bilan</td></tr>
+    <tr><td>Loyiha sayti / landing sahifa</td><td>Annotatsiya, jamoa, natijalar, yangiliklar, aloqa</td><td>Ochiqlik va ko‘rinuvchanlik; moliyalashtiruvchini ko‘rsatish talab qilinishi mumkin</td></tr>
+    <tr><td>Investor ma’lumotlar xonasi (data room)</td><td>Moliyaviy model, shartnomalar, IP hujjatlari</td><td>Kirish huquqlari, NDA, faollik jurnali</td></tr>
+  </tbody></table></div>
+
+  <h3>Elektron topshirishning texnik talablari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-hujjat: Fayllar</h4><ul style="margin:0">
+      <li>Ruxsat etilgan formatlar (odatda PDF; byudjet — ba’zan XLSX)</li>
+      <li>Hajm cheklovi (har bir fayl va jami)</li>
+      <li>Sahifa va shrift cheklovlari — oshgan sahifalar ko‘pincha baholanmaydi</li>
+      <li>Fayl nomlari: lotin harflari, raqam, <code>_</code> va <code>-</code></li>
+      <li>Imzolangan xatlar — skaner yoki ERI bilan</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-vaqt: Jarayon</h4><ul style="margin:0">
+      <li>Hisob (akkaunt) va tashkilot ro‘yxatini <b>oldindan</b> ochish</li>
+      <li>Muddat qaysi vaqt zonasida ekanini tekshirish</li>
+      <li>Portaldagi avtomatik tekshiruv (validation) xatolarini tuzatish</li>
+      <li>Qabul tasdig‘i (raqam, xat) va topshirilgan nusxani saqlash</li>
+      <li>Muddatgacha qayta topshirish mumkinmi — qoidani bilish</li>
+    </ul></div>
+  </div>
+  <div class="callout warn"><span class="ct">Xavfsizlik nuqtai nazaridan</span><p>Loyiha saytiga yoki ochiq platformaga <b>hech qachon</b> joylashtirmang: tizim zaifliklari, ichki IP-manzillar va tarmoq sxemasi, parollar va kalitlar, shaxsga doir ma’lumotlar (O‘zbekistonning shaxsga doir ma’lumotlar to‘g‘risidagi qonuni talablariga rioya qiling), hamkorning roziligisiz uning nomi va ma’lumotlari. Data room uchun — ikki bosqichli autentifikatsiya, minimal huquqlar va hujjatlarga «suv belgisi».</p></div>
+
+  <h3>Simulyator: «Soat 16:00, muddat 17:00»</h3>
+  <p>Xalqaro grant arizasini topshirish kerak, muddat — bugun soat 17:00 (shartli). Portal qoidalari: hujjatlar faqat PDF (byudjet XLSX bo‘lishi mumkin); har bir fayl ≤ 10 MB; «Qism B» ≤ 30 bet; hamkor xati imzolangan bo‘lishi shart; fayl nomida faqat lotin harflari, raqamlar, <code>_ - .</code>. Har bir harakat vaqt oladi. Keraksiz harakatlarga vaqt sarflamang — paketni yuklashning o‘zi 6 daqiqa!</p>
+  <div class="card" id="m08-port">
+    <style>
+      #m08-port .m08p-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+      #m08-port .m08p-clk{font:700 1.6rem var(--f-mono);padding:4px 12px;border-radius:10px;background:var(--surface-2)}
+      #m08-port .m08p-clk.late{color:var(--bad)}
+      #m08-port .m08p-f{display:grid;grid-template-columns:1.4fr 1fr 1.6fr;gap:8px;align-items:center;padding:9px 10px;border-radius:12px;background:var(--surface-2);margin-top:8px;font-size:.9rem}
+      @media (max-width:680px){#m08-port .m08p-f{grid-template-columns:1fr}}
+      #m08-port .m08p-f code{word-break:break-all}
+      #m08-port .m08p-st{font-size:.82rem;color:var(--text-2)}
+      #m08-port .m08p-f .btn{margin:2px}
+      #m08-port .m08p-log{margin-top:10px;max-height:150px;overflow:auto;padding:8px 12px;border-radius:12px;background:#0B1020;color:#D6E2FF;font:12.5px/1.5 var(--f-mono)}
+      #m08-port .m08p-res{margin-top:10px;padding:10px 12px;border-radius:12px;display:none}
+      #m08-port .m08p-res.ok{display:block;background:rgba(52,211,153,.12);border:1px solid var(--ok)}
+      #m08-port .m08p-res.no{display:block;background:rgba(251,113,133,.1);border:1px solid var(--bad)}
+    </style>
+    <div class="m08p-top"><h4 style="margin:0">:ik-yuborish: Grant portali · ariza paketi</h4><span class="m08p-clk">16:00</span></div>
+    <div class="m08p-list"></div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm primary m08p-up">Paketni yuklash (6 daq.)</button><button type="button" class="btn sm m08p-rs">Qayta boshlash</button></div>
+    <div class="m08p-res"></div>
+    <div class="m08p-log"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-port'); if(!w) return;
+    var F0=[
+      {n:'Ariza_shakli.docx',fmt:'DOCX',mb:1.2,pg:4,sign:true,need:{pdf:1}},
+      {n:'Qism_B_tavsif.pdf',fmt:'PDF',mb:3.4,pg:34,sign:true,need:{cut:1}},
+      {n:'Byudjet.xlsx',fmt:'XLSX',mb:0.3,pg:2,sign:true,need:{}},
+      {n:'Kafolat_xati_hamkor.pdf',fmt:'PDF',mb:0.8,pg:1,sign:false,need:{sig:1}},
+      {n:'Jamoa CV’lari.pdf',fmt:'PDF',mb:18,pg:12,sign:true,need:{zip:1,ren:1}},
+      {n:'Logframe.pdf',fmt:'PDF',mb:0.4,pg:2,sign:true,need:{}}
+    ];
+    var A={pdf:['PDF ga aylantirish',5],cut:['30 betgacha qisqartirish',15],sig:['Hamkordan imzoli nusxa olish',20],zip:['Siqish',5],ren:['Qayta nomlash',2]};
+    var F,t,done,log;
+    function hm(m){ var h=16+Math.floor(m/60), mm=m%60; return h+':'+(mm<10?'0':'')+mm; }
+    function L(s){ log.push(hm(t)+'  '+s); w.querySelector('.m08p-log').innerHTML=log.slice().reverse().join('<br>'); }
+    function okName(s){ return /^[A-Za-z0-9_.\-]+$/.test(s); }
+    function issues(f){ var e=[]; if(f.fmt==='DOCX') e.push('format DOCX'); if(f.mb>10) e.push(f.mb+' MB > 10'); if(f.pg>30) e.push(f.pg+' bet > 30'); if(!f.sign) e.push('imzosiz'); if(!okName(f.n)) e.push('fayl nomi'); return e; }
+    function draw(){
+      var c=w.querySelector('.m08p-clk'); c.textContent=hm(t); c.classList.toggle('late',t>60);
+      var box=w.querySelector('.m08p-list'); box.innerHTML='';
+      F.forEach(function(f,i){
+        var d=document.createElement('div'); d.className='m08p-f';
+        d.innerHTML='<div><code>'+f.n+'</code><div class="m08p-st">'+f.fmt+' · '+f.mb+' MB · '+f.pg+' bet · '+(f.sign?'imzoli':'imzosiz')+'</div></div><div class="m08p-st">'+(issues(f).length?'<span style="color:var(--bad)">✗ '+issues(f).join(', ')+'</span>':'<span style="color:var(--ok)">✓ talablarga mos</span>')+'</div><div class="m08p-b"></div>';
+        var bb=d.querySelector('.m08p-b');
+        Object.keys(A).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=A[k][0]+' ('+A[k][1]+')'; b.addEventListener('click',function(){ act(i,k); }); bb.appendChild(b); });
+        box.appendChild(d);
+      });
+    }
+    function act(i,k){
+      if(done) return; var f=F[i]; t+=A[k][1];
+      if(!f.need[k]){ L(':ik-xato: '+f.n+': «'+A[k][0]+'» kerak emas edi — '+A[k][1]+' daqiqa behuda ketdi.'); }
+      else {
+        delete f.need[k];
+        if(k==='pdf'){ f.fmt='PDF'; f.n=f.n.replace('.docx','.pdf'); }
+        if(k==='cut'){ f.pg=30; } if(k==='sig'){ f.sign=true; } if(k==='zip'){ f.mb=4.6; } if(k==='ren'){ f.n='Jamoa_CV.pdf'; }
+        L(':ik-ok: '+f.n+': '+A[k][0]+' bajarildi.');
+      }
+      draw();
+    }
+    w.querySelector('.m08p-up').addEventListener('click',function(){
+      if(done) return; t+=6; var bad=[]; F.forEach(function(f){ var e=issues(f); if(e.length) bad.push(f.n+' ('+e.join(', ')+')'); });
+      var r=w.querySelector('.m08p-res');
+      if(t>60){ done=true; r.className='m08p-res no'; r.innerHTML=':ik-xato: Soat '+hm(t)+' — portal 17:00 da yopildi. Ariza qabul qilinmadi. Saboq: topshirishni muddatdan kamida bir kun oldin rejalashtiring.'; L('Portal yopildi.'); }
+      else if(bad.length){ r.className='m08p-res no'; r.innerHTML=':ik-ogoh: Portal avtomatik tekshiruvi rad etdi: '+bad.join('; ')+'. Tuzating va qayta yuklang.'; L('Validatsiya xatosi: '+bad.length+' ta fayl.'); }
+      else { done=true; r.className='m08p-res ok'; r.innerHTML=':ik-kubok: Ariza qabul qilindi! Soat '+hm(t)+'. Qabul raqami: <code>APP-'+(100000+Math.floor(Math.random()*899999))+'</code> — tasdiq xatini va topshirilgan PDF nusxalarni saqlang. <span class="xp">+30 XP</span>'; L('Topshirildi.'); }
+      draw();
+    });
+    function reset(){ F=JSON.parse(JSON.stringify(F0)); t=0; done=false; log=[]; w.querySelector('.m08p-res').className='m08p-res'; w.querySelector('.m08p-log').innerHTML='Jurnal bo‘sh'; draw(); }
+    w.querySelector('.m08p-rs').addEventListener('click',reset);
+    reset();
+  })();
+  </script>
+
+  <div class="w-order" data-title="Xalqaro portalga topshirish tartibi" data-desc="Qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Tanlov e’loni, shablonlar va baholash mezonlarini yuklab olish","Portalda shaxsiy hisob ochish va tashkilotni ro‘yxatdan o‘tkazish","Hamkorlarni loyihaga biriktirish va ularning ma’lumotlarini olish","Shakllarni to‘ldirish va ilovalarni talab bo‘yicha tayyorlash","Portal avtomatik tekshiruvidagi xatolarni tuzatish","Muddatdan oldin topshirish","Qabul tasdig‘i va topshirilgan nusxalarni arxivlash"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Texnik vazifalar" data-sub="8.3-mavzu">
+  <h2>Texnik vazifalarning belgilanishi</h2>
+  <p class="lead-p">«Bizga yaxshi xavfsizlik tizimi kerak» — bu buyurtma emas, istak. Pudratchi uni qanday tushunsa, shunday qiladi; qabul paytida esa «biz buni nazarda tutmagan edik» degan bahs boshlanadi. Bahslarning oldini oluvchi hujjat — <b>texnik topshiriq</b>.</p>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Texnik topshiriq (TZ, texnik vazifa)</strong> — buyurtmachi va ijrochi o‘rtasida kelishilgan, yaratiladigan tizim yoki bajariladigan ishning maqsadi, tarkibi, talablari, muddatlari hamda nazorat va qabul tartibini belgilovchi hujjat. Avtomatlashtirilgan tizimlar uchun MDH mamlakatlarida GOST 34.602 standarti, talablar muhandisligi uchun esa xalqaro ISO/IEC/IEEE 29148 standarti keng qo‘llanadi.</p></div>
+
+  <div class="table-wrap"><div class="cap">8.4-jadval. Texnik topshiriqning tipik tuzilmasi (SIEM joriy etish misolida)</div>
+  <table><thead><tr><th>Bo‘lim</th><th>Nima yoziladi</th></tr></thead><tbody>
+    <tr><td>1. Umumiy ma’lumotlar</td><td>Tizim nomi, buyurtmachi, ijrochi, asos (shartnoma, buyruq), muddatlar</td></tr>
+    <tr><td>2. Maqsad va vazifalar</td><td>Nima uchun yaratiladi, qaysi jarayonlarni avtomatlashtiradi, qaysi KPI ga ta’sir qiladi</td></tr>
+    <tr><td>3. Obyekt tavsifi</td><td>Hozirgi holat: tarmoq, manbalar soni, jurnallar hajmi, cheklovlar</td></tr>
+    <tr><td>4. Tizimga talablar</td><td>Funksional talablar; nofunksional: unumdorlik, ishonchlilik, xavfsizlik, masshtablanish, interfeys, moslik</td></tr>
+    <tr><td>5. Ishlar tarkibi va bosqichlari</td><td>Loyihalash, o‘rnatish, sozlash, integratsiya, o‘qitish — har biri natijasi bilan</td></tr>
+    <tr><td>6. Nazorat va qabul tartibi</td><td>Sinov dasturi va metodikasi, qabul mezonlari, dalolatnoma</td></tr>
+    <tr><td>7. Hujjatlashtirish</td><td>Foydalanuvchi va administrator qo‘llanmalari, reglamentlar</td></tr>
+    <tr><td>8. Kafolat va qo‘llab-quvvatlash</td><td>Kafolat muddati, javob vaqti (SLA)</td></tr>
+  </tbody></table></div>
+
+  <h3>Yaxshi talabning belgilari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Yomon</h4><ul style="margin:0">
+      <li>«Tizim tez ishlashi kerak»</li><li>«Qulay interfeys»</li><li>«Barcha hujumlardan himoya»</li><li>«… va hokazo funksiyalar»</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Yaxshi</h4><ul style="margin:0">
+      <li>«1 mln yozuvda qidiruv 95% so‘rovda ≤ 3 s»</li><li>«Yangi tahlilchi 2 soatlik o‘qishdan so‘ng 10 ta tipik amalni yordamsiz bajaradi»</li><li>«Tashqi kanallarda TLS 1.2 va undan yuqori»</li><li>Ro‘yxat yopiq va to‘liq</li></ul></div>
+  </div>
+  <p>Talab <b>aniq</b>, <b>bir ma’noli</b>, <b>o‘lchanadigan</b>, <b>tekshiriladigan</b> (qanday sinov bilan tekshirilishi ma’lum), <b>bajariladigan</b> va <b>kuzatiladigan</b> (qaysi maqsaddan kelib chiqqani ma’lum) bo‘lishi kerak. Ustuvorlik uchun ko‘pincha <b>MoSCoW</b> ishlatiladi: Must (shart), Should (kerak), Could (bo‘lsa yaxshi), Won’t (bu safar emas). Qabul mezonlari esa «Berilgan / Qachon / Unda» (Given / When / Then) shaklida yoziladi.</p>
+  <pre class="code"><span class="code-cap">qabul mezoni</span>Berilgan:  tahlilchi tizimga ikki bosqichli autentifikatsiya bilan kirgan
+Qachon:    1 daqiqa ichida bitta hisobga 10 ta muvaffaqiyatsiz kirish urinishi bo‘lsa
+Unda:      tizim «yuqori» darajali insident yaratadi va 60 soniya ichida
+           navbatchiga Telegram va e-pochta orqali xabar yuboradi</pre>
+
+  <h3>Trenajor: talablar sifati</h3>
+  <p>Har bir talab uchun <b>turini</b> (funksional yoki nofunksional) va <b>sifatini</b> (TZ ga yaroqli yoki noaniq) belgilang, so‘ng «Tekshirish»ni bosing.</p>
+  <div class="card" id="m08-tz">
+    <style>
+      #m08-tz .m08t-r{padding:10px 12px;border-radius:12px;background:var(--surface-2);margin-top:8px}
+      #m08-tz .m08t-r p{margin:0 0 6px}
+      #m08-tz .m08t-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+      #m08-tz .m08t-g button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.2)}
+      #m08-tz .m08t-g .sep{width:1px;height:22px;background:rgba(127,127,127,.4);margin:0 4px}
+      #m08-tz .m08t-e{font-size:.86rem;margin-top:6px;display:none}
+      #m08-tz .m08t-r.ok{box-shadow:inset 4px 0 0 #10B981}
+      #m08-tz .m08t-r.no{box-shadow:inset 4px 0 0 #F43F5E}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Talablar sifati trenajori</h4>
+    <div class="m08t-list"></div>
+    <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="btn sm primary m08t-chk">Tekshirish</button><span class="m08t-s" style="font-weight:700"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-tz'); if(!w) return;
+    var R=[
+      {t:'Tizim har bir kirish urinishini foydalanuvchi nomi, vaqt va IP-manzil bilan jurnalga yozishi kerak.',f:0,q:0,e:'Funksional (tizim nima qiladi), aniq va tekshiriladigan.'},
+      {t:'Tizim tez ishlashi kerak.',f:1,q:1,e:'Unumdorlik talabi, lekin «tez» o‘lchanmaydi: qancha ma’lumotda, necha soniyada?'},
+      {t:'1 mln yozuvli jurnalda qidiruv natijasi 95% so‘rovlarda 3 soniyadan kam vaqtda qaytariladi.',f:1,q:0,e:'Nofunksional (unumdorlik), o‘lchanadigan va sinab ko‘riladigan.'},
+      {t:'Foydalanuvchi interfeysi qulay va zamonaviy bo‘lishi kerak.',f:1,q:1,e:'Qulaylik talabi, ammo sub’ektiv: qanday o‘lchanishini yozing.'},
+      {t:'Administrator korrelyatsiya qoidasini veb-interfeys orqali qo‘shishi, tahrirlashi va o‘chirishi mumkin.',f:0,q:0,e:'Funksional va aniq.'},
+      {t:'Tizim imkon qadar xavfsiz bo‘lib, barcha hujumlardan himoya qilishi kerak.',f:1,q:1,e:'Bajarib ham, tekshirib ham bo‘lmaydi. Aniq xavfsizlik nazoratlarini sanab bering.'},
+      {t:'Tarmoq orqali uzatiladigan barcha ma’lumotlar TLS 1.2 yoki undan yuqori protokol bilan shifrlanadi.',f:1,q:0,e:'Nofunksional (xavfsizlik), aniq va tekshiriladigan.'},
+      {t:'Kritik insidentda tizim navbatchiga Telegram, e-pochta va hokazo orqali xabar yuboradi.',f:0,q:1,e:'Funksional, lekin «va hokazo» ro‘yxatni ochiq qoldiradi — qabulda bahs chiqadi.'},
+      {t:'Tizimning yillik ishlashga yaroqliligi rejalashtirilgan profilaktikadan tashqari kamida 99,5% bo‘lishi kerak.',f:1,q:0,e:'Nofunksional (ishonchlilik), o‘lchanadigan.'}
+    ];
+    var TF=['Funksional','Nofunksional'], TQ=['TZ ga yaroqli','Noaniq'], S=R.map(function(){return {f:-1,q:-1};});
+    var list=w.querySelector('.m08t-list');
+    R.forEach(function(r,i){
+      var d=document.createElement('div'); d.className='m08t-r'; d.innerHTML='<p><b>'+(i+1)+'.</b> '+r.t+'</p><div class="m08t-g"></div><div class="m08t-e"></div>';
+      var g=d.querySelector('.m08t-g');
+      function grp(arr,key){ arr.forEach(function(n,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=n; b.setAttribute('data-g',key); b.addEventListener('click',function(){ S[i][key]=k; Array.prototype.forEach.call(g.querySelectorAll('button[data-g='+key+']'),function(x,j){ x.classList.toggle('on',j===k); }); }); g.appendChild(b); }); }
+      grp(TF,'f'); var s=document.createElement('span'); s.className='sep'; g.appendChild(s); grp(TQ,'q');
+      list.appendChild(d);
+    });
+    w.querySelector('.m08t-chk').addEventListener('click',function(){
+      var ball=0;
+      Array.prototype.forEach.call(list.children,function(d,i){ var r=R[i], a=(S[i].f===r.f?1:0)+(S[i].q===r.q?1:0); ball+=a; d.className='m08t-r '+(a===2?'ok':'no'); var e=d.querySelector('.m08t-e'); e.style.display='block'; e.innerHTML=(a===2?':ik-ok: ':':ik-xato: ')+'<b>'+TF[r.f]+', '+TQ[r.q].toLowerCase()+'.</b> '+r.e; });
+      w.querySelector('.m08t-s').innerHTML='Ball: '+ball+' / '+(R.length*2)+(ball>=16?' <span class="xp">+20 XP</span>':'');
+    });
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Kalendar rejalar" data-sub="8.4-mavzu">
+  <h2>Kalendar rejalar</h2>
+  <p class="lead-p">Kalendar reja «nima qachon bo‘ladi?» degan savolga javob beradi. Lekin uning asl qiymati boshqa joyda: u <b>qaysi ishning kechikishi butun loyihani kechiktirishini</b> ko‘rsatadi. Buni kritik yo‘l usuli (CPM, Critical Path Method) aniqlaydi — u 1950-yillar oxirida AQShda sanoat loyihalari uchun ishlab chiqilgan.</p>
+
+  <h3>Kalendar rejani tuzish qadamlari</h3>
+  <ol class="steps">
+    <li><div class="st-title">WBS → ishlar ro‘yxati</div><p>Ishlar tuzilmasining eng quyi darajasidagi ish paketlari aniq ishlarga bo‘linadi.</p></li>
+    <li><div class="st-title">Bog‘liqliklar</div><p>Ko‘pincha «tugash–boshlanish» (FS): B faqat A tugagach boshlanadi. Kamroq: SS, FF, SF va kechikish/ilgarilash (lag/lead).</p></li>
+    <li><div class="st-title">Davomiyliklar</div><p>Ekspert bahosi, analog yoki PERT bilan. Ish kunlari, bayramlar (masalan, Navro‘z, Mustaqillik kuni) va ta’tillarni hisobga oling.</p></li>
+    <li><div class="st-title">CPM hisob-kitobi</div><p>To‘g‘ri yurish: ES, EF; teskari yurish: LS, LF; zaxira = LS − ES. Zaxirasi 0 bo‘lgan ishlar — kritik yo‘l.</p></li>
+    <li><div class="st-title">Resurslarni muvozanatlash</div><p>Bir odam bir vaqtda ikki ishga qo‘yilgan bo‘lsa — kritik bo‘lmagan ishni zaxira doirasida suriladi.</p></li>
+    <li><div class="st-title">Nazorat nuqtalari va bazaviy reja</div><p>Milestone’lar (nol davomiylikdagi muhim voqealar) belgilanadi, reja tasdiqlanib «muzlatiladi».</p></li>
+  </ol>
+
+  <div class="callout info"><span class="ct">CPM formulalari</span><p><b>To‘g‘ri yurish:</b> ES = max(oldingi ishlarning EF), EF = ES + d. <b>Teskari yurish:</b> LF = min(keyingi ishlarning LS), LS = LF − d. <b>Umumiy zaxira (total float)</b> = LS − ES = LF − EF. Loyiha davomiyligi = oxirgi ishlarning eng katta EF qiymati.</p></div>
+
+  <h3>Simulyator: Gantt quruvchi va kritik yo‘l</h3>
+  <p>Universitet SOC loyihasi (haftalarda). Davomiylik yoki oldingi ishlarni (vergul bilan) o‘zgartiring — jadval va diagramma darhol qayta hisoblanadi. <b style="color:#F43F5E">Qizil</b> — kritik ishlar, och chiziq — zaxira vaqti. Sinab ko‘ring: C ishini 3 haftadan 5 haftaga oshirsangiz nima bo‘ladi? F ni 9 haftaga-chi?</p>
+  <div class="card" id="m08-gnt">
+    <style>
+      #m08-gnt .m08g-tw{overflow-x:auto}
+      #m08-gnt table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:560px}
+      #m08-gnt th,#m08-gnt td{padding:4px 6px;border-bottom:1px solid rgba(127,127,127,.2);text-align:center}
+      #m08-gnt td:nth-child(2){text-align:left}
+      #m08-gnt td input{width:56px;padding:3px 5px;border-radius:7px;border:1px solid rgba(127,127,127,.35);background:var(--surface-2);color:inherit;font:600 .85rem var(--f-mono);text-align:center}
+      #m08-gnt td input.m08g-p{width:70px}
+      #m08-gnt tr.cr td{color:#F43F5E;font-weight:700}
+      #m08-gnt .m08g-svg{width:100%;height:auto;display:block;margin-top:10px}
+      #m08-gnt .m08g-sum{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(var(--accent-rgb),.08);font-size:.93rem}
+    </style>
+    <h4 style="margin-top:0">:ik-kalendar: Gantt + CPM</h4>
+    <div class="m08g-tw"><table><thead><tr><th>ID</th><th>Ish</th><th>d</th><th>Oldingi</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Zaxira</th></tr></thead><tbody class="m08g-tb"></tbody></table></div>
+    <svg class="m08g-svg" viewBox="0 0 660 260" role="img" aria-label="Gantt diagrammasi"></svg>
+    <div class="m08g-sum"></div>
+    <div style="margin-top:8px"><button type="button" class="btn sm m08g-rs">Asl holat</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-gnt'); if(!w) return;
+    var T0=[{id:'A',n:'Talablar va TZ',d:3,p:''},{id:'B',n:'SIEM tanlash va xarid',d:4,p:'A'},{id:'C',n:'Serverlar va infratuzilma',d:3,p:'A'},{id:'D',n:'Jurnal manbalarini ulash',d:5,p:'B,C'},{id:'E',n:'Korrelyatsiya qoidalari',d:4,p:'D'},{id:'F',n:'Tahlilchilarni o‘qitish',d:3,p:'B'},{id:'G',n:'Reglamentlar (playbook)',d:2,p:'A'},{id:'H',n:'Pilot va qabul',d:2,p:'E,F,G'}];
+    var T;
+    function cpm(){
+      var M={}, err=null; T.forEach(function(t){ M[t.id]=t; t.pr=[]; t.su=[]; });
+      T.forEach(function(t){ String(t.p).toUpperCase().split(/[\s,;]+/).filter(function(x){return x;}).forEach(function(q){ if(!M[q]||q===t.id){ err='«'+t.id+'» uchun noma’lum oldingi ish: '+q; } else if(t.pr.indexOf(q)<0){ t.pr.push(q); M[q].su.push(t.id); } }); });
+      if(err) return err;
+      var ord=[], deg={}, Q=[]; T.forEach(function(t){ deg[t.id]=t.pr.length; if(!t.pr.length) Q.push(t.id); });
+      while(Q.length){ var x=Q.shift(); ord.push(x); M[x].su.forEach(function(s){ if(--deg[s]===0) Q.push(s); }); }
+      if(ord.length<T.length) return 'Bog‘liqliklarda sikl bor (ish o‘z-o‘zini kutib qoldi).';
+      var dur=0; ord.forEach(function(id){ var t=M[id]; t.es=0; t.pr.forEach(function(q){ t.es=Math.max(t.es,M[q].ef); }); t.ef=t.es+t.d; dur=Math.max(dur,t.ef); });
+      ord.slice().reverse().forEach(function(id){ var t=M[id]; t.lf=dur; t.su.forEach(function(s){ t.lf=Math.min(t.lf,M[s].ls); }); t.ls=t.lf-t.d; t.fl=t.ls-t.es; });
+      T.dur=dur; return null;
+    }
+    function render(){
+      var err=cpm(), tb=w.querySelector('.m08g-tb'), sv=w.querySelector('.m08g-svg'), sm=w.querySelector('.m08g-sum');
+      Array.prototype.forEach.call(tb.querySelectorAll('tr'),function(tr,i){ var t=T[i]; var c=tr.querySelectorAll('td');
+        tr.className=(!err&&t.fl===0)?'cr':''; c[4].textContent=err?'—':t.es; c[5].textContent=err?'—':t.ef; c[6].textContent=err?'—':t.ls; c[7].textContent=err?'—':t.lf; c[8].textContent=err?'—':t.fl; });
+      if(err){ sv.innerHTML=''; sm.innerHTML=':ik-xato: '+err; return; }
+      var L=150, W=640, sc=(W-L)/Math.max(T.dur,1), rh=27, s='';
+      for(var k=0;k<=T.dur;k++){ var x=L+k*sc; s+='<line x1="'+x+'" y1="14" x2="'+x+'" y2="'+(20+T.length*rh)+'" stroke="currentColor" stroke-opacity="'+(k%2?'.08':'.18')+'"/>'; if(T.dur<=30||k%2===0) s+='<text x="'+x+'" y="10" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">'+k+'</text>'; }
+      T.forEach(function(t,i){ var y=20+i*rh, cr=t.fl===0;
+        s+='<text x="6" y="'+(y+15)+'" font-size="11.5" fill="currentColor" font-family="Manrope, sans-serif">'+t.id+'. '+(t.n.length>18?t.n.slice(0,17)+'…':t.n)+'</text>';
+        if(t.fl>0) s+='<rect x="'+(L+t.ef*sc)+'" y="'+(y+8)+'" width="'+(t.fl*sc)+'" height="6" rx="3" fill="#94A3B8" fill-opacity=".5"/>';
+        s+='<rect x="'+(L+t.es*sc)+'" y="'+(y+3)+'" width="'+Math.max(t.d*sc,2)+'" height="16" rx="5" fill="'+(cr?'#F43F5E':'#6366F1')+'" fill-opacity=".85"/>';
+        s+='<text x="'+(L+t.es*sc+4)+'" y="'+(y+15)+'" font-size="10.5" fill="#fff" font-family="IBM Plex Mono, monospace">'+t.d+'</text>'; });
+      sv.setAttribute('viewBox','0 0 660 '+(30+T.length*rh)); sv.innerHTML=s;
+      var cp=T.filter(function(t){return t.fl===0;}).sort(function(a,b){return a.es-b.es;}).map(function(t){return t.id;});
+      sm.innerHTML='Loyiha davomiyligi: <b>'+T.dur+' hafta</b>. Kritik ishlar: <b style="color:#F43F5E">'+cp.join(' → ')+'</b>. Eng katta zaxira: '+T.slice().sort(function(a,b){return b.fl-a.fl;})[0].id+' ishida ('+T.slice().sort(function(a,b){return b.fl-a.fl;})[0].fl+' hafta).';
+    }
+    function build(){
+      var tb=w.querySelector('.m08g-tb'); tb.innerHTML='';
+      T.forEach(function(t){ var tr=document.createElement('tr'); tr.innerHTML='<td>'+t.id+'</td><td>'+t.n+'</td><td><input type="number" min="0" max="40" value="'+t.d+'"></td><td><input class="m08g-p" value="'+t.p+'"></td><td></td><td></td><td></td><td></td><td></td>';
+        var ins=tr.querySelectorAll('input'); ins[0].addEventListener('input',function(){ var v=parseInt(ins[0].value,10); t.d=isNaN(v)||v<0?0:v; render(); }); ins[1].addEventListener('input',function(){ t.p=ins[1].value; render(); }); tb.appendChild(tr); });
+      render();
+    }
+    function reset(){ T=JSON.parse(JSON.stringify(T0)); build(); }
+    w.querySelector('.m08g-rs').addEventListener('click',reset);
+    reset();
+  })();
+  </script>
+
+  <h3>PERT: noaniqlik bilan rejalashtirish</h3>
+  <p>Innovatsion loyihada «D ishi 5 hafta» deyish qiyin — bu ishni hech kim avval qilmagan. PERT (Program Evaluation and Review Technique) har bir ish uchun uch baho so‘raydi: optimistik O, eng ehtimoliy M, pessimistik P. Kutilgan davomiylik t<sub>e</sub> = (O + 4M + P)/6, standart chetlanish σ = (P − O)/6. Kritik yo‘l bo‘yicha kutilgan qiymatlar va <b>dispersiyalar</b> (σ²) qo‘shiladi; muddatni bajarish ehtimoli normal taqsimot orqali baholanadi: z = (T<sub>reja</sub> − T<sub>e</sub>) / σ<sub>yo‘l</sub>.</p>
+  <div class="w-py" data-title="PERT: muddatga ulgurish ehtimoli" data-desc="Kritik yo‘ldagi ishlar uchun uch baho berilgan (hafta). Rejadagi muddat T ni o‘zgartirib, ehtimol qanday o‘zgarishini kuzating.">
+  <script type="text/plain" class="kod">
+import math
+
+# kritik yo‘l: (ish, O, M, P)
+yol = [("A", 2, 3, 5), ("B", 3, 4, 7), ("D", 3, 5, 10), ("E", 3, 4, 6), ("H", 1, 2, 4)]
+T_reja = 20   # buyurtmachiga va’da qilingan muddat, hafta
+
+Te, dispersiya = 0, 0
+for ish, o, m, p in yol:
+    te = (o + 4 * m + p) / 6
+    s = (p - o) / 6
+    Te += te
+    dispersiya += s ** 2
+    print(f"{ish}: te = {te:.2f}, sigma = {s:.2f}")
+
+sigma = math.sqrt(dispersiya)
+z = (T_reja - Te) / sigma
+ehtimol = 0.5 * (1 + math.erf(z / math.sqrt(2)))
+print(f"Kutilgan muddat: {Te:.2f} hafta, sigma = {sigma:.2f}")
+print(f"z = {z:.2f}; {T_reja} haftada tugash ehtimoli = {ehtimol:.1%}")
+  </script></div>
+  <div class="callout tip"><span class="ct">Amaliy xulosa</span><p>Agar ehtimol 50% atrofida bo‘lsa, siz buyurtmachiga «tanga tashlab» va’da beryapsiz. Ishonchli va’da uchun muddatga <b>bufer</b> qo‘shing yoki kritik yo‘ldagi eng noaniq ishning (σ eng katta) xavfini kamaytiring — masalan, prototip yoki pilot bilan.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 8.4-mavzu"><script type="application/json">
+  [{"s":"Kritik yo‘ldagi ishning zaxira vaqti nolga teng.","a":true,"e":"Uning har qanday kechikishi loyihani kechiktiradi."},
+   {"s":"Kritik bo‘lmagan ishni zaxira vaqti doirasida kechiktirish loyiha muddatini o‘zgartirmaydi.","a":true,"e":"Umumiy zaxira (total float) aynan shuni bildiradi."},
+   {"s":"Loyihada faqat bitta kritik yo‘l bo‘lishi mumkin.","a":false,"e":"Bir nechta parallel kritik yo‘l bo‘lishi mumkin — bu loyihani yanada xavfli qiladi."},
+   {"s":"PERT da kutilgan davomiylik (O + M + P)/3 ga teng.","a":false,"e":"PERT (beta) bahosi: (O + 4M + P)/6. (O + M + P)/3 — uchburchak taqsimot bahosi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Bajarilishni «his» bilan foizda baholash</td><td>«90% sindromi»: oxirgi 10% ish yarim yil cho‘ziladi</td><td>EV ni ish paketlari bo‘yicha qoidalar bilan hisoblash (masalan, 0/100 yoki 50/50)</td></tr>
+    <tr><td>Faqat sarflangan pulni (AC) rejaga solishtirish</td><td>Kam sarflandi ≠ tejaldi: ish ham bajarilmagan bo‘lishi mumkin</td><td>Uchala qiymat: PV, EV, AC</td></tr>
+    <tr><td>Portalga oxirgi soatda yuklash</td><td>Server sekinlashadi, validatsiya xatosi — ariza qabul qilinmaydi</td><td>Muddatdan kamida bir kun oldin topshirish</td></tr>
+    <tr><td>Loyiha saytiga tarmoq sxemasi va zaifliklarni joylash</td><td>Hujumchilar uchun tayyor xarita</td><td>Faqat ommaviy ma’lumot; maxfiylari — data room’da, huquqlar bilan</td></tr>
+    <tr><td>TZ da «tez», «qulay», «xavfsiz» kabi so‘zlar</td><td>Qabulda bahs, qo‘shimcha xarajat</td><td>O‘lchanadigan va tekshiriladigan talablar, qabul mezonlari</td></tr>
+    <tr><td>Kalendar rejada bog‘liqliklarsiz ishlar ro‘yxati</td><td>Kritik yo‘lni ko‘rib bo‘lmaydi</td><td>Tarmoq grafigi va CPM</td></tr>
+    <tr><td>Eng ehtimoliy bahoni muddat sifatida va’da qilish</td><td>Muddatga ulgurish ehtimoli taxminan 50% yoki undan kam</td><td>PERT, bufer, xavflar bo‘yicha choralar</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Oxirgi shakl = tasdiqlangan paket: rezyume, TIA (texnik, iqtisodiy, moliyaviy), tashkiliy reja, kalendar reja, xavflar, monitoring rejasi.</li>
+    <li>Monitoring: texnik, iqtisodiy, moliyaviy; EVM: PV, EV, AC → CV, SV, CPI, SPI, EAC, VAC, TCPI.</li>
+    <li>Elektron topshirish: format, hajm, bet, imzo, fayl nomi, vaqt zonasi, validatsiya, qabul tasdig‘i.</li>
+    <li>TZ: maqsad, obyekt, talablar (F/NF), ishlar, nazorat va qabul; talablar o‘lchanadigan va tekshiriladigan.</li>
+    <li>CPM: ES/EF to‘g‘ri yurishda, LS/LF teskari yurishda, zaxira = LS − ES, kritik yo‘l — zaxirasi 0.</li>
+    <li>PERT: t<sub>e</sub> = (O + 4M + P)/6, σ = (P − O)/6, ehtimol — z orqali.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-bino:</span><b>Bank DLP loyihasi</b>Har oylik qo‘mitada EVM slaydi: CPI, SPI va EAC — homiy shunga qarab qaror qiladi.</div>
+    <div><span class="e">:ik-globus:</span><b>Xalqaro grant</b>Portal muddati Bryussel vaqti bilan: Toshkentdagi jamoa uchun bu boshqa soat degani — farqni oldindan hisoblang.</div>
+    <div><span class="e">:ik-kod:</span><b>Davlat axborot tizimi</b>TZ asosida qabul sinovlari o‘tkaziladi; har bir talab sinov holatiga bog‘lanadi.</div>
+  </div>
+  <div class="w-match" data-title="Atama va formula"><script type="application/json">
+  [["CPI","EV / AC"],["SPI","EV / PV"],["EAC","BAC / CPI"],["Umumiy zaxira","LS − ES"],["PERT bahosi","(O + 4M + P) / 6"],["TCPI","(BAC − EV) / (BAC − AC)"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"SPI = 1,1 — loyiha jadvaldan ilgarilab ketgan.","a":true,"e":"Rejadagidan ko‘proq ish bajarilgan."},
+   {"s":"AC rejadagidan kam bo‘lsa, loyiha albatta tejamkor.","a":false,"e":"Ish ham kam bajarilgan bo‘lishi mumkin; tejamkorlikni CPI ko‘rsatadi."},
+   {"s":"Texnik topshiriqdagi qabul mezonlari talablarni tekshirish usulini belgilaydi.","a":true,"e":"Har bir talab qanday sinov bilan tasdiqlanishi oldindan kelishiladi."},
+   {"s":"Loyiha sayti — ichki IP-manzillar va tarmoq sxemasini e’lon qilish uchun qulay joy.","a":false,"e":"Bu hujumchilar uchun razvedka manbai."},
+   {"s":"ES = 0 va zaxirasi 0 bo‘lgan ish — loyihaning birinchi kritik ishi.","a":true,"e":"Kritik yo‘l loyiha boshidan boshlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="8-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Loyihaning texnik, iqtisodiy va moliyaviy asoslanishini beradigan hujjat qaysi?","o":["Texnik-iqtisodiy asoslash (TIA)","Kafolat xati","Holat hisoboti","Uchrashuv bayonnomasi"],"a":0,"e":"TIA — oxirgi shaklning yadrosi."},
+   {"q":"PV = 500, EV = 450, AC = 500. CPI va SPI?","o":["0,9 va 0,9","1 va 0,9","0,9 va 1","1,1 va 1,1"],"a":0,"e":"CPI = 450/500; SPI = 450/500."},
+   {"q":"BAC = 600, EV = 300, AC = 400. TCPI = ?","o":["1,5","0,75","1,33","0,5"],"a":0,"e":"(600 − 300) / (600 − 400) = 300 / 200."},
+   {"q":"Grant mablag‘laridan smetada ko‘rsatilgan maqsadlarga muvofiq foydalanilishini nazorat qilish monitoringning qaysi turiga kiradi?","o":["Moliyaviy","Texnik","Faqat marketing","Hech qaysi"],"a":0,"e":"Maqsadli foydalanish — moliyaviy monitoring va audit predmeti."},
+   {"q":"Xalqaro portal muddati «17:00 Bryussel vaqti». Eng to‘g‘ri harakat qaysi?","o":["Vaqt farqini oldindan hisoblab, muddatdan oldin topshirish","Toshkent vaqti bilan 17:00 da topshirish","Muddatdan keyin xat yozib uzr so‘rash","Arizani e-pochta orqali yuborish"],"a":0,"e":"Vaqt zonasi xatosi — arizalar qabul qilinmasligining tipik sababi."},
+   {"q":"Qaysi talab texnik topshiriq uchun yaroqli?","o":["Qidiruv 1 mln yozuvda 95% so‘rovlarda ≤ 3 s","Tizim tez ishlaydi","Interfeys chiroyli","Barcha hujumlardan himoya"],"a":0,"e":"O‘lchanadigan va tekshiriladigan."},
+   {"q":"MoSCoW usulida «Won’t» nimani bildiradi?","o":["Bu bosqichda bajarilmaydi","Albatta bajariladi","Bo‘lsa yaxshi","Xavfsizlik talabi"],"a":0,"e":"Must, Should, Could, Won’t (this time)."},
+   {"q":"A(3) → B(4) va A(3) → C(2); B va C → D(1). Loyiha davomiyligi?","o":["8","10","6","9"],"a":0,"e":"A–B–D: 3 + 4 + 1 = 8 (kritik); C zaxirasi 2."},
+   {"q":"Ishning ES = 4, LS = 7. Uning umumiy zaxirasi?","o":["3","4","7","11"],"a":0,"e":"Zaxira = LS − ES."},
+   {"q":"O = 4, M = 6, P = 14. PERT bo‘yicha t<sub>e</sub> va σ?","o":["7 va 1,67","8 va 10","6 va 2","7 va 10"],"a":0,"e":"(4 + 24 + 14)/6 = 7; (14 − 4)/6 ≈ 1,67."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Loyihaning «oxirgi shakli» nima va uning tarkibiga qaysi hujjatlar kiradi?</summary><p>Tasdiqlangan va «muzlatilgan» hujjatlar paketi: rezyume, TIA (texnik, iqtisodiy, moliyaviy qismlar), tashkiliy reja, kalendar reja, smeta, xavflar reyestri, monitoring rejasi. U moliyalashtirish, shartnoma va monitoringning asosi.</p></details>
+    <details class="qa"><summary>Texnik, iqtisodiy va moliyaviy monitoring nimasi bilan farq qiladi?</summary><p>Texnik — natijalar, talablar, sifat, TRL; iqtisodiy — samaradorlik va KPI; moliyaviy — smeta ijrosi, pul oqimi, mablag‘lardan maqsadli foydalanish, hisobot va audit.</p></details>
+    <details class="qa"><summary>PV, EV va AC ni misol bilan tushuntiring.</summary><p>PV — shu sanagacha rejalashtirilgan ish qiymati, EV — haqiqatda bajarilgan ishning rejadagi qiymati, AC — haqiqiy xarajat. Masalan, BAC 800 bo‘lib, rejada 50%, haqiqatda 42,5% bajarilgan, 380 sarflangan bo‘lsa: PV = 400, EV = 340, AC = 380.</p></details>
+    <details class="qa"><summary>CPI, SPI, EAC va TCPI qanday talqin qilinadi?</summary><p>CPI &lt; 1 — byudjetdan oshish, SPI &lt; 1 — kechikish; EAC = BAC/CPI — yakuniy xarajat prognozi; TCPI — byudjetga sig‘ish uchun qolgan ishda zarur samaradorlik (&gt; 1,1 bo‘lsa, odatda real emas).</p></details>
+    <details class="qa"><summary>Loyihani elektron portalga topshirishda qanday texnik talablarga e’tibor berish kerak?</summary><p>Format, fayl hajmi, sahifa va shrift cheklovlari, imzolar (ERI yoki skaner), fayl nomlari, hisob va tashkilot ro‘yxati, muddatning vaqt zonasi, avtomatik tekshiruv xatolari, qabul tasdig‘i va nusxalarni saqlash.</p></details>
+    <details class="qa"><summary>Loyiha saytida nimalarni e’lon qilish mumkin va nimalarni mumkin emas?</summary><p>Mumkin: annotatsiya, jamoa, ommaviy natijalar, yangiliklar, moliyalashtiruvchi haqida ma’lumot, aloqa. Mumkin emas: zaifliklar, ichki tarmoq ma’lumotlari, parol va kalitlar, shaxsga doir ma’lumotlar, hamkorning ruxsatisiz ma’lumotlari.</p></details>
+    <details class="qa"><summary>Texnik topshiriqning tuzilmasini ayting.</summary><p>Umumiy ma’lumotlar, maqsad va vazifalar, obyekt tavsifi, tizimga talablar (funksional va nofunksional), ishlar tarkibi va bosqichlari, nazorat va qabul tartibi, hujjatlashtirish, kafolat va qo‘llab-quvvatlash.</p></details>
+    <details class="qa"><summary>Funksional va nofunksional talablarni farqlang, yaxshi talab belgilarini ayting.</summary><p>Funksional — tizim nima qiladi; nofunksional — qanday sifatda (unumdorlik, ishonchlilik, xavfsizlik, qulaylik). Yaxshi talab: aniq, bir ma’noli, o‘lchanadigan, tekshiriladigan, bajariladigan, kuzatiladigan.</p></details>
+    <details class="qa"><summary>Kritik yo‘l usulining algoritmini tushuntiring.</summary><p>To‘g‘ri yurish: ES = max(oldingilar EF), EF = ES + d; teskari yurish: LF = min(keyingilar LS), LS = LF − d; zaxira = LS − ES; zaxirasi nolga teng ishlar zanjiri — kritik yo‘l, uning uzunligi — loyiha davomiyligi.</p></details>
+    <details class="qa"><summary>PERT usuli CPM dan nimasi bilan farq qiladi?</summary><p>CPM davomiyliklarni aniq deb oladi, PERT esa uch baho (O, M, P) bilan noaniqlikni hisobga oladi: t<sub>e</sub> = (O + 4M + P)/6, σ = (P − O)/6 va muddatga ulgurish ehtimolini baholashga imkon beradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (9 soat): <b>«Loyihalarda risk xavfining innovatsiyalarni joriy qilish va investitsiyalarda risk xavfini aniqlash.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi loyiha uchun 8–12 ishdan iborat <b>kalendar reja</b> tuzing: bog‘liqliklar, davomiyliklar, CPM jadvali (ES, EF, LS, LF, zaxira), Gantt diagrammasi va kritik yo‘l.</li>
+    <li>Kritik yo‘ldagi ishlar uchun O, M, P baholarini bering va PERT bo‘yicha muddatga ulgurish ehtimolini hisoblang. Eng noaniq ish va unga bog‘liq <b>xavf</b>ni aniqlang.</li>
+    <li>Loyihaning 4–6 asosiy talabini texnik topshiriq uslubida yozing (kamida 2 tasi nofunksional, 1 tasi xavfsizlik talabi) va har biriga qabul mezonini qo‘shing.</li>
+    <li>Monitoring rejasini tuzing: EVM chegaraviy qiymatlari (yashil/sariq/qizil), hisobot davriyligi, 5 ta xavf va har birining «tetiklovchi» (trigger) belgisi — qaysi ko‘rsatkich o‘zgarsa, xavf ro‘y bergan hisoblanadi.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: loyiha"><script type="application/json">
+  ["Tijorat bankida DLP tizimini joriy etish","Universitet SOC markazini qurish","Klinika tarmog‘ida elektron tibbiy kartalarni himoyalash","Hokimiyat uchun videokuzatuv tarmog‘ini xavfsizlashtirish","Onlayn do‘kon uchun firibgarlikka qarshi modul","IT Park startapi: kichik biznes uchun bulutli backup xizmati","Davlat portali uchun ikki bosqichli autentifikatsiya","Energetika korxonasida SCADA segmentatsiyasi","Maktablar uchun kiberxavfsizlik o‘quv platformasi","Logistika kompaniyasida PAM (imtiyozli kirishni boshqarish)","Mobil operator uchun SIEM modernizatsiyasi","Universitet uchun zaifliklarni boshqarish dasturi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kalendar reja, CPM jadvali va Gantt to‘g‘ri, kritik yo‘l aniqlangan</td><td>1,5</td></tr>
+    <tr><td>PERT hisob-kitobi va ehtimol to‘g‘ri, eng noaniq ish asoslangan</td><td>1</td></tr>
+    <tr><td>Talablar o‘lchanadigan, qabul mezonlari bilan</td><td>1</td></tr>
+    <tr><td>Monitoring rejasi: EVM chegaralari, xavflar va triggerlar mantiqiy</td><td>1,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Oxirgi shakl</b>Tasdiqlangan paket va bazaviy reja — loyiha majburiyatga aylanadi.</div>
+    <div><b>Uch monitoring</b>Texnik, iqtisodiy, moliyaviy — har birining o‘z ko‘rsatkichlari.</div>
+    <div><b>EVM</b>PV, EV, AC; CPI va SPI &lt; 1 — signal; EAC — prognoz; TCPI — reallik tekshiruvi.</div>
+    <div><b>Elektron topshirish</b>Format, hajm, imzo, vaqt zonasi, oldindan topshirish va qabul tasdig‘i.</div>
+    <div><b>Ochiqlik va xavfsizlik</b>Saytga — ommaviy ma’lumot; maxfiy — himoyalangan data room’ga.</div>
+    <div><b>Texnik topshiriq</b>O‘lchanadigan F/NF talablar, MoSCoW va qabul mezonlari.</div>
+    <div><b>CPM</b>Kritik yo‘l — loyihaning eng qisqa muddati; zaxira = LS − ES.</div>
+    <div><b>PERT</b>Uch baho, σ va ehtimol: va’dani ma’lum ishonch darajasi bilan bering.</div>
+  </div>
+</section>

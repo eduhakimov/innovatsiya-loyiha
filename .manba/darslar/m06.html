@@ -1,0 +1,398 @@
+<!--meta
+{
+  "lead": "Bitta bank ikki loyihani bir xil «temir» reja bilan boshqardi: serverlarni yangi ma’lumotlar markaziga ko‘chirish o‘z vaqtida tugadi, sun’iy intellektli antifrod tizimi esa bir yil «90% tayyor» holatida qoldi. Sabab — loyiha <b>turi</b> to‘g‘ri aniqlanmagan va unga mos yondashuv tanlanmagan. Bu darsda loyihalarni turlarga ajratishni, har bir turning alohida talablarini va loyihaga innovatsiyani jalb etib, natijasini o‘lchash jarayonini o‘rganasiz.",
+  "goals": [
+    "loyihalarni miqyos, soha, yangilik darajasi, muddat va moliyalashtirish manbai bo‘yicha tasniflay olasiz",
+    "loyiha, dastur va portfelni farqlay olasiz",
+    "Steysi matritsasi va Kinefin modeli yordamida loyihaga prediktiv, adaptiv yoki gibrid yondashuvni asoslab tanlay olasiz",
+    "investitsion, innovatsion, fundamental, ijtimoiy, grant va axborot xavfsizligi loyihalariga qo‘yiladigan alohida talablarni ayta olasiz",
+    "ochiq innovatsiya manbalarini va innovatsiyani loyihaga jalb etish bosqichlarini tushuntira olasiz",
+    "muqobil yechimlarni vaznli baholash usuli bilan solishtira olasiz",
+    "innovatsiya natijasini KPI, samara foizi va ROI orqali tahlil qila olasiz"
+  ],
+  "z": "To‘g‘ri tur — to‘g‘ri yo‘l",
+  "pyto": "Har bir loyihaga kirishdan oldin ikki savol bering: «Talablar qanchalik aniq?» va «Texnologiya qanchalik tanish?». Javoblar Steysi matritsasida loyihangiz qayerda turganini va qanday boshqarish kerakligini aytib beradi."
+}
+-->
+<div class="hook"><b class="q">Nega bir xil jamoa bir loyihada yutib, ikkinchisida yutqazadi?</b><p>Ma’lumotlar markazini ko‘chirish — talablari aniq, texnologiyasi tanish loyiha: oldindan batafsil reja tuzib, qadam-baqadam bajarish mumkin. Sun’iy intellekt asosidagi firibgarlikni aniqlash tizimi esa boshqacha: qaysi model ishlashini, qaysi ma’lumot yetarli ekanini oldindan hech kim bilmaydi — bu yerda <b>tajriba, qisqa iteratsiyalar va o‘lchash</b> kerak. Ikkalasini bir xil boshqarish — futbol va shaxmatni bir xil taktika bilan o‘ynashga o‘xshaydi. Innovatsion yondashuv loyiha turini aniqlashdan boshlanadi va <b>natijani o‘lchash</b> bilan tugaydi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Loyihalar tasnifi (project classification)","d":"Loyihalarni umumiy belgilari (miqyos, soha, yangilik darajasi, muddat, moliyalashtirish) bo‘yicha guruhlash. Tur — boshqaruv usuli va hujjatlarni belgilaydi."},
+   {"t":"Dastur va portfel (program, portfolio)","d":"Dastur — umumiy maqsad uchun muvofiqlashtirilgan bog‘liq loyihalar. Portfel — strategik maqsadlar uchun boshqariladigan loyihalar, dasturlar va faoliyatlar to‘plami."},
+   {"t":"Prediktiv yondashuv (predictive, «sharshara»)","d":"Talablar boshida to‘liq aniqlanadi, reja oldindan tuziladi va bosqichlar ketma-ket bajariladi. Talablar barqaror loyihalar uchun."},
+   {"t":"Adaptiv yondashuv (Agile)","d":"Qisqa iteratsiyalar, tez-tez natija ko‘rsatish va fikr-mulohaza asosida rejani o‘zgartirish. Noaniqlik yuqori loyihalar uchun."},
+   {"t":"Gibrid yondashuv","d":"Prediktiv va adaptiv elementlar uyg‘unligi: masalan, xarid va infratuzilma — reja bo‘yicha, dasturiy qism — sprintlar bilan."},
+   {"t":"Steysi matritsasi (Stacey matrix)","d":"Talablar bo‘yicha kelishuv va texnologiya aniqligi o‘qlari bo‘yicha vaziyatni oddiy, murakkab (complicated), kompleks va xaotik zonalarga ajratuvchi model."},
+   {"t":"Texnik-iqtisodiy asoslash (feasibility study, ТЭО)","d":"Loyihaning texnik jihatdan amalga oshirilishi va iqtisodiy maqsadga muvofiqligini isbotlovchi hujjat. Investitsiya loyihalarida asosiy talab."},
+   {"t":"Ochiq innovatsiya (open innovation)","d":"Genri Chesbro (2003) konsepsiyasi: tashkilot g‘oya va texnologiyalarni faqat ichki R&D dan emas, tashqi manbalardan ham oladi va o‘zinikini tashqariga chiqaradi."},
+   {"t":"Pilot (PoC, pilot loyiha)","d":"Innovatsiyani cheklangan miqyosda sinash. Proof of Concept — g‘oya ishlashini isbotlash; pilot — real muhitda kichik guruhda sinash."},
+   {"t":"Innovatsiya hisobi (innovation accounting)","d":"Erik Ris (Lean Startup) taklif qilgan yondashuv: boshlang‘ich ko‘rsatkichni o‘lchash, tajribalar bilan yaxshilash va «davom etish yoki burilish (pivot)» qarorini raqamlarga tayanib qabul qilish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Turlarini aniqlash" data-sub="6.1-mavzu">
+  <h2>Loyihalarni turlarini aniqlash</h2>
+  <p class="lead-p">Loyiha turini aniqlash — «yorliq yopishtirish» emas. Tur to‘rt narsani belgilaydi: <b>qaysi hujjatlar kerak</b>, <b>kim moliyalashtiradi</b>, <b>qanday boshqariladi</b> va <b>muvaffaqiyat qanday o‘lchanadi</b>. 3-ma’ruzada loyiha tushunchasi va asosiy turlari bilan tanishgansiz; bugun tasnifni boshqaruv qarorlari uchun qo‘llaymiz.</p>
+
+  <h3>Tasniflash belgilari</h3>
+  <div class="table-wrap"><div class="cap">6.1-jadval. Loyihalarni tasniflashning asosiy belgilari</div>
+  <table><thead><tr><th>Belgi</th><th>Turlari</th><th>Axborot xavfsizligi misoli</th></tr></thead><tbody>
+    <tr><td>Miqyos</td><td>Monoloyiha, multiloyiha (dastur), megaloyiha</td><td>Bitta bankda DLP — monoloyiha; respublika bo‘yicha davlat organlarida SOC tarmog‘i — dastur</td></tr>
+    <tr><td>Faoliyat sohasi</td><td>Texnik, tashkiliy, iqtisodiy, ijtimoiy, aralash</td><td>SIEM o‘rnatish — texnik; xavfsizlik siyosatini joriy etish — tashkiliy</td></tr>
+    <tr><td>Yangilik darajasi</td><td>An’anaviy (takroriy), modernizatsiya, innovatsion, tadqiqot (fundamental)</td><td>Antivirusni yangilash — an’anaviy; SI asosidagi anomaliya detektori — innovatsion</td></tr>
+    <tr><td>Muddat</td><td>Qisqa, o‘rta, uzoq muddatli (chegaralar tashkilot va adabiyotga qarab farq qiladi)</td><td>Penetratsion test — haftalar; SOC qurish — oylar</td></tr>
+    <tr><td>Moliyalashtirish manbai</td><td>Davlat budjeti, xususiy, grant, kredit, davlat-xususiy sheriklik (DXSh)</td><td>Startap — investor; universitet laboratoriyasi — grant</td></tr>
+    <tr><td>Natija turi (PMBOK)</td><td>Mahsulot, xizmat yoki natija (masalan, hujjat, bilim)</td><td>Dastur mahsuloti; monitoring xizmati; audit hisoboti</td></tr>
+    <tr><td>Noaniqlik darajasi</td><td>Oddiy, murakkab (complicated), kompleks (complex), xaotik</td><td>Quyidagi Steysi matritsasi bo‘yicha</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Oksford professori Bent Flivbyerg megaloyihalarni odatda qiymati <b>1 milliard dollardan oshadigan</b>, ko‘p yillik va ko‘plab manfaatdor tomonli loyihalar deb ta’riflaydi. Uning tadqiqotlari bunday loyihalarning juda katta qismi budjet yoki muddatdan chiqib ketishini ko‘rsatadi — sababi ko‘pincha texnika emas, balki optimistik rejalashtirish.</p></div>
+
+  <h3>Loyiha, dastur va portfel</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Loyiha</h4><p>Bitta noyob natija. <i>Misol:</i> Andijon filialida DLP pilotini joriy etish.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Dastur</h4><p>Umumiy foyda uchun bog‘liq loyihalar. <i>Misol:</i> bankning barcha filiallarida ma’lumotlar himoyasi dasturi (DLP, shifrlash, o‘qitish).</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Portfel</h4><p>Strategiya bo‘yicha tanlanadigan loyiha va dasturlar to‘plami. <i>Misol:</i> bankning yillik IT-investitsiya portfeli.</p></div>
+  </div>
+
+  <h3>Noaniqlik bo‘yicha tur: Steysi matritsasi va Kinefin</h3>
+  <p>Innovatsion yondashuv uchun eng muhim tasniflash belgisi — <b>noaniqlik</b>. Ralf Steysi g‘oyalariga asoslangan matritsada ikki o‘q bor: <b>talablar bo‘yicha kelishuv</b> (nima qilishni bilamizmi?) va <b>texnologiya aniqligi</b> (qanday qilishni bilamizmi?). Devid Snoudenning <b>Kinefin</b> (Cynefin) modeli ham shunga o‘xshash zonalarni ajratadi: aniq (clear), murakkab (complicated), kompleks (complex), xaotik (chaotic). Qoida oddiy: noaniqlik qancha ko‘p bo‘lsa, shuncha qisqa sikl va ko‘p tajriba kerak.</p>
+  <p>Quyidagi maslahatchida o‘qlarni suring yoki tayyor keysni tanlang — vidjet loyihangiz qaysi zonada ekanini va qaysi yondashuv mosligini ko‘rsatadi.</p>
+  <div class="card" id="m06-stacey">
+    <style>
+      #m06-stacey .m06s-g{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:16px;align-items:start}
+      @media (max-width:700px){#m06-stacey .m06s-g{grid-template-columns:1fr}}
+      #m06-stacey svg.m06s-svg{width:100%;height:auto;display:block}
+      #m06-stacey label{display:block;font-size:.88rem;margin:8px 0 2px;color:var(--text-2)}
+      #m06-stacey input[type=range]{width:100%;accent-color:var(--accent)}
+      #m06-stacey .m06s-z{font:700 1.15rem var(--f-display);margin:6px 0}
+      #m06-stacey .m06s-out{padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent);font-size:.94rem;line-height:1.5}
+      #m06-stacey .m06s-cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    </style>
+    <h4 style="margin-top:0">:ik-kompas: Steysi matritsasi: yondashuv maslahatchisi</h4>
+    <div class="m06s-g">
+      <svg class="m06s-svg" viewBox="0 0 320 320" role="img" aria-label="Steysi matritsasi">
+        <g font-family="Manrope, sans-serif" font-size="11" text-anchor="middle">
+          <clipPath id="m06s-cl"><rect x="30" y="30" width="260" height="260"/></clipPath>
+          <g clip-path="url(#m06s-cl)">
+            <rect x="30" y="30" width="260" height="260" fill="#FB7185" fill-opacity=".2"/>
+            <circle cx="30" cy="290" r="307" style="fill:var(--surface)"/><circle cx="30" cy="290" r="307" fill="#A78BFA" fill-opacity=".22"/>
+            <circle cx="30" cy="290" r="198" style="fill:var(--surface)"/><circle cx="30" cy="290" r="198" fill="#60A5FA" fill-opacity=".22"/>
+            <circle cx="30" cy="290" r="112" style="fill:var(--surface)"/><circle cx="30" cy="290" r="112" fill="#34D399" fill-opacity=".26"/>
+          </g>
+          <path d="M30,290 L295,290 M30,290 L30,25" stroke="currentColor" stroke-opacity=".5"/>
+          <g fill="currentColor"><text x="70" y="262">Oddiy</text><text x="120" y="210">Murakkab</text><text x="190" y="140">Kompleks</text><text x="262" y="55">Xaos</text></g>
+          <text x="165" y="312" fill="currentColor" opacity=".75">texnologiya noaniqligi →</text>
+          <text x="12" y="160" fill="currentColor" opacity=".75" transform="rotate(-90 12 160)">talablar noaniqligi →</text>
+          <circle class="m06s-dot" cx="100" cy="220" r="9" fill="#F59E0B" stroke="#fff" stroke-width="2"/>
+        </g>
+      </svg>
+      <div>
+        <label>Talablar noaniqligi (0 — hamma kelishgan, 10 — hech kim aniq bilmaydi): <b class="m06s-rv">3</b></label>
+        <input type="range" class="m06s-r" min="0" max="10" value="3" aria-label="Talablar noaniqligi">
+        <label>Texnologiya noaniqligi (0 — tanish, 10 — mutlaqo yangi): <b class="m06s-tv">3</b></label>
+        <input type="range" class="m06s-t" min="0" max="10" value="3" aria-label="Texnologiya noaniqligi">
+        <div class="m06s-z"></div>
+        <div class="m06s-out"></div>
+        <div class="m06s-cs"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-stacey'); if(!w) return;
+    var r=w.querySelector('.m06s-r'), t=w.querySelector('.m06s-t'), dot=w.querySelector('.m06s-dot');
+    var Z=[
+      {n:'Oddiy (clear)',c:'#34D399',m:'<b>Prediktiv («sharshara»).</b> Talab va texnologiya aniq — batafsil reja, WBS, Gantt grafigi, qat’iy o‘zgarishlar nazorati. Eng yaxshi amaliyotni (best practice) qo‘llang.'},
+      {n:'Murakkab (complicated)',c:'#60A5FA',m:'<b>Prediktiv yoki gibrid.</b> Javob bor, lekin uni ekspert tahlili topadi. Tahlil va loyihalash bosqichi kuchli bo‘lsin; xavfli qismlarni prototip bilan tekshiring.'},
+      {n:'Kompleks (complex)',c:'#A78BFA',m:'<b>Adaptiv (Agile, Scrum, Lean Startup).</b> Natijani oldindan bilib bo‘lmaydi: qisqa sprintlar, MVP, tez-tez demo va o‘lchash, «sinab ko‘r — o‘lcha — o‘rgan».'},
+      {n:'Xaotik (chaotic)',c:'#FB7185',m:'<b>Avval barqarorlashtirish.</b> Loyiha sifatida rejalashtirish erta: avval harakat qilib vaziyatni nazoratga oling (masalan, insidentga javob), keyin muammoni kichik, aniqroq loyihalarga bo‘ling.'}
+    ];
+    var C=[
+      {n:'Ma’lumotlar markazini ko‘chirish',r:2,t:3},{n:'Qonun talabiga moslashish (shaxsiy ma’lumotlar)',r:3,t:4},
+      {n:'SI asosidagi antifrod',r:6,t:7},{n:'Yangi kiberxavfsizlik startapi MVP',r:8,t:6},{n:'Ransomware hujumi davom etmoqda',r:10,t:9}
+    ];
+    function zone(a,b){ var d=Math.sqrt(a*a+b*b); if(d<=4.3) return 0; if(d<=7.6) return 1; if(d<=11.8) return 2; return 3; }
+    function upd(){ var a=+r.value, b=+t.value; w.querySelector('.m06s-rv').textContent=a; w.querySelector('.m06s-tv').textContent=b; dot.setAttribute('cx',30+b*26); dot.setAttribute('cy',290-a*26); var z=Z[zone(a,b)]; var zt=w.querySelector('.m06s-z'); zt.textContent='Zona: '+z.n; zt.style.color=z.c; w.querySelector('.m06s-out').innerHTML=z.m; }
+    C.forEach(function(c){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=c.n; b.addEventListener('click',function(){ r.value=c.r; t.value=c.t; upd(); }); w.querySelector('.m06s-cs').appendChild(b); });
+    r.addEventListener('input',upd); t.addEventListener('input',upd); upd();
+  })();
+  </script>
+  <div class="callout note"><span class="ct">Muhim</span><p>Bitta loyihaning turli qismlari turli zonalarda bo‘lishi mumkin. SOC qurishda server va litsenziya xaridi — oddiy zona (reja bo‘yicha), korrelyatsiya qoidalarini yozish va soxta signallarni kamaytirish — kompleks zona (iteratsiyalar bilan). Shuning uchun amaliyotda <b>gibrid</b> yondashuv eng ko‘p uchraydi. PMBOK 7-nashri ham yondashuvni «moslashtirish» (tailoring) ni alohida tamoyil sifatida ajratadi.</p></div>
+  <div class="w-quiz" data-title="Turini aniqlang"><script type="application/json">
+  [{"q":"Hokimlik 40 ta maktabga bir xil turdagi xavfsizlik ekranini (firewall) o‘rnatmoqda. Bu qaysi zona va yondashuv?","o":["Oddiy — prediktiv","Kompleks — Agile","Xaotik — avval barqarorlashtirish","Murakkab — faqat Scrum"],"a":0,"e":"Talab va texnologiya aniq, takroriy ish — reja bo‘yicha boshqarish samarali."},
+   {"q":"Universitet laboratoriyasi kvant-chidamli kriptografiya algoritmlarining yangi xususiyatlarini o‘rganmoqda, natija ilmiy maqola. Bu loyiha yangilik darajasi bo‘yicha qanday?","o":["Tadqiqot (fundamental)","An’anaviy","Modernizatsiya","Takroriy xizmat"],"a":0,"e":"Natija — yangi bilim; tijorat mahsuloti hali maqsad emas."},
+   {"q":"Bank filiallarida DLP, shifrlash va xodimlarni o‘qitish loyihalari umumiy «ma’lumotlar himoyasi» maqsadi bilan boshqarilmoqda. Bu nima?","o":["Dastur","Portfel","Monoloyiha","Operatsion faoliyat"],"a":0,"e":"Bog‘liq loyihalar umumiy foyda uchun muvofiqlashtirilsa — dastur."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Turlarga talablar" data-sub="6.2-mavzu">
+  <h2>Loyiha turlariga qo‘yiladigan alohida talablar</h2>
+  <p class="lead-p">Grant beruvchi, bank, investor va davlat organi bir xil loyihaga turlicha qaraydi. Bank «pulni qaytara olasizmi?», grant beruvchi «natija va ta’sir qanday?», investor «qancha o‘sasiz?», regulyator esa «qoidalarga mosmi?» deb so‘raydi. Shuning uchun har bir turning <b>o‘z talablar to‘plami</b> bor.</p>
+  <div class="table-wrap"><div class="cap">6.2-jadval. Loyiha turlari va ularga qo‘yiladigan asosiy talablar</div>
+  <table><thead><tr><th>Loyiha turi</th><th>Asosiy hujjatlar</th><th>Baholovchining savoli</th><th>Asosiy ko‘rsatkichlar</th></tr></thead><tbody>
+    <tr><td>Investitsion</td><td>Texnik-iqtisodiy asoslash (TIA/TEO), biznes-reja, moliyaviy model</td><td>Pul qaytadimi va qachon?</td><td>NPV, IRR, oqlanish muddati (7-ma’ruzada)</td></tr>
+    <tr><td>Innovatsion (ilmiy-texnik)</td><td>Ilmiy-texnik asoslash, TRL baholash, intellektual mulk tahlili, tijoratlashtirish rejasi</td><td>Yangilik bormi va bozorga chiqa oladimi?</td><td>TRL o‘sishi, patent / guvohnoma, pilot natijalari</td></tr>
+    <tr><td>Fundamental</td><td>Ilmiy gipoteza, metodologiya, adabiyotlar sharhi, kutilgan ilmiy natija</td><td>Fan uchun yangi bilim beradimi?</td><td>Maqolalar, ilmiy natijalar, kadrlar tayyorlash</td></tr>
+    <tr><td>Startap</td><td>Pitch-deck, Business Model Canvas, bozor tahlili, MVP, jamoa</td><td>Masshtablanadimi va jamoa uddalaydimi?</td><td>Foydalanuvchilar o‘sishi, unit-iqtisodiyot</td></tr>
+    <tr><td>Ijtimoiy</td><td>Maqsadli guruh tavsifi, ta’sir ko‘rsatkichlari, barqarorlik rejasi</td><td>Kimning hayoti yaxshilanadi va loyihadan keyin nima qoladi?</td><td>Qamrov, ta’sir indikatorlari</td></tr>
+    <tr><td>Xalqaro grant</td><td>Mantiqiy asos matritsasi (logframe), donor shablonidagi budjet, konsortsium kelishuvi</td><td>Donor qoidalari va maqsadlariga mosmi?</td><td>Logframe indikatorlari, monitoring va baholash rejasi</td></tr>
+    <tr><td>Axborot xavfsizligi / davlat axborot tizimi</td><td>Xavflarni baholash, xavfsizlik talablari, muvofiqlik tahlili, sinov dasturi</td><td>Qonun va standartlarga mosmi, xavflar qabul qilinadigan darajadami?</td><td>Qoldiq xavf, muvofiqlik foizi, MTTD/MTTR</td></tr>
+  </tbody></table></div>
+
+  <h3>Axborot xavfsizligi loyihalarining o‘ziga xos talablari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-tarozi: Normativ</h4><ul class="clean">
+      <li>«Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun (2019) — shaxsiy ma’lumotlarga ishlov berish loyihalari uchun</li>
+      <li>«Kiberxavfsizlik to‘g‘risida»gi Qonun (2022) — muhim axborot infratuzilmasi va kiberxavfsizlik subyektlari uchun</li>
+      <li>Soha regulyatorining talablari (masalan, banklar uchun Markaziy bank talablari)</li>
+      <li>Aniq bandlarni har doim lex.uz dagi amaldagi tahrirdan tekshiring</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qalqon: Metodik</h4><ul class="clean">
+      <li>Xavflarni baholash (ISO/IEC 27005 mantiqi) — loyiha boshida</li>
+      <li>Boshqaruv choralari bo‘yicha muvofiqlik (ISO/IEC 27001 ilovasi)</li>
+      <li>Xavfsiz ishlab chiqish (secure SDLC), kod tahlili</li>
+      <li>Ishga tushirishdan oldin penetratsion test va qabul sinovlari</li></ul></div>
+  </div>
+
+  <p>Endi amaliy savol: <b>loyiha turi bo‘yicha qaysi hujjatlar kerak?</b> Turni tanlang, kerakli hujjatlarni belgilang va tekshiring.</p>
+  <div class="card" id="m06-talab">
+    <style>
+      #m06-talab .m06t-tp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #m06-talab .m06t-tp button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.2)}
+      #m06-talab .m06t-d{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+      #m06-talab .m06t-c{padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:.9rem;line-height:1.35;user-select:none}
+      #m06-talab .m06t-c.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.3)}
+      #m06-talab .m06t-c.ok{border-color:var(--ok);background:rgba(52,211,153,.14)}
+      #m06-talab .m06t-c.miss{border-color:var(--warn);background:rgba(251,191,36,.14)}
+      #m06-talab .m06t-c.no{border-color:var(--bad);background:rgba(251,113,133,.14)}
+      #m06-talab .m06t-fb{margin-top:10px;font-size:.93rem}
+    </style>
+    <h4 style="margin-top:0">:ik-hujjat: Hujjatlar to‘plamini yig‘ing</h4>
+    <div class="m06t-tp"></div>
+    <div class="m06t-d"></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary m06t-chk">Tekshirish</button> <span class="m06t-s" style="font-weight:600"></span></div>
+    <div class="m06t-fb"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-talab'); if(!w) return;
+    var D=['Texnik-iqtisodiy asoslash (TIA)','Moliyaviy model (NPV, IRR)','TRL baholash','Intellektual mulk tahlili','Pitch-deck','MVP va foydalanuvchi metrikalari','Logframe (mantiqiy asos matritsasi)','Donor shablonidagi budjet','Hamkorlar (konsortsium) kelishuvi','Xavflarni baholash hisoboti','Muvofiqlik tahlili (qonun, standart)','Penetratsion test rejasi'];
+    var T=[
+      {n:'Investitsion',k:[0,1,9],e:'Bank yoki investor uchun asosiy narsa — TIA va moliyaviy samaradorlik; xavflar ham baholanadi.'},
+      {n:'Innovatsion (ilmiy-texnik)',k:[2,3,9],e:'Yangilik darajasi (TRL), intellektual mulk va xavflar; tijoratlashtirish rejasi ham qo‘shiladi.'},
+      {n:'Startap',k:[4,5],e:'Investor pitch-deck va real foydalanuvchi ma’lumotlariga qaraydi.'},
+      {n:'Xalqaro grant',k:[6,7,8],e:'Donor o‘z shablonlarini talab qiladi: logframe, budjet, hamkorlik kelishuvi.'},
+      {n:'AX: davlat axborot tizimi',k:[9,10,11],e:'Xavflar, normativ muvofiqlik va ishga tushirishdan oldingi xavfsizlik sinovi.'}
+    ];
+    var cur=0, on={}, tp=w.querySelector('.m06t-tp'), dd=w.querySelector('.m06t-d');
+    T.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=x.n; b.addEventListener('click',function(){ cur=i; draw(); }); tp.appendChild(b); });
+    function draw(){ on={}; Array.prototype.forEach.call(tp.children,function(b,i){ b.classList.toggle('on',i===cur); }); dd.innerHTML=''; D.forEach(function(d,i){ var c=document.createElement('div'); c.className='m06t-c'; c.textContent=d; c.addEventListener('click',function(){ on[i]=!on[i]; c.className='m06t-c'+(on[i]?' on':''); }); dd.appendChild(c); }); w.querySelector('.m06t-fb').innerHTML=''; w.querySelector('.m06t-s').textContent='Tur: '+T[cur].n; }
+    w.querySelector('.m06t-chk').addEventListener('click',function(){ var k=T[cur].k, hit=0, ext=0, miss=0; Array.prototype.forEach.call(dd.children,function(c,i){ var need=k.indexOf(i)>=0; if(on[i]&&need){ c.className='m06t-c ok'; hit++; } else if(on[i]&&!need){ c.className='m06t-c no'; ext++; } else if(need){ c.className='m06t-c miss'; miss++; } else c.className='m06t-c'; }); w.querySelector('.m06t-fb').innerHTML=(hit===k.length&&ext===0?':ik-ok: <b>To‘liq to‘g‘ri!</b> ':'<b>Topildi: '+hit+' / '+k.length+'</b>, ortiqcha: '+ext+', tushib qolgan (sariq): '+miss+'. ')+T[cur].e+(hit===k.length&&ext===0?' <span class="xp">+10 XP</span>':''); });
+    draw();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Ortiqcha hujjat ham xato: grant arizasiga 40 sahifalik TIA qo‘shish baholovchining vaqtini oladi, kerakli logframe esa yo‘q bo‘lib qoladi. Har doim tanlov yoki buyurtmachining <b>rasmiy talablar ro‘yxati</b>dan boshlang.</p></div>
+</section>
+
+<section class="sec" data-toc="Innovatsiyani jalb etish" data-sub="6.3-mavzu">
+  <h2>Loyihalarga innovatsiyalarni jalb etish jarayoni</h2>
+  <p class="lead-p">Innovatsiya loyihaga o‘z-o‘zidan kirmaydi. Uni <b>izlash, baholash, sinash va masshtablash</b> kerak — bu ham boshqariladigan jarayon. Bugungi tashkilotlar yangi g‘oyalarni faqat ichki laboratoriyadan emas, startaplar, universitetlar va hatto «xakerlar»dan ham oladi.</p>
+
+  <h3>Innovatsiya manbalari: yopiq va ochiq model</h3>
+  <p>Genri Chesbro 2003-yilda «Ochiq innovatsiya» kitobida yopiq modelga (barcha g‘oyalar ichki R&D dan) qarshi <b>ochiq model</b>ni taklif qildi: foydali bilim hamma joyda tarqalgan, uni tashqaridan olish (inbound) va o‘zingizda ishlatilmayotganini tashqariga chiqarish (outbound) mumkin.</p>
+  <div class="table-wrap"><div class="cap">6.3-jadval. Innovatsiyani jalb etish kanallari</div>
+  <table><thead><tr><th>Kanal</th><th>Mohiyati</th><th>Axborot xavfsizligida misol</th></tr></thead><tbody>
+    <tr><td>Ichki R&D</td><td>O‘z jamoasi tadqiqot qiladi</td><td>Bank AX bo‘limi o‘z korrelyatsiya qoidalarini yaratadi</td></tr>
+    <tr><td>Litsenziya yoki xarid</td><td>Tayyor texnologiyani sotib olish</td><td>Tijorat SIEM yoki EDR litsenziyasi</td></tr>
+    <tr><td>Startaplar bilan hamkorlik</td><td>Pilot, akselerator, korporativ venchur</td><td>Bank IT Park rezidenti bo‘lgan antifrod startapi bilan pilot o‘tkazadi</td></tr>
+    <tr><td>Universitet bilan hamkorlik</td><td>Qo‘shma tadqiqot, texnologiyalar transferi, magistrlik loyihalari</td><td>Universitet laboratoriyasi anomaliyalarni aniqlash modelini ishlab chiqadi</td></tr>
+    <tr><td>Xakaton va kraudsorsing</td><td>Qisqa muddatli ochiq tanlov</td><td>«Fishingni aniqlash» xakatoni</td></tr>
+    <tr><td>Bug bounty dasturi</td><td>Tashqi tadqiqotchilar zaiflik topib, mukofot oladi</td><td>Onlayn xizmat zaifliklarini mustaqil tadqiqotchilar topadi</td></tr>
+    <tr><td>Outbound: spin-off, litsenziya berish</td><td>Ichki ishlanmani tashqariga chiqarish</td><td>Bankning ichki antifrod moduli alohida kompaniya mahsulotiga aylanadi</td></tr>
+  </tbody></table></div>
+
+  <h3>Jalb etish jarayoni: 6 bosqich</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ehtiyojni aniqlash</div><p>Muammo va o‘lchanadigan boshlang‘ich holat (baseline): masalan, «fishing orqali hisob egallash oyiga o‘rtacha N ta holat».</p></li>
+    <li><div class="st-title">Texnologiya skautingi</div><p>Bozordagi yechimlar, startaplar, ilmiy ishlar, ochiq kodli loyihalar ro‘yxati. Har biri uchun TRL ni baholang (TRL bo‘yicha 1-ma’ruzaga qarang).</p></li>
+    <li><div class="st-title">Baholash va tanlash</div><p>Muqobillarni bir xil mezonlar bilan solishtirish — <b>vaznli baholash</b> (pastdagi vidjet).</p></li>
+    <li><div class="st-title">PoC va pilot</div><p>Kichik miqyosda, aniq muvaffaqiyat mezoni bilan sinash. Mezon pilotdan <b>oldin</b> yoziladi, aks holda har qanday natija «muvaffaqiyat» deb e’lon qilinadi.</p></li>
+    <li><div class="st-title">Natijani tahlil qilish</div><p>Baseline bilan solishtirish, samara foizi, xarajat va foyda, kutilmagan ta’sirlar.</p></li>
+    <li><div class="st-title">Masshtablash, burilish yoki to‘xtatish</div><p>Natija yaxshi — butun tashkilotga yoyish; qisman — yondashuvni o‘zgartirish (pivot); yomon — to‘xtatish va saboqlarni hujjatlash.</p></li>
+  </ol>
+
+  <h3>Muqobillarni tanlash: vaznli baholash usuli</h3>
+  <p>Vaziyat: universitet SOC uchun monitoring yechimini tanlamoqda. Uch muqobil bor. Har bir mezon bo‘yicha baholar (1–5) ekspertlar tomonidan qo‘yilgan; <b>vaznlarni</b> esa siz — loyiha ustuvorliklariga qarab — belgilaysiz. Vaznlarni o‘zgartirib, g‘olib qanday almashishini kuzating.</p>
+  <div class="card" id="m06-score">
+    <style>
+      #m06-score .m06w-row{display:grid;grid-template-columns:190px 1fr 40px;gap:8px;align-items:center;margin:5px 0;font-size:.9rem}
+      @media (max-width:640px){#m06-score .m06w-row{grid-template-columns:1fr 1fr 34px}}
+      #m06-score input[type=range]{width:100%;accent-color:var(--accent)}
+      #m06-score .m06w-bars{margin-top:14px}
+      #m06-score .m06w-b{margin:8px 0}
+      #m06-score .m06w-b .tr{height:22px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+      #m06-score .m06w-b .fl{height:100%;border-radius:8px;transition:width .3s}
+      #m06-score .m06w-b .lb{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:3px}
+      #m06-score table{font-size:.84rem}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Vaznli baholash matritsasi: SOC monitoring yechimi</h4>
+    <div class="m06w-sl"></div>
+    <div class="m06w-sum" style="font:600 .85rem var(--f-mono);color:var(--text-2)"></div>
+    <div class="m06w-bars"></div>
+    <div class="m06w-v" style="margin-top:8px;font-size:.93rem"></div>
+    <details style="margin-top:8px"><summary>Ekspert baholari jadvali</summary><div class="table-wrap"><table class="m06w-t"></table></div></details>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-score'); if(!w) return;
+    var K=['Narx (arzonligi)','Joriy etish tezligi','Moslashuvchanlik','Kadrlarga talab (kamligi)','Ma’lumot tashkilot ichida qolishi'];
+    var A=[{n:'Tijorat SIEM',s:[1,4,3,4,5],c:'#60A5FA'},{n:'Ochiq kodli SIEM + o‘z jamoa',s:[5,2,5,1,5],c:'#34D399'},{n:'MSSP xizmati (autsorsing)',s:[3,5,2,5,1],c:'#F59E0B'}];
+    var W=[30,20,15,15,20];
+    var sl=w.querySelector('.m06w-sl');
+    K.forEach(function(k,i){ var d=document.createElement('div'); d.className='m06w-row'; d.innerHTML='<span>'+k+'</span><input type="range" min="0" max="50" step="5" value="'+W[i]+'" aria-label="'+k+'"><b>'+W[i]+'</b>'; var inp=d.querySelector('input'); inp.addEventListener('input',function(){ W[i]=+inp.value; d.querySelector('b').textContent=W[i]; upd(); }); sl.appendChild(d); });
+    w.querySelector('.m06w-t').innerHTML='<thead><tr><th>Mezon</th>'+A.map(function(a){return '<th>'+a.n+'</th>';}).join('')+'</tr></thead><tbody>'+K.map(function(k,i){ return '<tr><td>'+k+'</td>'+A.map(function(a){return '<td>'+a.s[i]+'</td>';}).join('')+'</tr>'; }).join('')+'</tbody>';
+    function upd(){
+      var sum=W.reduce(function(a,b){return a+b;},0); w.querySelector('.m06w-sum').textContent='Vaznlar yig‘indisi: '+sum+(sum===100?' ✓':' (normallashtiriladi: har bir vazn / '+sum+')');
+      var res=A.map(function(a){ var v=0; for(var i=0;i<K.length;i++) v+=a.s[i]*(sum?W[i]/sum:0); return {a:a,v:v}; });
+      var best=res.slice().sort(function(x,y){return y.v-x.v;})[0];
+      w.querySelector('.m06w-bars').innerHTML=res.map(function(r){ return '<div class="m06w-b"><div class="lb"><span>'+r.a.n+(r===best?' :ik-kubok:':'')+'</span><b>'+r.v.toFixed(2)+' / 5</b></div><div class="tr"><div class="fl" style="width:'+(r.v/5*100)+'%;background:'+r.a.c+'"></div></div></div>'; }).join('');
+      w.querySelector('.m06w-v').innerHTML='Hozirgi ustuvorliklarda tavsiya: <b>'+best.a.n+'</b>. Vaznli ball = Σ (baho × vazn). Mezonlar vazni — <b>boshqaruv qarori</b>, uni homiy bilan kelishib, hujjatlashtiring.';
+    }
+    upd();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Tuzoq</span><p>Vaznli baholashning eng katta xavfi — «natijani oldindan bilib, vaznlarni moslash». Shuning uchun vaznlar muqobillar baholanishidan <b>oldin</b> kelishiladi va bayonnomaga yoziladi. Sezgirlikni tekshiring: vaznni ±10 ga o‘zgartirganda g‘olib almashsa, qaror «mo‘rt» — qo‘shimcha ma’lumot kerak.</p></div>
+
+  <h3>Natijalar tahlili: innovatsiya o‘zini oqladimi?</h3>
+  <p>Innovatsion yondashuvning ikkinchi yarmi — <b>natijani o‘lchash</b>. Erik Risning «Lean Startup» kitobidagi <b>innovatsiya hisobi</b> uch qadamdan iborat: (1) boshlang‘ich ko‘rsatkichni (baseline) o‘lchash, (2) tajribalar orqali uni yaxshilash, (3) raqamlarga qarab «davom etamizmi yoki burilamizmi» qarorini qabul qilish. Natijalar odatda uch darajada o‘lchanadi:</p>
+  <div class="table-wrap"><div class="cap">6.4-jadval. Natija ko‘rsatkichlari darajalari (SOC misolida)</div>
+  <table><thead><tr><th>Daraja</th><th>Savol</th><th>Ko‘rsatkichlar</th></tr></thead><tbody>
+    <tr><td>Bevosita natija (output)</td><td>Nima yaratildi?</td><td>Ulangan manbalar soni, yozilgan qoidalar soni, o‘qitilgan xodimlar</td></tr>
+    <tr><td>Samara (outcome)</td><td>Nima o‘zgardi?</td><td>MTTD (aniqlash vaqti), MTTR (javob vaqti), soxta signallar ulushi</td></tr>
+    <tr><td>Ta’sir (impact)</td><td>Tashkilot uchun nima berdi?</td><td>Insidentlardan zarar kamayishi, regulyator talablariga muvofiqlik, obro‘</td></tr>
+  </tbody></table></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Samara foizi</h4><p><code>Samara = (Baseline − Yangi) / Baseline × 100%</code><br>MTTD 72 soatdan 6 soatga tushsa: (72 − 6) / 72 × 100% ≈ <b>91,7%</b> qisqarish.</p></div>
+    <div class="card"><h4 style="margin-top:0">ROI (investitsiya qaytimi)</h4><p><code>ROI = (Foyda − Xarajat) / Xarajat × 100%</code><br>Pilot 200 mln so‘m turdi, oldi olingan zarar 260 mln deb baholansa: ROI = (260 − 200) / 200 = <b>30%</b>. Pulning vaqt qiymati (NPV) — 7-ma’ruzada.</p></div>
+  </div>
+  <div class="callout info"><span class="ct">«Bo‘sh» metrikalardan saqlaning</span><p>Ris «vanity metrics» (bo‘sh, maqtanchoq metrikalar)dan ogohlantiradi: «tizim 1 milliard log qatorini qayta ishladi» chiroyli eshitiladi, lekin hujumlar tezroq aniqlandimi — bu haqda hech narsa demaydi. Har doim <b>harakatga undovchi</b> (actionable) metrikani tanlang: qaror qabul qilishga yordam beradigan, sabab-oqibat bog‘liq ko‘rsatkich.</p></div>
+  <div class="w-quiz" data-title="Natijani tahlil qiling"><script type="application/json">
+  [{"q":"Fishing-filtr pilotidan oldin xodimlar oyiga o‘rtacha 50 ta fishing xatni ochgan, pilotdan keyin — 15 ta. Samara foizi qancha?","o":["70%","35%","30%","15%"],"a":0,"e":"(50 − 15) / 50 × 100% = 70%."},
+   {"q":"Qaysi biri «harakatga undovchi» metrika?","o":["Soxta signallar ulushi 40% dan 12% ga tushdi","Tizim 5 TB log yig‘di","Dashboardda 120 ta grafik bor","Saytga 10 000 marta kirildi"],"a":0,"e":"Soxta signallar ulushi tahlilchi ish yukiga va qarorlarga bevosita bog‘liq."},
+   {"q":"Pilot natijasi kutilganidan ancha past, lekin bitta segmentda (filiallar) yaxshi ishladi. Lean Startup bo‘yicha qanday qaror mantiqiy?","o":["Burilish (pivot): filiallarga yo‘naltirilgan yechimni sinash","Darhol butun bankka yoyish","Natijani e’tiborsiz qoldirib, davom etish","Pilot mezonlarini orqaga qarab o‘zgartirish"],"a":0,"e":"Pivot — strategiyani raqamlarga tayanib o‘zgartirish. Mezonlarni keyin o‘zgartirish — o‘zini aldash."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Barcha loyihalarga bitta metodologiya («bizda hamma narsa Scrum»)</td><td>Xarid va infratuzilma ishlari tartibsiz; yoki aksincha, tadqiqot «temir» rejaga siqiladi</td><td>Steysi zonasiga qarab moslashtirish (tailoring), gibrid</td></tr>
+    <tr><td>Loyiha turi noto‘g‘ri aniqlangan</td><td>Grant arizasida TIA, investorga logframe topshiriladi</td><td>Turi va baholovchi talablarini birinchi navbatda aniqlash</td></tr>
+    <tr><td>Innovatsiyani «moda» uchun tanlash</td><td>Muammo hal bo‘lmaydi, budjet ketadi</td><td>Ehtiyoj va baseline’dan boshlash</td></tr>
+    <tr><td>Pilot mezonlari pilotdan keyin yozildi</td><td>Har qanday natija «muvaffaqiyat» deb e’lon qilinadi</td><td>Muvaffaqiyat mezonini oldindan, raqam bilan yozish</td></tr>
+    <tr><td>Vaznlarni natijaga moslash</td><td>Qaror xolis emas, auditda shubha uyg‘otadi</td><td>Vaznlarni oldindan kelishish va sezgirlikni tekshirish</td></tr>
+    <tr><td>Faqat output o‘lchanadi</td><td>«Qoidalar yozildi», lekin hujumlar tezroq aniqlanmayapti</td><td>Outcome va impact ko‘rsatkichlarini qo‘shish</td></tr>
+    <tr><td>Normativ talablar oxirida tekshiriladi</td><td>Ishga tushirish to‘xtatiladi, qayta ishlash qimmat</td><td>Muvofiqlik tahlili loyiha boshida</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Tasnif belgilari: miqyos, soha, yangilik, muddat, moliyalashtirish, natija turi, noaniqlik.</li>
+    <li>Loyiha → dastur → portfel.</li>
+    <li>Steysi: oddiy — prediktiv; murakkab — prediktiv/gibrid; kompleks — Agile; xaos — avval barqarorlashtirish.</li>
+    <li>Har bir turning o‘z hujjatlari: TIA, TRL, pitch-deck, logframe, xavflarni baholash.</li>
+    <li>Ochiq innovatsiya: inbound va outbound kanallar.</li>
+    <li>Jalb etish: ehtiyoj → skauting → baholash → pilot → tahlil → masshtab / pivot / stop.</li>
+    <li>Natija: output → outcome → impact; samara foizi, ROI; vanity metrikalardan saqlaning.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Payme / Click</b>Yangi to‘lov funksiyasi avval kichik foydalanuvchilar guruhida sinaladi, metrikalar o‘lchanadi, keyin hammaga ochiladi — pilot va masshtablash.</div>
+    <div><span class="e">:ik-bino:</span><b>Bank</b>Antifrod startapi bilan pilot — ochiq innovatsiya; natija «oldi olingan zarar» bilan o‘lchanadi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Magistrlik dissertatsiyasi — fundamental yoki amaliy loyiha; korxona bilan hamkorlikda texnologiyalar transferiga aylanishi mumkin.</div>
+  </div>
+  <div class="w-match" data-title="Loyiha turi va asosiy hujjat"><script type="application/json">
+  [["Investitsion loyiha","Texnik-iqtisodiy asoslash"],["Innovatsion loyiha","TRL baholash va intellektual mulk tahlili"],["Startap","Pitch-deck va MVP metrikalari"],["Xalqaro grant","Logframe va donor shablonidagi budjet"],["Davlat axborot tizimi","Xavflarni baholash va muvofiqlik tahlili"],["Fundamental tadqiqot","Ilmiy gipoteza va metodologiya"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Steysi matritsasining kompleks zonasida batafsil uzoq muddatli reja eng samarali usul.","a":false,"e":"Kompleks zonada natija oldindan noma’lum — qisqa iteratsiyalar va tajribalar kerak."},
+   {"s":"Bug bounty dasturi ochiq innovatsiyaning bir ko‘rinishi.","a":true,"e":"Tashqi tadqiqotchilarning bilimidan foydalanish — inbound ochiq innovatsiya."},
+   {"s":"Vaznli baholashda vaznlarni muqobillar baholangandan keyin belgilash to‘g‘ri.","a":false,"e":"Vaznlar oldindan kelishiladi, aks holda natija manipulyatsiya qilinishi mumkin."},
+   {"s":"«Tizim 1 milliard hodisani qayta ishladi» — samara (outcome) ko‘rsatkichi.","a":false,"e":"Bu hajm (output, ko‘pincha vanity metrika); samara — masalan, aniqlash vaqtining qisqarishi."},
+   {"s":"Bitta loyihaning turli qismlari turli yondashuvlar bilan boshqarilishi mumkin.","a":true,"e":"Bu gibrid yondashuv; PMBOK 7 da tailoring tamoyili."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="6-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Umumiy foyda olish uchun muvofiqlashtirib boshqariladigan bog‘liq loyihalar guruhi nima deyiladi?","o":["Dastur","Portfel","Megaloyiha","Faza"],"a":0,"e":"Portfel — strategik maqsadlar bo‘yicha tanlanadigan, bog‘liq bo‘lishi shart bo‘lmagan to‘plam."},
+   {"q":"Steysi matritsasining o‘qlari qaysilar?","o":["Talablar bo‘yicha kelishuv va texnologiya aniqligi","Narx va sifat","Vaqt va budjet","Kuch va qiziqish"],"a":0,"e":"Kuch va qiziqish — Mendelou matritsasi."},
+   {"q":"Talab ham, texnologiya ham juda noaniq bo‘lgan yangi startap mahsuloti uchun qaysi yondashuv mos?","o":["Adaptiv (Agile, Lean Startup)","Qat’iy sharshara","Faqat TIA","Yondashuv kerak emas"],"a":0,"e":"Kompleks zona: MVP, iteratsiya, o‘lchash."},
+   {"q":"Investitsion loyihaning asosiy hujjati qaysi?","o":["Texnik-iqtisodiy asoslash","Logframe","Bug bounty qoidalari","Kick-off bayonnomasi"],"a":0,"e":"TIA texnik imkoniyat va iqtisodiy maqsadga muvofiqlikni isbotlaydi."},
+   {"q":"«Ochiq innovatsiya» konsepsiyasi muallifi kim?","o":["Genri Chesbro","Erik Ris","Bryus Takman","Obri Mendelou"],"a":0,"e":"Chesbro, 2003-yil."},
+   {"q":"Qaysi biri inbound ochiq innovatsiyaga misol?","o":["Bank startapdan antifrod yechimini pilotga olishi","Bank ichki modulini alohida kompaniyaga aylantirishi","Bank faqat ichki jamoa bilan ishlashi","Bank hisobotni chop etishi"],"a":0,"e":"Tashqaridan texnologiya olish — inbound; spin-off — outbound."},
+   {"q":"Vaznli baholashda A muqobil: baholar 4 va 2, vaznlar 0,7 va 0,3. Vaznli ball qancha?","o":["3,4","3,0","6,0","2,6"],"a":0,"e":"4·0,7 + 2·0,3 = 2,8 + 0,6 = 3,4."},
+   {"q":"Pilotning muvaffaqiyat mezoni qachon yoziladi?","o":["Pilot boshlanishidan oldin","Pilot tugagach, natijaga qarab","Hech qachon","Faqat masshtablashdan keyin"],"a":0,"e":"Oldindan yozilmasa, natijani xolis baholab bo‘lmaydi."},
+   {"q":"MTTR 10 soatdan 4 soatga qisqardi. Samara foizi?","o":["60%","40%","6%","150%"],"a":0,"e":"(10 − 4) / 10 = 0,6."},
+   {"q":"Xarajat 100 mln, foyda 150 mln so‘m. ROI qancha?","o":["50%","150%","33%","250%"],"a":0,"e":"(150 − 100) / 100 = 0,5 = 50%."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Loyihalar qanday belgilar bo‘yicha tasniflanadi?</summary><p>Miqyos, faoliyat sohasi, yangilik darajasi, muddat, moliyalashtirish manbai, natija turi va noaniqlik darajasi bo‘yicha.</p></details>
+    <details class="qa"><summary>Loyiha, dastur va portfelning farqi nimada?</summary><p>Loyiha — bitta noyob natija; dastur — umumiy foyda uchun bog‘liq loyihalar; portfel — strategiya bo‘yicha tanlanadigan loyiha, dastur va faoliyatlar to‘plami.</p></details>
+    <details class="qa"><summary>Steysi matritsasi zonalari va ularga mos yondashuvlarni ayting.</summary><p>Oddiy — prediktiv; murakkab — prediktiv yoki gibrid, ekspert tahlili; kompleks — adaptiv (Agile, Lean); xaotik — avval barqarorlashtirish, keyin aniqroq loyihalarga bo‘lish.</p></details>
+    <details class="qa"><summary>Nima uchun amaliyotda gibrid yondashuv ko‘p uchraydi?</summary><p>Bitta loyihaning qismlari turli noaniqlik zonalarida bo‘ladi: xarid va infratuzilma — reja bo‘yicha, dasturiy va tadqiqot qismlari — iteratsiyalar bilan.</p></details>
+    <details class="qa"><summary>Investitsion va innovatsion loyihalarga qo‘yiladigan talablar qanday farqlanadi?</summary><p>Investitsionda asosiy e’tibor moliyaviy samaradorlik va TIA ga; innovatsionda — ilmiy-texnik yangilik, TRL, intellektual mulk va tijoratlashtirish imkoniyatiga.</p></details>
+    <details class="qa"><summary>Axborot xavfsizligi loyihalarining qanday o‘ziga xos talablari bor?</summary><p>Xavflarni baholash, qonunchilik va standartlarga muvofiqlik (shaxsga doir ma’lumotlar, kiberxavfsizlik qonunlari, ISO/IEC 27001), xavfsiz ishlab chiqish, ishga tushirishdan oldingi xavfsizlik sinovlari.</p></details>
+    <details class="qa"><summary>Ochiq innovatsiya nima? Inbound va outbound kanallarga misol keltiring.</summary><p>G‘oya va texnologiyalarni tashkilot chegarasidan tashqaridan olish va tashqariga chiqarish. Inbound: startap bilan pilot, litsenziya, xakaton, bug bounty. Outbound: spin-off, litsenziya berish.</p></details>
+    <details class="qa"><summary>Innovatsiyani loyihaga jalb etish bosqichlarini sanang.</summary><p>Ehtiyoj va baseline → texnologiya skautingi → baholash va tanlash → PoC/pilot → natijani tahlil → masshtablash, burilish yoki to‘xtatish.</p></details>
+    <details class="qa"><summary>Vaznli baholash usuli qanday ishlaydi va uning tuzog‘i nimada?</summary><p>Har bir muqobilga mezonlar bo‘yicha baho qo‘yiladi, vaznlarga ko‘paytirilib yig‘iladi. Tuzoq — vaznlarni natijaga moslash; vaznlar oldindan kelishiladi va sezgirlik tekshiriladi.</p></details>
+    <details class="qa"><summary>Innovatsiya natijasi qanday o‘lchanadi?</summary><p>Output, outcome va impact darajalarida; baseline bilan solishtirib samara foizi, ROI; vanity metrikalar o‘rniga harakatga undovchi metrikalar.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Innovatsiyalarning loyihalardagi o‘rni. Loyihalarning turlari va ularning o‘rni, mohiyatini o‘rganish.»</b> (9 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi loyihani 6.1-jadvaldagi barcha belgilar bo‘yicha tasniflang va jadval ko‘rinishida asoslang.</li>
+    <li>Loyihani Steysi matritsasiga joylang (har bir o‘q uchun 0–10 baho va izoh). Loyihaning kamida ikki qismini ajratib, har biriga yondashuv tanlang.</li>
+    <li>Loyiha turiga mos hujjatlar ro‘yxatini tuzing va har birining mazmunini 2–3 gapda yozing.</li>
+    <li>Loyihaga jalb qilinadigan innovatsiya uchun kamida uchta muqobilni vaznli baholash matritsasi bilan solishtiring (kamida 4 mezon); sezgirlik tahlilini bajaring.</li>
+    <li>Pilot uchun baseline, muvaffaqiyat mezoni va 3 ta harakatga undovchi metrikani yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: loyiha"><script type="application/json">
+  ["Bankda sun’iy intellekt asosidagi tranzaksiyalar antifrod tizimi","Universitet uchun parolsiz (FIDO2) autentifikatsiyani joriy etish","Hokimlik uchun elektron hujjat aylanishini shifrlash loyihasi","Korzinka kabi savdo tarmog‘i kassalarini zararli dasturlardan himoyalash","Uzum kabi marketplace uchun sotuvchi akkauntlarini egallashga qarshi tizim","Klinikalar tarmog‘i uchun tibbiy ma’lumotlarga kirishni monitoring qilish","Yandex Go kabi taksi servisi uchun haydovchi hujjatlarini avtomatik tekshirish","Telekom operatori uchun DDoS hujumlarini aniqlash pilot loyihasi","Davlat xizmatlari portali uchun foydalanuvchi xulq-atvori tahlili (UEBA)","Maktablar uchun xavfsiz Wi-Fi va kontent filtrlash dasturi","Kichik bizneslar uchun xavfsizlik bo‘yicha onlayn maslahat startapi","Ishlab chiqarish korxonasi uchun sanoat boshqaruv tizimlarini (ICS) himoyalash"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Tasnif barcha belgilar bo‘yicha to‘g‘ri va asoslangan</td><td>1</td></tr>
+    <tr><td>Steysi tahlili va yondashuv tanlovi mantiqiy, qismlarga ajratilgan</td><td>1</td></tr>
+    <tr><td>Hujjatlar ro‘yxati loyiha turiga mos</td><td>1</td></tr>
+    <tr><td>Vaznli baholash va sezgirlik tahlili to‘g‘ri hisoblangan</td><td>1</td></tr>
+    <tr><td>Baseline, muvaffaqiyat mezoni va metrikalar o‘lchanadigan va harakatga undovchi</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tur — boshqaruv qarori</b>Tur hujjatlarni, moliyalashtirishni, yondashuvni va o‘lchovni belgilaydi.</div>
+    <div><b>Loyiha, dastur, portfel</b>Bitta natija → bog‘liq loyihalar → strategik to‘plam.</div>
+    <div><b>Steysi va Kinefin</b>Noaniqlik oshgan sari qisqa sikllar va tajribalar kerak.</div>
+    <div><b>Gibrid</b>Loyiha qismlariga qarab yondashuvni moslashtiring (tailoring).</div>
+    <div><b>Turga mos talablar</b>TIA, TRL, pitch-deck, logframe, xavflarni baholash — har kimning o‘z savoli bor.</div>
+    <div><b>Ochiq innovatsiya</b>Startaplar, universitetlar, xakatonlar, bug bounty — g‘oya manbalari.</div>
+    <div><b>Vaznli baholash</b>Vaznlar oldindan, sezgirlik tekshiriladi.</div>
+    <div><b>Natija tahlili</b>Baseline → samara foizi, ROI → masshtab, pivot yoki stop.</div>
+  </div>
+</section>

@@ -1,0 +1,437 @@
+<!--meta
+{
+  "lead": "1-amaliy mashg‘ulotda bitta g‘oyani tasniflab, pasport tuzdingiz. Endi — ekspert kengashi darajasi: <b>bir nechta loyihadan portfel tanlash</b> (vaznli ball modeli va Stage-Gate darvozasi), <b>loyiha nizomi</b>ni (project charter) tekshirish va tuzish, Bass modeli bilan bozorga tarqalishni prognoz qilish va natijani tijoratlashtirish yo‘lini tanlash. Bugungi natija — grant arizasiga ilova qilsa bo‘ladigan to‘liq hujjat.",
+  "goals": [
+    "vaznli ball modeli va majburiy mezonlar asosida Stage-Gate darvozasida asoslangan qaror (Go / Hold / Kill) qabul qila olasiz",
+    "cheklangan byudjetda innovatsion loyihalar portfelini tanlay olasiz va «ochko‘z» tanlovning cheklovini tushuntira olasiz",
+    "loyiha nizomidagi nuqsonlarni topa olasiz va to‘liq nizom tuza olasiz",
+    "Bass diffuziya modeli bilan yangi mahsulot mijozlari sonini yillar bo‘yicha prognoz qila olasiz",
+    "ochiq innovatsiya shakllari va tijoratlashtirish yo‘llarini (litsenziya, spin-off, o‘z mahsuloti) farqlay olasiz"
+  ],
+  "z": "Ekspert kengashi rejimi",
+  "pyto": "Ekspert hech qachon «yoqdi / yoqmadi» deb baho bermaydi. U avval <b>majburiy mezonlar</b>ni (qonuniylik, xavfsizlik, strategik moslik) tekshiradi, keyin vaznli ball qo‘yadi, oxirida byudjetga qaraydi. Bugun shu tartibni avtomatik qiladigan vositalar yasaymiz."
+}
+-->
+<div class="hook"><b class="q">8 ta loyiha, 1,5 milliard so‘m, 1 ta kengash. Kimni moliyalashtirasiz?</b><p>Tasavvur qiling: siz universitet innovatsion fondi ekspert kengashining a’zosisiz. Har bir jamoa o‘z loyihasini «eng muhim» deb hisoblaydi. Bulutli SOC, banklar uchun DLP, postkvant VPN prototipi, bolalar uchun DNS-filtr… Pul hammasiga yetmaydi. Adolatli, shaffof va himoya qilsa bo‘ladigan qaror qanday qabul qilinadi? Bugun aynan shu mexanizmni qurasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Loyihalar portfeli (portfolio)","d":"Tashkilot strategik maqsadlariga erishish uchun birgalikda boshqariladigan loyihalar va dasturlar to‘plami. Asosiy savol: «qaysi loyihalarni bajaramiz?»"},
+   {"t":"Vaznli ball modeli (weighted scoring)","d":"Har bir mezonga vazn (ahamiyat) beriladi, loyiha har bir mezon bo‘yicha baholanadi; yakuniy ball = Σ vazn × baho."},
+   {"t":"Majburiy mezon (must-meet)","d":"Bajarilmasa, ball qanchalik yuqori bo‘lmasin, loyiha to‘xtatiladigan shart: qonuniylik, etika, strategiyaga moslik."},
+   {"t":"Loyiha nizomi (project charter)","d":"Loyihani rasman boshlovchi va rahbarga vakolat beruvchi hujjat: maqsad, hajm, bosqichlar, byudjet, manfaatdor tomonlar, xavflar, homiy imzosi."},
+   {"t":"Loyiha homiysi (sponsor)","d":"Loyihani moliyalashtiradigan yoki resurs ajratadigan, nizomni tasdiqlaydigan va muammolarda yuqori darajada qo‘llab-quvvatlaydigan rahbar."},
+   {"t":"Bass modeli","d":"F. Bass (1969) diffuziya modeli: yangi mijozlar innovatsiya koeffitsienti p (reklama, tashqi ta’sir) va taqlid koeffitsienti q («og‘izdan og‘izga») hisobiga paydo bo‘ladi."},
+   {"t":"Ochiq innovatsiya","d":"G‘oya va texnologiyalarni tashkilot chegarasidan tashqaridan olish va tashqariga chiqarish: hakatonlar, litsenziyalar, startaplar bilan hamkorlik, spin-off."},
+   {"t":"Tijoratlashtirish","d":"Ilmiy-texnik natijani bozorda daromad keltiradigan mahsulot yoki xizmatga aylantirish: o‘zi sotish, litsenziya berish, spin-off kompaniya yoki intellektual mulkni sotish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">10.1-jadval. Bugungi formulalar va qoidalar</div>
+  <table><thead><tr><th>Vosita</th><th>Formula / qoida</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td>Vaznli ball</td><td><code>B = Σ wᵢ · sᵢ</code>, <code>Σ wᵢ = 1</code> (yoki 100%)</td><td>Baholar 1–10 shkalada; vaznlarni baholashdan <b>oldin</b> kelishing</td></tr>
+    <tr><td>Darvoza qarori (shartli kengash qoidasi)</td><td>Majburiy mezon ✗ → Kill; B ≥ 6,5 → Go; 5,0 ≤ B &lt; 6,5 → Hold; B &lt; 5,0 → Kill</td><td>Chegaralar har bir fond qoidasida o‘zicha belgilanadi</td></tr>
+    <tr><td>Portfel tanlovi</td><td>Chegaradan o‘tganlar ball kamayishi tartibida, byudjet yetguncha</td><td>Oddiy («ochko‘z») qoida — har doim ham eng yaxshi to‘plamni bermaydi</td></tr>
+    <tr><td>Bass modeli (diskret)</td><td><code>n(t) = (p + q · N(t−1) / M) · (M − N(t−1))</code></td><td>M — bozor salohiyati, N — jami mijozlar; o‘rtacha qiymatlar taxminan p ≈ 0,03, q ≈ 0,38 deb keltiriladi</td></tr>
+    <tr><td>Nizom tarkibi</td><td>Asoslash, SMART maqsad, hajm (ichida / tashqarisida), bosqichlar va sanalar, byudjet va zaxira, manfaatdor tomonlar, rahbar va vakolat, muvaffaqiyat mezonlari, xavflar, homiy</td><td>PMBOK bo‘yicha nizom loyihani rasman boshlaydi</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Vaznlarni loyihalarni baholab bo‘lgandan keyin tanlash — adolatli usul.","a":false,"e":"Bu «yoqqan loyihani o‘tkazish» uchun manipulyatsiyaga yo‘l ochadi. Vaznlar oldindan kelishiladi."},
+   {"s":"Majburiy mezon bajarilmagan loyiha yuqori ball olsa ham to‘xtatiladi.","a":true,"e":"Must-meet — filtr, ball esa tartiblash vositasi."},
+   {"s":"Bass modelida q koeffitsienti «og‘izdan og‘izga» ta’sirni ifodalaydi.","a":true,"e":"Taqlid koeffitsienti: mijozlar ko‘paygani sari yangilarini jalb qiladi."},
+   {"s":"Loyiha nizomida loyiha rahbarini keyin tayinlash mumkin.","a":false,"e":"Nizomning asosiy vazifalaridan biri — rahbarni tayinlash va unga vakolat berish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ekspert kengashi" data-sub="10-amaliy">
+  <h2>Innovatsiya va loyihalarni boshqarish faniga kirish</h2>
+  <p class="lead-p">Bu mashg‘ulot 1-amaliyotning chuqurlashtirilgan davomi: bitta g‘oyadan — g‘oyalar portfeliga, pasportdan — rasmiy loyiha nizomiga, «qanday tarqaladi?» degan savoldan — raqamli prognozga o‘tamiz.</p>
+
+  <h3>Namunaviy topshiriq 1. 2-darvoza: vaznli ball bilan qaror</h3>
+  <p><b>Vaziyat:</b> «Bulutli SOC (kichik va o‘rta biznes uchun)» loyihasi 2-darvozaga (biznes-asos tayyorlashga o‘tish) keldi. Kengash mezonlari va vaznlari oldindan kelishilgan.</p>
+  <div class="table-wrap"><div class="cap">10.2-jadval. Baholash varaqasi</div>
+  <table><thead><tr><th>Mezon</th><th>Vazn</th><th>Baho (1–10)</th><th>Vazn × baho</th></tr></thead><tbody>
+    <tr><td>Strategik moslik</td><td>0,25</td><td>9</td><td>2,25</td></tr>
+    <tr><td>Bozor jozibadorligi</td><td>0,25</td><td>8</td><td>2,00</td></tr>
+    <tr><td>Texnik amalga oshirish imkoni</td><td>0,20</td><td>7</td><td>1,40</td></tr>
+    <tr><td>Raqobat ustunligi</td><td>0,15</td><td>7</td><td>1,05</td></tr>
+    <tr><td>Moliyaviy samara</td><td>0,15</td><td>7</td><td>1,05</td></tr>
+    <tr><td colspan="3"><b>Jami</b></td><td><b>7,75</b></td></tr>
+  </tbody></table></div>
+  <ol class="steps">
+    <li><div class="st-title">Majburiy mezonlar</div><p>Qonunchilikka zid emasmi (shaxsiy ma’lumotlarni qayta ishlash qoidalari)? Etik jihatdan to‘g‘rimi (mijoz roziligisiz trafikni tahlil qilmaydimi)? Ha — filtrdan o‘tdi.</p></li>
+    <li><div class="st-title">Vaznli ball</div><p>2,25 + 2,00 + 1,40 + 1,05 + 1,05 = <b>7,75</b>.</p></li>
+    <li><div class="st-title">Qaror</div><p>7,75 ≥ 6,5 → <b>Go</b>: keyingi bosqichga faqat biznes-asos tayyorlash uchun yetadigan mablag‘ ajratiladi (bosqichli moliyalashtirish).</p></li>
+    <li><div class="st-title">Sezgirlikni tekshiring</div><p>Agar «texnik imkoniyat» bahosi 7 dan 4 ga tushsa: 7,75 − 0,20 × 3 = 7,15 — baribir Go. Qaror barqaror. Shu tekshiruv kengash qarorini himoya qilishni osonlashtiradi.</p></li>
+  </ol>
+
+  <h3>Simulyator: portfel kengashi</h3>
+  <p>Kengash qoidasi: vaznli balli <b>chegaradan</b> yuqori bo‘lgan loyihalar ball kamayishi tartibida, <b>byudjet</b> yetguncha moliyalashtiriladi. Vaznlarni o‘zgartirib ko‘ring — reyting qanday o‘zgaradi? So‘ng qoida bo‘yicha moliyalashtiriladigan loyihalarni belgilab, «Tekshirish»ni bosing.</p>
+  <div class="card" id="a10-port">
+    <style>
+      #a10-port .a10p-w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+      @media(max-width:720px){#a10-port .a10p-w{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      #a10-port .a10p-w label{font-size:.78rem;color:var(--text-2);display:flex;flex-direction:column;gap:2px}
+      #a10-port .a10p-w b{font-family:var(--f-mono);color:var(--text)}
+      #a10-port table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:10px}
+      #a10-port th,#a10-port td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left}
+      #a10-port th{color:var(--text-2);font-weight:600}
+      #a10-port td.n{font-family:var(--f-mono);text-align:right}
+      #a10-port tr.low td{opacity:.55}
+      #a10-port tr.good td{background:rgba(52,211,153,.12)} #a10-port tr.bad td{background:rgba(251,113,133,.12)}
+      #a10-port .a10p-s{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:.88rem}
+      #a10-port .a10p-s input{width:90px;padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:600 .88rem var(--f-mono)}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Portfel kengashi: 8 ta loyiha</h4>
+    <div class="a10p-w"></div>
+    <div class="a10p-s"><span class="a10p-sum"></span><label>Chegara: <input type="number" class="a10p-th" value="6.5" step="0.1" min="0" max="10"></label><label>Byudjet (mln): <input type="number" class="a10p-b" value="1500" step="50" min="0"></label></div>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>✓</th><th>Loyiha</th><th>Baholar (S · B · T · R · M)</th><th>Narx, mln</th><th>Ball</th></tr></thead><tbody class="a10p-tb"></tbody></table></div>
+    <p style="margin:10px 0 0"><button type="button" class="btn sm primary a10p-chk">Tekshirish</button> <span class="a10p-r" style="font-weight:600;margin-left:8px"></span></p>
+    <p class="a10p-e" style="margin:6px 0 0;font-size:.9rem"></p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-port'); if(!w) return;
+    var CR=['Strategik moslik','Bozor','Texnik imkon','Raqobat ustunligi','Moliyaviy samara'], W=[25,25,20,15,15];
+    var P=[['Bulutli SOC (KOB uchun)',[9,8,7,7,7],600],['Banklar uchun DLP',[8,7,8,6,7],450],['Onlayn do‘konlar uchun antifrod',[7,9,6,7,8],400],['Fishing trening platformasi',[6,6,9,5,6],150],['Postkvant VPN prototipi',[7,4,4,9,4],500],['OT/SCADA xavfsizlik auditi',[8,6,6,8,6],300],['SIM-almashtirish detektori',[7,7,5,6,7],350],['Bolalar uchun DNS-filtr',[5,6,9,4,5],120]];
+    var wb=w.querySelector('.a10p-w');
+    wb.innerHTML=CR.map(function(c,i){ return '<label>'+c+': <b class="a10p-wv'+i+'">'+W[i]+'%</b><input type="range" min="0" max="50" step="5" value="'+W[i]+'" data-i="'+i+'"></label>'; }).join('');
+    function score(s){ var t=W.reduce(function(a,b){return a+b;},0)||1; return s.reduce(function(a,v,i){ return a+v*W[i]; },0)/t; }
+    function rule(){ var th=+w.querySelector('.a10p-th').value, B=+w.querySelector('.a10p-b').value; var L=P.map(function(p,i){ return {i:i,b:score(p[1]),c:p[2]}; }).sort(function(a,b){ return b.b-a.b||a.c-b.c; }); var sel={}, q=B; L.forEach(function(x){ if(x.b>=th-1e-9&&x.c<=q){ sel[x.i]=1; q-=x.c; } }); return {sel:sel,q:q}; }
+    var picked={};
+    function draw(){
+      var t=W.reduce(function(a,b){return a+b;},0); w.querySelector('.a10p-sum').innerHTML='Vaznlar yig‘indisi: <b>'+t+'%</b>'+(t!==100?' <span style="color:var(--warn)">(100% emas — ballar normallashtirildi)</span>':'');
+      var th=+w.querySelector('.a10p-th').value;
+      var L=P.map(function(p,i){ return {i:i,b:score(p[1])}; }).sort(function(a,b){ return b.b-a.b||P[a.i][2]-P[b.i][2]; });
+      w.querySelector('.a10p-tb').innerHTML=L.map(function(x){ var p=P[x.i]; return '<tr data-i="'+x.i+'" class="'+(x.b<th-1e-9?'low':'')+'"><td><input type="checkbox" '+(picked[x.i]?'checked':'')+' aria-label="Tanlash"></td><td>'+p[0]+'</td><td style="font-family:var(--f-mono)">'+p[1].join(' · ')+'</td><td class="n">'+p[2]+'</td><td class="n"><b>'+x.b.toFixed(2)+'</b></td></tr>'; }).join('');
+      Array.prototype.forEach.call(w.querySelectorAll('.a10p-tb input'),function(cb){ cb.addEventListener('change',function(){ var i=+cb.closest('tr').getAttribute('data-i'); if(cb.checked) picked[i]=1; else delete picked[i]; }); });
+      w.querySelector('.a10p-r').textContent=''; w.querySelector('.a10p-e').textContent='';
+    }
+    Array.prototype.forEach.call(wb.querySelectorAll('input'),function(r){ r.addEventListener('input',function(){ var i=+r.getAttribute('data-i'); W[i]=+r.value; w.querySelector('.a10p-wv'+i).textContent=r.value+'%'; draw(); }); });
+    w.querySelector('.a10p-th').addEventListener('input',draw); w.querySelector('.a10p-b').addEventListener('input',draw);
+    w.querySelector('.a10p-chk').addEventListener('click',function(){
+      var R=rule(), ok=true, cost=0;
+      Array.prototype.forEach.call(w.querySelectorAll('.a10p-tb tr'),function(tr){ var i=+tr.getAttribute('data-i'), a=!!picked[i], b=!!R.sel[i]; tr.classList.remove('good','bad'); if(a||b) tr.classList.add(a===b?'good':'bad'); if(a!==b) ok=false; if(a) cost+=P[i][2]; });
+      w.querySelector('.a10p-r').innerHTML=ok?':ik-ok: To‘g‘ri! Kengash qoidasi bo‘yicha portfel tanlandi. <span class="xp">+30 XP</span>':':ik-xato: Qizil qatorlarni qayta ko‘ring.';
+      w.querySelector('.a10p-e').textContent='Siz tanlagan loyihalar narxi: '+cost+' mln. Qoida bo‘yicha qoldiq: '+R.q+' mln. Savol: qoldiq bilan chegaradan o‘tgan boshqa loyihani ham moliyalashtirish mumkinmidi? Agar yo‘q bo‘lsa — ball tartibidagi «ochko‘z» qoida byudjetdan to‘liq foydalanmasligi mumkin.';
+    });
+    draw();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Magistr uchun</span><p>Byudjet cheklovidagi portfel tanlovi matematik jihatdan <b>«ryukzak masalasi»</b> (0/1 knapsack): ballar yig‘indisini maksimallashtiradigan to‘plamni topish. Ball tartibidagi oddiy qoida tez va tushunarli, lekin optimal bo‘lmasligi mumkin. Shuning uchun yirik fondlarda optimallashtirish usullari va ekspertlar muhokamasi birga qo‘llanadi.</p></div>
+
+  <h3>Namunaviy topshiriq 2. Loyiha nizomini audit qilish</h3>
+  <p>Kengash «Universitet SOC’i» loyihasiga Go berdi. Jamoa nizom loyihasini tayyorladi. Ekspert sifatida har bir bo‘limni o‘qing va nuqsonli bo‘limlarni belgilang (bosing), keyin «Tekshirish».</p>
+  <div class="card" id="a10-aud">
+    <style>
+      #a10-aud .a10a-l{display:grid;gap:8px}
+      #a10-aud .a10a-i{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:2px solid transparent;cursor:pointer;font-size:.92rem}
+      #a10-aud .a10a-i b{display:block;font-size:.8rem;color:var(--text-2);text-transform:uppercase;letter-spacing:.03em}
+      #a10-aud .a10a-i.on{border-color:var(--warn)}
+      #a10-aud .a10a-i.ok{border-color:var(--ok)} #a10-aud .a10a-i.no{border-color:var(--bad)}
+      #a10-aud .a10a-x{display:block;margin-top:6px;font-size:.85rem;color:var(--text-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Nizom auditori: «UniSOC» loyihasi</h4>
+    <div class="a10a-l"></div>
+    <p style="margin:10px 0 0"><button type="button" class="btn sm primary a10a-chk">Tekshirish</button> <span class="a10a-r" style="font-weight:600;margin-left:8px"></span></p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-aud'); if(!w) return;
+    var S=[
+      ['Loyiha nomi','Universitet xavfsizlik monitoringi markazini (SOC) qurish — «UniSOC».',0,'Nom aniq va qisqa.'],
+      ['Asoslash','2025-yilda universitetda 3 ta jiddiy insident qayd etildi, ulardan biri tufayli elektron ta’lim tizimi 6 soat ishlamadi (shartli ma’lumot).',0,'Muammo fakt va raqam bilan asoslangan.'],
+      ['Maqsad','Universitetning axborot xavfsizligini yaxshilash.',1,'SMART emas: o‘lchov ham, muddat ham yo‘q. To‘g‘risi: «2026-yil dekabrigacha 20 ta tizim jurnallarini SIEM’ga ulash va kritik hodisaga javob vaqtini 4 soatgacha qisqartirish».'],
+      ['Hajm','Ichida: elektron ta’lim tizimi, pochta, sayt va 40 ta tarmoq qurilmasi jurnallari. Tashqarida: talabalarning shaxsiy qurilmalari, yotoqxona tarmog‘i.',0,'Hajmning ichi ham, tashqarisi ham aniq yozilgan — bu «scope creep»dan himoya qiladi.'],
+      ['Bosqichlar','Tahlil, xarid, o‘rnatish, sinov, ishga tushirish.',1,'Nazorat nuqtalari (milestone) sanasiz va natijasiz. Har bir bosqich: sana + o‘lchanadigan natija.'],
+      ['Byudjet','338 mln so‘m: mehnat — 288 mln, SIEM litsenziyasi va uskunalar — 50 mln.',1,'Kutilmagan xarajatlar zaxirasi yo‘q. Odatda smetaga bir necha foizlik zaxira kiritiladi.'],
+      ['Manfaatdor tomonlar','Rektorat (homiy), IT bo‘limi, o‘qituvchilar, talabalar, tashqi audit tashkiloti.',0,'Asosiy tomonlar va homiy ko‘rsatilgan.'],
+      ['Loyiha rahbari va vakolati','Rahbar keyinroq tayinlanadi.',1,'Nizom rahbarni tayinlashi va uning vakolatini (byudjet, jamoa bo‘yicha qaror chegaralari) belgilashi kerak.'],
+      ['Muvaffaqiyat mezonlari','20 ta tizim ulangan; kritik hodisaga javob ≤ 4 soat; 2 haftalik sinovda yo‘qolgan jurnallar 1% dan kam.',0,'O‘lchanadigan, tekshirsa bo‘ladigan mezonlar.'],
+      ['Asosiy xavflar','Xavflar yo‘q.',1,'Xavfsiz loyiha bo‘lmaydi: masalan, litsenziya kechikishi, kadrlar yetishmasligi, jurnal hajmining kutilganidan katta bo‘lishi.']
+    ];
+    var L=w.querySelector('.a10a-l');
+    L.innerHTML=S.map(function(s,i){ return '<div class="a10a-i" data-i="'+i+'"><b>'+(i+1)+'. '+s[0]+'</b>'+s[1]+'<span class="a10a-x"></span></div>'; }).join('');
+    Array.prototype.forEach.call(L.querySelectorAll('.a10a-i'),function(d){ d.addEventListener('click',function(){ d.classList.toggle('on'); }); });
+    w.querySelector('.a10a-chk').addEventListener('click',function(){
+      var ok=0;
+      Array.prototype.forEach.call(L.querySelectorAll('.a10a-i'),function(d){ var i=+d.getAttribute('data-i'), on=d.classList.contains('on'), good=on===!!S[i][2]; if(good) ok++; d.classList.remove('ok','no'); d.classList.add(good?'ok':'no'); d.querySelector('.a10a-x').textContent=(S[i][2]?'Nuqson: ':'Joyida: ')+S[i][3]; });
+      w.querySelector('.a10a-r').innerHTML=ok+' / '+S.length+(ok===S.length?' — siz haqiqiy auditor ekansiz! <span class="xp">+30 XP</span>':' — izohlarni o‘qing.');
+    });
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Vaznni o‘zgartirish","task":"<p>Portfel simulyatorida «Raqobat ustunligi» vaznini 15% dan <b>45%</b> ga oshiring (qolganlari o‘zgarmasin).</p>","predict":{"q":"Qaysi loyiha reytingda eng ko‘p ko‘tariladi?","o":["Postkvant VPN prototipi","Bolalar uchun DNS-filtr","Fishing trening platformasi","Hech qaysi"],"a":0},"result":"Postkvant VPN (raqobat ustunligi — 9) yuqoriga chiqadi.","why":"Vaznlar — bu qadriyatlar. Kengash «noyoblik»ni qadrlasa, radikal loyihalar oldinga chiqadi. Shuning uchun vaznlar baholashdan oldin kelishiladi."},
+   {"t":"Byudjetni qisqartirish","task":"<p>Standart vaznlarda byudjetni <b>1000 mln</b> ga tushiring.</p>","predict":{"q":"Qoida bo‘yicha nechta loyiha moliyalashtiriladi?","o":["2 ta","3 ta","1 ta","4 ta"],"a":0},"result":"Bulutli SOC (600) va antifrod (400) — jami 1000.","why":"Ball tartibida: 7,75 → 7,45 → byudjet tugadi. DLP (7,30) sig‘madi."},
+   {"t":"Bass modeli","task":"<p>M = 10 000 korxona, p = 0,03, q = 0,38. Birinchi yil.</p>","predict":{"q":"Birinchi yilda nechta yangi mijoz?","o":["300","3 800","3 000","0"],"a":0},"result":"n(1) = (0,03 + 0,38·0/10000)·10000 = 300.","why":"Boshida mijozlar yo‘q — taqlid ta’siri nol, faqat «innovatsiya» (reklama, tashqi ta’sir) ishlaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">8 ta topshiriq: 3 ta Python dasturi (testlar bilan) va 5 ta tasniflash-tartiblash mashqi. <code>input()</code> ni taklif matnisiz yozing.</p>
+
+  <div class="w-py" data-title="1. Darvoza qarori" data-desc="1-qator: 5 ta baho (1–10) bo‘sh joy bilan: strategik moslik, bozor, texnik imkon, raqobat ustunligi, moliyaviy samara. 2-qator: majburiy mezonlar bajarildimi — «ha» yoki «yo‘q». Vaznlar: 25, 25, 20, 15, 15 (%). Butun sonlarda hisoblang: B100 = 25a + 25b + 20c + 15d + 15e. Chiqish: «Ball: X.XX» va «Qaror: Go» (B100 ≥ 650), «Qaror: Hold» (500 ≤ B100 &lt; 650), «Qaror: Kill» (B100 &lt; 500). Majburiy mezon «yo‘q» bo‘lsa, ikkinchi qator «Qaror: Kill (majburiy mezon)»." data-stdin="8 7 6 9 5\nha">
+  <script type="text/plain" class="kod">
+a, b, c, d, e = map(int, input().split())
+majburiy = input().strip()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"8 7 6 9 5\nha","out":"Ball: 7.05\nQaror: Go"},{"in":"6 6 6 6 6\nha","out":"Ball: 6.00\nQaror: Hold"},{"in":"7 7 6 6 6\nha","out":"Ball: 6.50\nQaror: Go","nom":"chegara 6.50"},{"in":"5 5 5 5 5\nha","out":"Ball: 5.00\nQaror: Hold","nom":"chegara 5.00"},{"in":"3 4 5 2 4\nha","out":"Ball: 3.65\nQaror: Kill"},{"in":"9 9 9 9 9\nyo‘q","out":"Ball: 9.00\nQaror: Kill (majburiy mezon)","nom":"majburiy mezon"}]</script>
+  <script type="text/plain" class="yechim">
+a, b, c, d, e = map(int, input().split())
+majburiy = input().strip()
+b100 = 25 * a + 25 * b + 20 * c + 15 * d + 15 * e
+print(f"Ball: {b100 / 100:.2f}")
+if majburiy != "ha":
+    print("Qaror: Kill (majburiy mezon)")
+elif b100 >= 650:
+    print("Qaror: Go")
+elif b100 >= 500:
+    print("Qaror: Hold")
+else:
+    print("Qaror: Kill")
+  </script></div>
+
+  <div class="w-order" data-title="2. Stage-Gate: bosqichlarni tartiblang" data-desc="R. Kuper modelidagi bosqichlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Kashfiyot: g‘oyalarni yig‘ish (hakaton, mijozlar fikri, ilmiy natijalar)","1-bosqich — doirani aniqlash: tezkor bozor va texnik baho","2-bosqich — biznes-asos: mijoz tadqiqoti, moliyaviy tahlil, loyiha rejasi","3-bosqich — ishlab chiqish: prototip va mahsulot","4-bosqich — sinov va validatsiya: pilot, mijoz sinovi","5-bosqich — bozorga chiqarish va joriy etish"]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Darvozada qanday qaror?"><script type="application/json">
+  [{"q":"Loyiha balli 7,8, lekin mijoz roziligisiz shaxsiy yozishmalarni tahlil qilishni nazarda tutadi.","o":["Kill — majburiy mezon (qonuniylik, etika) bajarilmagan","Go — ball yuqori","Hold","Recycle — faqat ballni qayta hisoblash"],"a":0,"e":"Must-meet mezon har qanday ballni bekor qiladi."},
+   {"q":"Ball 6,9, lekin asosiy hamkor bank 3 oyga xarid jarayonini muzlatdi.","o":["Hold — loyiha yaxshi, lekin hozir resurs/sharoit yo‘q","Kill","Go — darhol boshlash","Recycle"],"a":0,"e":"Hold — kutish holati: sharoit tiklansa qaytiladi."},
+   {"q":"Ball 6,0: g‘oya qiziq, lekin biznes-asosda bozor hajmi hisoblanmagan; kengash hujjatni tuzatib qayta taqdim etishni so‘radi.","o":["Recycle — hujjatni to‘ldirib qayta taqdim etish","Go","Kill","Hold"],"a":0,"e":"Kamchilik tuzatiladigan — qayta ishlashga qaytariladi."},
+   {"q":"Ball 4,2: bozor kichik, texnik xavf yuqori, raqobat ustunligi yo‘q.","o":["Kill","Go","Hold","Recycle"],"a":0,"e":"Resursni boshqa loyihalarga yo‘naltirish kerak."}]
+  </script></div>
+
+  <div class="w-py" data-title="4. Bass prognozi" data-desc="To‘rt qator: M (bozor salohiyati, butun), p, q (kasr), T (yillar soni). Har yil uchun: n = (p + q·N/M)·(M − N), N += n. Chiqish: «t-yil: yangi X, jami Y», X va Y — round() bilan yaxlitlangan." data-stdin="10000\n0.03\n0.38\n5">
+  <script type="text/plain" class="kod">
+M = int(input())
+p = float(input())
+q = float(input())
+T = int(input())
+N = 0.0
+  </script>
+  <script type="application/json" class="testlar">[{"in":"10000\n0.03\n0.38\n5","out":"1-yil: yangi 300, jami 300\n2-yil: yangi 402, jami 702\n3-yil: yangi 527, jami 1228\n4-yil: yangi 673, jami 1901\n5-yil: yangi 828, jami 2729"},{"in":"5000\n0.01\n0.5\n4","out":"1-yil: yangi 50, jami 50\n2-yil: yangi 74, jami 124\n3-yil: yangi 109, jami 234\n4-yil: yangi 159, jami 393","nom":"kuchli taqlid"},{"in":"1000\n0.1\n0.0\n3","out":"1-yil: yangi 100, jami 100\n2-yil: yangi 90, jami 190\n3-yil: yangi 81, jami 271","nom":"q = 0 — faqat reklama"}]</script>
+  <script type="text/plain" class="yechim">
+M = int(input())
+p = float(input())
+q = float(input())
+T = int(input())
+N = 0.0
+for t in range(1, T + 1):
+    n = (p + q * N / M) * (M - N)
+    N += n
+    print(f"{t}-yil: yangi {round(n)}, jami {round(N)}")
+  </script></div>
+
+  <div class="w-match" data-title="5. Ochiq innovatsiya shakllari"><script type="application/json">
+  [["Hakaton","Tashqi ishtirokchilar qisqa muddatda muayyan muammoga yechim taklif qiladi"],["Litsenziya olish (in-licensing)","Boshqa tashkilot texnologiyasidan haq to‘lab foydalanish huquqini olish"],["Litsenziya berish (out-licensing)","O‘z ishlanmasidan foydalanish huquqini boshqalarga sotish"],["Spin-off","Universitet yoki kompaniya ishlanmasi asosida ajralib chiqqan yangi firma"],["Korporativ venchur","Yirik kompaniyaning tashqi startaplarga sarmoya kiritishi"],["Universitet bilan hamkorlik","Buyurtma asosidagi ilmiy tadqiqot yoki qo‘shma laboratoriya"]]
+  </script></div>
+
+  <div class="w-match" data-title="6. Nizom bo‘limi va misol"><script type="application/json">
+  [["SMART maqsad","2026-yil dekabrigacha 20 ta tizim jurnallarini SIEM’ga ulash"],["Hajmdan tashqari","Yotoqxona Wi-Fi tarmog‘i bu loyihaga kirmaydi"],["Nazorat nuqtasi (milestone)","15-mart: SIEM o‘rnatildi va 5 ta tizim ulandi"],["Muvaffaqiyat mezoni","Kritik hodisaga javob vaqti 4 soatdan kam"],["Xavf","SIEM litsenziyasini yetkazib berish 2 oyga kechikishi"],["Homiy","Loyihani moliyalashtiruvchi va nizomni tasdiqlovchi prorektor"]]
+  </script></div>
+
+  <div class="w-py" data-title="7. Portfel tanlovi (kengash qoidasi)" data-desc="1-qator: byudjet B (mln). 2-qator: loyihalar soni n. Keyingi n qator: «nom ball narx» (nom — bo‘sh joysiz, ball — kasr, narx — butun). Qoida: ball ≥ 6.0 bo‘lganlar ball kamayishi tartibida (teng ballda arzoni oldin), byudjet yetguncha tanlanadi. Chiqish: «Tanlandi: A, B» (hech biri bo‘lmasa «Tanlandi: yo‘q»), «Jami: X mln», «Qoldiq: Y mln»." data-stdin="1000\n5\nSOC 8.1 600\nDLP 7.4 350\nAntifrod 7.9 300\nTrening 5.5 100\nBugbounty 6.8 150">
+  <script type="text/plain" class="kod">
+B = int(input())
+n = int(input())
+loyihalar = []
+for _ in range(n):
+    nom, ball, narx = input().split()
+    loyihalar.append((nom, float(ball), int(narx)))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1000\n5\nSOC 8.1 600\nDLP 7.4 350\nAntifrod 7.9 300\nTrening 5.5 100\nBugbounty 6.8 150","out":"Tanlandi: SOC, Antifrod\nJami: 900 mln\nQoldiq: 100 mln"},{"in":"500\n3\nA 6.0 500\nB 6.0 200\nC 9.0 600","out":"Tanlandi: B\nJami: 200 mln\nQoldiq: 300 mln","nom":"teng ball, qimmat sig‘maydi"},{"in":"300\n2\nX 5.9 100\nY 4.0 50","out":"Tanlandi: yo‘q\nJami: 0 mln\nQoldiq: 300 mln","nom":"hech kim o‘tmadi"}]</script>
+  <script type="text/plain" class="yechim">
+B = int(input())
+n = int(input())
+loyihalar = []
+for _ in range(n):
+    nom, ball, narx = input().split()
+    loyihalar.append((nom, float(ball), int(narx)))
+loyihalar.sort(key=lambda x: (-x[1], x[2]))
+qoldiq = B
+tanlandi = []
+for nom, ball, narx in loyihalar:
+    if ball >= 6.0 and narx <= qoldiq:
+        tanlandi.append(nom)
+        qoldiq -= narx
+print("Tanlandi:", ", ".join(tanlandi) if tanlandi else "yo‘q")
+print("Jami:", B - qoldiq, "mln")
+print("Qoldiq:", qoldiq, "mln")
+  </script></div>
+
+  <div class="w-tf" data-title="8. Tijoratlashtirish va intellektual mulk"><script type="application/json">
+  [{"s":"Ixtiro uchun patent olish uni avtomatik ravishda tijoratlashtiradi.","a":false,"e":"Patent faqat huquqni himoya qiladi; daromad uchun mahsulot, litsenziya yoki spin-off kerak."},
+   {"s":"Universitet o‘z ishlanmasini litsenziya asosida kompaniyaga berib, royalti olishi mumkin.","a":true,"e":"Bu tijoratlashtirishning keng tarqalgan yo‘li."},
+   {"s":"Spin-off — bu yirik kompaniyaning boshqa kompaniyani sotib olishi.","a":false,"e":"Spin-off — ishlanma asosida ajralib chiqqan yangi kompaniya."},
+   {"s":"Dasturiy ta’minot odatda mualliflik huquqi bilan himoyalanadi.","a":true,"e":"Ko‘p mamlakatlarda dasturlar mualliflik huquqi obyekti sifatida qaraladi; ayrim texnik yechimlar patentlanishi ham mumkin."},
+   {"s":"Bass modelidagi prognoz tijoratlashtirish rejasida mijozlar va daromad dinamikasini baholash uchun ishlatiladi.","a":true,"e":"Mijozlar soni prognozi → daromad prognozi → investitsiya hisobi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Vaznlar yig‘indisi 100% emas</td><td>Ballar boshqa loyihalar bilan solishtirib bo‘lmaydigan bo‘ladi</td><td>Vaznlarni normallashtiring: Σ w = 1</td></tr>
+    <tr><td>Kasr ballarni bevosita <code>==</code> bilan solishtirish</td><td>6,5 «6,4999…» bo‘lib qolishi mumkin</td><td>Butun sonlarda (B100) hisoblang yoki yaxlitlang</td></tr>
+    <tr><td>Majburiy mezonni ballga «qo‘shib» yuborish</td><td>Noqonuniy loyiha yuqori ball bilan o‘tib ketadi</td><td>Avval filtr, keyin ball</td></tr>
+    <tr><td>Nizomda faqat «nima qilamiz» yozish</td><td>«Nima qilmaymiz» yo‘qligi — hajmning kengayib ketishi</td><td>Hajm ichida va tashqarisida — ikkalasi ham</td></tr>
+    <tr><td>Byudjetni zaxirasiz rejalash</td><td>Birinchi kutilmagan xarajatda loyiha to‘xtaydi</td><td>Kutilmagan xarajatlar zaxirasini alohida qator qiling</td></tr>
+    <tr><td>Bass prognozida M ni «butun aholi» deb olish</td><td>Mijozlar soni o‘nlab marta oshirib ko‘rsatiladi</td><td>M — SAM/SOM ga yaqin real salohiyat</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: loyiha nizomi generatori</h3>
+    <p>Boss leveldagi vazifa — o‘z loyihangiz (1-amaliyotdagi pasport yoki variantdagi g‘oya) uchun <b>to‘liq loyiha nizomi</b>ni tuzish. Tizim nizomni auditor talablari bo‘yicha tekshiradi: SMART maqsad, hajm chegaralari, sanali nazorat nuqtalari, byudjet satrlari yig‘indisi va zaxira, o‘lchanadigan muvaffaqiyat mezonlari, xavflar. <span class="xp">+80 XP</span></p>
+    <div class="card" id="a10-niz">
+      <style>
+        #a10-niz .a10n-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+        @media(max-width:720px){#a10-niz .a10n-f{grid-template-columns:1fr}}
+        #a10-niz label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--text-2)}
+        #a10-niz input,#a10-niz textarea{padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:500 .9rem var(--f-body)}
+        #a10-niz textarea{min-height:84px;resize:vertical;font-family:var(--f-mono);font-size:.84rem}
+        #a10-niz .a10n-w{grid-column:1/-1}
+        #a10-niz .a10n-r{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:5px}
+        #a10-niz .a10n-r li{font-size:.87rem;padding:6px 10px;border-radius:8px;background:var(--surface-2)}
+        #a10-niz .a10n-r li.ok{color:var(--ok)} #a10-niz .a10n-r li.no{color:var(--bad)}
+        #a10-niz .a10n-doc{display:none;margin-top:12px;padding:18px 20px;border-radius:14px;border:2px solid var(--accent);background:rgba(var(--accent-rgb),.06);font-size:.92rem}
+        #a10-niz .a10n-doc h4{margin:0 0 6px;text-align:center}
+        #a10-niz .a10n-doc h5{margin:12px 0 4px;color:var(--accent)}
+        #a10-niz .a10n-doc pre{white-space:pre-wrap;margin:0;font:500 .86rem var(--f-body)}
+      </style>
+      <p style="margin:0 0 8px"><button type="button" class="btn sm a10n-demo">Namunani to‘ldirish (UniSOC)</button></p>
+      <div class="a10n-f">
+        <label>Loyiha nomi<input data-k="nom"></label>
+        <label>Homiy (lavozimi bilan)<input data-k="homiy"></label>
+        <label>Loyiha rahbari va vakolati<input data-k="rahbar" placeholder="F.I.Sh.; 20 mln gacha xarajatlarni mustaqil tasdiqlaydi"></label>
+        <label>Manfaatdor tomonlar (vergul bilan, kamida 4)<input data-k="mt"></label>
+        <label class="a10n-w">Asoslash (muammo, fakt yoki raqam bilan)<textarea data-k="asos"></textarea></label>
+        <label class="a10n-w">SMART maqsad<input data-k="maqsad"></label>
+        <label>Hajm ichida<textarea data-k="ichida"></textarea></label>
+        <label>Hajmdan tashqarida<textarea data-k="tashqari"></textarea></label>
+        <label class="a10n-w">Nazorat nuqtalari — har satrda «sana — natija» (kamida 4 ta, sana: KK.OO.YYYY)<textarea data-k="mil" placeholder="15.01.2026 — loyiha jamoasi tuzildi"></textarea></label>
+        <label>Byudjet — har satrda «modda: summa» (mln so‘m), bittasi «zaxira»<textarea data-k="byud" placeholder="mehnat: 288&#10;litsenziya: 50&#10;zaxira: 20"></textarea></label>
+        <label>Jami byudjet (mln so‘m)<input data-k="jami" type="number"></label>
+        <label>Muvaffaqiyat mezonlari — har satrda bittadan (raqam bilan, kamida 2)<textarea data-k="mezon"></textarea></label>
+        <label>Asosiy xavflar — har satrda bittadan (kamida 3)<textarea data-k="xavf"></textarea></label>
+      </div>
+      <p style="margin:12px 0 0"><button type="button" class="btn sm primary a10n-go">Nizomni tekshirish</button></p>
+      <ul class="a10n-r"></ul>
+      <div class="a10n-doc"></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a10-niz'); if(!w) return;
+      function f(k){ return w.querySelector('[data-k="'+k+'"]'); }
+      function v(k){ return (f(k).value||'').trim(); }
+      function lines(k){ return v(k).split(/\n/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length>0; }); }
+      function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+      var DEMO={nom:'UniSOC — universitet xavfsizlik monitoringi markazi',homiy:'Raqamlashtirish bo‘yicha prorektor',rahbar:'A. Karimov; 20 mln so‘mgacha xarajatlarni mustaqil tasdiqlaydi',mt:'rektorat, IT bo‘limi, o‘qituvchilar, talabalar, tashqi auditor',asos:'2025-yilda 3 ta jiddiy insident qayd etildi, elektron ta’lim tizimi 6 soat ishlamadi (shartli ma’lumot).',maqsad:'2026-yil dekabrigacha 20 ta tizim jurnallarini SIEM’ga ulash va kritik hodisaga javobni 4 soatgacha qisqartirish',ichida:'elektron ta’lim tizimi, pochta, sayt, 40 ta tarmoq qurilmasi',tashqari:'talabalarning shaxsiy qurilmalari, yotoqxona tarmog‘i',mil:'15.01.2026 — jamoa tuzildi, nizom tasdiqlandi\n01.03.2026 — SIEM xarid qilindi va o‘rnatildi\n15.06.2026 — 10 ta tizim ulandi\n01.10.2026 — 20 ta tizim ulandi, sinov boshlandi\n15.12.2026 — SOC ishga tushirildi, loyiha yopildi',byud:'mehnat: 288\nlitsenziya va uskunalar: 50\no‘qitish: 12\nzaxira: 20',jami:'370',mezon:'20 ta tizim ulangan\nkritik hodisaga javob ≤ 4 soat\nsinovda yo‘qolgan jurnallar 1% dan kam',xavf:'litsenziya yetkazib berish kechikishi\nmalakali tahlilchilar yetishmasligi\njurnallar hajmi rejadan katta chiqishi'};
+      w.querySelector('.a10n-demo').addEventListener('click',function(){ Object.keys(DEMO).forEach(function(k){ f(k).value=DEMO[k]; }); });
+      w.querySelector('.a10n-go').addEventListener('click',function(){
+        var mil=lines('mil'), milOk=mil.length>=4&&mil.every(function(s){ return /\b\d{2}\.\d{2}\.\d{4}\b/.test(s)&&s.replace(/\b\d{2}\.\d{2}\.\d{4}\b/,'').replace(/[—\-:\s]/g,'').length>=5; });
+        var dates=mil.map(function(s){ var m=s.match(/(\d{2})\.(\d{2})\.(\d{4})/); return m?+(m[3]+m[2]+m[1]):0; }), sorted=dates.every(function(d,i){ return i===0||d>=dates[i-1]; });
+        var bl=lines('byud'), sum=0, zax=0, parse=true; bl.forEach(function(s){ var m=s.match(/^(.+?):\s*([\d.,]+)\s*$/); if(!m){ parse=false; return; } var x=parseFloat(m[2].replace(',','.')); sum+=x; if(/zaxira/i.test(m[1])) zax+=x; });
+        var jami=parseFloat(v('jami'));
+        var R=[
+          ['Nom, homiy va rahbar ko‘rsatilgan',v('nom').length>=3&&v('homiy').length>=3&&v('rahbar').length>=3],
+          ['Rahbar vakolati yozilgan (raqamli chegara bilan)',/\d/.test(v('rahbar'))],
+          ['Kamida 4 ta manfaatdor tomon',v('mt').split(',').filter(function(x){ return x.trim().length>1; }).length>=4],
+          ['Asoslashda fakt yoki raqam bor',/\d/.test(v('asos'))&&v('asos').length>=30],
+          ['SMART maqsad: raqam va muddat bor',/\d/.test(v('maqsad'))&&/(20\d\d|yil|oy|hafta|\d{2}\.\d{2})/i.test(v('maqsad'))],
+          ['Hajm ichida ham, tashqarisida ham yozilgan',v('ichida').length>=10&&v('tashqari').length>=5],
+          ['≥ 4 ta nazorat nuqtasi «KK.OO.YYYY — natija» ko‘rinishida',milOk],
+          ['Nazorat nuqtalari xronologik tartibda',milOk&&sorted],
+          ['Byudjet satrlari «modda: summa» ko‘rinishida',parse&&bl.length>=2],
+          ['Satrlar yig‘indisi jami byudjetga teng',parse&&Math.abs(sum-jami)<0.001],
+          ['Zaxira jami byudjetning kamida 5% i',parse&&jami>0&&zax>=0.05*jami-1e-9],
+          ['≥ 2 ta muvaffaqiyat mezoni, har biri raqam bilan',lines('mezon').length>=2&&lines('mezon').every(function(s){ return /\d/.test(s); })],
+          ['≥ 3 ta xavf',lines('xavf').length>=3]
+        ], n=0;
+        w.querySelector('.a10n-r').innerHTML=R.map(function(r){ if(r[1]) n++; return '<li class="'+(r[1]?'ok':'no')+'">'+(r[1]?'✓ ':'✗ ')+r[0]+'</li>'; }).join('')+'<li><b>Natija: '+n+' / '+R.length+(parse&&bl.length?' · satrlar yig‘indisi: '+sum+' mln, zaxira: '+zax+' mln':'')+'</b></li>';
+        var d=w.querySelector('.a10n-doc');
+        if(n===R.length){ d.style.display='block'; d.innerHTML='<h4>:ik-hujjat: LOYIHA NIZOMI</h4><p style="text-align:center;margin:0"><b>'+esc(v('nom'))+'</b></p>'+[['Homiy',v('homiy')],['Loyiha rahbari va vakolati',v('rahbar')],['Asoslash',v('asos')],['Maqsad (SMART)',v('maqsad')],['Hajm: ichida',v('ichida')],['Hajm: tashqarida',v('tashqari')],['Nazorat nuqtalari',mil.join('\n')],['Byudjet (jami '+jami+' mln so‘m)',bl.join('\n')],['Muvaffaqiyat mezonlari',lines('mezon').join('\n')],['Asosiy xavflar',lines('xavf').join('\n')],['Manfaatdor tomonlar',v('mt')]].map(function(r){ return '<h5>'+r[0]+'</h5><pre>'+esc(r[1])+'</pre>'; }).join('')+'<p style="margin:14px 0 0">Tasdiqlayman: ____________ (homiy)  ·  Tanishdim: ____________ (loyiha rahbari)</p><p style="margin:8px 0 0;font-weight:600;color:var(--ok)">:ik-kubok: Nizom auditdan o‘tdi. <span class="xp">+80 XP</span></p>'; }
+        else d.style.display='none';
+      });
+    })();
+    </script>
+    <p><b>Eslatma:</b> «Namunani to‘ldirish» tugmasi faqat format bilan tanishish uchun. Topshiriq — <b>o‘z loyihangiz</b> nizomi; namunadan ko‘chirilgan nizom baholanmaydi.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Baholar 8, 8, 6, 6, 6 va vaznlar 25/25/20/15/15. Vaznli ball?","o":["7,00","6,80","7,20","6,50"],"a":0,"e":"200 + 200 + 120 + 90 + 90 = 700 → 7,00."},
+   {"q":"Bass modelida birinchi yil yangi mijozlar soni nimaga teng?","o":["p · M","q · M","(p + q) · M","0"],"a":0,"e":"N(0) = 0 bo‘lgani uchun taqlid hadi nolga teng."},
+   {"q":"Loyiha nizomini kim tasdiqlaydi?","o":["Homiy (yoki vakolatli rahbar)","Faqat loyiha jamoasi","Mijozlar","Raqobatchilar"],"a":0,"e":"Nizom homiy tomonidan tasdiqlanib, rahbarga vakolat beradi."},
+   {"q":"Byudjet 1000 mln, loyihalar ball tartibida: A (600 mln), B (450 mln), C (300 mln). Ball tartibidagi qoida natijasi?","o":["A va C","A va B","B va C","Faqat A"],"a":0,"e":"A → qoldiq 400; B sig‘maydi; C sig‘adi → qoldiq 100."},
+   {"q":"Universitet ishlanmasi asosida talabalar tuzgan yangi kompaniya qanday ataladi?","o":["Spin-off","Franshiza","Autsorsing","Litsenziar"],"a":0,"e":"Ishlanmadan «ajralib chiqqan» firma."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Vaznli ball modelining afzalliklari va cheklovlari qanday?</summary><p>Afzalligi — shaffoflik, solishtirish imkoni, qarorni himoya qilish osonligi. Cheklovi — baholar subyektiv, vaznlar qadriyatlarga bog‘liq; shuning uchun vaznlar oldindan kelishiladi va sezgirlik tahlili qilinadi.</p></details>
+    <details class="qa"><summary>Majburiy mezon nima uchun ballga qo‘shilmaydi?</summary><p>U «o‘tdi / o‘tmadi» filtri: qonunga yoki etikaga zid loyiha yuqori ball bilan ham moliyalashtirilmasligi kerak.</p></details>
+    <details class="qa"><summary>Darvozadagi Go, Kill, Hold, Recycle qarorlarini farqlang.</summary><p>Go — keyingi bosqichga resurs ajratish; Kill — to‘xtatish; Hold — loyiha yaxshi, lekin hozir resurs yoki sharoit yo‘q; Recycle — kamchiliklarni tuzatib qayta taqdim etish.</p></details>
+    <details class="qa"><summary>Nima uchun ball tartibidagi portfel tanlovi har doim optimal emas?</summary><p>U «ochko‘z» qoida: qimmat yuqori balli loyiha byudjetni band qilib, bir nechta arzonroq loyihalardan iborat yaxshiroq to‘plamni chetlatib qo‘yishi mumkin (ryukzak masalasi).</p></details>
+    <details class="qa"><summary>Loyiha nizomida qaysi bo‘limlar bo‘lishi shart?</summary><p>Asoslash, SMART maqsad, hajm (ichida va tashqarisida), sanali nazorat nuqtalari, byudjet va zaxira, manfaatdor tomonlar, rahbar va vakolati, muvaffaqiyat mezonlari, xavflar, homiy tasdig‘i.</p></details>
+    <details class="qa"><summary>Bass modelida p va q nimani ifodalaydi?</summary><p>p — innovatsiya koeffitsienti (reklama, OAV kabi tashqi ta’sir); q — taqlid koeffitsienti (foydalanuvchilarning boshqalarga ta’siri, «og‘izdan og‘izga»).</p></details>
+    <details class="qa"><summary>Ochiq innovatsiyaning qanday shakllarini bilasiz?</summary><p>Hakatonlar, litsenziya olish va berish, spin-off, korporativ venchur, universitet bilan hamkorlik, kraudsorsing.</p></details>
+    <details class="qa"><summary>Loyiha natijasini tijoratlashtirishning asosiy yo‘llari qaysilar?</summary><p>O‘z mahsulotini ishlab chiqarib sotish, litsenziya berish (royalti), spin-off kompaniya tuzish, intellektual mulkni sotish, strategik hamkor bilan birgalikda bozorga chiqish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (9 soat): <b>«Innovatsiyalarni tijoratlashtirish. Tijoratlashtirish. Loyiha natijalarini tijoratlashtirish.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi loyiha uchun boss leveldagi generatorda <b>loyiha nizomi</b>ni to‘liq tuzing (barcha 13 talab bajarilgan bo‘lsin).</li>
+    <li>Loyiha natijasini tijoratlashtirishning <b>kamida uchta yo‘lini</b> (o‘zi sotish, litsenziya, spin-off, hamkorlik) solishtiring: kerakli investitsiya, xavf, daromad olish muddati, intellektual mulk himoyasi. Bittasini tanlab asoslang.</li>
+    <li>Bass modeli bilan 5 yillik mijozlar prognozini tuzing (M — SOM asosida, p va q ni asoslang) va yillik narx bilan ko‘paytirib, daromad prognoziga aylantiring.</li>
+    <li>Loyihangizni 5 mezonli vaznli ball bilan o‘zingiz baholang va 2 ta mezon bo‘yicha sezgirlik tahlilini bajaring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: tijoratlashtiriladigan natija"><script type="application/json">
+  ["SI asosidagi fishing-xatlar detektori (universitet laboratoriyasi ishlanmasi)","Mahalliy tilga moslashtirilgan DLP qoidalari to‘plami","Kichik biznes uchun bulutli SOC-monitoring xizmati","Bank ilovalari uchun qurilma barmoq izi (device fingerprint) moduli","Maktablar uchun DNS-filtr xizmati","Ochiq kodli zaifliklar skanerini mahalliylashtirish va qo‘llab-quvvatlash xizmati","Sanoat kontrollerlari trafigini tahlil qiluvchi datchik (OT-xavfsizlik)","Davlat xizmatlari uchun elektron imzo tekshiruvchi kutubxona","Kiberxavfsizlik bo‘yicha onlayn trenajyor (CTF-platforma)","SIM-almashtirish firibgarligini aniqlash algoritmi","Mobil ilovalarni avtomatik xavfsizlik testidan o‘tkazish servisi","Shaxsiy ma’lumotlar sizib chiqqanini tekshiruvchi xizmat"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Loyiha nizomi barcha talablarga javob beradi, o‘z loyihasi uchun</td><td>1,5</td></tr>
+    <tr><td>Tijoratlashtirish yo‘llari solishtirilgan, tanlov asoslangan</td><td>1,5</td></tr>
+    <tr><td>Bass prognozi va daromad hisobi, parametrlar asoslangan</td><td>1</td></tr>
+    <tr><td>Vaznli ball va sezgirlik tahlili</td><td>1</td></tr>
+  </tbody></table></div>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul: fan, amaliy mashg‘ulot raqami va mavzusi, F.I.Sh., guruh, variant</li>
+    <li data-pts="2">Python topshiriqlari (1, 4, 7) — barcha testlar yashil bo‘lgan ekran rasmlari</li>
+    <li data-pts="1">Portfel simulyatori va nizom auditori natijalari</li>
+    <li data-pts="2">Loyiha nizomi (generator kartasi) va tijoratlashtirish tahlili</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval filtr, keyin ball</b>Majburiy mezonlar → vaznli ball → byudjet.</div>
+    <div><b>Vaznlar — qadriyatlar</b>Ular baholashdan oldin kelishiladi; sezgirlik tahlili qarorni mustahkamlaydi.</div>
+    <div><b>Darvoza qarorlari</b>Go, Kill, Hold, Recycle — bosqichli moliyalashtirish mantig‘i.</div>
+    <div><b>Portfel</b>Ball tartibidagi qoida sodda, lekin byudjetdan to‘liq foydalanmasligi mumkin (ryukzak masalasi).</div>
+    <div><b>Nizom</b>Loyihani rasman boshlaydi: SMART maqsad, hajm chegarasi, sanali bosqichlar, zaxirali byudjet, xavflar, rahbar vakolati.</div>
+    <div><b>Bass modeli</b>p — tashqi ta’sir, q — taqlid; birinchi yil n = p · M.</div>
+    <div><b>Tijoratlashtirish</b>O‘zi sotish, litsenziya, spin-off, hamkorlik — natija pulga shu yo‘llar bilan aylanadi.</div>
+  </div>
+</section>

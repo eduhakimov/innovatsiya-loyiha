@@ -1,0 +1,407 @@
+<!--meta
+{
+  "lead": "Bugun siz universitet startap inkubatoridagi jamoasiz. Kiberxavfsizlik startapi uchun Lean Canvas tuzasiz, bozor hajmini TAM-SAM-SOM kalkulyatorida baholaysiz, MVP tajribasi natijasini hisoblaysiz, pitch-deck slaydlarini tartiblaysiz, so‘ng xalqaro grant chaqirig‘i uchun konsortsium yig‘asiz. Boss levelda startapning «demo-day kartasi»ni hisoblovchi dastur yozasiz.",
+  "goals": [
+    "startap g‘oyasini Lean Canvas’ning 9 bloki bo‘yicha tavsiflay olasiz",
+    "bozor hajmini «pastdan yuqoriga» usulida TAM, SAM, SOM ko‘rinishida hisoblay olasiz",
+    "MVP turini tanlab, tajriba natijasini (konversiya, intervyu tasdig‘i) asosida «davom etish / pivot» qarorini qabul qila olasiz",
+    "pitch-deck slaydlarini mantiqiy ketma-ketlikda tuza olasiz",
+    "xalqaro chaqiriq talablariga mos konsortsium yig‘ib, hamkorlar rolini taqsimlay olasiz",
+    "xalqaro loyihalarning milliy innovatsion tizimga ta’sirini misollar bilan asoslay olasiz"
+  ],
+  "z": "G‘oyani raqam bilan sina",
+  "pyto": "Startapda eng qimmat xato — hech kimga kerak bo‘lmagan mahsulotni mukammal qilish. Shuning uchun Lean Startup qoidasi: <b>avval muammoni tasdiqlang, keyin minimal mahsulot bilan sinang, keyin kattalashtiring</b>."
+}
+-->
+<div class="hook"><b class="q">Investor sizga 5 daqiqa berdi. Qaysi 3 raqamni aytasiz?</b><p>Demo-day’da investorlar texnologiya haqida kamdan-kam so‘raydi. Ular uch savol beradi: <b>bozor qanchalik katta</b> (TAM-SAM-SOM), <b>mijozlar haqiqatan xohlaydimi</b> (MVP natijalari), <b>qanday pul topasiz</b> (biznes-model). Bugun shartli «PhishGuard UZ» startapi — kompaniyalar xodimlarini fishingga qarshi o‘qitish va sinash xizmati — misolida aynan shu uch raqamni hisoblaymiz. Keyin esa loyihani xalqaro hamkorlar bilan kengaytirish uchun konsortsium yig‘amiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Lean Canvas","d":"A.Maurya taklif qilgan 9 blokli shablon: muammo, mijoz segmentlari, noyob qiymat taklifi, yechim, kanallar, daromad oqimlari, xarajatlar, asosiy ko‘rsatkichlar, «adolatsiz ustunlik»."},
+   {"t":"TAM / SAM / SOM","d":"Umumiy bozor (Total Addressable), xizmat ko‘rsatish mumkin bo‘lgan bozor (Serviceable Available) va real egallanadigan ulush (Serviceable Obtainable)."},
+   {"t":"Build–Measure–Learn","d":"E.Ries’ning Lean Startup sikli: qur (MVP) → o‘lcha (ma’lumot) → o‘rgan (qaror) va takrorla."},
+   {"t":"Pivot","d":"Tajriba natijasiga ko‘ra strategiyaning bir qismini (segment, muammo, daromad modeli) tubdan o‘zgartirish."},
+   {"t":"Konversiya","d":"Harakatni bajarganlar ulushi: ro‘yxatdan o‘tganlar / sahifaga kirganlar × 100%."},
+   {"t":"Muammo intervyusi","d":"Potentsial mijoz bilan muammo haqiqatan borligini tekshirish uchun o‘tkaziladigan suhbat — mahsulotni sotish emas."},
+   {"t":"Konsortsium","d":"Xalqaro loyihani birgalikda bajaradigan tashkilotlar guruhi; ulardan biri — koordinator."},
+   {"t":"Assotsiatsiyalangan hamkor","d":"Loyihani qo‘llab-quvvatlaydigan, lekin odatda grant mablag‘ini olmaydigan tashkilot (masalan, vazirlik)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 520 210" role="img" aria-label="Build-Measure-Learn sikli" style="max-width:520px">
+      <defs><marker id="a04-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+      <g font-size="13" text-anchor="middle">
+        <circle cx="260" cy="45" r="36" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/><text x="260" y="42" fill="var(--text)" font-weight="700">Qur</text><text x="260" y="58" fill="var(--text-2)" font-size="11">MVP</text>
+        <circle cx="400" cy="160" r="36" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/><text x="400" y="157" fill="var(--text)" font-weight="700">O‘lcha</text><text x="400" y="173" fill="var(--text-2)" font-size="11">ma’lumot</text>
+        <circle cx="120" cy="160" r="36" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/><text x="120" y="157" fill="var(--text)" font-weight="700">O‘rgan</text><text x="120" y="173" fill="var(--text-2)" font-size="11">qaror</text>
+        <g fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#a04-ar)"><path d="M294,60 Q360,80 385,124"/><path d="M364,168 Q260,200 156,168"/><path d="M128,124 Q150,72 226,56"/></g>
+        <text x="260" y="122" fill="var(--text-2)" font-size="11">G‘oyalar → Mahsulot → Ma’lumot → G‘oyalar</text>
+      </g>
+    </svg>
+    <figcaption>4.1-rasm. Lean Startup sikli (E.Ries): har aylanishda bitta gipoteza tekshiriladi.</figcaption>
+  </figure>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"SOM doimo TAM dan katta bo‘ladi.","a":false,"e":"TAM ⊃ SAM ⊃ SOM: SOM — eng kichik, real egallanadigan qism."},
+   {"s":"MVP — mahsulotning barcha funksiyalari tayyor bo‘lgan birinchi versiyasi.","a":false,"e":"MVP — gipotezani sinash uchun yetarli bo‘lgan eng kichik versiya."},
+   {"s":"Muammo intervyusida mahsulotni maqtab, sotishga harakat qilish kerak.","a":false,"e":"Maqsad — muammo borligini tekshirish, sotish emas."},
+   {"s":"Pivot — muvaffaqiyatsizlik emas, o‘rganilgan saboq asosidagi yo‘nalish o‘zgarishi.","a":true,"e":"Ko‘plab mashhur kompaniyalar pivot natijasida topilgan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Startap amaliyoti" data-sub="4.1-mavzu">
+  <h2>Innovatsion va STARTAP loyihalar</h2>
+  <p class="lead-p">Namunaviy topshiriq: «PhishGuard UZ» startapini g‘oyadan demo-day’gacha olib boramiz.</p>
+
+  <h3>Namunaviy topshiriq. G‘oyadan investor slaydigacha</h3>
+  <ol class="steps">
+    <li><div class="st-title">Muammoni aniq yozing</div><p>«Kompaniyalarda xodimlar fishing xatlarni farqlay olmaydi; xavfsizlik bo‘limi yo‘q yoki kichik, xalqaro o‘qitish platformalari qimmat va o‘zbek tilida emas.»</p></li>
+    <li><div class="st-title">Segmentni toraytiring</div><p>«Barcha kompaniyalar» emas: <b>100–1000 xodimli, mijoz ma’lumotlari bilan ishlaydigan</b> kompaniyalar (mikromoliya, sug‘urta, xususiy klinikalar, e-commerce). Birinchi mijozlar (early adopters) — yaqinda insident boshidan o‘tkazganlar.</p></li>
+    <li><div class="st-title">Muammoni intervyu bilan tasdiqlang</div><p>20 ta xavfsizlik yoki IT rahbari bilan suhbat. Mezon: kamida 60% muammoni «og‘riqli» deb tasdiqlasa — gipoteza o‘tdi.</p></li>
+    <li><div class="st-title">Bozorni hisoblang</div><p>Pastdan yuqoriga: mijozlar soni × yillik narx. Kalkulyatorda ko‘rasiz.</p></li>
+    <li><div class="st-title">MVP tanlang</div><p>Birinchi MVP — dasturiy platforma emas: <b>«concierge» MVP</b> — jamoa 3 ta kompaniyada qo‘lda fishing-simulyatsiya o‘tkazadi va natijani hisobot qiladi. Parallel ravishda xizmat haqidagi landing sahifa orqali talabni o‘lchaydi.</p></li>
+    <li><div class="st-title">Pitch-deckni yig‘ing</div><p>Muammo → yechim → nega hozir → bozor → raqobat → biznes-model → jamoa → moliya → so‘rov.</p></li>
+  </ol>
+
+  <h3>Kalkulyator: TAM — SAM — SOM</h3>
+  <p>Raqamlar <b>shartli</b> — o‘z loyihangizda ularni rasmiy statistika va bozor tadqiqotlaridan oling. Slayderlarni o‘zgartirib, investorga ishonarli bo‘lgan modelni toping.</p>
+  <div class="card" id="a04-tam">
+    <style>
+      #a04-tam .a04-g{display:grid;grid-template-columns:1fr 280px;gap:16px;align-items:center}
+      @media (max-width:700px){#a04-tam .a04-g{grid-template-columns:1fr}}
+      #a04-tam label{display:block;margin:6px 0 2px;font-size:.88rem;font-weight:600}
+      #a04-tam input[type=range]{width:100%;accent-color:var(--accent)}
+      #a04-tam .a04-v{font:700 .95rem var(--f-mono);color:var(--accent)}
+      #a04-tam svg.a04-c{width:100%;max-width:280px;height:auto;display:block;margin:0 auto}
+      #a04-tam .a04-o{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+      #a04-tam .a04-o div{padding:8px;border-radius:10px;background:var(--surface-2);text-align:center;font-size:.85rem}
+      #a04-tam .a04-o b{display:block;font:700 1.05rem var(--f-mono)}
+      #a04-tam .a04-w{margin-top:8px;min-height:22px;font-weight:600}
+    </style>
+    <h4 style="margin-top:0">:ik-olcham: Bozor hajmi (pastdan yuqoriga)</h4>
+    <div class="a04-g">
+      <div>
+        <label>Potentsial mijozlar soni (shartli): <span class="a04-v a04-vn"></span></label><input type="range" class="a04-n" min="1000" max="50000" step="1000" value="12000" aria-label="mijozlar">
+        <label>Yillik narx, bitta mijoz (mln so‘m): <span class="a04-v a04-vp"></span></label><input type="range" class="a04-p" min="5" max="200" step="5" value="40" aria-label="narx">
+        <label>SAM ulushi — xizmat ko‘rsata oladigan qism (%): <span class="a04-v a04-vs"></span></label><input type="range" class="a04-s" min="5" max="100" step="5" value="30" aria-label="SAM">
+        <label>SOM ulushi — 3 yilda real egallanadigan qism SAM’dan (%): <span class="a04-v a04-vo"></span></label><input type="range" class="a04-o2" min="1" max="30" step="1" value="5" aria-label="SOM">
+      </div>
+      <svg class="a04-c" viewBox="0 0 280 280" role="img" aria-label="TAM SAM SOM doiralari"></svg>
+    </div>
+    <div class="a04-o"><div>TAM<b class="a04-t1"></b></div><div>SAM<b class="a04-t2"></b></div><div>SOM<b class="a04-t3"></b></div></div>
+    <div class="a04-w" aria-live="polite"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-tam'); if(!w) return;
+    var n=w.querySelector('.a04-n'), p=w.querySelector('.a04-p'), s=w.querySelector('.a04-s'), o=w.querySelector('.a04-o2'), svg=w.querySelector('svg');
+    function f(x){ return x>=1000?(x/1000).toFixed(1)+' mlrd':Math.round(x)+' mln'; }
+    function upd(){
+      var N=+n.value, P=+p.value, S=+s.value, O=+o.value, TAM=N*P, SAM=TAM*S/100, SOM=SAM*O/100;
+      w.querySelector('.a04-vn').textContent=N.toLocaleString('ru-RU'); w.querySelector('.a04-vp').textContent=P; w.querySelector('.a04-vs').textContent=S+'%'; w.querySelector('.a04-vo').textContent=O+'%';
+      w.querySelector('.a04-t1').textContent=f(TAM); w.querySelector('.a04-t2').textContent=f(SAM); w.querySelector('.a04-t3').textContent=f(SOM);
+      var R=130, r2=Math.max(R*Math.sqrt(SAM/TAM),6), r3=Math.max(R*Math.sqrt(SOM/TAM),3);
+      svg.innerHTML='<circle cx="140" cy="140" r="'+R+'" fill="rgba(var(--accent-rgb),.12)" stroke="var(--accent)"/><circle cx="140" cy="'+(270-r2)+'" r="'+r2+'" fill="rgba(var(--accent-rgb),.25)" stroke="var(--accent)"/><circle cx="140" cy="'+(270-r3)+'" r="'+r3+'" fill="var(--accent-2)"/><text x="140" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">TAM</text>'+(r2>28?'<text x="140" y="'+(270-2*r2+20)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">SAM</text>':'');
+      var m=w.querySelector('.a04-w');
+      if(O>10) m.innerHTML=':ik-ogoh: 3 yilda SAM’ning '+O+'% ini egallash — juda optimistik. Investorlar odatda dastlabki yillar uchun bir necha foizli ulushni realroq deb hisoblaydi.';
+      else if(SOM<500) m.innerHTML=':ik-info: SOM '+f(SOM)+' so‘m — juda kichik bozor venchur investor uchun qiziq bo‘lmasligi mumkin; grant yoki o‘z mablag‘i mosroq.';
+      else m.innerHTML=':ik-ok: Model ishonarli: SOM = '+f(SOM)+' so‘m. Endi bu raqamni sotuv rejasi bilan asoslang (nechta mijoz, qaysi kanal orqali).';
+    }
+    [n,p,s,o].forEach(function(x){ x.addEventListener('input',upd); }); upd();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>«Yuqoridan pastga» usuli («bozor 1 trillion, biz 1% olamiz») investorni ishontirmaydi. «Pastdan yuqoriga» — mijozlar soni × narx — hisobni tekshirish mumkin. Har bir raqam uchun <b>manba</b> ko‘rsating.</p></div>
+
+  <h3>MVP turlari</h3>
+  <div class="table-wrap"><div class="cap">4.1-jadval. MVP turlari va PhishGuard UZ startapidan misollar</div>
+  <table><thead><tr><th>Turi</th><th>Mohiyati</th><th>PhishGuard misoli</th></tr></thead><tbody>
+    <tr><td>Landing sahifa</td><td>Mahsulot hali yo‘q, sahifa talabni o‘lchaydi</td><td>«Bepul pilot uchun ro‘yxatdan o‘ting» tugmasi</td></tr>
+    <tr><td>Concierge</td><td>Xizmat qo‘lda, shaxsan ko‘rsatiladi</td><td>Jamoa simulyatsiyani o‘zi o‘tkazadi</td></tr>
+    <tr><td>«Wizard of Oz»</td><td>Foydalanuvchi avtomatik tizim deb o‘ylaydi, ortida odam ishlaydi</td><td>Hisobotlar «platformada» chiqadi, lekin tahlilchi qo‘lda tayyorlaydi</td></tr>
+    <tr><td>Bitta funksiyali prototip</td><td>Faqat asosiy funksiya ishlaydi</td><td>Faqat fishing-xat yuborish va bosishlarni sanash</td></tr>
+  </tbody></table></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Landing konversiyasi","task":"<p>Sahifaga 1200 kishi kirdi, 54 tasi pilot uchun ro‘yxatdan o‘tdi. Jamoa mezoni: kamida 5%.</p>","predict":{"q":"Gipoteza o‘tdimi?","o":["Yo‘q, 4,5%","Ha, 5,4%","Ha, 54%","Yo‘q, 0,45%"],"a":0},"result":"54 / 1200 = 4,5% — mezondan past","why":"Konversiya = ro‘yxatdan o‘tganlar / kirganlar × 100.","more":"Qaror: xabar yoki segmentni o‘zgartirib, yangi tajriba (kichik pivot)."},
+   {"t":"Intervyular","task":"<p>20 intervyudan 7 tasida muammo «og‘riqli» deb tasdiqlandi. Mezon: 60%.</p>","predict":{"q":"Nima qilish kerak?","o":["Segment yoki muammoni qayta ko‘rish (pivot)","Mahsulotni darhol ishlab chiqish","Narxni oshirish","Investorga murojaat qilish"],"a":0},"result":"35% — mezondan ancha past","why":"Muammo bu segmentda kuchli emas: yo segment noto‘g‘ri, yo muammo boshqacha.","more":"Masalan, faqat yaqinda insident bo‘lgan kompaniyalarni intervyu qiling."},
+   {"t":"SOM hisobi","task":"<p>12 000 mijoz × 40 mln so‘m; SAM 30%; SOM — SAM’ning 5%.</p>","predict":{"q":"SOM qancha?","o":["7,2 mlrd so‘m","144 mlrd so‘m","43,2 mlrd so‘m","720 mln so‘m"],"a":0},"result":"TAM 480 mlrd → SAM 144 mlrd → SOM 7,2 mlrd so‘m","why":"480 000 × 0,30 × 0,05 = 7 200 mln.","more":"7,2 mlrd ≈ 180 mijoz × 40 mln — buni sotuv rejasi bilan tekshirish mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xalqaro loyiha amaliyoti" data-sub="4.2-mavzu">
+  <h2>Xorijiy: xalqaro, hamkorlikdagi loyihalar va innovatsiyalarga ta’siri</h2>
+  <p>«PhishGuard UZ» jamoasi universitet bilan birga xalqaro ta’lim loyihasi orqali «Kibergigiena va ijtimoiy muhandislikka qarshi kurash» bo‘yicha o‘quv dasturi va laboratoriya yaratmoqchi. Buning uchun Yevropa va O‘zbekiston tashkilotlaridan konsortsium kerak.</p>
+  <h3>Namunaviy topshiriq. Konsortsium arizasini tayyorlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Chaqiriq shartlarini o‘qing</div><p>Rasmiy chaqiriq (call) hujjatidan: kim ariza bera oladi, hamkorlarning minimal tarkibi, muddat, byudjet chegaralari, baholash mezonlari. Shartlar har yili yangilanadi — faqat rasmiy manbadan oling.</p></li>
+    <li><div class="st-title">Hamkorlarni tanlang va rollarni bo‘ling</div><p>Koordinator (ariza beruvchi va mas’ul), ish paketlari yetakchilari (WP leader), sanoat hamkori, assotsiatsiyalangan hamkor (masalan, vazirlik).</p></li>
+    <li><div class="st-title">Ish paketlarini tuzing</div><p>WP1 — boshqaruv; WP2 — ehtiyojlar tahlili; WP3 — o‘quv dasturi; WP4 — laboratoriya; WP5 — sifat nazorati; WP6 — tarqatish va barqarorlik.</p></li>
+    <li><div class="st-title">Hujjatlarni yig‘ing</div><p>Hamkor mandatlari, qo‘llab-quvvatlash xatlari, tashkilotlarning ro‘yxatdan o‘tganligi haqidagi ma’lumotlar, ariza shakli, byudjet jadvali.</p></li>
+    <li><div class="st-title">Ta’sirni yozing</div><p>Milliy darajadagi ta’sir: yangi o‘quv dasturlari, malakali kadrlar, laboratoriya, korxonalar bilan hamkorlik, xalqaro standartlarga moslashuv.</p></li>
+  </ol>
+
+  <h3>Konsortsium quruvchi</h3>
+  <p><b>Shartli chaqiriq talablari:</b> kamida 2 ta turli Yevropa Ittifoqi mamlakatidan OTM; kamida 2 ta O‘zbekiston OTMi; kamida 1 ta korxona; jami 5–8 hamkor (assotsiatsiyalanganlar hisobga olinmaydi); koordinator — OTM. Hamkorlarni belgilang va koordinatorni tanlang.</p>
+  <div class="card" id="a04-kons">
+    <style>
+      #a04-kons .a04-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+      #a04-kons .a04-p{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:.88rem;border:1px solid transparent}
+      #a04-kons .a04-p.on{border-color:var(--accent)}
+      #a04-kons .a04-p small{display:block;color:var(--text-2)}
+      #a04-kons .a04-k{margin-left:auto;font-size:.8rem;white-space:nowrap}
+      #a04-kons ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:5px}
+      #a04-kons li{padding:6px 10px;border-radius:8px;background:var(--surface-2);font-size:.9rem}
+      #a04-kons li.ok{color:var(--ok)}
+      #a04-kons li.no{color:var(--bad)}
+    </style>
+    <h4 style="margin-top:0">:ik-globus: Konsortsium yig‘ish</h4>
+    <div class="a04-l"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a04-chk" type="button">:ik-tekshir: Talablarni tekshirish</button></div>
+    <ul class="a04-r"></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-kons'); if(!w) return;
+    var P=[['Texnika universiteti','Germaniya','eu','otm'],['Universitet (informatika fakulteti)','Ispaniya','eu','otm'],['Universitet','Germaniya','eu','otm'],['Kiberxavfsizlik kompaniyasi','Estoniya','eu','kor'],['Andijon davlat universiteti','O‘zbekiston','uz','otm'],['Texnika universiteti (Toshkent)','O‘zbekiston','uz','otm'],['IT Park rezidenti — axborot xavfsizligi kompaniyasi','O‘zbekiston','uz','kor'],['Vazirlik (assotsiatsiyalangan hamkor)','O‘zbekiston','uz','ass'],['Universitet','Qozog‘iston','oth','otm']];
+    var l=w.querySelector('.a04-l'), r=w.querySelector('.a04-r');
+    P.forEach(function(p,i){ var d=document.createElement('label'); d.className='a04-p'; d.innerHTML='<input type="checkbox" value="'+i+'"><span>'+p[0]+'<small>'+p[1]+' · '+({otm:'OTM',kor:'korxona',ass:'assotsiatsiyalangan'})[p[3]]+'</small></span><span class="a04-k"><input type="radio" name="a04-koord" value="'+i+'"> koord.</span>';
+      d.querySelector('input[type=checkbox]').addEventListener('change',function(){ d.className='a04-p'+(this.checked?' on':''); }); l.appendChild(d); });
+    w.querySelector('.a04-chk').addEventListener('click',function(){
+      var sel=[].map.call(w.querySelectorAll('input[type=checkbox]:checked'),function(x){ return +x.value; });
+      var kr=w.querySelector('input[name="a04-koord"]:checked'), k=kr?+kr.value:-1;
+      var euC={}; sel.forEach(function(i){ if(P[i][2]==='eu'&&P[i][3]==='otm') euC[P[i][1]]=1; });
+      var uzO=sel.filter(function(i){ return P[i][2]==='uz'&&P[i][3]==='otm'; }).length;
+      var kor=sel.filter(function(i){ return P[i][3]==='kor'; }).length;
+      var full=sel.filter(function(i){ return P[i][3]!=='ass'; }).length;
+      var R=[[Object.keys(euC).length>=2,'Kamida 2 ta turli EI mamlakatidan OTM ('+Object.keys(euC).length+' mamlakat)'],[uzO>=2,'Kamida 2 ta O‘zbekiston OTMi ('+uzO+')'],[kor>=1,'Kamida 1 ta korxona ('+kor+')'],[full>=5&&full<=8,'To‘liq hamkorlar 5–8 ta ('+full+')'],[k>=0&&sel.indexOf(k)>=0&&P[k][3]==='otm','Koordinator tanlangan, konsortsiumda va u OTM']];
+      var ok=R.filter(function(x){return x[0];}).length;
+      r.innerHTML=R.map(function(x){ return '<li class="'+(x[0]?'ok':'no')+'">'+(x[0]?'✓ ':'✗ ')+x[1]+'</li>'; }).join('')+(ok===R.length?'<li class="ok">:ik-kubok: Konsortsium talablarga mos! Endi har hamkorga ish paketi (WP) yetakchiligini taqsimlang. <span class="xp">+25 XP</span>':'');
+    });
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Diqqat: «Germaniya» ikki marta</span><p>Ikkita nemis universiteti tanlansa, ular bitta mamlakat hisoblanadi — «turli mamlakatlar» sharti bajarilmaydi. Bunday nozik shartlar arizani texnik bosqichdayoq rad ettirishi mumkin.</p></div>
+  <div class="hayot"><p><b>Hayotda.</b> O‘zbekiston universitetlari Erasmus+ doirasidagi oliy ta’lim salohiyatini oshirish loyihalarida faol qatnashadi: yangi magistratura dasturlari, o‘qituvchilar malakasini oshirish, laboratoriya jihozlari. Bunday loyiha tugagandan keyin ham uning natijasi — o‘quv dasturi va laboratoriya — universitetda qoladi va keyingi milliy loyihalar uchun asos bo‘ladi. Bu xalqaro loyihalarning milliy innovatsion tizimga eng aniq ta’siri.</p></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">8 ta topshiriq, oson → qiyin. Kod topshiriqlarida <code>input()</code> taklifsiz.</p>
+
+  <div class="w-match" data-title="1. Lean Canvas: PhishGuard UZ"><script type="application/json">
+  [["Muammo","Xodimlar fishingni farqlamaydi, o‘qitish qimmat va o‘zbek tilida emas"],["Mijoz segmentlari","100–1000 xodimli, mijoz ma’lumotlari bilan ishlaydigan kompaniyalar"],["Noyob qiymat taklifi","O‘zbek tilidagi real ssenariylar bilan oylik fishing-sinov va o‘qitish"],["Daromad oqimlari","Har xodim uchun yillik obuna"],["Asosiy ko‘rsatkichlar","Bosish (click) darajasining oyma-oy pasayishi"],["Adolatsiz ustunlik","Mahalliy fishing hujumlari bo‘yicha noyob ssenariylar bazasi"]]
+  </script></div>
+
+  <div class="w-order" data-title="2. Pitch-deck tuzilmasi" data-desc="Sequoia Capital tavsiya etgan klassik tuzilma asosida slaydlarni tartiblang."><script type="application/json">
+  ["Kompaniya maqsadi (bir jumlada)","Muammo","Yechim","Nega aynan hozir","Bozor salohiyati (TAM-SAM-SOM)","Raqobat va muqobillar","Biznes-model","Jamoa","Moliyaviy ko‘rsatkichlar va so‘rov"]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. MVP va qarorlar"><script type="application/json">
+  [{"q":"Jamoa xizmatni qo‘lda ko‘rsatib, mijoz qiziqishini tekshirmoqda. Bu qaysi MVP?","o":["Concierge","Landing sahifa","Wizard of Oz","To‘liq platforma"],"a":0,"e":"Concierge — xizmat ochiq ravishda shaxsan ko‘rsatiladi."},
+   {"q":"Foydalanuvchi «sun’iy intellekt hisobot tayyorladi» deb o‘ylaydi, aslida tahlilchi qo‘lda yozgan. Bu…","o":["Wizard of Oz","Concierge","Landing sahifa","Pivot"],"a":0,"e":"Ortida odam ishlayotgani foydalanuvchiga ko‘rinmaydi."},
+   {"q":"Intervyu natijasi 35%, mezon 60%. To‘g‘ri qaror?","o":["Segment yoki muammo gipotezasini o‘zgartirish","Mahsulotni kengaytirish","Narxni pasaytirib sotish","Natijani e’tiborsiz qoldirish"],"a":0,"e":"Gipoteza tasdiqlanmadi — pivot yoki qayta tekshiruv."},
+   {"q":"Qaysi ko‘rsatkich fishing-o‘qitish startapi uchun eng mazmunli «asosiy ko‘rsatkich»?","o":["Xodimlar bosish darajasining pasayishi","Ijtimoiy tarmoqdagi layklar","Ofis maydoni","Jamoa a’zolari soni"],"a":0,"e":"Mijozga yaratilgan qiymatni bevosita o‘lchaydi."}]
+  </script></div>
+
+  <div class="w-py" data-title="4. TAM, SAM, SOM" data-desc="To‘rt qator: mijozlar soni N, yillik narx P (mln so‘m), SAM foizi s, SOM foizi o (SAM’dan) — butun sonlar. Uch qator chiqaring: «TAM: X mln», «SAM: Y mln», «SOM: Z mln» (:.1f). TAM = N·P, SAM = TAM·s/100, SOM = SAM·o/100." data-stdin="12000\n40\n30\n5">
+  <script type="text/plain" class="kod">
+N = int(input())
+P = int(input())
+s = int(input())
+o = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"12000\n40\n30\n5","out":"TAM: 480000.0 mln\nSAM: 144000.0 mln\nSOM: 7200.0 mln"},{"in":"3000\n25\n50\n4","out":"TAM: 75000.0 mln\nSAM: 37500.0 mln\nSOM: 1500.0 mln"},{"in":"800\n15\n35\n3","out":"TAM: 12000.0 mln\nSAM: 4200.0 mln\nSOM: 126.0 mln"}]</script>
+  <script type="text/plain" class="yechim">
+N = int(input())
+P = int(input())
+s = int(input())
+o = int(input())
+tam = N * P
+sam = tam * s / 100
+som = sam * o / 100
+print(f"TAM: {tam:.1f} mln")
+print(f"SAM: {sam:.1f} mln")
+print(f"SOM: {som:.1f} mln")
+  </script></div>
+
+  <div class="w-py" data-title="5. MVP tajribasi qarori" data-desc="To‘rt qator: landing sahifaga kirganlar V, ro‘yxatdan o‘tganlar S, intervyular soni I, muammoni tasdiqlaganlar C (butun). Chiqaring: «Konversiya: X%» va «Tasdiq: Y%» (:.1f), so‘ng qaror: tasdiq 40% dan past — «Qaror: Pivot»; aks holda konversiya ≥ 5 va tasdiq ≥ 60 — «Qaror: Davom ettirish»; qolgan holatda — «Qaror: Qo‘shimcha tajriba»." data-stdin="1200\n54\n20\n13">
+  <script type="text/plain" class="kod">
+V = int(input())
+S = int(input())
+I = int(input())
+C = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1200\n54\n20\n13","out":"Konversiya: 4.5%\nTasdiq: 65.0%\nQaror: Qo‘shimcha tajriba"},{"in":"800\n48\n25\n18","out":"Konversiya: 6.0%\nTasdiq: 72.0%\nQaror: Davom ettirish"},{"in":"1500\n120\n20\n7","out":"Konversiya: 8.0%\nTasdiq: 35.0%\nQaror: Pivot"},{"in":"1000\n50\n10\n6","out":"Konversiya: 5.0%\nTasdiq: 60.0%\nQaror: Davom ettirish"}]</script>
+  <script type="text/plain" class="yechim">
+V = int(input())
+S = int(input())
+I = int(input())
+C = int(input())
+k = S / V * 100
+t = C / I * 100
+print(f"Konversiya: {k:.1f}%")
+print(f"Tasdiq: {t:.1f}%")
+if t < 40:
+    print("Qaror: Pivot")
+elif k >= 5 and t >= 60:
+    print("Qaror: Davom ettirish")
+else:
+    print("Qaror: Qo‘shimcha tajriba")
+  </script></div>
+
+  <div class="w-match" data-title="6. Konsortsium rollari"><script type="application/json">
+  [["Koordinator","Arizani topshiradi va grant beruvchi oldida asosiy mas’ul"],["Ish paketi yetakchisi","Bitta WP natijalari va muddatiga javob beradi"],["Sanoat hamkori","Amaliy ehtiyojlarni beradi, talabalar amaliyotini tashkil qiladi"],["Assotsiatsiyalangan hamkor","Qo‘llab-quvvatlaydi, odatda grant mablag‘ini olmaydi"],["Hamkor mandati","Koordinatorga hamkor nomidan ish ko‘rish vakolatini beradi"]]
+  </script></div>
+
+  <div class="w-py" data-title="7. Konsortsium byudjeti taqsimoti" data-desc="Birinchi qatorda umumiy byudjet B (ming yevro, butun), ikkinchi qatorda hamkorlarning ish hajmi ulushlari probel bilan (butun sonlar, masalan, kishi-oylar). Har hamkor uchun «Hamkor i: X» (X = B·ulush/jami, :.1f), oxirida koordinator (1-hamkor) ulushi 30% dan katta bo‘lsa «Ogohlantirish: koordinator ulushi katta», aks holda «Taqsimot muvozanatli»." data-stdin="800\n30 20 20 15 15">
+  <script type="text/plain" class="kod">
+B = int(input())
+u = list(map(int, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"800\n30 20 20 15 15","out":"Hamkor 1: 240.0\nHamkor 2: 160.0\nHamkor 3: 160.0\nHamkor 4: 120.0\nHamkor 5: 120.0\nTaqsimot muvozanatli"},{"in":"500\n40 20 20 10 10","out":"Hamkor 1: 200.0\nHamkor 2: 100.0\nHamkor 3: 100.0\nHamkor 4: 50.0\nHamkor 5: 50.0\nOgohlantirish: koordinator ulushi katta"},{"in":"600\n12 10 10 8","out":"Hamkor 1: 180.0\nHamkor 2: 150.0\nHamkor 3: 150.0\nHamkor 4: 120.0\nTaqsimot muvozanatli"}]</script>
+  <script type="text/plain" class="yechim">
+B = int(input())
+u = list(map(int, input().split()))
+jami = sum(u)
+for i, x in enumerate(u, 1):
+    print(f"Hamkor {i}: {B * x / jami:.1f}")
+if u[0] / jami > 0.30:
+    print("Ogohlantirish: koordinator ulushi katta")
+else:
+    print("Taqsimot muvozanatli")
+  </script></div>
+
+  <div class="w-tf" data-title="8. Xalqaro loyihalar"><script type="application/json">
+  [{"s":"Xalqaro chaqiriq shartlarini o‘tgan yilgi arizadan ko‘chirib olish xavfsiz.","a":false,"e":"Shartlar o‘zgaradi — faqat joriy rasmiy chaqiriq hujjatidan foydalaning."},
+   {"s":"Bir mamlakatdan ikki universitet «turli mamlakatlar» shartini bajarmaydi.","a":true,"e":"Mamlakatlar soni sanaladi, tashkilotlar emas."},
+   {"s":"Xalqaro loyiha natijalari (o‘quv dasturi, laboratoriya) loyiha tugagach ham universitetda qolishi — barqarorlik belgisi.","a":true,"e":"Barqarorlik (sustainability) baholash mezonlaridan biri."},
+   {"s":"Assotsiatsiyalangan hamkor odatda grant byudjetining katta qismini oladi.","a":false,"e":"U odatda mablag‘ olmaydi, faqat qo‘llab-quvvatlaydi."},
+   {"s":"Xalqaro loyihalar texnologiya va bilim transferi orqali milliy innovatsiyalarga ta’sir qiladi.","a":true,"e":"Shuningdek, standartlar va xalqaro tarmoq orqali."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="grid c2">
+    <div class="callout bad"><span class="ct">Xato</span><p>Segment — «barcha kompaniyalar va fuqarolar».</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Aniq segment va birinchi mijozlar profili: kim, qancha xodim, qanday og‘riq bilan.</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>MVP sifatida 8 oy davomida to‘liq platforma qurish.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Bir necha haftalik concierge yoki landing tajribasi — gipotezani arzon tekshirish.</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Intervyuda «Bizning mahsulotni sotib olasizmi?» deb so‘rash.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>O‘tmish haqida so‘rash: «Oxirgi marta fishing insidenti qachon bo‘ldi? Qanday hal qildingiz? Qancha vaqt/pul ketdi?»</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Konsortsiumni «tanish-bilish» bo‘yicha yig‘ish, rollar va chaqiriq shartlarini tekshirmasdan.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Avval shartlar jadvali, so‘ng har hamkorning WP’dagi aniq hissasi.</p></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>:ik-toj: Boss level: demo-day kartasi</h3>
+    <p>Inkubator har startap uchun bir xil «kartochka» talab qiladi. Kiritiladi (har biri alohida qatorda, butun sonlar): mijozlar soni N, yillik narx P (mln so‘m), SAM foizi s, SOM foizi o, landingga kirganlar V, ro‘yxatdan o‘tganlar S, intervyular I, tasdiqlaganlar C.</p>
+    <p>Chiqish (5 qator): <code>SOM: X mln</code> (:.1f); <code>Konversiya: K%</code> (:.1f); <code>Tasdiq: T%</code> (:.1f); <code>Bozor: …</code> — SOM ≥ 1000 bo‘lsa «yetarli», aks holda «kichik»; oxirgi qator: tasdiq &lt; 40 → <code>Tavsiya: pivot</code>; aks holda konversiya ≥ 5, tasdiq ≥ 60 va bozor yetarli → <code>Tavsiya: investorga chiqish</code>; aks holda bozor kichik → <code>Tavsiya: grant yoki o‘z mablag‘i</code>; qolganida → <code>Tavsiya: qo‘shimcha tajriba</code>. <span class="xp">+40 XP</span></p>
+    <div class="w-py" data-title="Demo-day kartasi" data-stdin="12000\n40\n30\n5\n800\n48\n25\n18" data-rows="20">
+    <script type="text/plain" class="kod">
+N = int(input())
+P = int(input())
+s = int(input())
+o = int(input())
+V = int(input())
+S = int(input())
+I = int(input())
+C = int(input())
+    </script>
+    <script type="application/json" class="testlar">[{"in":"12000\n40\n30\n5\n800\n48\n25\n18","out":"SOM: 7200.0 mln\nKonversiya: 6.0%\nTasdiq: 72.0%\nBozor: yetarli\nTavsiya: investorga chiqish","nom":"kuchli"},{"in":"800\n15\n35\n3\n600\n42\n20\n15","out":"SOM: 126.0 mln\nKonversiya: 7.0%\nTasdiq: 75.0%\nBozor: kichik\nTavsiya: grant yoki o‘z mablag‘i","nom":"kichik bozor"},{"in":"12000\n40\n30\n5\n1500\n120\n20\n7","out":"SOM: 7200.0 mln\nKonversiya: 8.0%\nTasdiq: 35.0%\nBozor: yetarli\nTavsiya: pivot","nom":"pivot"},{"in":"12000\n40\n30\n5\n1200\n54\n20\n13","out":"SOM: 7200.0 mln\nKonversiya: 4.5%\nTasdiq: 65.0%\nBozor: yetarli\nTavsiya: qo‘shimcha tajriba","nom":"past konversiya"}]</script>
+    <script type="text/plain" class="yechim">
+N = int(input())
+P = int(input())
+s = int(input())
+o = int(input())
+V = int(input())
+S = int(input())
+I = int(input())
+C = int(input())
+som = N * P * s / 100 * o / 100
+k = S / V * 100
+t = C / I * 100
+yetarli = som >= 1000
+print(f"SOM: {som:.1f} mln")
+print(f"Konversiya: {k:.1f}%")
+print(f"Tasdiq: {t:.1f}%")
+print("Bozor:", "yetarli" if yetarli else "kichik")
+if t < 40:
+    print("Tavsiya: pivot")
+elif k >= 5 and t >= 60 and yetarli:
+    print("Tavsiya: investorga chiqish")
+elif not yetarli:
+    print("Tavsiya: grant yoki o‘z mablag‘i")
+else:
+    print("Tavsiya: qo‘shimcha tajriba")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"TAM, SAM va SOM o‘rtasidagi to‘g‘ri munosabat?","o":["TAM ≥ SAM ≥ SOM","SOM ≥ SAM ≥ TAM","SAM ≥ TAM ≥ SOM","Ular bog‘liq emas"],"a":0,"e":"Har bir keyingisi oldingisining qismi."},
+   {"q":"Lean Startup siklining to‘g‘ri tartibi?","o":["Qur → O‘lcha → O‘rgan","O‘rgan → Sot → Qur","O‘lcha → Qur → Sot","Reja → Qur → Sot"],"a":0,"e":"Build–Measure–Learn."},
+   {"q":"1000 kishi kirdi, 30 kishi ro‘yxatdan o‘tdi. Konversiya?","o":["3%","30%","0,3%","33%"],"a":0,"e":"30 / 1000 × 100 = 3%."},
+   {"q":"Konsortsiumda ariza topshiruvchi va grant beruvchi oldida asosiy mas’ul kim?","o":["Koordinator","Assotsiatsiyalangan hamkor","Sanoat hamkori","Ekspert"],"a":0,"e":"Coordinator."},
+   {"q":"Xalqaro loyihaning milliy innovatsiyalarga eng bevosita ta’siri qaysi?","o":["Bilim va texnologiya transferi, yangi dasturlar va laboratoriyalar","Faqat xorijiy safarlar","Faqat valyuta kirimi","Hech qanday ta’siri yo‘q"],"a":0,"e":"Natijalar mamlakatda qoladi va keyingi loyihalarga asos bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Lean Canvas qaysi bloklardan iborat va u BMC’dan nimasi bilan farq qiladi?</summary><p>Muammo, segmentlar, noyob qiymat taklifi, yechim, kanallar, daromad, xarajatlar, asosiy ko‘rsatkichlar, adolatsiz ustunlik. Lean Canvas startapning noaniqliklariga (muammo, ko‘rsatkichlar, ustunlik) ko‘proq e’tibor beradi; BMC esa hamkorlar, resurslar, faoliyatni ko‘rsatadi.</p></details>
+    <details class="qa"><summary>TAM, SAM, SOM qanday hisoblanadi va nega «pastdan yuqoriga» usuli afzal?</summary><p>TAM = mijozlar soni × narx; SAM — xizmat ko‘rsatish mumkin bo‘lgan qism; SOM — real egallanadigan ulush. Pastdan yuqoriga usulini manbalar bilan tekshirish mumkin.</p></details>
+    <details class="qa"><summary>MVP turlarini sanab, qaysi holatda qaysi birini tanlash kerakligini ayting.</summary><p>Landing (talabni o‘lchash), concierge (xizmatni qo‘lda sinash), Wizard of Oz (avtomatlashtirishdan oldin tajriba), bitta funksiyali prototip (asosiy funksiyani sinash).</p></details>
+    <details class="qa"><summary>Pivot nima va qachon qilinadi?</summary><p>Tajriba asosiy gipotezani tasdiqlamaganda strategiyaning bir qismini (segment, muammo, daromad modeli) o‘zgartirish.</p></details>
+    <details class="qa"><summary>Pitch-deckning klassik tuzilmasi qanday?</summary><p>Kompaniya maqsadi, muammo, yechim, nega hozir, bozor, raqobat, biznes-model, jamoa, moliya va so‘rov.</p></details>
+    <details class="qa"><summary>Xalqaro konsortsiumdagi asosiy rollarni ayting.</summary><p>Koordinator, ish paketi yetakchilari, to‘liq hamkorlar, sanoat hamkorlari, assotsiatsiyalangan hamkorlar.</p></details>
+    <details class="qa"><summary>Xalqaro loyiha arizasi uchun qanday hujjatlar yig‘iladi?</summary><p>Hamkor mandatlari, qo‘llab-quvvatlash xatlari, tashkilotlar ma’lumotlari, ariza shakli, ish paketlari, byudjet jadvali.</p></details>
+    <details class="qa"><summary>Xalqaro loyihalar milliy innovatsion tizimga qanday ta’sir qiladi?</summary><p>Bilim va texnologiya transferi, yangi o‘quv dasturlari va laboratoriyalar, xalqaro standartlarga moslashuv, hamkorlik tarmog‘i va keyingi loyihalar uchun salohiyat.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Innovatsiyalarni tijoratlashtirish. Tijoratlashtirish. Loyiha natijalarini tijoratlashtirish.»</b> (9 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi ilmiy yoki amaliy natijani startap g‘oyasiga aylantiring: Lean Canvas’ning 9 blokini to‘ldiring.</li>
+    <li>Pastdan yuqoriga TAM-SAM-SOM hisobini bajaring (har raqam uchun manba yoki asoslangan taxmin).</li>
+    <li>MVP tajribasini rejalashtiring: turi, gipoteza, o‘lchanadigan mezon (masalan, konversiya ≥ 5%), muddat.</li>
+    <li>Kamida 5 ta muammo intervyusi uchun savollar ro‘yxatini tuzing (o‘tmishdagi xatti-harakatlar haqida).</li>
+    <li>Natijani tijoratlashtirish yo‘lini tanlang va asoslang: startap, litsenziya sotish yoki mavjud kompaniyaga joriy etish.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual natija"><script type="application/json">
+  ["Fishing xatlarni aniqlovchi model","Parollar mustahkamligini baholovchi kutubxona","IoT qurilmalar uchun yengil shifrlash moduli","Log fayllarda anomaliya aniqlovchi algoritm","Hujjatlarga ko‘rinmas suv belgisi qo‘yish usuli","Mobil ilovalar zaifliklarini skanerlovchi vosita","Ovozli firibgarlik qo‘ng‘iroqlarini aniqlash usuli","Shaxsga doir ma’lumotlarni avtomatik maskalash vositasi","Xavfsiz videokonferensiya moduli","Bank kartasi firibgarligini aniqlovchi model","Kibergigiena bo‘yicha o‘yinlashtirilgan o‘quv kursi","Smart-kontrakt zaifliklarini tekshiruvchi vosita"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (jami 5 ball)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Lean Canvas to‘liq va ichki mantiqqa ega</td><td>1</td></tr>
+    <tr><td>TAM-SAM-SOM pastdan yuqoriga, manbalar bilan</td><td>1,5</td></tr>
+    <tr><td>MVP rejasi va intervyu savollari to‘g‘ri tuzilgan</td><td>1,5</td></tr>
+    <tr><td>Tijoratlashtirish yo‘li asoslangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Lean Canvas</b>9 blok: muammodan adolatsiz ustunlikkacha — bir varaqda.</div>
+    <div><b>Bozor</b>TAM ⊃ SAM ⊃ SOM; pastdan yuqoriga va manba bilan.</div>
+    <div><b>MVP</b>Landing, concierge, Wizard of Oz, prototip — eng arzon sinov.</div>
+    <div><b>Qaror</b>Konversiya va intervyu tasdig‘i → davom, qo‘shimcha tajriba yoki pivot.</div>
+    <div><b>Pitch</b>Maqsad, muammo, yechim, nega hozir, bozor, raqobat, model, jamoa, moliya.</div>
+    <div><b>Konsortsium</b>Shartlar jadvali, koordinator, WP yetakchilari, mandatlar.</div>
+    <div><b>Ta’sir</b>Xalqaro loyiha natijasi mamlakatda qoladi: dastur, laboratoriya, kadr.</div>
+  </div>
+</section>

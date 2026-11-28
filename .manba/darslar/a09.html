@@ -1,0 +1,397 @@
+<!--meta
+{
+  "lead": "Bugun siz IT Park rezidenti bo‘lgan kiberxavfsizlik kompaniyasining (shartli nomi — «QalqonTech») innovatsiya direktorisiz. G‘oyalar bankida yetti taklif, byudjet esa ularning bir qismiga yetadi; rahbariyat kelasi yil uchun innovatsion portfel, OKR va KPI larni kutmoqda, davlat qo‘llab-quvvatlash dasturlaridan foydalanish imkoniyatini ham baholash kerak. Innovatsion menejmentning tushunchalari, maqsad va vazifalarini amalda — Kanban voronkasi, RICE, vaznli baholash va portfel tahlili bilan qo‘llaymiz.",
+  "goals": [
+    "innovatsion voronkani Kanban doskasida WIP limitlari va «darvoza» mezonlari bilan boshqara olasiz",
+    "g‘oyalarni RICE va vaznli baholash usullarida saralovchi dasturlar yoza olasiz",
+    "innovatsion KPI larni (R&amp;D intensivligi, hayotiylik indeksi, voronka konversiyasi) hisoblay olasiz",
+    "innovatsion portfelning 70–20–10 mo‘ljalidan og‘ishini tahlil qila olasiz",
+    "o‘lchanadigan OKR tuzib, innovatsion maqsadlarni strategiyaga bog‘lay olasiz",
+    "innovatsion loyihalarni davlat tomonidan qo‘llab-quvvatlash vositalarini tanlay va asoslay olasiz"
+  ],
+  "z": "Voronka, portfel, natija",
+  "pyto": "Innovatsiya direktorining asosiy so‘zi — «yo‘q». Yaxshi g‘oyalarning ko‘pchiligiga «hozir emas» deyish kerak bo‘ladi, aks holda jamoa o‘nta loyihani yarim-yarim qilib, bittasini ham tugatmaydi. Kanban doskasidagi WIP limitlari aynan shuni o‘rgatadi."
+}
+-->
+<div class="hook"><b class="q">Yetti g‘oya, uch jamoa, bitta byudjet — qaysi biriga «ha» deysiz?</b><p>Sotuv bo‘limi «mijozlar uchun panel» deydi, SOC tahlilchilari «phishingni SI bilan saralash» deydi, direktor esa ofisga kofe-robotni juda xohlaydi. Hammasini birdaniga boshlash — eng keng tarqalgan xato: resurs bo‘linib ketadi, hech bir loyiha pilotgacha yetmaydi. Innovatsion menejment bu tanlovni <b>shaffof mezonlar</b> bilan qiladi: strategik moslik, RICE yoki vaznli ball, portfel muvozanati va WIP limitlari.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"G‘oyalar banki","d":"Tashkilotdagi barcha innovatsion takliflar yig‘iladigan, baholanadigan va kuzatiladigan yagona ro‘yxat yoki tizim."},
+   {"t":"Innovatsion voronka","d":"G‘oyalar bosqichma-bosqich saralanadigan jarayon: ko‘p g‘oya kiradi, oz qismi pilot va bozorga chiqadi."},
+   {"t":"Kanban va WIP limiti","d":"Ishlar oqimini ustunlar bo‘yicha ko‘rsatuvchi doska; WIP (work in progress) limiti — bir ustunda bir vaqtda bo‘lishi mumkin bo‘lgan ishlar soni."},
+   {"t":"Darvoza (gate) mezoni","d":"Keyingi bosqichga o‘tish sharti: masalan, strategik moslik va RICE ≥ 200. Javob: davom etish, to‘xtatish, kutish."},
+   {"t":"Vaznli baholash","d":"Har bir mezonga vazn berilib (yig‘indisi 1), g‘oyaning har mezon bo‘yicha bali vaznga ko‘paytiriladi va qo‘shiladi."},
+   {"t":"Hayotiylik indeksi","d":"Oxirgi bir necha yilda chiqarilgan mahsulot va xizmatlardan olingan tushumning jami tushumdagi ulushi."},
+   {"t":"Tijoratlashtirish","d":"Innovatsiya natijasini daromadga aylantirish: o‘z mahsuloti, litsenziya, spin-off, IP ni sotish, hamkorlik."},
+   {"t":"Davlat qo‘llab-quvvatlashi","d":"Grantlar, soliq va bojxona imtiyozlari, texnopark va inkubatorlar, imtiyozli moliyalashtirish, davlat buyurtmasi kabi vositalar."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">9.1-jadval. Bugungi vositalar</div>
+  <table><thead><tr><th>Vosita</th><th>Formula yoki qoida</th><th>Nimaga kerak</th></tr></thead><tbody>
+    <tr><td>RICE</td><td>Qamrov × Ta’sir × Ishonch(%) / 100 / Mehnat</td><td>Mahsulot g‘oyalarini tez saralash</td></tr>
+    <tr><td>Vaznli baholash</td><td>Σ (vazn<sub>i</sub> × ball<sub>i</sub>), Σ vazn = 1</td><td>Bir nechta strategik mezon bo‘yicha tanlash</td></tr>
+    <tr><td>R&amp;D intensivligi</td><td>R&amp;D xarajatlari / tushum × 100%</td><td>Innovatsiyaga sarmoya darajasi</td></tr>
+    <tr><td>Hayotiylik indeksi</td><td>Yangi mahsulotlar tushumi / jami tushum × 100%</td><td>Innovatsiyalar natijasi</td></tr>
+    <tr><td>Voronka konversiyasi</td><td>Pilotga yetgan g‘oyalar / jami g‘oyalar × 100%</td><td>Jarayon samaradorligi</td></tr>
+    <tr><td>Portfel muvozanati</td><td>Asosiy / qo‘shni / transformatsion ulushlar, mo‘ljal ~70/20/10</td><td>Xavf va o‘sish balansi</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"WIP limiti jamoani bir vaqtda kamroq ishni tugatishga majbur qiladi va oqimni tezlashtiradi.","a":true,"e":"Ko‘p ishni birdaniga boshlash har birining tugashini sekinlashtiradi."},
+   {"s":"Vaznli baholashda vaznlar yig‘indisi 1 ga (100% ga) teng bo‘lishi kerak.","a":true,"e":"Aks holda ballar taqqoslanmaydi."},
+   {"s":"Strategik moslikka ega bo‘lmagan, lekin mashhur g‘oya ham darvozadan o‘tishi kerak.","a":false,"e":"Strategik moslik — birinchi filtr."},
+   {"s":"Hayotiylik indeksi R&amp;D xarajatlarining tushumdagi ulushi.","a":false,"e":"Bu R&amp;D intensivligi. Hayotiylik indeksi — yangi mahsulotlar tushumi ulushi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Menejment amaliyoti" data-sub="9.1-mavzu">
+  <h2>Innovatsion menejmentning asosiy tushunchalari, maqsadlari va vazifalari</h2>
+  <p class="lead-p">Uchta namunaviy topshiriq: (1) innovatsion voronkani Kanban bilan boshqarish (vazifa: g‘oyalar oqimi), (2) vaznli baholash bilan strategik tanlov (vazifa: resurs taqsimoti), (3) OKR va KPI (maqsad: natijani o‘lchash). Oxirida — davlat qo‘llab-quvvatlash vositalari.</p>
+
+  <h3>Namunaviy topshiriq 1. Innovatsion voronka Kanban doskasida</h3>
+  <p><b>Shart:</b> «QalqonTech» g‘oyalar bankida 7 ta taklif. Qoidalar: «Baholash» ustunida bir vaqtda ko‘pi bilan 3 ta, «PoC» (konsepsiya isboti) da 2 ta, «Pilot»da 1 ta ish. <b>Darvoza mezoni</b> PoC ga o‘tish uchun: strategik moslik — «ha» va RICE ≥ 200. Mezonga javob bermagan g‘oya baholashdan so‘ng yopiladi (Kill). Pilotga — PoC dagilar ichidan eng yuqori RICE li g‘oya. G‘oyaning ma’lumotlari faqat baholash bosqichida ochiladi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Baholashga 3 tadan ortiq olmang</div><p>WIP limiti — «ko‘p boshlab, kam tugatish»ga qarshi asosiy vosita.</p></li>
+    <li><div class="st-title">Darvoza qarorini mezon bilan qabul qiling</div><p>Avval strategik moslik (kompaniya kiberxavfsizlik bilan shug‘ullanadi!), keyin RICE.</p></li>
+    <li><div class="st-title">Yopishdan qo‘rqmang</div><p>Yopilgan g‘oya — tejalgan resurs. Uni sababi bilan qayd eting: kelajakda sharoit o‘zgarsa, qayta ko‘rib chiqiladi.</p></li>
+    <li><div class="st-title">Pilotga eng kuchlisini olib chiqing</div><p>Pilot — eng qimmat bosqich, unga bitta g‘oya sig‘adi.</p></li>
+  </ol>
+  <div class="card" id="a09-kan">
+    <style>
+      #a09-kan .a09k-b{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:8px;overflow-x:auto}
+      #a09-kan .a09k-col{background:var(--surface-2);border-radius:12px;padding:8px;min-height:180px}
+      #a09-kan .a09k-col h5{margin:0 0 6px;font:700 .8rem var(--f-mono);letter-spacing:.03em;display:flex;justify-content:space-between}
+      #a09-kan .a09k-col.full h5{color:var(--bad)}
+      #a09-kan .a09k-c{background:var(--surface);border:1px solid rgba(127,127,127,.3);border-radius:10px;padding:6px 7px;margin-bottom:6px;font-size:.8rem;line-height:1.35}
+      #a09-kan .a09k-c small{display:block;color:var(--text-2);font-family:var(--f-mono);margin-top:2px}
+      #a09-kan .a09k-c .a09k-bt{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+      #a09-kan .a09k-c button{padding:1px 7px;font-size:.75rem}
+      #a09-kan .a09k-col.kill .a09k-c{opacity:.65;text-decoration:line-through}
+      #a09-kan .a09k-msg{margin-top:8px;padding:9px 12px;border-radius:12px;background:rgba(var(--accent-rgb),.08);font-size:.9rem;min-height:20px}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Innovatsion voronka · Kanban</h4>
+    <div class="a09k-b"></div>
+    <div class="a09k-msg">Kartochkadagi → tugmasi bilan g‘oyani keyingi bosqichga o‘tkazing.</div>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm primary a09k-chk">Tekshirish</button><button type="button" class="btn sm a09k-rs">Boshidan</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a09-kan'); if(!w) return;
+    var COL=[{n:'G‘oyalar',l:99},{n:'Baholash',l:3},{n:'PoC',l:2},{n:'Pilot',l:1},{n:'Yopildi',l:99}];
+    var I0=[{n:'SI bilan phishing xatlarni saralash',f:1,r:1067},{n:'Mijozlar uchun xavfsizlik reytingi paneli',f:1,r:675},{n:'Kichik biznes uchun «SOC obunasi»',f:1,r:240},{n:'Ofis uchun kofe-robot',f:0,r:900},{n:'Kriptovalyuta birjasi ochish',f:0,r:300},{n:'Insident xabarlarini faks orqali yuborish',f:1,r:40},{n:'Xodimlar uchun VR-xavfsizlik treningi',f:1,r:120}];
+    var I;
+    function msg(s){ w.querySelector('.a09k-msg').innerHTML=s; }
+    function cnt(c){ return I.filter(function(x){return x.c===c;}).length; }
+    function draw(){
+      var b=w.querySelector('.a09k-b'); b.innerHTML='';
+      COL.forEach(function(col,ci){ var d=document.createElement('div'); d.className='a09k-col'+(ci===4?' kill':'')+(col.l<99&&cnt(ci)>=col.l?' full':''); d.innerHTML='<h5><span>'+col.n+'</span><span>'+(col.l<99?cnt(ci)+'/'+col.l:'')+'</span></h5>';
+        I.forEach(function(x,k){ if(x.c!==ci) return; var c=document.createElement('div'); c.className='a09k-c';
+          c.innerHTML=x.n+(ci>=1?'<small>moslik: '+(x.f?'ha':'yo‘q')+' · RICE '+x.r+'</small>':'')+'<div class="a09k-bt"></div>';
+          var bt=c.querySelector('.a09k-bt');
+          function btn(t,fn){ var e=document.createElement('button'); e.type='button'; e.className='btn sm'; e.textContent=t; e.addEventListener('click',fn); bt.appendChild(e); }
+          if(ci>0&&ci<4) btn('←',function(){ move(k,ci-1); });
+          if(ci<3) btn('→',function(){ move(k,ci+1); });
+          if(ci===1) btn('✗ Kill',function(){ x.c=4; msg('«'+x.n+'» yopildi. Sababini g‘oyalar bankida qayd eting.'); draw(); });
+          d.appendChild(c); });
+        b.appendChild(d); });
+    }
+    function move(k,to){ var x=I[k];
+      if(to<4 && to!==0 && cnt(to)>=COL[to].l){ msg(':ik-taqiq: «'+COL[to].n+'» ustunida WIP limiti ('+COL[to].l+') to‘lgan. Avval mavjud ishlardan birini tugating yoki yoping.'); return; }
+      if(to===2 && x.c===1 && !(x.f && x.r>=200)){ msg(':ik-ogoh: Darvoza: «'+x.n+'» mezonga javob bermaydi ('+(x.f?'RICE '+x.r+' &lt; 200':'strategik moslik yo‘q')+'). Uni yoping (Kill).'); return; }
+      x.c=to; msg(''); draw(); }
+    w.querySelector('.a09k-chk').addEventListener('click',function(){
+      var e=[]; var pil=I.filter(function(x){return x.c===3;}), poc=I.filter(function(x){return x.c===2;});
+      if(cnt(0)||cnt(1)) e.push('G‘oyalar yoki Baholash ustunida g‘oyalar qolgan — har biri bo‘yicha qaror qabul qiling.');
+      I.forEach(function(x){ var ok=x.f&&x.r>=200; if(ok&&x.c===4) e.push('«'+x.n+'» mezonga javob berardi, lekin yopildi.'); });
+      if(pil.length!==1||pil[0].r!==1067) e.push('Pilotda eng yuqori RICE li g‘oya bo‘lishi kerak.');
+      if(poc.length!==2) e.push('PoC ustunida mezonga javob bergan qolgan 2 ta g‘oya bo‘lishi kerak.');
+      msg(e.length?':ik-xato: '+e.join(' '):':ik-kubok: Voronka to‘g‘ri boshqarildi: 7 g‘oyadan 3 tasi davom etmoqda, 4 tasi asosli yopildi. Voronka konversiyasi (pilotgacha) = 1/7 ≈ 14%. <span class="xp">+40 XP</span>');
+    });
+    function reset(){ I=JSON.parse(JSON.stringify(I0)); I.forEach(function(x){ x.c=0; }); msg('Kartochkadagi → tugmasi bilan g‘oyani keyingi bosqichga o‘tkazing.'); draw(); }
+    w.querySelector('.a09k-rs').addEventListener('click',reset); reset();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Vaznli baholash: qaysi yo‘nalishga strategik sarmoya?</h3>
+  <p><b>Shart:</b> uch yirik yo‘nalish — «SOC obunasi» (qo‘shni), «DLP-lite» kichik biznes uchun (asosiy), «Post-kvant kriptografiya moduli» (transformatsion). Mezonlar va vaznlar: bozor salohiyati 0,4; texnik imkoniyat (jamoa kompetensiyasi) 0,3; strategik ahamiyat 0,3. Ballar 1–5.</p>
+  <ol class="steps">
+    <li><div class="st-title">Mezonlar va vaznlarni oldindan kelishing</div><p>Vaznlar g‘oyalarni ko‘rishdan <b>oldin</b> belgilanadi — aks holda «yoqqan» g‘oyaga moslab olinadi.</p></li>
+    <li><div class="st-title">Ballarni dalil bilan qo‘ying</div><p>Bozor salohiyati — TAM–SAM–SOM hisobidan, texnik imkoniyat — jamoa tajribasidan, strategik ahamiyat — kompaniya strategiyasidan.</p></li>
+    <li><div class="st-title">Sezgirlikni tekshiring</div><p>Vaznlarni biroz o‘zgartirganda g‘olib o‘zgarsa — qaror «mo‘rt», qo‘shimcha tahlil kerak.</p></li>
+  </ol>
+  <div class="w-py" data-title="Namuna 2: vaznli baholash" data-desc="Ishga tushiring, keyin strategik ahamiyat vaznini 0.5 ga oshirib (bozor 0.3, texnik 0.2) natija qanday o‘zgarishini kuzating.">
+  <script type="text/plain" class="kod">
+vaznlar = {"bozor": 0.4, "texnik": 0.3, "strategik": 0.3}
+goyalar = {
+    "SOC obunasi":   {"bozor": 4, "texnik": 5, "strategik": 3},
+    "DLP-lite":      {"bozor": 5, "texnik": 3, "strategik": 4},
+    "Post-kvant":    {"bozor": 3, "texnik": 4, "strategik": 5},
+}
+assert abs(sum(vaznlar.values()) - 1) < 1e-9, "Vaznlar yig‘indisi 1 bo‘lishi kerak"
+natija = {}
+for nom, ball in goyalar.items():
+    natija[nom] = sum(vaznlar[m] * ball[m] for m in vaznlar)
+for nom, s in sorted(natija.items(), key=lambda x: -x[1]):
+    print(f"{nom:14} {s:.2f}")
+  </script></div>
+
+  <h3>Namunaviy topshiriq 3. OKR va KPI</h3>
+  <p><b>Shart:</b> «QalqonTech» tushumi 50 mlrd so‘m, R&amp;D xarajati 4 mlrd, oxirgi 3 yilda chiqqan xizmatlardan tushum 12 mlrd; yil davomida 120 ta g‘oya kelib tushgan, 9 tasi pilotgacha yetgan. KPI larni hisoblang va keyingi yil uchun OKR tuzing.</p>
+  <ol class="steps">
+    <li><div class="st-title">KPI lar</div><p>R&amp;D intensivligi = 4/50 = 8%; hayotiylik indeksi = 12/50 = 24%; voronka konversiyasi = 9/120 = 7,5%.</p></li>
+    <li><div class="st-title">Maqsad (O) — sifat, ilhomlantiruvchi</div><p>«Kichik biznes uchun eng qulay kiberxavfsizlik xizmatlarini yaratamiz».</p></li>
+    <li><div class="st-title">Asosiy natijalar (KR) — 3–5 ta, o‘lchanadigan</div><p>KR1: hayotiylik indeksi 24% → 30%; KR2: 2 ta yangi xizmat pilotdan tijoriy bosqichga o‘tadi; KR3: g‘oyadan pilotgacha o‘rtacha vaqt 9 oydan 6 oyga qisqaradi; KR4: pilot mijozlarning ≥ 60% i pullik obunaga o‘tadi.</p></li>
+  </ol>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>«Ko‘proq g‘oya yig‘ish» KR bo‘lishi mumkin, lekin uni yolg‘iz qoldirmang: g‘oyalar soni o‘sib, konversiya pasaysa — bu yutuq emas. KR lar bir-birini <b>muvozanatlashi</b> kerak (miqdor + sifat + tezlik).</p></div>
+
+  <h3>Davlat qo‘llab-quvvatlash vositalari</h3>
+  <p>Innovatsion menejmentning vazifalaridan biri — tashqi resurslarni jalb qilish. O‘zbekistonda innovatsion faoliyatni qo‘llab-quvvatlash tizimi bir necha bo‘g‘indan iborat; aniq shartlar, summalar va muddatlar har bir dastur e’lonida ko‘rsatiladi va o‘zgarib turadi, shuning uchun ularni doim rasmiy manbadan tekshiring.</p>
+  <div class="table-wrap"><div class="cap">9.2-jadval. Qo‘llab-quvvatlash vositalari (umumiy tavsif)</div>
+  <table><thead><tr><th>Vosita</th><th>Kim orqali</th><th>Kimga mos</th></tr></thead><tbody>
+    <tr><td>Innovatsion, amaliy va ilmiy loyihalar uchun grantlar (tanlov asosida)</td><td>Oliy ta’lim, fan va innovatsiyalar vazirligi tizimidagi Innovatsion rivojlanish agentligi</td><td>Universitetlar, ilmiy tashkilotlar, ularning sanoat hamkorlari</td></tr>
+    <tr><td>Rezidentlik va unga bog‘liq soliq imtiyozlari, inkubatsiya va akseleratsiya dasturlari</td><td>IT Park</td><td>IT kompaniyalar va startaplar</td></tr>
+    <tr><td>Universitet inkubatorlari va texnologiyalar transferi markazlari</td><td>Oliy ta’lim muassasalari</td><td>Talaba va magistrant startaplari, spin-offlar</td></tr>
+    <tr><td>Venchur moliyalashtirish</td><td>Davlat ishtirokidagi va xususiy venchur fondlar</td><td>O‘sish bosqichidagi startaplar</td></tr>
+    <tr><td>Davlat buyurtmasi va xaridlar</td><td>Vazirliklar, hokimliklar (elektron xaridlar orqali)</td><td>Tayyor yechimga ega kompaniyalar</td></tr>
+    <tr><td>Xalqaro dasturlar</td><td>Erasmus+, Horizon Europe va boshqa donorlar (hamkorlikdagi loyihalar)</td><td>Universitetlar, konsorsiumlar</td></tr>
+  </tbody></table></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Bashorat qiling, keyin tekshiring"><script type="application/json">
+  [{"t":"Vaznlar o‘zgarsa","task":"<p>Namuna 2 kodida vaznlarni <code>bozor 0.3, texnik 0.2, strategik 0.5</code> ga o‘zgartiring.</p>","predict":{"q":"Qaysi g‘oya birinchi o‘ringa chiqadi?","o":["Post-kvant","DLP-lite","SOC obunasi","Teng bo‘lib qoladi"],"a":0},"result":"Post-kvant 4,20; DLP-lite 4,10; SOC obunasi 3,70","why":"Strategik ahamiyat vazni oshgach, transformatsion g‘oya oldinga chiqdi. Tanlov vaznlarga sezgir — vaznlarni oldindan va ochiq kelishish shuning uchun muhim."},
+   {"t":"WIP limiti","task":"<p>Kanban doskasida «Boshidan» bosing va 4 ta g‘oyani ketma-ket «Baholash»ga o‘tkazishga urinib ko‘ring.</p>","predict":{"q":"To‘rtinchi g‘oya bilan nima bo‘ladi?","o":["O‘tmaydi — WIP limiti 3","O‘tadi","Avtomatik yopiladi","Pilotga o‘tadi"],"a":0},"result":"«Baholash ustunida WIP limiti (3) to‘lgan» xabari","why":"Limit yangi ishni boshlashdan oldin mavjudini tugatishga majbur qiladi."},
+   {"t":"Mashhur, lekin begona","task":"<p>«Ofis uchun kofe-robot»ni baholashga olib, so‘ng PoC ga o‘tkazishga urinib ko‘ring.</p>","predict":{"q":"Darvoza nima deydi?","o":["Strategik moslik yo‘q — yopish","RICE yuqori — o‘tadi","Pilotga o‘tadi","Hech narsa"],"a":0},"result":"Darvoza rad etadi: strategik moslik yo‘q","why":"RICE 900 bo‘lsa ham, kiberxavfsizlik kompaniyasining strategiyasiga mos emas. Strategik filtr — birinchi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Python topshiriqlarida <code>input()</code> ni taklif matnisiz yozing va chiqishni namunadagidek formatlang.</p>
+
+  <div class="w-py" data-title="1. RICE reytingi" data-desc="1-qatorda n, keyingi n qatorda: «nom qamrov ta’sir ishonch(%) mehnat» (nomda bo‘sh joy yo‘q). G‘oyalarni RICE bo‘yicha kamayish tartibida chiqaring: «1. nom: X.X»." data-stdin="4\nphishing_SI 4000 2 80 6\npanel 1500 1 90 2\npostkvant 200 3 30 18\ntelegram_bot 2500 0.5 100 1">
+  <script type="text/plain" class="kod">
+n = int(input())
+goyalar = []
+for _ in range(n):
+    nom, r, i, c, e = input().split()
+    # RICE ni hisoblab, ro‘yxatga qo‘shing
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nphishing_SI 4000 2 80 6\npanel 1500 1 90 2\npostkvant 200 3 30 18\ntelegram_bot 2500 0.5 100 1","out":"1. telegram_bot: 1250.0\n2. phishing_SI: 1066.7\n3. panel: 675.0\n4. postkvant: 10.0","nom":"QalqonTech"},{"in":"3\nA 100 1 100 1\nB 50 3 50 0.5\nC 1200 0.25 80 2","out":"1. B: 150.0\n2. C: 120.0\n3. A: 100.0","nom":"3 ta g‘oya"},{"in":"2\nx 10 2 50 4\ny 20 1 100 5","out":"1. y: 4.0\n2. x: 2.5","nom":"kichik"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+goyalar = []
+for _ in range(n):
+    nom, r, i, c, e = input().split()
+    ball = float(r) * float(i) * float(c) / 100 / float(e)
+    goyalar.append((ball, nom))
+goyalar.sort(key=lambda x: -x[0])
+for k, (ball, nom) in enumerate(goyalar, 1):
+    print(f"{k}. {nom}: {ball:.1f}")
+  </script></div>
+
+  <div class="w-py" data-title="2. Vaznli baholash dasturi" data-desc="1-qatorda vaznlar (bo‘sh joy bilan), 2-qatorda g‘oyalar soni n, keyingi n qatorda «nom ball1 ball2 …». Har bir g‘oyani bali bilan kamayish tartibida «nom: X.XX» ko‘rinishida, oxirida «Tanlov: nom» chiqaring." data-stdin="0.4 0.3 0.3\n3\nSOC_obuna 4 5 3\nDLP_lite 5 3 4\nPQC 3 4 5">
+  <script type="text/plain" class="kod">
+vaznlar = list(map(float, input().split()))
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"0.4 0.3 0.3\n3\nSOC_obuna 4 5 3\nDLP_lite 5 3 4\nPQC 3 4 5","out":"DLP_lite: 4.10\nSOC_obuna: 4.00\nPQC: 3.90\nTanlov: DLP_lite","nom":"namuna"},{"in":"0.5 0.5\n2\nA 2 4\nB 4 1","out":"A: 3.00\nB: 2.50\nTanlov: A","nom":"2 mezon"},{"in":"0.2 0.2 0.6\n3\nX 5 5 1\nY 1 1 5\nZ 3 3 3","out":"Y: 3.40\nZ: 3.00\nX: 2.60\nTanlov: Y","nom":"strategik ustun"}]</script>
+  <script type="text/plain" class="yechim">
+vaznlar = list(map(float, input().split()))
+n = int(input())
+natija = []
+for _ in range(n):
+    q = input().split()
+    ball = sum(v * float(b) for v, b in zip(vaznlar, q[1:]))
+    natija.append((ball, q[0]))
+natija.sort(key=lambda x: -x[0])
+for ball, nom in natija:
+    print(f"{nom}: {ball:.2f}")
+print("Tanlov:", natija[0][1])
+  </script></div>
+
+  <div class="w-py" data-title="3. Innovatsion KPI lar" data-desc="Kiritish (alohida qatorlarda): jami tushum, R&amp;D xarajatlari, yangi mahsulotlar tushumi, g‘oyalar soni, pilotgacha yetganlar. Chiqish: «R&amp;D intensivligi: X.X%», «Hayotiylik indeksi: Y.Y%», «Konversiya: Z.Z%»." data-stdin="50000\n4000\n12000\n120\n9">
+  <script type="text/plain" class="kod">
+tushum = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"50000\n4000\n12000\n120\n9","out":"R&D intensivligi: 8.0%\nHayotiylik indeksi: 24.0%\nKonversiya: 7.5%","nom":"QalqonTech"},{"in":"8000\n200\n400\n30\n6","out":"R&D intensivligi: 2.5%\nHayotiylik indeksi: 5.0%\nKonversiya: 20.0%","nom":"kichik firma"},{"in":"1000\n150\n500\n10\n1","out":"R&D intensivligi: 15.0%\nHayotiylik indeksi: 50.0%\nKonversiya: 10.0%","nom":"startap"}]</script>
+  <script type="text/plain" class="yechim">
+tushum = float(input())
+rd = float(input())
+yangi = float(input())
+goyalar = float(input())
+pilot = float(input())
+print(f"R&D intensivligi: {rd / tushum * 100:.1f}%")
+print(f"Hayotiylik indeksi: {yangi / tushum * 100:.1f}%")
+print(f"Konversiya: {pilot / goyalar * 100:.1f}%")
+  </script></div>
+
+  <div class="w-py" data-title="4. Portfel muvozanati" data-desc="1-qatorda loyihalar soni n, keyingi n qatorda «nom tur summa», tur: core, adjacent yoki transf. Ulushlarni chiqaring: «Asosiy: X.X% (maqsad 70%)», «Qo‘shni: … (maqsad 20%)», «Transformatsion: … (maqsad 10%)» va «Muvozanat: ha» (har bir og‘ish ≤ 5 punkt) yoki «Muvozanat: yo‘q»." data-stdin="4\nsiem_v2 core 500\nhisobot core 200\nsoc_obuna adjacent 200\npqc transf 100">
+  <script type="text/plain" class="kod">
+n = int(input())
+summa = {"core": 0, "adjacent": 0, "transf": 0}
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nsiem_v2 core 500\nhisobot core 200\nsoc_obuna adjacent 200\npqc transf 100","out":"Asosiy: 70.0% (maqsad 70%)\nQo‘shni: 20.0% (maqsad 20%)\nTransformatsion: 10.0% (maqsad 10%)\nMuvozanat: ha","nom":"ideal"},{"in":"3\nA core 900\nB adjacent 100\nC transf 0","out":"Asosiy: 90.0% (maqsad 70%)\nQo‘shni: 10.0% (maqsad 20%)\nTransformatsion: 0.0% (maqsad 10%)\nMuvozanat: yo‘q","nom":"konservativ"},{"in":"3\nA core 650\nB adjacent 230\nC transf 120","out":"Asosiy: 65.0% (maqsad 70%)\nQo‘shni: 23.0% (maqsad 20%)\nTransformatsion: 12.0% (maqsad 10%)\nMuvozanat: ha","nom":"chegarada"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+summa = {"core": 0, "adjacent": 0, "transf": 0}
+for _ in range(n):
+    nom, tur, s = input().split()
+    summa[tur] += float(s)
+jami = sum(summa.values())
+muvozanat = True
+for tur, nom, maqsad in (("core", "Asosiy", 70), ("adjacent", "Qo‘shni", 20), ("transf", "Transformatsion", 10)):
+    ulush = summa[tur] / jami * 100
+    print(f"{nom}: {ulush:.1f}% (maqsad {maqsad}%)")
+    if abs(ulush - maqsad) > 5:
+        muvozanat = False
+print("Muvozanat:", "ha" if muvozanat else "yo‘q")
+  </script></div>
+
+  <div class="w-match" data-title="5. Tashkiliy shakl va vaziyat"><script type="application/json">
+  [["Universitet laboratoriyasining ishlanmasi asosida alohida kompaniya","Spin-off"],["Bank yangi raqamli xizmatlarni tez sinovchi kichik jamoa tuzdi","Innovatsiya laboratoriyasi"],["Kompaniya tashqi startaplarni tanlab, 3 oylik dastur va sarmoya beradi","Korporativ akselerator"],["Maxfiy, byurokratiyadan ozod radikal loyiha jamoasi","Skunkworks"],["Doimiy ilmiy-tadqiqot va tajriba-konstruktorlik ishlari","R&amp;D bo‘limi"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="6. Ambitsiya matritsasi va OKR"><script type="application/json">
+  [{"q":"«QalqonTech» SIEM mahsulotiga yangi hisobot shablonlari qo‘shdi. Toifa?","o":["Asosiy (core)","Qo‘shni","Transformatsion","Hech qaysi"],"a":0,"e":"Mavjud mahsulot, mavjud mijozlar."},
+   {"q":"Kompaniya bank uchun yaratgan firibgarlik modelini endi to‘lov tizimlariga sotmoqchi. Toifa?","o":["Qo‘shni (adjacent)","Asosiy","Transformatsion","Operatsion"],"a":0,"e":"Mavjud kompetensiya — yangi bozor."},
+   {"q":"Qaysi biri yaxshi KR?","o":["Pilot mijozlarning ≥ 60% i pullik obunaga o‘tadi","Mijozlar bizni yaxshi ko‘radi","Ko‘proq innovatsiya qilamiz","Eng yaxshi kompaniya bo‘lamiz"],"a":0,"e":"O‘lchanadigan va muddatli (chorak ichida)."},
+   {"q":"OKR da «g‘oyalar sonini 2 barobar oshirish» yagona KR bo‘lsa, qanday xavf bor?","o":["Sifat va konversiya pasayishi mumkin — muvozanatlovchi KR kerak","Hech qanday xavf yo‘q","Bu KR emas, maqsad","Juda kamtar maqsad"],"a":0,"e":"Miqdor + sifat + tezlik ko‘rsatkichlari birga."}]
+  </script></div>
+
+  <div class="w-order" data-title="7. Universitet ishlanmasini tijoratlashtirish" data-desc="Magistrant SOC uchun yangi anomaliya aniqlash algoritmini yaratdi. Tijoratlashtirish qadamlarini tartiblang."><script type="application/json">
+  ["Ishlanma haqida universitet transfer markazi yoki inkubatoriga xabar berish","Yangilik va IP salohiyatini baholash, oshkor qilishdan oldin NDA","Dasturni ro‘yxatdan o‘tkazish yoki patent arizasi","Bozor va mijozlarni tahlil qilish (TAM–SAM–SOM)","Yo‘lni tanlash: litsenziya, spin-off yoki hamkorlik","Spin-off tuzish yoki litsenziya shartnomasini imzolash","Grant, IT Park dasturlari yoki investor orqali moliyalashtirish jalb qilish"]
+  </script></div>
+
+  <div class="w-tf" data-title="8. Davlat qo‘llab-quvvatlashi: to‘g‘rimi?"><script type="application/json">
+  [{"s":"Grant tanloviga ariza berishdan oldin joriy e’lon shartlari va shakllarini rasmiy manbadan tekshirish kerak.","a":true,"e":"Shartlar va summalar har bir tanlovda o‘zgarishi mumkin."},
+   {"s":"IT Park rezidentligi IT kompaniyalar uchun mo‘ljallangan qo‘llab-quvvatlash vositasi.","a":true,"e":"Rezidentlik imtiyozlari va dasturlari IT sohasi uchun."},
+   {"s":"Universitet inkubatori faqat tayyor, daromad keltirayotgan kompaniyalarni qabul qiladi.","a":false,"e":"Inkubator aynan erta bosqichdagi g‘oya va startaplar uchun."},
+   {"s":"Xalqaro dasturlar (masalan, Erasmus+) odatda bir nechta mamlakat tashkilotlari konsorsiumini talab qiladi.","a":true,"e":"Hamkorlikdagi loyihalar — ularning asosiy shakli."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nima uchun yomon</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Hamma g‘oyani birdaniga boshlash</td><td>Resurs bo‘linadi, hech biri pilotgacha yetmaydi</td><td>WIP limitlari va darvoza mezonlari</td></tr>
+    <tr><td>Vaznlarni g‘oyalarni ko‘rgandan keyin tanlash</td><td>Natija oldindan «yoqqan» g‘oyaga moslanadi</td><td>Mezon va vaznlar oldindan, ochiq kelishiladi</td></tr>
+    <tr><td>Strategik moslikni tekshirmaslik</td><td>Mashhur, lekin begona loyihaga pul ketadi</td><td>Birinchi filtr — strategiya</td></tr>
+    <tr><td>Yopilgan g‘oyani sababsiz o‘chirib tashlash</td><td>Bilim yo‘qoladi, keyin xuddi shu g‘oya qayta tahlil qilinadi</td><td>G‘oyalar bankida sababi bilan saqlash</td></tr>
+    <tr><td>Faqat miqdoriy KR</td><td>Sifat pasayadi</td><td>Miqdor + sifat + tezlik muvozanati</td></tr>
+    <tr><td>Davlat dasturi shartlarini eski manbadan olish</td><td>Ariza shartga mos kelmaydi</td><td>Joriy e’lon va rasmiy saytlar</td></tr>
+    <tr><td>Python’da foizni 100 ga bo‘lishni unutish (RICE ishonch)</td><td>Ball 100 marta katta chiqadi</td><td><code>c / 100</code></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: innovatsion portfelni avtomatik tanlash</h3>
+    <p>Innovatsiya qo‘mitasi uchun dastur yozing. <span class="xp">+60 XP</span> Kiritish: 1-qatorda byudjet B, 2-qatorda g‘oyalar soni n, keyingi n qatorda <code>nom tur rice xarajat</code> (tur: core, adjacent, transf). Qoidalar:</p>
+    <ol>
+      <li>Avval byudjetga sig‘adigan <b>transformatsion</b> g‘oyalardan RICE si eng yuqorisi tanlanadi (bunday g‘oya bo‘lmasa — o‘tkazib yuboriladi). Bu «kelajak uchun ajratilgan joy».</li>
+      <li>So‘ng qolgan barcha g‘oyalar RICE bo‘yicha kamayish tartibida ko‘rib chiqiladi; qolgan byudjetga sig‘sa — tanlanadi.</li>
+    </ol>
+    <p>Chiqish: <code>Tanlandi: nom1, nom2, …</code> (tanlash tartibida), <code>Sarflandi: X</code>, <code>Qoldi: Y</code> (butun son).</p>
+    <div class="w-py" data-title="Portfel tanlovchi" data-stdin="1000\n5\nphishing_SI core 1067 400\npanel core 675 200\npqc transf 10 300\nsoc_obuna adjacent 120 350\nbot core 1250 100" data-rows="18">
+    <script type="text/plain" class="kod">
+B = float(input())
+n = int(input())
+goyalar = []
+for _ in range(n):
+    nom, tur, rice, xarajat = input().split()
+    goyalar.append([nom, tur, float(rice), float(xarajat)])
+# 1) transformatsion joy  2) qolganlari RICE bo‘yicha
+    </script>
+    <script type="application/json" class="testlar">[{"in":"1000\n5\nphishing_SI core 1067 400\npanel core 675 200\npqc transf 10 300\nsoc_obuna adjacent 120 350\nbot core 1250 100","out":"Tanlandi: pqc, bot, phishing_SI, panel\nSarflandi: 1000\nQoldi: 0","nom":"QalqonTech"},{"in":"500\n3\nA core 300 200\nB transf 50 600\nC adjacent 200 250","out":"Tanlandi: A, C\nSarflandi: 450\nQoldi: 50","nom":"transf sig‘maydi"},{"in":"800\n4\nP transf 90 300\nQ transf 150 600\nR core 500 400\nS adjacent 300 200","out":"Tanlandi: Q, S\nSarflandi: 800\nQoldi: 0","nom":"katta tikish"}]</script>
+    <script type="text/plain" class="yechim">
+B = float(input())
+n = int(input())
+goyalar = []
+for _ in range(n):
+    nom, tur, rice, xarajat = input().split()
+    goyalar.append([nom, tur, float(rice), float(xarajat)])
+qoldi = B
+tanlandi = []
+transf = [g for g in goyalar if g[1] == "transf" and g[3] <= qoldi]
+if transf:
+    eng = max(transf, key=lambda g: g[2])
+    tanlandi.append(eng)
+    qoldi -= eng[3]
+for g in sorted(goyalar, key=lambda g: -g[2]):
+    if g in tanlandi:
+        continue
+    if g[3] <= qoldi:
+        tanlandi.append(g)
+        qoldi -= g[3]
+print("Tanlandi:", ", ".join(g[0] for g in tanlandi))
+print(f"Sarflandi: {B - qoldi:.0f}")
+print(f"Qoldi: {qoldi:.0f}")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"«PoC» ustunining WIP limiti 2, unda 2 ta ish bor. Yangi g‘oya darvozadan o‘tdi. Nima qilinadi?","o":["PoC dagi ishlardan biri tugaguncha yoki yopilguncha kutadi","Darhol PoC ga qo‘shiladi","Pilotga o‘tkaziladi","Yopiladi"],"a":0,"e":"WIP limiti buzilmaydi."},
+   {"q":"Vaznlar 0,5 / 0,3 / 0,2; ballar 4 / 2 / 5. Vaznli ball?","o":["3,6","3,7","11","3,0"],"a":0,"e":"2,0 + 0,6 + 1,0 = 3,6."},
+   {"q":"Tushum 20 mlrd, yangi mahsulotlar tushumi 5 mlrd. Hayotiylik indeksi?","o":["25%","4%","20%","5%"],"a":0,"e":"5/20."},
+   {"q":"Portfel: asosiy 85%, qo‘shni 12%, transformatsion 3%. 5 punktlik qoida bo‘yicha xulosa?","o":["Muvozanat yo‘q — asosiyga haddan tashqari ko‘p","Ideal muvozanat","Juda tavakkalchi","Ma’lumot yetarli emas"],"a":0,"e":"Og‘ish 15, 8 va 7 punkt."},
+   {"q":"Magistrantning algoritmini konferensiyada taqdim etishdan oldin nima qilish kerak?","o":["IP himoyasini (ro‘yxatdan o‘tkazish yoki patent arizasi) va NDA ni ko‘rib chiqish","Hech narsa — ochiqlik yaxshi","Kodni GitHub’ga to‘liq joylash","Darhol spin-off tuzish"],"a":0,"e":"Oshkor qilish yangilikni yo‘qotishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Innovatsion voronka nima va uni Kanban bilan qanday boshqarish mumkin?</summary><p>G‘oyalar bosqichma-bosqich saralanadigan jarayon. Kanban doskasida bosqichlar ustun, g‘oyalar kartochka bo‘ladi; WIP limitlari bir vaqtdagi ishlar sonini cheklaydi, darvoza mezonlari keyingi bosqichga o‘tish shartini belgilaydi.</p></details>
+    <details class="qa"><summary>WIP limiti nima uchun innovatsiyalarni tezlashtiradi?</summary><p>Jamoa ko‘p ishni parallel boshlamay, mavjudlarini tugatishga e’tibor beradi; navbatlar va kontekst almashishlar kamayadi, g‘oyalar pilotga tezroq yetadi.</p></details>
+    <details class="qa"><summary>RICE va vaznli baholashning farqi va qo‘llanish sohasi qanday?</summary><p>RICE — mahsulot g‘oyalarini qamrov, ta’sir, ishonch va mehnat bo‘yicha tez saralash; vaznli baholash — bir nechta strategik mezon bo‘yicha (vaznlar oldindan kelishiladi) yirik yo‘nalishlarni tanlash.</p></details>
+    <details class="qa"><summary>Innovatsion KPI larni sanab, ularni hisoblash formulalarini ayting.</summary><p>R&amp;D intensivligi = R&amp;D / tushum; hayotiylik indeksi = yangi mahsulotlar tushumi / jami tushum; voronka konversiyasi = pilotgacha yetganlar / jami g‘oyalar; time-to-market; innovatsiyalar ROI.</p></details>
+    <details class="qa"><summary>Yaxshi OKR qanday tuziladi?</summary><p>Bitta ilhomlantiruvchi sifat maqsadi va 3–5 ta o‘lchanadigan, muddatli asosiy natija; KR lar miqdor, sifat va tezlikni muvozanatlaydi.</p></details>
+    <details class="qa"><summary>Portfelning 70–20–10 mo‘ljalidan og‘ishi nimani anglatadi?</summary><p>Asosiyga ortiqcha — bugungi barqarorlik, lekin kelajakdagi o‘sish xavf ostida; transformatsionga ortiqcha — yuqori tavakkal. Mo‘ljal tarmoq va kompaniya bosqichiga qarab moslashtiriladi.</p></details>
+    <details class="qa"><summary>Universitet ishlanmasini tijoratlashtirish yo‘llari qanday?</summary><p>Litsenziya berish, spin-off kompaniya tuzish, IP ni sotish, sanoat hamkori bilan qo‘shma ishlab chiqish; oldin IP himoyasi va bozor tahlili.</p></details>
+    <details class="qa"><summary>Innovatsion loyihalarni davlat tomonidan qo‘llab-quvvatlashning qanday vositalari bor?</summary><p>Tanlov asosidagi grantlar (Innovatsion rivojlanish agentligi), IT Park rezidentligi va dasturlari, universitet inkubatorlari va transfer markazlari, venchur fondlar, davlat buyurtmasi, xalqaro hamkorlik dasturlari.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (9 soat): <b>«Loyihalarning shakllantirish bosqichlari Loyihalarni davlat tomonidan qo‘llab-quvvatlash va boshqarish.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi tashkilot uchun kamida 8 ta innovatsion g‘oyadan iborat <b>g‘oyalar banki</b> tuzing; har biri uchun RICE va strategik moslikni aniqlang, darvoza mezonlarini belgilang.</li>
+    <li>3 ta eng yirik yo‘nalishni vaznli baholash bilan solishtiring (mezon va vaznlarni asoslang, vaznlar o‘zgarganda g‘olib o‘zgarishini tekshiring).</li>
+    <li>Innovatsion portfelni tuzing (byudjet taqsimoti asosiy/qo‘shni/transformatsion), KPI larni hisoblang va bir yilga OKR yozing.</li>
+    <li>Tanlangan bitta loyiha uchun mos <b>davlat qo‘llab-quvvatlash vositasini</b> toping (rasmiy manbadan joriy dastur yoki tanlov), uning shartlari, talab qilinadigan hujjatlar va loyihani shakllantirish bosqichlarini (g‘oya → jamoa → hujjatlar → ariza) jadval ko‘rinishida tavsiflang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: tashkilot"><script type="application/json">
+  ["IT Park rezidenti — kiberxavfsizlik xizmatlari kompaniyasi","Tijorat banki innovatsiya laboratoriyasi","To‘lov tizimi (mobil to‘lovlar va firibgarlikka qarshi kurash)","Universitet startap inkubatori","Mobil aloqa operatori","Onlayn savdo platformasi","Klinikalar tarmog‘i (raqamli tibbiyot)","Logistika va yetkazib berish kompaniyasi","Davlat xizmatlari markazi (raqamli xizmatlar)","Energetika korxonasi (aqlli tarmoqlar)","Ta’lim texnologiyalari (EdTech) startapi","Savdo tarmog‘i (supermarketlar)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>G‘oyalar banki, RICE va darvoza mezonlari asoslangan</td><td>1</td></tr>
+    <tr><td>Vaznli baholash va sezgirlik tekshiruvi</td><td>1</td></tr>
+    <tr><td>Portfel, KPI va OKR o‘lchanadigan va strategiyaga mos</td><td>1,5</td></tr>
+    <tr><td>Davlat qo‘llab-quvvatlash vositasi rasmiy manbadan, shartlar va bosqichlar to‘g‘ri tavsiflangan</td><td>1,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Voronka</b>Kanban, WIP limitlari va darvoza mezonlari — «ko‘p boshlab, kam tugatish»ga qarshi.</div>
+    <div><b>Saralash</b>RICE — tez; vaznli baholash — strategik; vaznlar oldindan kelishiladi.</div>
+    <div><b>KPI</b>R&amp;D intensivligi, hayotiylik indeksi, voronka konversiyasi.</div>
+    <div><b>Portfel</b>~70/20/10 mo‘ljal va «kelajak uchun joy» — transformatsion g‘oya.</div>
+    <div><b>OKR</b>Ilhomlantiruvchi maqsad + muvozanatli o‘lchanadigan natijalar.</div>
+    <div><b>Tijoratlashtirish</b>IP himoyasi → bozor → litsenziya, spin-off yoki hamkorlik.</div>
+    <div><b>Davlat va ekosistema</b>Grantlar, IT Park, inkubatorlar, venchur, xalqaro dasturlar — shartlarni rasmiy manbadan.</div>
+  </div>
+</section>

@@ -1,0 +1,332 @@
+<!--meta
+{
+  "lead": "Ma’ruzada loyiha qanday «tug‘ilishini» ko‘rdingiz. Bugun — qo‘l bilan ishlash kuni: universitet talabalar portaliga ikki faktorli autentifikatsiyani (2FA) joriy etish loyihasini noldan shakllantiramiz. Muammo daraxti, SMART maqsad, manfaatdor tomonlar, RACI matritsasi va oxirida — <b>loyiha ustavi generatori</b>da o‘z ustavingizni yig‘asiz.",
+  "goals": [
+    "muammo daraxti elementlarini (sabab, markaziy muammo, oqibat) ajratib, ularni vazifa va maqsadlarga aylantira olasiz",
+    "noaniq maqsadni SMART mezonlari bo‘yicha qayta yoza olasiz",
+    "manfaatdor tomonlarni tasniflab, tashkiliy tuzilmani asoslab tanlay olasiz",
+    "RACI matritsasini qoidalarga mos to‘ldira olasiz va xatolarini topa olasiz",
+    "muloqot kanallari sonini hisoblab, jamoa hajmi haqida qaror qabul qila olasiz",
+    "loyiha ustavining barcha bo‘limlarini to‘ldirib, uni sifat mezonlari bo‘yicha tekshira olasiz"
+  ],
+  "z": "Loyiha ustavini o‘zim yozaman",
+  "pyto": "Amaliyot qoidasi: har bir hujjatni tayyorlab bo‘lgach, o‘zingizga homiy ko‘zi bilan qarang — «Men bu hujjatni o‘qib, pul ajratarmidim?» Agar javob «hali yo‘q» bo‘lsa, qaysi savolga javob yo‘qligini toping."
+}
+-->
+<div class="hook"><b class="q">Prorektor bitta savol berdi — va loyiha to‘xtadi</b><p>Talabalar kengashi «portalni xavfsiz qilish» taklifini olib keldi. Prorektor so‘radi: «Qancha turadi, qachon tugaydi, kim javob beradi va qanday bilamiz-ki, natija bo‘ldi?» Javob bo‘lmadi. G‘oya yaxshi edi, lekin <b>loyiha hali shakllanmagan edi</b>. Bugun aynan shu to‘rt savolga javob beradigan hujjatlar to‘plamini tayyorlaymiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Ikki faktorli autentifikatsiya (2FA)","d":"Parolga qo‘shimcha ikkinchi omil talab qiluvchi kirish usuli: SMS kod, ilova kodi (TOTP), apparat kalit."},
+   {"t":"Markaziy muammo","d":"Muammo daraxtining o‘zagi — loyiha hal qilishi kerak bo‘lgan bitta asosiy muammo."},
+   {"t":"SMART maqsad","d":"Aniq, o‘lchanadigan, erishiladigan, dolzarb va muddatli maqsad."},
+   {"t":"Manfaatdor tomonlar reyestri","d":"Manfaatdor tomonlar ro‘yxati: roli, ta’siri, qiziqishi, kutishlari va ular bilan ishlash strategiyasi."},
+   {"t":"RACI","d":"R — bajaradi, A — yakuniy javob beradi (bitta!), C — maslahatlashiladi, I — xabardor qilinadi."},
+   {"t":"Muloqot kanallari","d":"Jamoa a’zolari orasidagi juft aloqalar soni: n(n−1)/2."},
+   {"t":"Loyiha ustavi (charter)","d":"Loyihani rasman boshlovchi, maqsad, chegara, muddat, budjet va rahbar vakolatini belgilovchi hujjat."},
+   {"t":"Chegaralar (scope exclusions)","d":"Ustavdagi «loyihaga kirmaydi» bo‘limi — tarkibning nazoratsiz kengayishidan (scope creep) himoya."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Shakllanish bosqichi: qadam → vosita → natija</div>
+  <table><thead><tr><th>Qadam</th><th>Vosita</th><th>Natija (hujjat)</th></tr></thead><tbody>
+    <tr><td>Muammoni aniqlash</td><td>Muammo daraxti</td><td>Maqsadlar daraxti</td></tr>
+    <tr><td>Mavzu va maqsad</td><td>SMART mezonlari</td><td>Mavzu va maqsad matni</td></tr>
+    <tr><td>Ishchi guruh, manfaatdor tomonlar</td><td>Mendelou matritsasi</td><td>Manfaatdor tomonlar reyestri</td></tr>
+    <tr><td>Rahbar va tuzilma</td><td>Tuzilmalar jadvali, kompetensiyalar</td><td>Rahbar vakolatlari</td></tr>
+    <tr><td>Jamoa</td><td>Belbin, Takman, RACI</td><td>RACI matritsasi</td></tr>
+    <tr><td>Rasmiylashtirish</td><td>Ustav shabloni</td><td>Tasdiqlangan loyiha ustavi</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Muammo daraxtida «oqibat» teskari aylantirilganda loyihaning umumiy maqsadi (ta’siri) hosil bo‘ladi.","a":true,"e":"Sabab → vazifa, muammo → loyiha maqsadi, oqibat → umumiy maqsad."},
+   {"s":"RACI da bitta ish uchun A va R bir odam bo‘lishi mumkin emas.","a":false,"e":"Mumkin: kichik ishlarda rahbar o‘zi bajaradi va o‘zi javob beradi. Faqat A bitta bo‘lishi shart."},
+   {"s":"Loyiha ustavida «loyihaga kirmaydi» bo‘limi ortiqcha.","a":false,"e":"Aynan shu bo‘lim tarkibning nazoratsiz kengayishini to‘xtatadi."},
+   {"s":"Ta’siri past, qiziqishi yuqori tomon — «xabardor qilish» kvadranti.","a":true,"e":"Masalan, talabalar: o‘zgarishdan ta’sirlanadi, lekin qarorni ular qabul qilmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Shakllanish amaliyoti" data-sub="5-amaliy">
+  <h2>Loyihalarning shakllanish bosqichlari</h2>
+  <p class="lead-p">Namunaviy keys: <b>«Universitet talabalar portali uchun ikki faktorli autentifikatsiyani joriy etish»</b>. Uni qadamma-qadam shakllantiramiz, keyin siz xuddi shu amallarni mustaqil topshiriqlarda bajarasiz.</p>
+
+  <h3>Namunaviy topshiriq. 2FA loyihasini shakllantirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Muammo daraxti</div><p><b>Markaziy muammo:</b> talabalar akkauntlari begonalar qo‘liga o‘tmoqda. <b>Sabablar:</b> oddiy va takroriy parollar; fishing xabarlar; kirishda ikkinchi omil yo‘q. <b>Oqibatlar:</b> baholar va shaxsiy ma’lumotlarga ruxsatsiz kirish; texnik yordamga murojaatlar ko‘payishi; universitet obro‘siga zarar.</p></li>
+    <li><div class="st-title">Maqsadlar daraxti</div><p>Sabablar → vazifalar: parol siyosatini kuchaytirish; fishing bo‘yicha qisqa o‘quv; 2FA ni joriy etish. Muammo → maqsad: akkauntlarni egallash holatlarini keskin kamaytirish.</p></li>
+    <li><div class="st-title">SMART maqsad</div><p>«<b>6 oy ichida</b> talabalar portalining <b>barcha faol foydalanuvchilari</b> uchun ilova asosidagi 2FA ni joriy etib, akkauntni egallash bo‘yicha murojaatlarni <b>oyiga o‘rtacha 40 tadan 5 tagacha</b> kamaytirish». S — portal va 2FA; M — 40 → 5; A — tayyor ochiq standart (TOTP) bor; R — universitetning raqamlashtirish rejasi; T — 6 oy.</p></li>
+    <li><div class="st-title">Manfaatdor tomonlar</div><p>Prorektor (homiy) — yaqindan boshqarish; IT bo‘limi — yaqindan boshqarish; talabalar — xabardor qilish; o‘qituvchilar — xabardor qilish; ichki audit — qoniqtirib turish; SMS-provayder — kuzatish.</p></li>
+    <li><div class="st-title">Tuzilma va rahbar</div><p>Bir necha bo‘lim ishtirok etadi, loyiha muhim — <b>kuchli matritsa</b>. Rahbar — IT bo‘limidan loyiha boshqaruvi tajribasiga ega xodim; vakolat: jamoa tarkibini taklif qilish, belgilangan budjet doirasida xarid, muddatni 2 haftagacha o‘zgartirish.</p></li>
+    <li><div class="st-title">Jamoa va RACI</div><p>Loyiha rahbari, xavfsizlik muhandisi, portal dasturchisi, texnik yordam vakili, talabalar kengashi vakili — 5 kishi, 10 ta muloqot kanali. RACI pastdagi trenajyorda.</p></li>
+    <li><div class="st-title">Ustav</div><p>Yuqoridagilar ustav shabloniga joylanadi, «kirmaydi» bo‘limi yoziladi (masalan: o‘qituvchilar portali, apparat kalitlar xaridi) va homiy imzosiga beriladi.</p></li>
+  </ol>
+
+  <h3>RACI trenajyori</h3>
+  <p>Kataklarni bosing: har bosish <code>— → R → A → C → I → —</code> tartibida almashtiradi. Matritsani quyidagi <b>keys shartlari</b>ga mos to‘ldiring va «Tekshirish»ni bosing.</p>
+  <div class="callout note"><span class="ct">Keys shartlari</span><p>(1) Ustavni prorektor tasdiqlaydi, rahbar tayyorlaydi. (2) 2FA usulini xavfsizlik muhandisi tanlaydi, rahbar javob beradi, IT bilan maslahatlashiladi. (3) Portalga integratsiyani IT bo‘limi bajaradi. (4) Talabalarga qo‘llanmani talabalar kengashi tarqatadi, rahbar javob beradi. (5) Pilot natijasini prorektor qabul qiladi. (6) Kick-off ni rahbar o‘tkazadi va javob beradi, qolganlar xabardor qilinadi. (7) Shartlarda aytilmagan joylarni umumiy qoida bo‘yicha o‘zingiz to‘ldiring: har qatorda aynan bitta A va kamida bitta R.</p></div>
+  <div class="card" id="a05-raci">
+    <style>
+      #a05-raci table{width:100%;border-collapse:collapse;font-size:.88rem}
+      #a05-raci th,#a05-raci td{border:1px solid var(--line);padding:6px;text-align:center}
+      #a05-raci td:first-child,#a05-raci th:first-child{text-align:left}
+      #a05-raci td.c{cursor:pointer;font:700 1rem var(--f-mono);width:70px;user-select:none}
+      #a05-raci td.c:hover{background:rgba(var(--accent-rgb),.08)}
+      #a05-raci td.bad{background:rgba(251,113,133,.14)}
+      #a05-raci td.good{background:rgba(52,211,153,.12)}
+      #a05-raci .a05r-fb{margin-top:10px;font-size:.92rem}
+      #a05-raci .a05r-fb li{margin:3px 0}
+    </style>
+    <h4 style="margin-top:0">:ik-royxat: RACI trenajyori: 2FA loyihasi</h4>
+    <div class="table-wrap"><table class="a05r-t"></table></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary a05r-chk">Tekshirish</button> <button type="button" class="btn sm a05r-cl">Tozalash</button> <span class="a05r-s" style="font-weight:600"></span></div>
+    <ul class="a05r-fb"></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-raci'); if(!w) return;
+    var R=['Prorektor (homiy)','Loyiha rahbari','IT bo‘limi','Xavfsizlik muhandisi','Talabalar kengashi'];
+    var T=['Ustavni tasdiqlash','2FA usulini tanlash','Portalga integratsiya','Talabalarga qo‘llanma tarqatish','Pilot natijasini qabul qilish','Kick-off uchrashuvi'];
+    var CY=['','R','A','C','I'];
+    // talablar: [qator, ustun, ruxsat etilgan qiymatlar, izoh]
+    var Q=[[0,0,'A','Ustavni homiy tasdiqlaydi — A prorektorda.'],[0,1,'R','Ustavni rahbar tayyorlaydi — R.'],[1,3,'R','Usulni xavfsizlik muhandisi tanlaydi — R.'],[1,1,'A','2FA usuli bo‘yicha rahbar javob beradi — A.'],[1,2,'C','IT bilan maslahatlashiladi — C.'],[2,2,'R','Integratsiyani IT bajaradi — R.'],[3,4,'R','Qo‘llanmani talabalar kengashi tarqatadi — R.'],[3,1,'A','Qo‘llanma bo‘yicha rahbar javob beradi — A.'],[4,0,'A','Pilot natijasini homiy qabul qiladi — A.'],[5,1,'RA','Kick-off ni rahbar o‘tkazadi va javob beradi — A (R ham bo‘lishi mumkin, lekin A shart).'],[5,2,'I','Kick-off haqida IT xabardor qilinadi — I (yoki ishtirokchi).'],[5,4,'I','Talabalar kengashi xabardor qilinadi — I.']];
+    var M=T.map(function(){return R.map(function(){return 0;});});
+    var tb=w.querySelector('.a05r-t');
+    function draw(){ tb.innerHTML='<thead><tr><th>Ish / Rol</th>'+R.map(function(r){return '<th>'+r+'</th>';}).join('')+'</tr></thead><tbody>'+T.map(function(t,i){ return '<tr><td>'+t+'</td>'+R.map(function(_,j){ return '<td class="c" data-i="'+i+'" data-j="'+j+'">'+(CY[M[i][j]]||'—')+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody>'; }
+    tb.addEventListener('click',function(e){ var c=e.target.closest('td.c'); if(!c) return; var i=+c.dataset.i, j=+c.dataset.j; M[i][j]=(M[i][j]+1)%CY.length; c.textContent=CY[M[i][j]]||'—'; c.classList.remove('bad','good'); });
+    w.querySelector('.a05r-cl').addEventListener('click',function(){ M=T.map(function(){return R.map(function(){return 0;});}); draw(); w.querySelector('.a05r-fb').innerHTML=''; w.querySelector('.a05r-s').textContent=''; });
+    w.querySelector('.a05r-chk').addEventListener('click',function(){
+      var err=[], ok=0, tot=0, cell=function(i,j){ return tb.querySelector('td[data-i="'+i+'"][data-j="'+j+'"]'); };
+      Array.prototype.forEach.call(tb.querySelectorAll('td.c'),function(c){ c.classList.remove('bad','good'); });
+      T.forEach(function(t,i){ var a=M[i].filter(function(v){return v===2;}).length, r=M[i].filter(function(v){return v===1;}).length; tot+=1; if(a!==1){ err.push('<b>'+t+'</b>: aynan bitta A bo‘lishi kerak (hozir '+a+' ta).'); } else if(r<1 && !(i===5 && a===1)){ err.push('<b>'+t+'</b>: kamida bitta R (bajaruvchi) yo‘q.'); } else ok++; });
+      Q.forEach(function(q){ tot++; var v=CY[M[q[0]][q[1]]]; var c=cell(q[0],q[1]); if(v && q[2].indexOf(v)>=0){ ok++; c.classList.add('good'); } else { c.classList.add('bad'); err.push(q[3]); } });
+      w.querySelector('.a05r-s').textContent='Bajarilgan tekshiruvlar: '+ok+' / '+tot;
+      w.querySelector('.a05r-fb').innerHTML=err.length?err.map(function(e){return '<li>'+e+'</li>';}).join(''):'<li>:ik-kubok: RACI to‘g‘ri tuzildi! Har bir ishda bitta A, bajaruvchilar aniq. <span class="xp">+30 XP</span></li>';
+    });
+    draw();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Kick-off kabi kichik ishlarda rahbarning o‘zi ham bajaradi, ham javob beradi — bunday katakka ko‘pincha bitta <b>A</b> yoziladi (A ichida R nazarda tutiladi). Trenajyor bu holatni to‘g‘ri deb qabul qiladi.</p></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Bashorat qiling"><script type="application/json">
+  [{"t":"Jamoa kattalashsa","task":"<p>Jamoada 5 kishi bor edi, homiy yana 4 kishi qo‘shishni taklif qildi. Pastdagi «Muloqot kanallari» topshirig‘ida <code>5</code> va <code>4</code> ni kiritib tekshiring.</p>","predict":{"q":"Kanallar soni taxminan necha marta ortadi?","o":["Ikki baravar kamroq","3,6 baravar (10 → 36)","1,8 baravar (5 → 9 kabi)","O‘zgarmaydi"],"a":1},"result":"10 → 36 kanal","why":"Kanallar soni a’zolar soniga kvadratik bog‘liq: n(n−1)/2. Odam 1,8 baravar ko‘paydi, kanal — 3,6 baravar.","more":"Shuning uchun katta jamoalar kichik guruhlarga bo‘linadi va har guruhga bitta muloqot vakili tayinlanadi."},
+   {"t":"Ikki A","task":"<p>RACI trenajyorida «Portalga integratsiya» qatoriga IT bo‘limi va xavfsizlik muhandisi uchun ikkalasiga ham <b>A</b> qo‘ying va tekshiring.</p>","predict":{"q":"Trenajyor nima deydi?","o":["Hammasi to‘g‘ri — ishonchliroq","Aynan bitta A bo‘lishi kerak","A umuman kerak emas","Faqat C qo‘yish mumkin"],"a":1},"result":"«aynan bitta A bo‘lishi kerak (hozir 2 ta)»","why":"Ikki yakuniy javobgar — mas’uliyatning bo‘linishi. Muammo chiqqanda ikkalasi bir-birini ko‘rsatadi.","more":"Agar ish chindan ikki bo‘limga tegishli bo‘lsa, uni ikkita kichik ishga ajrating."},
+   {"t":"Maqsaddagi raqam","task":"<p>Pastdagi «SMART tekshiruvchi» topshirig‘iga <code>Portalni xavfsizroq qilish</code> deb kiriting.</p>","predict":{"q":"Dastur qanday natija beradi?","o":["SMART ga yaqin","Qayta yozing: o‘lchov va muddat yo‘q","Faqat muddat yo‘q","Xato beradi"],"a":1},"result":"M: yo‘q, T: yo‘q → Qayta yozing","why":"Matnda raqam ham, muddat ham yo‘q — maqsadni o‘lchab va nazorat qilib bo‘lmaydi.","more":"Formal tekshiruv faqat minimal shartlarni ko‘radi; aniqlik va erishiladiganlikni baribir inson baholaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. Keys: <b>«Viloyat shifoxonasida bemorlar elektron kartalariga kirishni nazorat qilish tizimini joriy etish»</b>. Barcha topshiriqlar avtomatik tekshiriladi.</p>
+
+  <div class="w-match" data-title="1. Muammo daraxti elementlari" data-desc="Har bir jumlani muammo daraxtidagi o‘rniga moslang."><script type="application/json">
+  [["Bemorlar ma’lumotlariga ruxsatsiz kirish holatlari aniqlanmayapti","Markaziy muammo"],["Barcha shifokorlar bitta umumiy login bilan kiradi","Sabab"],["Bemor ma’lumotlari sizib, shifoxonaga ishonch pasayadi","Oqibat"],["Har bir xodimga shaxsiy login va rolga asoslangan huquq berish","Vazifa (sababdan)"],["Ruxsatsiz kirish holatlarining 95% i 24 soat ichida aniqlanadi","Loyiha maqsadi (muammodan)"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. SMART tahlili" data-desc="Har bir maqsadda qaysi mezon yetishmaydi?"><script type="application/json">
+  [{"q":"«Kirishni nazorat qilish tizimini yaxshilash»","o":["Deyarli hammasi: aniq obyekt, o‘lchov va muddat yo‘q","Faqat muddat yo‘q","Faqat erishiladiganlik","Hammasi bor"],"a":0,"e":"«Yaxshilash» — na obyekt, na ko‘rsatkich, na muddat."},
+   {"q":"«2 hafta ichida shifoxonadagi barcha 1200 xodimni biometrik kirishga o‘tkazish va ruxsatsiz kirishni 100% oldini olish»","o":["Erishiladiganlik (A)","Aniqlik (S)","Muddat (T)","O‘lchov (M)"],"a":0,"e":"2 haftada 1200 xodim va 100% — real emas."},
+   {"q":"«Yaqin kelajakda jurnal (log) yozuvlarini tahlil qilib, ruxsatsiz kirishlar sonini 70% ga kamaytirish»","o":["Muddat (T)","O‘lchov (M)","Aniqlik (S)","Dolzarblik (R)"],"a":0,"e":"«Yaqin kelajak» — muddat emas."},
+   {"q":"«Shifoxona tarmog‘iga eng zamonaviy blokcheyn platformasini 6 oyda o‘rnatish»","o":["Dolzarblik (R) va aniq natija ko‘rsatkichi","Muddat (T)","Hech narsa yetishmaydi","Faqat byudjet"],"a":0,"e":"Texnologiya muammoga bog‘lanmagan va natija ko‘rsatkichi yo‘q."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Manfaatdor tomonni tasniflang" data-desc="Mendelou matritsasi bo‘yicha strategiyani tanlang."><script type="application/json">
+  [{"q":"Sog‘liqni saqlash boshqarmasi (loyihani to‘xtatishi mumkin, lekin kundalik ishiga qiziqmaydi)","o":["Qoniqtirib turish","Yaqindan boshqarish","Xabardor qilish","Kuzatib borish"],"a":0,"e":"Kuch yuqori, qiziqish past."},
+   {"q":"Shifoxona bosh shifokori (budjetni tasdiqlaydi, natijaga javob beradi)","o":["Yaqindan boshqarish","Qoniqtirib turish","Xabardor qilish","Kuzatib borish"],"a":0,"e":"Homiy — kuch ham, qiziqish ham yuqori."},
+   {"q":"Hamshiralar (har kuni yangi tizimga kiradi, qarorga ta’siri kam)","o":["Xabardor qilish","Yaqindan boshqarish","Qoniqtirib turish","Kuzatib borish"],"a":0,"e":"Qiziqish yuqori, kuch past — o‘qitish va tushuntirish."},
+   {"q":"Shifoxona oshxonasiga oziq-ovqat yetkazib beruvchi","o":["Kuzatib borish","Xabardor qilish","Yaqindan boshqarish","Qoniqtirib turish"],"a":0,"e":"Loyihaga deyarli aloqasi yo‘q."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="4. Tashkiliy tuzilmani tanlang"><script type="application/json">
+  [{"q":"Loyihada IT, xavfsizlik, yuridik bo‘lim va tibbiyot bo‘limlari ishtirok etadi, xodimlar o‘z bo‘limida qolgan holda vaqtining yarmini loyihaga beradi, rahbarga budjet ustidan nazorat kerak. Qaysi tuzilma mos?","o":["Kuchli matritsa","Funksional","Kuchsiz matritsa","Hech qaysi"],"a":0,"e":"Ko‘p bo‘lim + rahbarga budjet vakolati → kuchli matritsa."},
+   {"q":"Loyiha faqat IT bo‘limi ichida, 2 kishi bilan 1 oyda bajariladi. Qaysi tuzilma yetarli?","o":["Funksional","Loyihaviy","Kuchli matritsa","Muvozanatli matritsa"],"a":0,"e":"Bitta bo‘lim ichidagi kichik ish — bo‘lim boshlig‘i boshqaradi."},
+   {"q":"Shifoxona tibbiy axborot tizimini to‘liq almashtirish uchun 2 yillik alohida bo‘linma tuzmoqda, xodimlar shu bo‘linmaga to‘liq o‘tkaziladi. Bu qaysi tuzilma?","o":["Loyihaviy","Funksional","Kuchsiz matritsa","Muvozanatli matritsa"],"a":0,"e":"Xodimlar to‘liq loyihaga bo‘ysunadi — loyihaviy tuzilma."}]
+  </script></div>
+
+  <div class="w-py" data-title="5. Muloqot kanallari" data-desc="Birinchi qatorda jamoadagi a’zolar soni n, ikkinchisida qo‘shiladigan a’zolar soni k kiritiladi. Kanallar sonini n(n−1)/2 formulasi bilan hisoblang va namunadagidek uch qator chiqaring: «Oldin: …», «Keyin: …», «O‘sish: …». input() ni taklifsiz yozing." data-stdin="5\n4">
+  <script type="text/plain" class="kod">
+n = int(input())
+k = int(input())
+# kanallar sonini hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\n4","out":"Oldin: 10\nKeyin: 36\nO‘sish: 26","nom":"5 + 4"},{"in":"4\n1","out":"Oldin: 6\nKeyin: 10\nO‘sish: 4","nom":"4 + 1"},{"in":"9\n0","out":"Oldin: 36\nKeyin: 36\nO‘sish: 0","nom":"o‘zgarishsiz"},{"in":"1\n11","out":"Oldin: 0\nKeyin: 66\nO‘sish: 66","nom":"1 + 11"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+k = int(input())
+oldin = n * (n - 1) // 2
+m = n + k
+keyin = m * (m - 1) // 2
+print("Oldin:", oldin)
+print("Keyin:", keyin)
+print("O‘sish:", keyin - oldin)
+  </script></div>
+
+  <div class="w-py" data-title="6. SMART tekshiruvchi (formal)" data-desc="Maqsad matni kiritiladi. Dastur ikki formal shartni tekshirsin: M — matnda kamida bitta raqam yoki % belgisi bor; T — matndagi biror so‘z «oy», «hafta», «kun» yoki «yil» bilan boshlanadi (kichik harfga o‘tkazib tekshiring). Chiqish: «M: ha» yoki «M: yo‘q», «T: ha» yoki «T: yo‘q», oxirida ikkalasi ham bo‘lsa «Natija: SMART ga yaqin», aks holda «Natija: qayta yozing»." data-stdin="6 oy ichida ruxsatsiz kirishlarni 70% ga kamaytirish">
+  <script type="text/plain" class="kod">
+matn = input()
+# M va T shartlarini tekshiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"6 oy ichida ruxsatsiz kirishlarni 70% ga kamaytirish","out":"M: ha\nT: ha\nNatija: SMART ga yaqin","nom":"to‘liq"},{"in":"Portalni xavfsizroq qilish","out":"M: yo‘q\nT: yo‘q\nNatija: qayta yozing","nom":"noaniq"},{"in":"Loyiha jamoasini kuchaytirish va 3 ta xodim yollash","out":"M: ha\nT: yo‘q\nNatija: qayta yozing","nom":"«loyiha» so‘zi muddat emas"},{"in":"Kelasi Yilgacha tizimni joriy etish","out":"M: yo‘q\nT: ha\nNatija: qayta yozing","nom":"katta harf"}]</script>
+  <script type="text/plain" class="yechim">
+matn = input()
+m = any(ch.isdigit() or ch == "%" for ch in matn)
+t = any(soz.startswith(("oy", "hafta", "kun", "yil")) for soz in matn.lower().split())
+print("M:", "ha" if m else "yo‘q")
+print("T:", "ha" if t else "yo‘q")
+print("Natija:", "SMART ga yaqin" if m and t else "qayta yozing")
+  </script></div>
+
+  <div class="w-order" data-title="7. Kick-off uchrashuvi kun tartibi" data-desc="Loyihani rasman boshlash uchrashuvining kun tartibini mantiqiy ketma-ketlikka keltiring."><script type="application/json">
+  ["Homiyning kirish so‘zi: loyiha nima uchun kerak","Loyiha maqsadi, natijalari va chegaralari (ustavdan)","Jamoa a’zolari va rollar (RACI)","Asosiy vexalar (milestones) va muddatlar","Muloqot qoidalari: uchrashuvlar, kanallar, hisobotlar","Asosiy xavflar va farazlar","Savol-javob va keyingi qadamlar"]
+  </script></div>
+
+  <div class="w-match" data-title="8. Ustav bo‘limi va uning mazmuni" data-desc="Shifoxona loyihasi ustavidagi jumlalarni bo‘limlarga moslang."><script type="application/json">
+  [["Maqsad","9 oy ichida bemor kartalariga ruxsatsiz kirishlarning 95% ini 24 soatda aniqlash"],["Asosiy natijalar","Rolga asoslangan kirish tizimi, kirish jurnali tahlili, xodimlar uchun qo‘llanma"],["Loyihaga kirmaydi","Laboratoriya uskunalarining dasturiy ta’minotini almashtirish"],["Rahbar vakolati","Belgilangan budjet doirasida xarid qilish va jamoa tarkibini taklif qilish"],["Muvaffaqiyat mezoni","Pilot bo‘limda 1 oy davomida barcha kirishlar shaxsiy login orqali"],["Yuqori darajadagi xavf","Shifokorlarning yangi tizimga qarshiligi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Misol</th><th>Tuzatish</th></tr></thead><tbody>
+    <tr><td>Sabab va oqibat almashtirilgan</td><td>«Obro‘ga zarar» sabab deb yozilgan</td><td>«Nima uchun?» savoli — pastga (sabab), «Xo‘sh, nima bo‘ladi?» — yuqoriga (oqibat)</td></tr>
+    <tr><td>Maqsad o‘rniga faoliyat yozilgan</td><td>«2FA ni o‘rnatish»</td><td>Faoliyat — vosita; maqsad — o‘zgarish: «egallash holatlarini 40 → 5 ga kamaytirish»</td></tr>
+    <tr><td>Boshlang‘ich qiymatsiz o‘lchov</td><td>«Murojaatlarni 80% ga kamaytirish» (hozir nechta?)</td><td>Baseline’ni yozing: «oyiga 40 tadan»</td></tr>
+    <tr><td>RACI da «hamma — R»</td><td>Har bir katakda R</td><td>R — haqiqatan bajaradiganlar; qolganlari C yoki I</td></tr>
+    <tr><td>Homiy va rahbar bir odam</td><td>Prorektor ham tasdiqlaydi, ham kundalik boshqaradi</td><td>Mumkin, lekin nazorat yo‘qoladi; kichik loyihadan boshqa hollarda ajrating</td></tr>
+    <tr><td>Ustavda chegaralar yo‘q</td><td>Loyiha o‘qituvchilar portaliga ham «o‘sib ketdi»</td><td>«Loyihaga kirmaydi» bo‘limi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: loyiha ustavi generatori</h3>
+    <p>O‘zingizning mustaqil ish variantingiz (pastda) bo‘yicha loyiha ustavini to‘ldiring. Generator har bir bo‘limni sifat mezonlari bo‘yicha tekshiradi va 10 ballik baho beradi. <b>10 / 10</b> ga yetkazing, so‘ng tayyor matnni nusxalab, hisobotingizga qo‘shing <span class="xp">+50 XP</span>. Namunani ko‘rish uchun «Namuna (2FA)» tugmasini bosing.</p>
+    <div class="card" id="a05-ustav">
+      <style>
+        #a05-ustav .a05u-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        @media (max-width:700px){#a05-ustav .a05u-g{grid-template-columns:1fr}}
+        #a05-ustav label{display:block;font-size:.84rem;color:var(--text-2);margin-bottom:3px}
+        #a05-ustav input,#a05-ustav textarea{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:inherit;font:inherit;font-size:.92rem}
+        #a05-ustav textarea{min-height:58px;resize:vertical}
+        #a05-ustav .full{grid-column:1/-1}
+        #a05-ustav .a05u-ck{margin:10px 0;padding:0;list-style:none;font-size:.9rem}
+        #a05-ustav .a05u-ck li{margin:3px 0}
+        #a05-ustav .a05u-ck li.y{color:var(--ok)} #a05-ustav .a05u-ck li.n{color:var(--bad)}
+        #a05-ustav pre.a05u-out{white-space:pre-wrap;font-size:.86rem;max-height:340px;overflow:auto}
+      </style>
+      <div class="a05u-g">
+        <div class="full"><label>1. Loyiha nomi</label><input data-k="nom"></div>
+        <div class="full"><label>2. Muammo (1–2 gap)</label><textarea data-k="muammo"></textarea></div>
+        <div class="full"><label>3. SMART maqsad (raqam va muddat bilan)</label><textarea data-k="maqsad"></textarea></div>
+        <div><label>4. Asosiy natijalar (har birini «;» bilan ajrating, kamida 2 ta)</label><textarea data-k="natija"></textarea></div>
+        <div><label>5. Loyihaga kirmaydi</label><textarea data-k="kirmaydi"></textarea></div>
+        <div><label>6. Muddat (oy)</label><input data-k="muddat" type="number" min="1"></div>
+        <div><label>7. Budjet chegarasi (mln so‘m)</label><input data-k="budjet" type="number" min="0"></div>
+        <div><label>8. Homiy</label><input data-k="homiy"></div>
+        <div><label>9. Loyiha rahbari</label><input data-k="rahbar"></div>
+        <div class="full"><label>10. Rahbar vakolatlari</label><textarea data-k="vakolat"></textarea></div>
+        <div><label>11. Asosiy manfaatdor tomonlar («;» bilan, kamida 3 ta)</label><textarea data-k="mt"></textarea></div>
+        <div><label>12. Yuqori darajadagi xavflar («;» bilan, kamida 2 ta)</label><textarea data-k="xavf"></textarea></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary a05u-gen">Tekshirish va ustavni yaratish</button> <button type="button" class="btn sm a05u-nam">Namuna (2FA)</button> <button type="button" class="btn sm a05u-cp">Nusxalash</button> <b class="a05u-s"></b></div>
+      <ul class="a05u-ck"></ul>
+      <pre class="code a05u-out" style="display:none"></pre>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a05-ustav'); if(!w) return;
+      var F={}; Array.prototype.forEach.call(w.querySelectorAll('[data-k]'),function(e){ F[e.dataset.k]=e; });
+      function v(k){ return (F[k].value||'').trim(); }
+      function list(k){ return v(k).split(/[;\n]+/).map(function(x){return x.trim();}).filter(Boolean); }
+      var NAM={nom:'Talabalar portalida ikki faktorli autentifikatsiyani joriy etish',muammo:'Talabalar akkauntlari begonalar qo‘liga o‘tmoqda: oyiga o‘rtacha 40 ta murojaat. Sabab — kuchsiz parollar, fishing va ikkinchi omilning yo‘qligi.',maqsad:'6 oy ichida barcha faol foydalanuvchilar uchun ilova asosidagi 2FA ni joriy etib, akkauntni egallash bo‘yicha murojaatlarni oyiga 40 tadan 5 tagacha kamaytirish.',natija:'TOTP asosidagi 2FA moduli; talabalar uchun video qo‘llanma; texnik yordam reglamenti; pilot hisoboti',kirmaydi:'O‘qituvchilar portali; apparat kalitlar xaridi; parol siyosatini boshqa tizimlarda o‘zgartirish',muddat:'6',budjet:'120',homiy:'O‘quv ishlari bo‘yicha prorektor',rahbar:'IT bo‘limi loyiha menejeri',vakolat:'Jamoa tarkibini taklif qilish; 120 mln so‘m doirasida xarid; muddatni 2 haftagacha o‘zgartirish; kattaroq o‘zgarishlarni boshqaruv qo‘mitasiga kiritish.',mt:'Prorektor; IT bo‘limi; talabalar; o‘qituvchilar; ichki audit; SMS-provayder',xavf:'Talabalarning telefoni yo‘qligi yoki almashishi; texnik yordamga murojaatlar keskin oshishi; portal yangilanishi bilan nomuvofiqlik'};
+      var C=[
+        ['nom','Nomi bor (kamida 3 so‘z)',function(){ return v('nom').split(/\s+/).length>=3; }],
+        ['muammo','Muammo yozilgan (kamida 8 so‘z)',function(){ return v('muammo').split(/\s+/).length>=8; }],
+        ['maqsad','Maqsadda raqam (o‘lchov) bor',function(){ return /\d/.test(v('maqsad')); }],
+        ['maqsad','Maqsadda muddat bor (oy / hafta / kun / yil)',function(){ return v('maqsad').toLowerCase().split(/\s+/).some(function(s){ return /^(oy|hafta|kun|yil)/.test(s); }); }],
+        ['natija','Kamida 2 ta natija',function(){ return list('natija').length>=2; }],
+        ['kirmaydi','«Loyihaga kirmaydi» to‘ldirilgan',function(){ return v('kirmaydi').length>=5; }],
+        ['muddat','Muddat va budjet musbat son, muddat 36 oydan oshmaydi',function(){ var m=+v('muddat'), b=+v('budjet'); return m>0 && m<=36 && b>0; }],
+        ['homiy','Homiy va rahbar ko‘rsatilgan va bular turli rollar',function(){ return v('homiy') && v('rahbar') && v('homiy').toLowerCase()!==v('rahbar').toLowerCase(); }],
+        ['vakolat','Rahbar vakolatlari yozilgan (kamida 6 so‘z)',function(){ return v('vakolat').split(/\s+/).length>=6; }],
+        ['mt','Kamida 3 ta manfaatdor tomon va 2 ta xavf',function(){ return list('mt').length>=3 && list('xavf').length>=2; }]
+      ];
+      function gen(){
+        var n=0; w.querySelector('.a05u-ck').innerHTML=C.map(function(c){ var ok=!!c[2](); if(ok) n++; return '<li class="'+(ok?'y':'n')+'">'+(ok?'✓ ':'✗ ')+c[1]+'</li>'; }).join('');
+        w.querySelector('.a05u-s').textContent='Baho: '+n+' / 10';
+        var t='LOYIHA USTAVI\n\nLoyiha nomi: '+v('nom')+'\nHomiy: '+v('homiy')+'\nLoyiha rahbari: '+v('rahbar')+'\n\n1. Muammo\n'+v('muammo')+'\n\n2. Maqsad\n'+v('maqsad')+'\n\n3. Asosiy natijalar\n'+list('natija').map(function(x,i){return '  '+(i+1)+') '+x;}).join('\n')+'\n\n4. Loyihaga kirmaydi\n'+v('kirmaydi')+'\n\n5. Muddat va budjet\n  Muddat: '+v('muddat')+' oy; budjet chegarasi: '+v('budjet')+' mln so‘m\n\n6. Rahbar vakolatlari\n'+v('vakolat')+'\n\n7. Asosiy manfaatdor tomonlar\n'+list('mt').map(function(x){return '  - '+x;}).join('\n')+'\n\n8. Yuqori darajadagi xavflar\n'+list('xavf').map(function(x){return '  - '+x;}).join('\n')+'\n\nTasdiqlayman: ____________ (homiy)      Sana: ____________';
+        var o=w.querySelector('.a05u-out'); o.textContent=t; o.style.display='block';
+        if(n===10) w.querySelector('.a05u-ck').insertAdjacentHTML('beforeend','<li class="y">:ik-kubok: Ustav barcha mezonlardan o‘tdi! Endi uni homiy ko‘zi bilan yana bir bor o‘qing.</li>');
+      }
+      w.querySelector('.a05u-gen').addEventListener('click',gen);
+      w.querySelector('.a05u-nam').addEventListener('click',function(){ for(var k in NAM) F[k].value=NAM[k]; gen(); });
+      w.querySelector('.a05u-cp').addEventListener('click',function(){ var t=w.querySelector('.a05u-out').textContent; if(!t){ gen(); t=w.querySelector('.a05u-out').textContent; } try{ navigator.clipboard.writeText(t); w.querySelector('.a05u-s').textContent='Nusxalandi'; }catch(e){ w.querySelector('.a05u-s').textContent='Matnni qo‘lda belgilab nusxalang'; } });
+    })();
+    </script>
+    <ul class="checklist">
+      <li data-pts="2">Generatorda 10 / 10 baho olindi</li>
+      <li data-pts="1">Maqsadda baseline (hozirgi qiymat) va maqsadli qiymat bor</li>
+      <li data-pts="1">«Loyihaga kirmaydi» bo‘limida kamida 2 ta aniq band</li>
+      <li data-pts="1">Ustavga ilova sifatida RACI (kamida 5 ish × 4 rol) va Mendelou matritsasi qo‘shilgan</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Muammo daraxtida «Nima uchun bu muammo yuzaga keldi?» savoliga javob qaysi qismda joylashadi?","o":["Sabablar (ildizlar)","Oqibatlar (shoxlar)","Markaziy muammo","Umumiy maqsad"],"a":0,"e":"Sabablar pastda; oqibatlar «xo‘sh, nima bo‘ladi?» savoliga javob."},
+   {"q":"7 kishilik jamoada nechta muloqot kanali bor?","o":["21","14","42","49"],"a":0,"e":"7·6/2 = 21."},
+   {"q":"Qaysi jumla maqsad emas, faoliyat?","o":["Kirish jurnallarini tahlil qiluvchi modulni o‘rnatish","Ruxsatsiz kirishlarni 9 oyda 95% hollarda 24 soatda aniqlash","Murojaatlarni oyiga 40 tadan 5 tagacha kamaytirish","Pilot bo‘limda barcha kirishlarni shaxsiy login orqali amalga oshirish"],"a":0,"e":"O‘rnatish — vosita (faoliyat); qolganlari erishiladigan o‘zgarish."},
+   {"q":"RACI qatorida A yo‘q. Bu nimani anglatadi?","o":["Ish natijasi uchun yakuniy javobgar yo‘q","Ish kerak emas","Hamma birdek javobgar — yaxshi","Faqat C yetarli"],"a":0,"e":"Har bir ishda aynan bitta A bo‘lishi kerak."},
+   {"q":"Ustavda «Laboratoriya uskunalari dasturini almashtirish loyihaga kirmaydi» deb yozilishi nimani oldini oladi?","o":["Tarkibning nazoratsiz kengayishini (scope creep)","Budjet ajratilishini","Jamoa tuzilishini","Homiy imzosini"],"a":0,"e":"Chegaralar — scope creep ga qarshi asosiy vosita."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Muammo daraxtidagi elementlar maqsadlar daraxtida nimaga aylanadi?</summary><p>Sabablar — vazifalarga, markaziy muammo — loyiha maqsadiga, oqibatlar — umumiy maqsadga (ta’sirga).</p></details>
+    <details class="qa"><summary>Maqsad va faoliyatning farqi nimada?</summary><p>Faoliyat — biz nima qilamiz (o‘rnatamiz, o‘qitamiz); maqsad — natijada nima o‘zgaradi (ko‘rsatkich va muddat bilan).</p></details>
+    <details class="qa"><summary>Nima uchun maqsadda baseline ko‘rsatilishi kerak?</summary><p>Busiz o‘zgarishni o‘lchab bo‘lmaydi: «80% ga kamaytirish» — nechtadan nechtaga ekanini bilmasak, natijani tekshirib bo‘lmaydi.</p></details>
+    <details class="qa"><summary>Kuchli matritsa qachon tanlanadi?</summary><p>Loyihada bir necha bo‘lim ishtirok etsa, loyiha muhim bo‘lsa va rahbarga budjet hamda resurslar ustidan sezilarli vakolat kerak bo‘lsa.</p></details>
+    <details class="qa"><summary>RACI ning asosiy qoidalari qanday?</summary><p>Har bir ishda aynan bitta A va kamida bitta R (yoki R ni o‘z ichiga olgan A); C va I zarur bo‘lganda; «hamma R» — xato.</p></details>
+    <details class="qa"><summary>Jamoa hajmi muloqotga qanday ta’sir qiladi?</summary><p>Kanallar soni n(n−1)/2 — kvadratik o‘sadi; shuning uchun katta jamoalar kichik guruhlarga bo‘linadi.</p></details>
+    <details class="qa"><summary>Kick-off uchrashuvining kun tartibida nimalar bo‘ladi?</summary><p>Homiy so‘zi, maqsad va chegaralar, rollar, vexalar, muloqot qoidalari, xavflar, savol-javob va keyingi qadamlar.</p></details>
+    <details class="qa"><summary>Ustavdagi «muvaffaqiyat mezoni» nima uchun kerak?</summary><p>Loyiha natijasini qabul qilish shartini oldindan belgilaydi — yakunda «bajarildimi?» degan bahsni oldini oladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Loyihalarning shakllantirish bosqichlari Loyihalarni davlat tomonidan qo‘llab-quvvatlash va boshqarish.»</b> (9 soat). Variantingiz bo‘yicha <b>shakllanish paketi</b>ni tayyorlang: muammo va maqsadlar daraxti, SMART maqsad, manfaatdor tomonlar reyestri (Mendelou matritsasi bilan), tuzilma va rahbar vakolatlari, RACI, kick-off kun tartibi va generatorda 10/10 olgan loyiha ustavi. Oxirida loyihangizni qo‘llab-quvvatlashi mumkin bo‘lgan davlat mexanizmini (tanlov, rezidentlik, inkubator) rasmiy manbaga havola bilan qisqacha tavsiflang.</p>
+  <div class="w-variant" data-title="Individual topshiriq: shakllanish paketi"><script type="application/json">
+  ["Talabalar yotoqxonasi Wi-Fi tarmog‘ini xavfsiz qilish (WPA2-Enterprise, foydalanuvchi autentifikatsiyasi)","Tuman hokimligi xodimlari uchun fishingga qarshi o‘quv va sinov kampaniyasi","Xususiy klinikada bemorlar ma’lumotlari zaxira nusxasini shifrlash","Kichik onlayn do‘kon uchun to‘lov sahifasini PCI DSS talablariga yaqinlashtirish","Universitet kutubxonasi elektron kataloglari uchun kirishni boshqarish","Maktab elektron jurnali uchun ota-onalar akkauntlarini himoyalash","Logistika kompaniyasi haydovchilari planshetlarini markazlashgan boshqarish (MDM)","Bank filiali uchun xodimlarning USB qurilmalarini nazorat qilish","IT Park rezidenti startapi uchun kod omboridagi maxfiy kalitlarni (secrets) boshqarish","Shahar transport kartasi tizimi uchun firibgarlik monitoringi pilotini tayyorlash","Telekom kompaniyasi call-markazi uchun ovozli firibgarlikka qarshi skript va o‘quv","Universitet ilmiy laboratoriyasi tadqiqot ma’lumotlarini xavfsiz saqlash tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Muammo va maqsadlar daraxti mantiqan to‘g‘ri</td><td>1</td></tr>
+    <tr><td>SMART maqsad baseline va muddat bilan</td><td>1</td></tr>
+    <tr><td>Manfaatdor tomonlar reyestri va tuzilma tanlovi asoslangan</td><td>1</td></tr>
+    <tr><td>RACI qoidalarga mos, kick-off kun tartibi to‘liq</td><td>1</td></tr>
+    <tr><td>Ustav 10/10, davlat qo‘llab-quvvatlash mexanizmi rasmiy manba bilan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Muammo daraxti</b>«Nima uchun?» — pastga, «Xo‘sh, nima bo‘ladi?» — yuqoriga.</div>
+    <div><b>Maqsad ≠ faoliyat</b>Maqsad — o‘zgarish, baseline va muddat bilan.</div>
+    <div><b>Mendelou</b>Har bir tomon uchun alohida muloqot strategiyasi.</div>
+    <div><b>Tuzilma</b>Ko‘p bo‘limli muhim loyiha — kuchli matritsa; startap — loyihaviy.</div>
+    <div><b>RACI</b>Bitta A, kamida bitta R; «hamma R» — xato.</div>
+    <div><b>Kanallar</b>n(n−1)/2 — jamoa kattalashsa, muloqot kvadratik murakkablashadi.</div>
+    <div><b>Ustav</b>Maqsad, natijalar, chegaralar, muddat, budjet, homiy, rahbar vakolati, xavflar.</div>
+  </div>
+</section>

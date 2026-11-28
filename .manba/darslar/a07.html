@@ -1,0 +1,453 @@
+<!--meta
+{
+  "lead": "Bugun siz bankning DLP (ma’lumot sizib chiqishining oldini olish) loyihasi bo‘yicha loyiha ofisi xodimisiz. Rahbariyat bir hafta ichida hujjatlar paketini kutmoqda: ishlar tuzilmasi, smeta va zaxiralar, xavflar reyestri, moliyaviy ko‘rsatkichlar. Byudjet limiti — 1 000 mln so‘m, birinchi qoralama esa 1 100 mln dan oshib ketdi. Hujjatlarni tayyorlaymiz, tekshiramiz va takomillashtiramiz.",
+  "goals": [
+    "loyiha hujjatlarini bosqichlar bo‘yicha tasniflab, o‘zgarishlarni boshqarish tartibini qo‘llay olasiz",
+    "WBS asosida smeta tuzib, CAPEX/OPEX va zaxiralarni hisoblay hamda byudjetni limitga moslashtira olasiz",
+    "xavflarni ehtimollik × ta’sir matritsasida baholab, ularga javob strategiyasini tanlay olasiz",
+    "PERT, NPV, diskontlangan qoplash muddati va ROSI ni Python’da hisoblovchi dasturlar yoza olasiz",
+    "qoralama hujjatdagi xatolarni topib, uni ekspertizaga tayyor holatga keltira olasiz"
+  ],
+  "z": "Qoralamadan v1.0 gacha",
+  "pyto": "Amaliyot qoidasi: raqam faqat bitta joyda hisoblanadi. Smetadagi summani matnga qo‘lda ko‘chirmang — jadval yoki dastur hisoblaydi, siz faqat natijani olasiz. Bugungi barcha Python topshiriqlari aynan shu qoidaga o‘rgatadi."
+}
+-->
+<div class="hook"><b class="q">1 100 mln ni qanday qilib 1 000 mln ga «sig‘dirish» mumkin — va qanday qilib mumkin emas?</b><p>Eng oson yo‘l — zaxirani o‘chirib tashlash yoki o‘qitishni smetadan chiqarish. Qog‘ozda byudjet limitga sig‘adi, hayotda esa birinchi kutilmagan hodisada loyiha to‘xtaydi, o‘qitilmagan xodimlar esa DLP ni «kuzatuv tizimi» deb boykot qiladi. Professional yo‘l boshqacha: WBS bo‘yicha har bir qatorni asoslash, narxlarni muzokara qilish, xavflarni baholab, zaxirani <b>asosli</b> qoldirish. Bugun aynan shuni mashq qilamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"WBS (ishlar tuzilmasi)","d":"Loyiha natijasini ierarxik ravishda kichik, baholanadigan ish paketlariga bo‘lish. 100% qoidasi: quyi darajalar yig‘indisi yuqori darajaga teng."},
+   {"t":"Ish paketi","d":"WBS ning eng quyi elementi: uning xarajati, muddati va mas’uli aniq baholanadi."},
+   {"t":"Xavflar reyestri","d":"Har bir xavf uchun: tavsif, ehtimollik, ta’sir, ball, egasi, javob strategiyasi va trigger yozilgan jadval."},
+   {"t":"Xavf matritsasi","d":"Ehtimollik (1–5) × ta’sir (1–5) jadvali; ball zonalari: past, o‘rta, yuqori."},
+   {"t":"Javob strategiyalari","d":"Salbiy xavflar uchun: chetlab o‘tish, o‘tkazish (sug‘urta, shartnoma), kamaytirish, qabul qilish."},
+   {"t":"O‘zgarish so‘rovi (CR)","d":"Bazaviy rejani o‘zgartirish taklifi: nima, nima uchun, muddat/xarajat/sifatga ta’siri."},
+   {"t":"ROSI","d":"Xavfsizlik investitsiyasining rentabelligi: (ALE oldin − ALE keyin − narx) / narx."},
+   {"t":"Diskontlangan qoplash muddati","d":"Diskontlangan pul oqimlarining yig‘indisi boshlang‘ich investitsiyani qoplaydigan vaqt."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">7.1-jadval. Bugun kerak bo‘ladigan formulalar va qoidalar</div>
+  <table><thead><tr><th>Nima</th><th>Formula yoki qoida</th></tr></thead><tbody>
+    <tr><td>PERT bahosi</td><td>t<sub>e</sub> = (O + 4M + P) / 6; σ = (P − O) / 6; yo‘l σ = √Σσ²</td></tr>
+    <tr><td>Bazaviy reja va byudjet</td><td>Bazaviy reja = ish paketlari + favqulodda zaxira; byudjet = bazaviy reja + boshqaruv zaxirasi</td></tr>
+    <tr><td>NPV</td><td>Σ CF<sub>t</sub> / (1 + r)<sup>t</sup> − I<sub>0</sub>; NPV ≥ 0 — qabul</td></tr>
+    <tr><td>Xavf bali</td><td>Ehtimollik × ta’sir: 1–4 past, 5–9 o‘rta, 10–25 yuqori (shu darsdagi shkala)</td></tr>
+    <tr><td>ALE, ROSI</td><td>ALE = AV × EF × ARO; ROSI = (ALE<sub>oldin</sub> − ALE<sub>keyin</sub> − narx) / narx</td></tr>
+    <tr><td>Versiyalash</td><td>v0.x — qoralama, v0.9 — ekspertiza, v1.0 — tasdiq, v1.x / v2.0 — tasdiqlangan o‘zgarishlar</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"WBS da quyi elementlar yig‘indisi yuqori element ishining 100% ini qamrashi kerak.","a":true,"e":"100% qoidasi: na ortiqcha, na yetishmaydigan ish."},
+   {"s":"Xavfni sug‘urta qilish — «o‘tkazish» strategiyasi.","a":true,"e":"Moliyaviy oqibat uchinchi tomonga o‘tadi."},
+   {"s":"Byudjet limitga sig‘masa, eng to‘g‘ri yo‘l — favqulodda zaxirani nolga tushirish.","a":false,"e":"Zaxira xavflar reyestriga asoslanadi; uni o‘chirish xavfni yo‘qotmaydi, faqat yashiradi."},
+   {"s":"Tasdiqlangan smetaga o‘zgarish faqat o‘zgarish so‘rovi orqali kiritiladi.","a":true,"e":"So‘rov → ta’sir tahlili → qaror → yangi versiya."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Hujjatlar amaliyoti" data-sub="7.1-mavzu">
+  <h2>Loyiha xujjatlarini tayyorlash bosqichlari va ularni takomillashtirish</h2>
+  <p class="lead-p">Uchta namunaviy topshiriq: (1) WBS va smeta, (2) byudjetni limitga asosli moslashtirish, (3) xavflar reyestri. Har biri bankdagi DLP loyihasi hujjatlar paketining bir qismi.</p>
+
+  <h3>Namunaviy topshiriq 1. DLP loyihasining WBS i</h3>
+  <p><b>Shart:</b> 1 500 ish joyiga DLP agentlarini joriy etish, 6 oy. Natijalarga yo‘naltirilgan WBS tuzing va har bir ish paketini smeta qatoriga bog‘lang.</p>
+  <ol class="steps">
+    <li><div class="st-title">1-daraja: loyiha natijasi</div><p>«Bankda ishlayotgan DLP tizimi» — fe’l emas, <b>natija</b> (ot) bilan nomlang.</p></li>
+    <li><div class="st-title">2-daraja: asosiy natijalar</div><p>1.1 Loyiha boshqaruvi; 1.2 Talablar va siyosatlar; 1.3 Infratuzilma; 1.4 DLP platformasi; 1.5 O‘qitish va kommunikatsiya; 1.6 Pilot va ishga tushirish.</p></li>
+    <li><div class="st-title">3-daraja: ish paketlari</div><p>Masalan, 1.4.1 Litsenziyalar xaridi; 1.4.2 Agentlarni tarqatish; 1.4.3 Siyosat qoidalarini sozlash. Har paket odatda 1–2 hafta (8–80 soat) va bitta mas’ul — «8/80 qoidasi»ga yaqin (8 soatdan kam emas, 80 soatdan ko‘p emas — mayda ishlar uchun keng tarqalgan mo‘ljal).</p></li>
+    <li><div class="st-title">Smetaga bog‘lash</div><p>Har bir ish paketi smetada alohida qator yoki qatorlar guruhi. Shunda «bu pul nima uchun?» degan savolga WBS kodi bilan javob berasiz.</p></li>
+    <li><div class="st-title">100% qoidasini tekshirish</div><p>Loyiha boshqaruvi va o‘qitish ham ish — ular ham WBS va smetada bo‘lishi shart. Eng ko‘p unutiladigan qismlar aynan shular.</p></li>
+  </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 700 200" role="img" aria-label="DLP loyihasi WBS">
+      <g font-family="Manrope, sans-serif" font-size="11.5" text-anchor="middle">
+        <rect x="250" y="8" width="200" height="34" rx="10" fill="#F59E0B" fill-opacity=".18" stroke="#F59E0B"/><text x="350" y="30" fill="currentColor" font-weight="700">1. Bankda ishlayotgan DLP tizimi</text>
+        <g stroke="currentColor" stroke-opacity=".4"><line x1="350" y1="42" x2="350" y2="60"/><line x1="60" y1="60" x2="640" y2="60"/><line x1="60" y1="60" x2="60" y2="74"/><line x1="176" y1="60" x2="176" y2="74"/><line x1="292" y1="60" x2="292" y2="74"/><line x1="408" y1="60" x2="408" y2="74"/><line x1="524" y1="60" x2="524" y2="74"/><line x1="640" y1="60" x2="640" y2="74"/></g>
+        <g fill="#6366F1" fill-opacity=".14" stroke="#6366F1"><rect x="8" y="74" width="104" height="40" rx="9"/><rect x="124" y="74" width="104" height="40" rx="9"/><rect x="240" y="74" width="104" height="40" rx="9"/><rect x="356" y="74" width="104" height="40" rx="9"/><rect x="472" y="74" width="104" height="40" rx="9"/><rect x="588" y="74" width="104" height="40" rx="9"/></g>
+        <g fill="currentColor"><text x="60" y="91">1.1 Loyiha</text><text x="60" y="106">boshqaruvi</text><text x="176" y="91">1.2 Talablar</text><text x="176" y="106">va siyosatlar</text><text x="292" y="98">1.3 Infratuzilma</text><text x="408" y="91">1.4 DLP</text><text x="408" y="106">platformasi</text><text x="524" y="91">1.5 O‘qitish va</text><text x="524" y="106">kommunikatsiya</text><text x="640" y="91">1.6 Pilot va</text><text x="640" y="106">ishga tushirish</text></g>
+        <g fill="currentColor" opacity=".8" font-size="10.5"><text x="408" y="134">1.4.1 Litsenziyalar</text><text x="408" y="150">1.4.2 Agentlar</text><text x="408" y="166">1.4.3 Qoidalar</text><text x="292" y="134">1.3.1 Serverlar</text><text x="292" y="150">1.3.2 Integratsiya</text><text x="524" y="134">1.5.1 Treninglar</text><text x="524" y="150">1.5.2 Ichki xabarlar</text></g>
+        <text x="350" y="192" fill="currentColor" opacity=".75">Ish paketlari darajasida smeta, muddat va mas’ul belgilanadi</text>
+      </g>
+    </svg>
+    <figcaption><b>7.1-rasm.</b> DLP loyihasi WBS ining yuqori darajalari</figcaption>
+  </figure>
+
+  <h3>Namunaviy topshiriq 2. Byudjetni limitga asosli moslashtirish</h3>
+  <p><b>Shart:</b> birinchi qoralama smeta bilan byudjet 1 000 mln so‘mlik limitdan oshdi. Cheklovlar (muzokaralar natijasi): litsenziya narxi bir ish joyi uchun 0,26 mln dan arzon bo‘lmaydi va 1 500 tadan kam olinmaydi (barcha ish joylari); zaxiralash uchun kamida 2 ta server; integrator qat’iy narxda kamida 120 mln ga rozi; o‘qitish kamida 20 nafar «ichki trener»ga; favqulodda zaxira ≥ 5%, boshqaruv zaxirasi ≥ 3%. Miqdor va narxlarni o‘zgartiring, so‘ng «Tekshirish»ni bosing.</p>
+  <ol class="steps">
+    <li><div class="st-title">Eng katta qatordan boshlang</div><p>Litsenziya — smetaning deyarli yarmi. Hajm uchun chegirma muzokarasi 1 ish joyiga 0,04 mln tejasa, 1 500 ta joyda bu 60 mln.</p></li>
+    <li><div class="st-title">Xavfsizlikka zarar qiladigan qisqartirishdan qoching</div><p>Serverlarni bitta qilish — zaxirasiz tizim; o‘qitishni o‘chirish — foydalanuvchilar qarshiligi xavfi (keyingi topshiriqdagi R3).</p></li>
+    <li><div class="st-title">Zaxirani asoslang</div><p>Favqulodda zaxira — xavflar reyestridagi ma’lum xavflarning kutilgan qiymati asosida; boshqaruv zaxirasi — tashkilot siyosati bo‘yicha.</p></li>
+    <li><div class="st-title">Natijani versiyalang</div><p>«Smeta_DLP_v0.3» → ekspertiza → «v1.0». Har bir o‘zgarish sababi izohda.</p></li>
+  </ol>
+  <div class="card" id="a07-byd">
+    <style>
+      #a07-byd .a07b-w{overflow-x:auto}
+      #a07-byd table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:600px}
+      #a07-byd th,#a07-byd td{padding:5px 6px;border-bottom:1px solid rgba(127,127,127,.2);text-align:right}
+      #a07-byd th:first-child,#a07-byd td:first-child{text-align:left}
+      #a07-byd input{width:74px;padding:3px 5px;border-radius:7px;border:1px solid rgba(127,127,127,.35);background:var(--surface-2);color:inherit;font:600 .86rem var(--f-mono);text-align:right}
+      #a07-byd input.bad{border-color:var(--bad)}
+      #a07-byd .a07b-t{font:700 .92rem var(--f-mono)}
+      #a07-byd .a07b-tag{font:600 .72rem var(--f-mono);padding:1px 6px;border-radius:6px;background:rgba(var(--accent-rgb),.15)}
+      #a07-byd .a07b-s{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+      @media (max-width:640px){#a07-byd .a07b-s{grid-template-columns:repeat(2,1fr)}}
+      #a07-byd .a07b-s div{padding:9px;border-radius:12px;background:var(--surface-2);text-align:center}
+      #a07-byd .a07b-s b{display:block;font:700 1.05rem var(--f-mono)}
+      #a07-byd .a07b-s small{color:var(--text-2)}
+      #a07-byd .a07b-r{margin-top:10px;padding:10px 12px;border-radius:12px;display:none;font-size:.92rem}
+      #a07-byd .a07b-r.ok{display:block;background:rgba(52,211,153,.12);border:1px solid var(--ok)}
+      #a07-byd .a07b-r.no{display:block;background:rgba(251,113,133,.1);border:1px solid var(--bad)}
+    </style>
+    <h4 style="margin-top:0">:ik-tanga: Byudjet rejalashtiruvchi · Smeta_DLP_v0.3 (mln so‘m)</h4>
+    <div class="a07b-w"><table><thead><tr><th>WBS / modda</th><th>Tur</th><th>Miqdor</th><th>Narx</th><th>Summa</th></tr></thead><tbody class="a07b-tb"></tbody></table></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;align-items:center">
+      <label>Favqulodda zaxira, % <input class="a07b-z" type="number" step="0.5" value="10"></label>
+      <label>Boshqaruv zaxirasi, % <input class="a07b-m" type="number" step="0.5" value="5"></label>
+    </div>
+    <div class="a07b-s">
+      <div><small>CAPEX / OPEX</small><b class="a07b-co">—</b></div>
+      <div><small>Ish paketlari</small><b class="a07b-d">—</b></div>
+      <div><small>Bazaviy reja</small><b class="a07b-bl">—</b></div>
+      <div><small>Byudjet (limit 1 000)</small><b class="a07b-bu">—</b></div>
+    </div>
+    <div style="margin-top:10px"><button type="button" class="btn sm primary a07b-chk">Tekshirish</button> <button type="button" class="btn sm a07b-rs">v0.3 ga qaytish</button></div>
+    <div class="a07b-r"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a07-byd'); if(!w) return;
+    var L0=[{n:'1.4.1 DLP agent litsenziyasi',t:'CAPEX',q:1500,p:0.30,qm:1500,pm:0.26},{n:'1.3.1 Serverlar va xotira',t:'CAPEX',q:2,p:60,qm:2,pm:60},{n:'1.3.2 Integrator xizmati',t:'CAPEX',q:1,p:150,qm:1,pm:120},{n:'1.4.4 Yillik texnik yordam',t:'OPEX',q:1,p:70,qm:1,pm:70},{n:'1.5.1 O‘qitish (kishi)',t:'OPEX',q:40,p:1.5,qm:20,pm:1.5},{n:'1.1 Loyiha jamoasi (oy)',t:'OPEX',q:6,p:20,qm:6,pm:20}];
+    var L, tb=w.querySelector('.a07b-tb'), Z=w.querySelector('.a07b-z'), M=w.querySelector('.a07b-m');
+    function r1(x){ return Math.round(x*10)/10; }
+    function build(){ tb.innerHTML=''; L.forEach(function(l){ var tr=document.createElement('tr'); tr.innerHTML='<td>'+l.n+'</td><td><span class="a07b-tag">'+l.t+'</span></td><td><input type="number" data-k="q" value="'+l.q+'"></td><td><input type="number" step="0.01" data-k="p" value="'+l.p+'"></td><td class="a07b-t"></td>'; Array.prototype.forEach.call(tr.querySelectorAll('input'),function(x){ x.addEventListener('input',function(){ var v=parseFloat(x.value); l[x.getAttribute('data-k')]=isNaN(v)?0:v; calc(); }); }); l.tr=tr; tb.appendChild(tr); }); calc(); }
+    function calc(){ var C=0,O=0; L.forEach(function(l){ var s=l.q*l.p; l.tr.querySelector('.a07b-t').textContent=r1(s); if(l.t==='CAPEX') C+=s; else O+=s; });
+      var d=C+O, z=parseFloat(Z.value)||0, m=parseFloat(M.value)||0, bl=d*(1+z/100), bu=bl*(1+m/100);
+      w.querySelector('.a07b-co').textContent=r1(C)+' / '+r1(O); w.querySelector('.a07b-d').textContent=r1(d); w.querySelector('.a07b-bl').textContent=r1(bl);
+      var b=w.querySelector('.a07b-bu'); b.textContent=r1(bu); b.style.color=bu<=1000?'var(--ok)':'var(--bad)'; return bu; }
+    w.querySelector('.a07b-chk').addEventListener('click',function(){
+      var bu=calc(), e=[];
+      L.forEach(function(l){ var bq=l.q<l.qm, bp=l.p<l.pm-1e-9; l.tr.querySelectorAll('input')[0].classList.toggle('bad',bq); l.tr.querySelectorAll('input')[1].classList.toggle('bad',bp);
+        if(bq) e.push(l.n+': miqdor '+l.qm+' dan kam bo‘lmasligi kerak.'); if(bp) e.push(l.n+': narx '+l.pm+' dan past bo‘lmaydi (muzokara chegarasi).'); });
+      var z=parseFloat(Z.value)||0, m=parseFloat(M.value)||0;
+      Z.classList.toggle('bad',z<5); M.classList.toggle('bad',m<3);
+      if(z<5) e.push('Favqulodda zaxira kamida 5% bo‘lishi kerak — xavflar reyestrida 3 ta yuqori xavf bor.');
+      if(m<3) e.push('Boshqaruv zaxirasi kamida 3% (bank siyosati).');
+      if(bu>1000) e.push('Byudjet '+r1(bu)+' mln — limitdan '+r1(bu-1000)+' mln oshdi.');
+      var r=w.querySelector('.a07b-r');
+      if(e.length){ r.className='a07b-r no'; r.innerHTML='<b>:ik-xato: Smeta ekspertizadan o‘tmadi:</b><ul>'+e.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'; }
+      else { r.className='a07b-r ok'; r.innerHTML=':ik-kubok: Smeta_DLP_v1.0 tayyor: byudjet '+r1(bu)+' mln, limitga sig‘adi va barcha cheklovlar saqlangan. O‘zgarishlar jurnaliga har bir tuzatish sababini yozing. <span class="xp">+30 XP</span>'; }
+    });
+    function reset(){ L=JSON.parse(JSON.stringify(L0)); Z.value=10; M.value=5; Z.classList.remove('bad'); M.classList.remove('bad'); w.querySelector('.a07b-r').className='a07b-r'; build(); }
+    Z.addEventListener('input',calc); M.addEventListener('input',calc);
+    w.querySelector('.a07b-rs').addEventListener('click',reset);
+    reset();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 3. Xavflar reyestri va matritsasi</h3>
+  <p><b>Shart:</b> DLP loyihasining 6 ta xavfini shkala bo‘yicha baholang va javob strategiyasini tanlang. <b>Ehtimollik:</b> 1 — &lt;10%, 2 — 10–30%, 3 — 30–50%, 4 — 50–70%, 5 — &gt;70%. <b>Ta’sir:</b> 1 — byudjetning &lt;1% i yoki &lt;1 hafta kechikish; 2 — 1–3% yoki 1–2 hafta; 3 — 3–7% yoki 2–4 hafta; 4 — 7–15% yoki 1–2 oy; 5 — &gt;15% yoki &gt;2 oy.</p>
+  <ol class="steps">
+    <li><div class="st-title">Xavfni to‘g‘ri yozing</div><p>«Sabab → hodisa → oqibat»: «Integrator muhandisi ketib qolsa (sabab), sozlash to‘xtaydi (hodisa), loyiha 3 haftaga kechikadi (oqibat)».</p></li>
+    <li><div class="st-title">Shkala bo‘yicha baholang</div><p>Taxmin emas — shkala: 60% ehtimol → 4; 3 hafta kechikish → 3. Ball = 4 × 3 = 12 → yuqori zona.</p></li>
+    <li><div class="st-title">Strategiyani tanlang</div><p>Yuqori ball — faol javob (chetlab o‘tish, kamaytirish, o‘tkazish); past ball — ko‘pincha qabul qilish va kuzatish. Kam ehtimolli, lekin halokatli xavf — sug‘urta (o‘tkazish).</p></li>
+  </ol>
+  <div class="card" id="a07-rsk">
+    <style>
+      #a07-rsk .a07r-g{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+      @media (max-width:760px){#a07-rsk .a07r-g{grid-template-columns:1fr}}
+      #a07-rsk .a07r-it{padding:8px 10px;border-radius:12px;background:var(--surface-2);margin-bottom:8px;font-size:.88rem}
+      #a07-rsk .a07r-it.ok{box-shadow:inset 4px 0 0 #10B981}
+      #a07-rsk .a07r-it.no{box-shadow:inset 4px 0 0 #F43F5E}
+      #a07-rsk select{padding:3px 4px;border-radius:7px;border:1px solid rgba(127,127,127,.35);background:var(--surface);color:inherit;font-size:.82rem;margin:4px 4px 0 0}
+      #a07-rsk .a07r-e{font-size:.82rem;margin-top:4px;display:none}
+      #a07-rsk .a07r-m{display:grid;grid-template-columns:22px repeat(5,1fr);gap:3px;font:600 .75rem var(--f-mono)}
+      #a07-rsk .a07r-m div{min-height:44px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;text-align:center}
+      #a07-rsk .a07r-m .lo{background:rgba(16,185,129,.22)}
+      #a07-rsk .a07r-m .md{background:rgba(245,158,11,.25)}
+      #a07-rsk .a07r-m .hi{background:rgba(244,63,94,.25)}
+      #a07-rsk .a07r-m .ax{min-height:0}
+      #a07-rsk .a07r-m b{background:var(--surface);border:1px solid currentColor;border-radius:5px;padding:0 3px}
+      #a07-rsk .a07r-s{margin-top:8px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">:ik-ogoh: Xavflar reyestri · DLP loyihasi</h4>
+    <div class="a07r-g"><div class="a07r-list"></div>
+      <div><div style="font-size:.82rem;color:var(--text-2);margin-bottom:4px">Ehtimollik ↑ / Ta’sir →</div><div class="a07r-m"></div><div class="a07r-s"></div></div></div>
+    <div style="margin-top:8px"><button type="button" class="btn sm primary a07r-chk">Tekshirish</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a07-rsk'); if(!w) return;
+    var S=['chetlab o‘tish','o‘tkazish','kamaytirish','qabul qilish'];
+    var R=[
+      {id:'R1',t:'Litsenziya narxi dollarda; kurs o‘zgarishi tufayli smeta 5% oshishi ehtimoli taxminan 60%.',p:4,i:3,s:[1,2],e:'4 × 3 = 12, yuqori. Narxni so‘mda qat’iy belgilash (shartnoma orqali o‘tkazish) yoki valyuta zaxirasi (kamaytirish).'},
+      {id:'R2',t:'Integratorning asosiy muhandisi loyihadan ketishi — ehtimoli 20%, bunda 3 hafta kechikish.',p:2,i:3,s:[2],e:'2 × 3 = 6, o‘rta. Shartnomada zaxira muhandis va bilimlarni hujjatlashtirish talabi — kamaytirish.'},
+      {id:'R3',t:'Xodimlar DLP ni «kuzatuv» deb qarshilik ko‘rsatishi — ehtimoli 80%, natijada 1–2 hafta kechikish.',p:5,i:2,s:[2],e:'5 × 2 = 10, yuqori. Ochiq kommunikatsiya, ichki trenerlar, siyosatni tushuntirish — kamaytirish.'},
+      {id:'R4',t:'Server xonasida yong‘in — ehtimoli 2%, zarar byudjetning taxminan 30% i.',p:1,i:5,s:[1],e:'1 × 5 = 5, o‘rta. Kam ehtimolli, ammo halokatli: sug‘urta — o‘tkazish (zaxira nusxa — qo‘shimcha kamaytirish).'},
+      {id:'R5',t:'DLP bankning eski pochta serveri bilan mos kelmasligi — ehtimoli 40%, bunda 2 oydan ortiq kechikish.',p:3,i:5,s:[0,2],e:'3 × 5 = 15, yuqori. Xariddan oldin PoC (sinov) — mos kelmasa boshqa mahsulot tanlanadi: chetlab o‘tish yoki kamaytirish.'},
+      {id:'R6',t:'Hisobot shabloni dizayni buyurtmachiga yoqmasligi — ehtimoli 45%, tuzatish bir necha soatlik ish.',p:3,i:1,s:[3],e:'3 × 1 = 3, past. Qabul qilish va kuzatish.'}
+    ];
+    var U=R.map(function(){return {p:0,i:0,s:-1};}), list=w.querySelector('.a07r-list');
+    function sel(lbl,n,arr){ var h='<select data-k="'+n+'"><option value="">'+lbl+'</option>'; arr.forEach(function(v,k){ h+='<option value="'+(n==='s'?k:v)+'">'+v+'</option>'; }); return h+'</select>'; }
+    R.forEach(function(r,i){ var d=document.createElement('div'); d.className='a07r-it'; d.innerHTML='<b>'+r.id+'.</b> '+r.t+'<br>'+sel('Ehtimollik','p',[1,2,3,4,5])+sel('Ta’sir','i',[1,2,3,4,5])+sel('Strategiya','s',S)+'<div class="a07r-e"></div>';
+      Array.prototype.forEach.call(d.querySelectorAll('select'),function(x){ x.addEventListener('change',function(){ var k=x.getAttribute('data-k'); U[i][k]=x.value===''?(k==='s'?-1:0):parseInt(x.value,10); mat(); }); }); list.appendChild(d); });
+    function mat(){ var m=w.querySelector('.a07r-m'), h='';
+      for(var p=5;p>=1;p--){ h+='<div class="ax">'+p+'</div>'; for(var i=1;i<=5;i++){ var sc=p*i, c=sc>=10?'hi':(sc>=5?'md':'lo'), ids=''; U.forEach(function(u,k){ if(u.p===p&&u.i===i) ids+='<b>'+R[k].id+'</b>'; }); h+='<div class="'+c+'" title="'+sc+'">'+ids+'</div>'; } }
+      h+='<div class="ax"></div>'; for(var j=1;j<=5;j++) h+='<div class="ax">'+j+'</div>'; m.innerHTML=h; }
+    w.querySelector('.a07r-chk').addEventListener('click',function(){ var ball=0;
+      Array.prototype.forEach.call(list.children,function(d,i){ var r=R[i],u=U[i], ok=(u.p===r.p)+(u.i===r.i)+(r.s.indexOf(u.s)>=0); ball+=ok; d.className='a07r-it '+(ok===3?'ok':'no'); var e=d.querySelector('.a07r-e'); e.style.display='block'; e.innerHTML=(ok===3?':ik-ok: ':':ik-xato: ')+'Ehtimollik '+r.p+', ta’sir '+r.i+'. '+r.e; });
+      w.querySelector('.a07r-s').innerHTML='Ball: '+ball+' / '+(R.length*3)+(ball>=16?' <span class="xp">+30 XP</span>':''); });
+    mat();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Bashorat qiling, keyin tekshiring"><script type="application/json">
+  [{"t":"Zaxira foizi va byudjet","task":"<p>Byudjet rejalashtiruvchida favqulodda zaxirani 10% dan 5% ga tushiring (boshqa hamma narsa o‘zgarmasin).</p>","predict":{"q":"Byudjet taxminan qancha kamayadi?","o":["Taxminan 51 mln","Aniq 5 mln","Taxminan 100 mln","O‘zgarmaydi"],"a":0},"result":"Taxminan 970 × 0,05 × 1,05 ≈ 51 mln","why":"Zaxira ish paketlari summasidan (970) olinadi va boshqaruv zaxirasi bazaviy rejaga qo‘shiladi: kamayish ≈ 970 × 5% × 1,05."},
+   {"t":"Stavka oshsa","task":"<p>Pastdagi «Laboratoriya» kodida <code>r = 0.20</code> ni <code>0.30</code> ga o‘zgartiring.</p>","predict":{"q":"NPV qanday o‘zgaradi?","o":["Manfiy bo‘lib qoladi","Oshadi","O‘zgarmaydi","Ikki barobar oshadi"],"a":0},"result":"NPV ≈ −97,6 mln","why":"IRR ≈ 25,3%; stavka IRR dan oshsa, NPV manfiyga o‘tadi."},
+   {"t":"Pul oqimi tartibi","task":"<p>Laboratoriyada pul oqimlarini teskari tartibda yozing: <code>[600, 550, 500, 450]</code> (r = 0.20).</p>","predict":{"q":"NPV qanday o‘zgaradi?","o":["Oshadi","Kamayadi","O‘zgarmaydi","Nolga teng bo‘ladi"],"a":0},"result":"NPV ≈ +188,3 mln (oldin +129,9)","why":"Katta tushumlar erta kelsa, ular kamroq diskontlanadi. Shuning uchun investorlar tez qaytadigan loyihalarni afzal ko‘radi."}]
+  </script></div>
+  <div class="w-py" data-title="Laboratoriya: NPV tajribalari" data-desc="Sinov ishlaridagi o‘zgarishlarni shu yerda bajaring.">
+  <script type="text/plain" class="kod">
+I0 = 1200
+r = 0.20
+cf = [450, 500, 550, 600]
+npv = sum(c / (1 + r) ** (t + 1) for t, c in enumerate(cf)) - I0
+print(f"NPV = {npv:.2f} mln so‘m")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson topshiriqlardan murakkabiga. Python topshiriqlarida <code>input()</code> ni taklif matnisiz yozing va chiqishni namunadagidek formatlang — <b>Tekshirish</b> tugmasi bir nechta test bilan sinaydi.</p>
+
+  <div class="w-match" data-title="1. Hujjat va loyiha bosqichi"><script type="application/json">
+  [["Biznes-keys","Tashabbus"],["Xavflar reyestri","Rejalashtirish"],["Uchrashuv bayonnomasi","Ijro"],["O‘zgarish so‘rovi","Monitoring va nazorat"],["Olingan saboqlar","Yakunlash"],["Loyiha nizomi","Tashabbus (rasmiy start)"]]
+  </script></div>
+
+  <div class="w-order" data-title="2. O‘zgarishlarni boshqarish tartibi" data-desc="Homiy DLP ga qo‘shimcha 300 ta ish joyini qo‘shishni so‘radi. Qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["O‘zgarish so‘rovini (CR) rasmiy shaklda ro‘yxatga olish","Doira, muddat, xarajat, sifat va xavflarga ta’sirini tahlil qilish","Variantlarni tayyorlash (qo‘shimcha byudjet yoki bosqichga ajratish)","O‘zgarishlar qo‘mitasi yoki homiy qarori","Bazaviy reja, smeta va jadvalni yangilab, yangi versiya chiqarish","Manfaatdor tomonlarni xabardor qilish va o‘zgarishlar jurnaliga yozish"]
+  </script></div>
+
+  <div class="w-py" data-title="3. PERT: ishlar bahosi" data-desc="Birinchi qatorda ishlar soni n, keyingi n qatorda har bir ish uchun «O M P» (bo‘sh joy bilan). Kritik yo‘lning kutilgan davomiyligini va sigma ni chiqaring: «Jami: X.X» va «Sigma: Y.YY»." data-stdin="3\n2 4 6\n3 5 13\n1 2 3">
+  <script type="text/plain" class="kod">
+import math
+n = int(input())
+# har bir ish uchun O, M, P ni o‘qing
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\n2 4 6\n3 5 13\n1 2 3","out":"Jami: 12.0\nSigma: 1.83","nom":"3 ta ish"},{"in":"2\n5 8 17\n2 3 4","out":"Jami: 12.0\nSigma: 2.03","nom":"2 ta ish"},{"in":"4\n1 1 1\n2 3 10\n4 6 8\n3 3 9","out":"Jami: 15.0\nSigma: 1.80","nom":"4 ta ish"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+n = int(input())
+te = 0
+dispersiya = 0
+for _ in range(n):
+    o, m, p = map(float, input().split())
+    te += (o + 4 * m + p) / 6
+    dispersiya += ((p - o) / 6) ** 2
+print(f"Jami: {te:.1f}")
+print(f"Sigma: {math.sqrt(dispersiya):.2f}")
+  </script></div>
+
+  <div class="w-py" data-title="4. NPV va investitsiya qarori" data-desc="Kiritish: investitsiya I0, stavka (foizda, masalan 20), keyingi qatorda yillik pul oqimlari bo‘sh joy bilan. Chiqish: «NPV: X.XX» va «Qaror: qabul» (NPV ≥ 0) yoki «Qaror: rad»." data-stdin="1200\n20\n450 500 550 600">
+  <script type="text/plain" class="kod">
+I0 = float(input())
+r = float(input()) / 100
+cf = list(map(float, input().split()))
+# NPV ni hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"NPV: 129.86\nQaror: qabul","nom":"SOC"},{"in":"1000\n15\n300 300 300","out":"NPV: -315.03\nQaror: rad","nom":"3 yil"},{"in":"800\n30\n-150 100 400 700 1000","out":"NPV: -159.73\nQaror: rad","nom":"startap, 30%"}]</script>
+  <script type="text/plain" class="yechim">
+I0 = float(input())
+r = float(input()) / 100
+cf = list(map(float, input().split()))
+npv = -I0
+for t, c in enumerate(cf):
+    npv += c / (1 + r) ** (t + 1)
+print(f"NPV: {npv:.2f}")
+print("Qaror:", "qabul" if npv >= 0 else "rad")
+  </script></div>
+
+  <div class="w-py" data-title="5. Diskontlangan qoplash muddati" data-desc="Kiritish 4-topshiriqdagidek. Yig‘ma diskontlangan pul oqimi investitsiyani qoplagan yilni kasr qismi bilan toping: «Qoplash: X.XX yil». Qoplanmasa — «Qoplanmaydi». Formula: t + qoldiq / PV(t+1)." data-stdin="1200\n20\n450 500 550 600">
+  <script type="text/plain" class="kod">
+I0 = float(input())
+r = float(input()) / 100
+cf = list(map(float, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"Qoplash: 3.55 yil","nom":"SOC"},{"in":"1000\n15\n300 300 300","out":"Qoplanmaydi","nom":"yetmaydi"},{"in":"500\n10\n200 200 200","out":"Qoplanmaydi","nom":"chegarada"}]</script>
+  <script type="text/plain" class="yechim">
+I0 = float(input())
+r = float(input()) / 100
+cf = list(map(float, input().split()))
+qoldiq = I0
+natija = None
+for t, c in enumerate(cf):
+    pv = c / (1 + r) ** (t + 1)
+    if pv > 0 and pv >= qoldiq:
+        natija = t + qoldiq / pv
+        break
+    qoldiq -= pv
+if natija is None:
+    print("Qoplanmaydi")
+else:
+    print(f"Qoplash: {natija:.2f} yil")
+  </script></div>
+
+  <div class="w-quiz" data-title="6. Qoralamadagi xatolarni toping"><script type="application/json">
+  [{"q":"Nizom qoralamasidagi qaysi maqsad SMART talablariga javob beradi?","o":["2026-yil dekabrgacha 1 500 ish joyiga DLP agentini o‘rnatib, maxfiy hujjatlarning nazoratsiz e-pochta orqali chiqishini 90% ga kamaytirish","Bank xavfsizligini zamonaviy darajaga ko‘tarish","DLP tizimini imkon qadar tez joriy etish","Ma’lumot sizib chiqishini butunlay yo‘q qilish"],"a":0,"e":"Ko‘rsatkich, qiymat va muddat bor; oxirgisi — erishib bo‘lmaydigan absolyut maqsad."},
+   {"q":"Smetada «Boshqa xarajatlar — 120 mln» qatori bor. Ekspert nima deydi?","o":["Asoslanmagan qator: WBS ish paketiga bog‘lab, tarkibini ochib bering","Hammasi joyida","Bu boshqaruv zaxirasi, izoh shart emas","Qatorni ikkiga bo‘lish yetarli"],"a":0,"e":"Har bir so‘m WBS kodi va hisob-kitob bilan asoslanadi."},
+   {"q":"Kalendar rejada «Agentlarni tarqatish» ishi «Litsenziya xaridi»dan oldin turibdi. Bu qanday xato?","o":["Bog‘liqlik xatosi (FS mantig‘i buzilgan)","Davomiylik xatosi","Smeta xatosi","Xato emas"],"a":0,"e":"Litsenziyasiz agent tarqatib bo‘lmaydi."},
+   {"q":"Yuborilgan fayl nomi «DLP_smeta_yakuniy_YANGI2.xlsx». Qaysi takomillashtirish to‘g‘ri?","o":["Versiyalash qoidasi: DLP_smeta_v1.0_2026-02-10.xlsx va o‘zgarishlar jurnali","Faylga «ENG_YANGI» qo‘shish","Faylni parol bilan himoyalash yetarli","Nomi muhim emas"],"a":0,"e":"Versiya, sana va holat nomdan ko‘rinishi kerak."}]
+  </script></div>
+
+  <div class="w-py" data-title="7. ALE va ROSI" data-desc="Kiritish (har biri alohida qatorda): aktiv qiymati AV, zarar ulushi EF (0–1), chora ko‘rilgunga qadar ARO, keyin ARO, chora narxi. Chiqish: «ALE oldin: X.X», «ALE keyin: Y.Y», «ROSI: Z.Z%»." data-stdin="2000\n0.15\n0.6\n0.1\n100">
+  <script type="text/plain" class="kod">
+av = float(input())
+ef = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2000\n0.15\n0.6\n0.1\n100","out":"ALE oldin: 180.0\nALE keyin: 30.0\nROSI: 50.0%","nom":"DLP"},{"in":"500\n0.4\n2\n0.5\n120","out":"ALE oldin: 400.0\nALE keyin: 100.0\nROSI: 150.0%","nom":"phishing"},{"in":"1000\n0.05\n1\n0.8\n50","out":"ALE oldin: 50.0\nALE keyin: 40.0\nROSI: -80.0%","nom":"foydasiz chora"}]</script>
+  <script type="text/plain" class="yechim">
+av = float(input())
+ef = float(input())
+aro1 = float(input())
+aro2 = float(input())
+narx = float(input())
+sle = av * ef
+oldin = sle * aro1
+keyin = sle * aro2
+rosi = (oldin - keyin - narx) / narx * 100
+print(f"ALE oldin: {oldin:.1f}")
+print(f"ALE keyin: {keyin:.1f}")
+print(f"ROSI: {rosi:.1f}%")
+  </script></div>
+
+  <div class="w-match" data-title="8. Xavf va javob strategiyasi"><script type="application/json">
+  [["Server xonasini yong‘indan sug‘urtalash","O‘tkazish"],["Mos kelmaydigan mahsulotni xariddan oldin PoC bilan rad etish","Chetlab o‘tish"],["Kalit muhandis uchun zaxira xodim tayyorlash","Kamaytirish"],["Shablon dizayni bo‘yicha kichik e’tirozni kuzatib borish","Qabul qilish"],["Narxni shartnomada so‘mda qat’iy belgilash","O‘tkazish (pudratchiga)"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nima uchun yomon</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>WBS ish (fe’l) bilan boshlanadi: «o‘rnatish», «sozlash»</td><td>Natija ko‘rinmaydi, qabul qilish mezoni yo‘q</td><td>Yuqori darajalar — natijalar (ot): «Sozlangan DLP qoidalari to‘plami»</td></tr>
+    <tr><td>Loyiha boshqaruvi va o‘qitish WBS da yo‘q</td><td>100% qoidasi buzilgan, smeta past chiqadi</td><td>Ular ham ish paketlari</td></tr>
+    <tr><td>Limitga sig‘ish uchun zaxirani o‘chirish</td><td>Xavf yo‘qolmaydi, faqat ko‘rinmay qoladi</td><td>Narx muzokarasi, doirani bosqichlash, CR orqali qaror</td></tr>
+    <tr><td>Xavfni «xavfsizlik past» kabi umumiy yozish</td><td>Baholab ham, boshqarib ham bo‘lmaydi</td><td>Sabab → hodisa → oqibat; shkala bo‘yicha ball</td></tr>
+    <tr><td>Kam ehtimolli halokatli xavfni e’tiborsiz qoldirish</td><td>Ball past, lekin oqibati loyihani yo‘q qiladi</td><td>Sug‘urta, zaxira nusxa — alohida nazorat</td></tr>
+    <tr><td>Python’da foizni 100 ga bo‘lishni unutish</td><td><code>(1 + 20) ** t</code> — NPV deyarli −I₀ ga teng chiqadi</td><td><code>r = float(input()) / 100</code></td></tr>
+    <tr><td>Natijani formatlamaslik</td><td><code>129.86231…</code> — test o‘tmaydi, hisobotda ham chiroyli emas</td><td><code>f"{x:.2f}"</code></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: smeta kalkulyatori</h3>
+    <p>Loyiha ofisi uchun dastur yozing. <span class="xp">+60 XP</span> Kiritish:</p>
+    <ul>
+      <li>1-qator: moddalar soni <b>n</b>;</li>
+      <li>keyingi n qator: <code>TUR SUMMA</code>, bunda TUR — <code>CAPEX</code> yoki <code>OPEX</code>;</li>
+      <li>oxirgi qator: <code>zaxira_foizi boshqaruv_foizi limit</code> (bo‘sh joy bilan).</li>
+    </ul>
+    <p>Hisob: bazaviy reja = (CAPEX + OPEX) × (1 + zaxira/100); byudjet = bazaviy reja × (1 + boshqaruv/100). Chiqish (bir xona aniqlik):</p>
+    <pre class="code">CAPEX: 720.0
+OPEX: 250.0
+Bazaviy reja: 1067.0
+Byudjet: 1120.4
+Holat: limitdan 120.4 mln oshdi</pre>
+    <p>Byudjet limitdan oshmasa — <code>Holat: limitga sig‘adi</code>.</p>
+    <div class="w-py" data-title="Smeta kalkulyatori" data-stdin="6\nCAPEX 450\nCAPEX 120\nCAPEX 150\nOPEX 70\nOPEX 60\nOPEX 120\n10 5 1000" data-rows="16">
+    <script type="text/plain" class="kod">
+n = int(input())
+capex = 0
+opex = 0
+# moddalarni o‘qing, so‘ng oxirgi qatorni
+    </script>
+    <script type="application/json" class="testlar">[{"in":"6\nCAPEX 450\nCAPEX 120\nCAPEX 150\nOPEX 70\nOPEX 60\nOPEX 120\n10 5 1000","out":"CAPEX: 720.0\nOPEX: 250.0\nBazaviy reja: 1067.0\nByudjet: 1120.4\nHolat: limitdan 120.4 mln oshdi","nom":"DLP v0.3"},{"in":"3\nCAPEX 300\nOPEX 200\nOPEX 100\n8 3 700","out":"CAPEX: 300.0\nOPEX: 300.0\nBazaviy reja: 648.0\nByudjet: 667.4\nHolat: limitga sig‘adi","nom":"kichik loyiha"},{"in":"2\nCAPEX 100\nOPEX 50\n0 0 150","out":"CAPEX: 100.0\nOPEX: 50.0\nBazaviy reja: 150.0\nByudjet: 150.0\nHolat: limitga sig‘adi","nom":"aniq chegarada"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+capex = 0
+opex = 0
+for _ in range(n):
+    tur, summa = input().split()
+    if tur == "CAPEX":
+        capex += float(summa)
+    else:
+        opex += float(summa)
+z, b, limit = map(float, input().split())
+bazaviy = (capex + opex) * (1 + z / 100)
+byudjet = bazaviy * (1 + b / 100)
+print(f"CAPEX: {capex:.1f}")
+print(f"OPEX: {opex:.1f}")
+print(f"Bazaviy reja: {bazaviy:.1f}")
+print(f"Byudjet: {byudjet:.1f}")
+if byudjet <= limit:
+    print("Holat: limitga sig‘adi")
+else:
+    print(f"Holat: limitdan {byudjet - limit:.1f} mln oshdi")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"WBS ning 100% qoidasi nimani talab qiladi?","o":["Quyi elementlar yuqori element ishining aynan 100% ini qamrashini","Har bir ish 100 soatdan oshmasligini","Byudjetning 100% i CAPEX bo‘lishini","Barcha ishlar parallel bajarilishini"],"a":0,"e":"Na ortiqcha, na yetishmaydigan ish."},
+   {"q":"Ehtimollik 4, ta’sir 3. Darsdagi shkalada xavf zonasi?","o":["Yuqori (12)","O‘rta (7)","Past (4)","Hisoblab bo‘lmaydi"],"a":0,"e":"4 × 3 = 12 ≥ 10."},
+   {"q":"Ish paketlari 800, favqulodda zaxira 10%, boshqaruv zaxirasi 5%. Byudjet?","o":["924","920","880","840"],"a":0,"e":"800 × 1,1 = 880; 880 × 1,05 = 924."},
+   {"q":"SLE = 200, ARO 0,5 dan 0,1 ga tushdi, chora narxi 40. ROSI?","o":["100%","200%","50%","−20%"],"a":0,"e":"(100 − 20 − 40) / 40 = 1 = 100%."},
+   {"q":"Homiy smeta tasdiqlangandan keyin qo‘shimcha modul so‘radi. Birinchi qadam?","o":["O‘zgarish so‘rovini rasmiylashtirib, ta’sirini tahlil qilish","Modulni darhol qo‘shish","Rad etish","Zaxiradan jimgina to‘lash"],"a":0,"e":"Change control."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>WBS qanday tuziladi va u smeta bilan qanday bog‘lanadi?</summary><p>Loyiha natijasi asosiy natijalarga, ular ish paketlariga bo‘linadi (100% qoidasi). Har bir ish paketi smetada alohida qator yoki guruhga ega bo‘lib, xarajat WBS kodi bilan asoslanadi.</p></details>
+    <details class="qa"><summary>Byudjet limitdan oshsa, qanday asosli choralar ko‘riladi?</summary><p>Eng katta qatorlarda narx muzokarasi, texnik muqobillar, doirani bosqichlarga ajratish, moliyalashtirish manbasini kengaytirish — barchasi o‘zgarish so‘rovi orqali. Zaxiralarni asossiz o‘chirish va xavfsizlikka zarar qiluvchi qisqartirishlar noto‘g‘ri.</p></details>
+    <details class="qa"><summary>Favqulodda zaxira qanday asoslanadi?</summary><p>Xavflar reyestridagi ma’lum xavflarning kutilgan qiymati (ehtimollik × xarajat ta’siri) yig‘indisi yoki tashkilot tajribasiga asoslangan foiz bilan.</p></details>
+    <details class="qa"><summary>Xavf qanday yoziladi va baholanadi?</summary><p>«Sabab → hodisa → oqibat» shaklida; ehtimollik va ta’sir 1–5 shkala bo‘yicha baholanib, ball = ehtimollik × ta’sir; zona bo‘yicha ustuvorlik belgilanadi.</p></details>
+    <details class="qa"><summary>Salbiy xavflarga javobning to‘rtta strategiyasini misollar bilan ayting.</summary><p>Chetlab o‘tish (mos kelmaydigan mahsulotni PoC dan so‘ng rad etish), o‘tkazish (sug‘urta, qat’iy narxli shartnoma), kamaytirish (zaxira xodim, o‘qitish), qabul qilish (kichik dizayn e’tirozlari — kuzatish).</p></details>
+    <details class="qa"><summary>O‘zgarishlarni boshqarish tartibi qanday?</summary><p>So‘rovni ro‘yxatga olish → ta’sir tahlili → variantlar → qo‘mita/homiy qarori → bazaviy reja va hujjatlarni yangilash (yangi versiya) → xabardor qilish va jurnalga yozish.</p></details>
+    <details class="qa"><summary>Diskontlangan qoplash muddati qanday hisoblanadi?</summary><p>Har yilgi pul oqimi diskontlanadi, investitsiyaning qoplanmagan qoldig‘idan ketma-ket ayiriladi; qoldiq qoplangan yilda: oldingi to‘liq yillar soni + qoldiq / shu yilgi PV.</p></details>
+    <details class="qa"><summary>ROSI manfiy bo‘lsa, bu nimani anglatadi?</summary><p>Chora narxi u kamaytirgan kutilgan zarardan yuqori — iqtisodiy jihatdan o‘zini oqlamaydi (agar qonun talabi yoki boshqa sifat omillari bo‘lmasa).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (9 soat): <b>«Loyihalarga investitsiyalarni jalb etilishi. Risk va unga ta’sir etuvchi omillar Samarali va samarasiz investitsiyalar. Loyihalarda risk xavfini aniqlash va boshqarish.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi loyiha uchun 3 darajali WBS (kamida 15 ta ish paketi) va unga bog‘langan smeta tuzing (CAPEX/OPEX, zaxiralar bilan).</li>
+    <li>Kamida 8 ta xavfdan iborat <b>xavflar reyestri</b> tuzing: sabab → hodisa → oqibat, ehtimollik, ta’sir, ball, egasi, strategiya, trigger. 5×5 matritsaga joylashtiring.</li>
+    <li>Favqulodda zaxirani xavflar reyestri asosida hisoblang va asoslang.</li>
+    <li>Loyihaning NPV va diskontlangan qoplash muddatini hisoblang (darsdagi dasturlaringiz bilan) va investitsiya <b>samarali yoki samarasiz</b> ekani haqida xulosa yozing; eng yuqori 2 ta xavf ro‘y bersa, NPV qanday o‘zgarishini ko‘rsating.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: loyiha"><script type="application/json">
+  ["Bankda DLP tizimini joriy etish (2 000 ish joyi)","Universitet SOC markazini qurish","Klinikalar tarmog‘ida elektron tibbiy kartalarni himoyalash","Onlayn do‘kon uchun WAF va DDoS himoyasi","Hokimiyat videokuzatuv tarmog‘ini segmentatsiyalash","Mobil operatorda SIEM ni yangilash","IT Park startapi: phishing-simulyator xizmati","Logistika kompaniyasida PAM tizimi","Maktablar uchun xavfsiz Wi-Fi tarmog‘i","Energetika korxonasida SCADA monitoringi","To‘lov ilovasi uchun firibgarlikka qarshi modul","Universitet uchun yagona identifikatsiya (SSO)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>WBS 100% qoidasiga mos, smeta unga bog‘langan va arifmetik to‘g‘ri</td><td>1,5</td></tr>
+    <tr><td>Xavflar reyestri to‘liq, baholar shkalaga mos, strategiyalar asoslangan</td><td>1,5</td></tr>
+    <tr><td>Zaxira hisob-kitobi xavflarga asoslangan</td><td>1</td></tr>
+    <tr><td>NPV, qoplash muddati va xavf ssenariysi bo‘yicha xulosa</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>WBS</b>Natijalar bo‘yicha, 100% qoidasi, ish paketlari smetaga bog‘lanadi.</div>
+    <div><b>Smeta</b>CAPEX/OPEX, ish paketlari + favqulodda zaxira + boshqaruv zaxirasi.</div>
+    <div><b>Limitga sig‘ish</b>Muzokara, muqobil, bosqichlash — zaxirani o‘chirish emas.</div>
+    <div><b>Xavflar</b>Sabab → hodisa → oqibat, ehtimollik × ta’sir, to‘rt strategiya.</div>
+    <div><b>O‘zgarishlar</b>CR → ta’sir tahlili → qaror → yangi versiya → jurnal.</div>
+    <div><b>Moliya</b>PERT, NPV, diskontlangan qoplash muddati, ROSI — dastur bilan, xatosiz.</div>
+    <div><b>Takomillashtirish</b>Qoralamani ekspert ko‘zi bilan tekshirish va versiyalash.</div>
+  </div>
+</section>

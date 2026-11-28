@@ -1,0 +1,500 @@
+<!--meta
+{
+  "lead": "Kodak birinchi raqamli fotoapparatni o‘zi yaratgan, lekin raqamli davrda bozorni boy berdi. Yandex Go esa birorta mashinaga ega bo‘lmay turib, taksi bozorini qayta qurdi. Farq — <b>ixtiro</b> va <b>innovatsiya</b> o‘rtasida, hamda g‘oyani <b>loyiha</b> orqali bozorga olib chiqa bilishda. Bu darsda innovatsiya turlarini, ularning iqtisodiyotdagi o‘rnini va nega har qanday innovatsiya oxir-oqibat loyiha sifatida boshqarilishini o‘rganasiz.",
+  "goals": [
+    "ixtiro va innovatsiyani farqlab, innovatsiyani Shumpeter va Oslo qo‘llanmasi bo‘yicha tasniflay olasiz",
+    "innovatsiyalarni yangilik darajasi bo‘yicha (inkremental, radikal, buzuvchi) ajrata olasiz",
+    "innovatsiyalarni boshqarishning «voronka» va Stage-Gate modellarini tushuntira olasiz",
+    "innovatsiyalarning iqtisodiy o‘sishdagi rolini (Shumpeter, Kondratyev to‘lqinlari, Rojers diffuziyasi) izohlay olasiz",
+    "innovatsiya va loyiha o‘rtasidagi bog‘liqlikni, TRL shkalasini qo‘llay olasiz",
+    "zamonaviy loyiha boshqaruvi standartlari (PMBOK, PRINCE2, Scrum, ISO 21502) va Gartner shov-shuv sikli fazalarini taniy olasiz"
+  ],
+  "z": "G‘oyadan bozorgacha",
+  "pyto": "Bu fanda har bir mavzuni o‘zingizning «startap»ingizga bog‘lab boring. Hozirdanoq axborot xavfsizligi sohasidan bitta g‘oya tanlang (masalan, kichik biznes uchun SOC xizmati yoki DLP tizimi) — semestr oxirigacha u to‘liq loyiha hujjatiga aylanadi."
+}
+-->
+<div class="hook"><b class="q">Nega fotoapparatni ixtiro qilgan kompaniya raqamli davrda yutqazdi?</b><p>1975-yilda Kodak muhandisi Stiven Sasson dunyodagi birinchi raqamli fotoapparat prototipini yaratdi. Kompaniya ixtirodan foyda ko‘rmadi: u fotoplyonka biznesini «yeb qo‘yishidan» qo‘rqdi. Oradan o‘ttiz yildan ko‘proq vaqt o‘tib, 2012-yilda Kodak bankrotlik jarayoniga kirdi. Ixtiro bor edi — <b>innovatsiya</b>, ya’ni yangilikni bozorga olib chiqib, undan qiymat yaratish bo‘lmadi. Bugun aynan shu farqni, innovatsiya turlarini va ularni loyiha orqali boshqarishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Innovatsiya (innovation, инновация)","d":"Amaliyotga joriy etilgan va qiymat yaratgan yangi yoki sezilarli darajada yaxshilangan mahsulot, jarayon yoki biznes-model. Qisqasi: <b>innovatsiya = g‘oya + joriy etish + qiymat</b>."},
+   {"t":"Ixtiro (invention)","d":"Yangi texnik yechim yoki g‘oya. U hali bozorga chiqmagan va foyda keltirmagan bo‘lishi mumkin. Kodakning raqamli kamerasi — ixtiro edi."},
+   {"t":"Oslo qo‘llanmasi (Oslo Manual)","d":"OECD va Eurostat tomonidan chiqariladigan, innovatsiyalarni o‘lchash va tasniflash bo‘yicha xalqaro qo‘llanma (3-nashr — 2005, 4-nashr — 2018)."},
+   {"t":"Mahsulot innovatsiyasi","d":"Bozorga yangi yoki sezilarli yaxshilangan tovar yoki xizmat chiqarish. Masalan, bankning mobil ilovasida biometrik tasdiqlash."},
+   {"t":"Jarayon innovatsiyasi","d":"Ishlab chiqarish yoki xizmat ko‘rsatish usulini yangilash: avtomatlashtirilgan hodisalarga javob (SOAR), robotlashtirilgan ombor."},
+   {"t":"Inkremental innovatsiya","d":"Mavjud mahsulot yoki jarayonni bosqichma-bosqich yaxshilash. Xavfi past, natijasi bashorat qilinadigan."},
+   {"t":"Radikal innovatsiya","d":"Texnologiya yoki tamoyil jihatidan tubdan yangi yechim. Xavfi yuqori, muvaffaqiyatda bozorni o‘zgartiradi."},
+   {"t":"Buzuvchi innovatsiya (disruptive)","d":"K. Kristensen atamasi: arzonroq va soddaroq yechim avval bozorning «pastki» qismini egallab, keyin liderlarni siqib chiqaradi."},
+   {"t":"Loyiha (project)","d":"Noyob mahsulot, xizmat yoki natija yaratish uchun amalga oshiriladigan vaqtinchalik faoliyat (PMBOK ta’rifi). Boshlanishi va tugashi aniq."},
+   {"t":"TRL (Technology Readiness Level)","d":"Texnologiyaning tayyorlik darajasi: 1 (asosiy tamoyillar kuzatilgan) dan 9 (tizim real sharoitda isbotlangan) gacha bo‘lgan shkala."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Innovatsiya turlari" data-sub="1.1-mavzu">
+  <h2>Innovatsiya turlari va ularni boshqarish</h2>
+  <p class="lead-p">Telefoningizdagi Payme yoki Click ilovasini eslang. Bir yil ichida unga yangi funksiyalar qo‘shiladi, to‘lov tezlashadi, interfeys o‘zgaradi. Bularning hammasi innovatsiyami? Ha, lekin <b>turi</b> va <b>darajasi</b> har xil. Turini to‘g‘ri aniqlash — uni to‘g‘ri boshqarishning birinchi sharti.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Innovatsiya</strong> — yangi yoki sezilarli darajada yaxshilangan mahsulot (tovar, xizmat), jarayon, marketing usuli yoki tashkiliy usulning amaliyotga <b>joriy etilishi</b>. Asosiy so‘z — «joriy etilishi»: laboratoriyada qolgan yechim hali innovatsiya emas, u — ixtiro yoki g‘oya.</p></div>
+
+  <h3>Shumpeter: innovatsiya — «yangi kombinatsiya»</h3>
+  <p>Avstriyalik iqtisodchi <b>Yozef Shumpeter</b> (Joseph Schumpeter) 1911-yilda chop etilgan «Iqtisodiy rivojlanish nazariyasi» asarida innovatsiyani ishlab chiqarish omillarining <b>yangi kombinatsiyasi</b> deb ta’riflagan va uning beshta holatini ajratgan. Bu tasnif bugun ham juda qulay:</p>
+  <div class="table-wrap"><div class="cap">1.1-jadval. Shumpeterning beshta «yangi kombinatsiyasi» va zamonaviy misollar</div>
+  <table><thead><tr><th>№</th><th>Yangi kombinatsiya</th><th>Zamonaviy misol</th></tr></thead><tbody>
+    <tr><td>1</td><td>Yangi mahsulot yoki mahsulotning yangi sifati</td><td>Bankning mobil ilovasida yuz orqali tasdiqlash funksiyasi</td></tr>
+    <tr><td>2</td><td>Yangi ishlab chiqarish usuli</td><td>SOC’da hodisalarni avtomatik saralash (SOAR) — tahlilchining qo‘l mehnati kamayadi</td></tr>
+    <tr><td>3</td><td>Yangi bozorni ochish</td><td>IT Park rezidentining dasturiy mahsulotini xorij bozoriga eksport qilish</td></tr>
+    <tr><td>4</td><td>Xomashyo yoki yarim tayyor mahsulotning yangi manbasi</td><td>O‘z serverlari o‘rniga bulutli infratuzilmadan foydalanish</td></tr>
+    <tr><td>5</td><td>Ishlab chiqarishni yangicha tashkil etish</td><td>Taksi parkisiz platforma modeli (Yandex Go), masofaviy jamoalar</td></tr>
+  </tbody></table></div>
+
+  <h3>Oslo qo‘llanmasi bo‘yicha turlar</h3>
+  <p>Innovatsiyalarni statistik jihatdan o‘lchash uchun OECD va Eurostat <b>Oslo qo‘llanmasi</b>ni ishlab chiqqan. Uning 3-nashri (2005) to‘rtta turni ajratadi — darsliklar va grant arizalarida aynan shu tasnif ko‘p uchraydi:</p>
+  <div class="table-wrap"><div class="cap">1.2-jadval. Oslo qo‘llanmasi (2005) bo‘yicha to‘rt tur</div>
+  <table><thead><tr><th>Tur</th><th>Nima o‘zgaradi?</th><th>Axborot xavfsizligi misoli</th><th>Kundalik misol</th></tr></thead><tbody>
+    <tr><td><b>Mahsulot</b></td><td>Mijozga taklif qilinadigan tovar yoki xizmat</td><td>Kichik biznes uchun bulutli antivirus-xizmat</td><td>Uzum Market’da yangi xizmat turi</td></tr>
+    <tr><td><b>Jarayon</b></td><td>Mahsulot qanday yaratiladi va yetkaziladi</td><td>Zaifliklarni avtomatik skanerlashni CI/CD konveyeriga qo‘shish (DevSecOps)</td><td>Omborda shtrix-kod va avtomatlashtirilgan hisob</td></tr>
+    <tr><td><b>Marketing</b></td><td>Dizayn, qadoqlash, joylashtirish, narx belgilash, targ‘ibot</td><td>Xavfsizlik xizmatini obuna (oylik to‘lov) modelida sotish</td><td>Muddatli to‘lov (nasiya) bilan sotish</td></tr>
+    <tr><td><b>Tashkiliy</b></td><td>Ish tartibi, ish o‘rni tashkiloti, tashqi aloqalar</td><td>Xavfsizlik bo‘limida 24/7 smenali SOC jamoasini tuzish</td><td>Masofaviy va gibrid ish rejimi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Oslo qo‘llanmasining 4-nashri (2018) tasnifni soddalashtirdi: endi ikkita asosiy tur bor — <b>mahsulot innovatsiyasi</b> va <b>biznes-jarayon innovatsiyasi</b>. Oldingi «jarayon», «marketing» va «tashkiliy» turlar biznes-jarayon innovatsiyasining funksional toifalariga aylandi. Statistik hisobotlar bilan ishlaganda qaysi nashrga tayanilayotganini albatta aniqlang.</p></div>
+
+  <h3>Yangilik darajasi bo‘yicha: inkrementaldan buzuvchigacha</h3>
+  <p>Ikkinchi muhim o‘lchov — <b>qanchalik yangi</b>. Bu o‘lchov xavf darajasini, moliyalashtirish usulini va hatto loyihani qaysi metodologiya bilan boshqarishni belgilaydi.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Inkremental</h4><p>Mavjud narsani yaxshilash: tezroq, arzonroq, qulayroq. Xavf past, natija tez. Masalan, SIEM’dagi qoidalar to‘plamini yangilash.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Radikal</h4><p>Tubdan yangi texnologiya yoki tamoyil. Masalan, parolsiz autentifikatsiya (FIDO2, passkey) yoki kvant kalit taqsimoti. Xavf va noaniqlik yuqori.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Buzuvchi (disruptive)</h4><p>Bozorning e’tibordan chetdagi qismiga arzon va sodda yechim bilan kirib, vaqt o‘tib liderlarni siqib chiqaradi. Masalan, onlayn platformalar an’anaviy taksi va do‘konlarga nisbatan.</p></div>
+  </div>
+  <p>«Buzuvchi innovatsiya» atamasini Garvard professori <b>Kleyton Kristensen</b> 1997-yilgi «Innovator’s Dilemma» kitobida ommalashtirgan. Muhim nozik jihat: buzuvchi innovatsiya texnologik jihatdan radikal bo‘lishi <b>shart emas</b> — u ko‘pincha <b>biznes-model</b> darajasida buzuvchi bo‘ladi. Kristensen bunga qarama-qarshi tushunchani <b>qo‘llab-quvvatlovchi innovatsiya</b> (sustaining) deb atagan: liderlar o‘z eng talabchan mijozlari uchun mahsulotni yaxshilab boradi.</p>
+
+  <h3>Boshqa tasniflar</h3>
+  <div class="table-wrap"><div class="cap">1.3-jadval. Amaliyotda uchraydigan qo‘shimcha tasniflar</div>
+  <table><thead><tr><th>Mezon</th><th>Turlar</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td>Manbasi bo‘yicha</td><td>Yopiq va <b>ochiq innovatsiya</b> (open innovation)</td><td>G. Chesbro (2003): g‘oyalar kompaniya ichidan ham, tashqaridan ham (universitet, startap, hakaton) keladi</td></tr>
+    <tr><td>Paydo bo‘lish sababi</td><td><b>Texnologiya turtkisi</b> (technology push) va <b>bozor talabi</b> (market pull)</td><td>Yangi texnologiya qo‘llanish joyini qidiradi yoki mijoz muammosi yechim talab qiladi</td></tr>
+    <tr><td>Ko‘lami bo‘yicha</td><td>Korxona, tarmoq, milliy, global darajadagi</td><td>Korxona uchun yangi, lekin dunyoda ma’lum yechim ham innovatsiya hisoblanadi</td></tr>
+    <tr><td>Ijtimoiy ta’siri</td><td>Tijoriy va <b>ijtimoiy innovatsiya</b></td><td>my.gov.uz orqali davlat xizmatlari — fuqaro uchun vaqt tejaladi</td></tr>
+  </tbody></table></div>
+
+  <h3>Innovatsiyani boshqarish: voronka va Stage-Gate</h3>
+  <p>Kompaniyada yuzlab g‘oya tug‘iladi, lekin resurs bir nechtasiga yetadi. Shuning uchun innovatsiyalar <b>voronka</b> (innovation funnel) tamoyili bilan boshqariladi: ko‘p g‘oya kiradi, har bosqichda saralanadi, oxirida bir-ikkitasi bozorga chiqadi. Eng mashhur amaliy model — Robert Kuperning <b>Stage-Gate</b> («bosqich — darvoza») tizimi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 700 210" role="img" aria-label="Stage-Gate modeli">
+      <g font-family="Manrope, sans-serif" font-size="12" text-anchor="middle">
+        <path d="M10,30 L690,80 L690,130 L10,180 Z" fill="#A78BFA" fill-opacity=".10" stroke="#A78BFA" stroke-opacity=".5"/>
+        <g fill="#FBBF24" fill-opacity=".9">
+          <rect x="128" y="45" width="10" height="120" rx="3"/><rect x="248" y="54" width="10" height="102" rx="3"/><rect x="368" y="62" width="10" height="86" rx="3"/><rect x="488" y="70" width="10" height="70" rx="3"/><rect x="598" y="76" width="10" height="58" rx="3"/>
+        </g>
+        <g fill="currentColor">
+          <text x="65" y="100">Kashfiyot</text><text x="65" y="116" font-size="11" opacity=".7">g‘oyalar</text>
+          <text x="193" y="100">1. Doira</text><text x="193" y="116" font-size="11" opacity=".7">dastlabki baho</text>
+          <text x="313" y="100">2. Biznes-asos</text><text x="313" y="116" font-size="11" opacity=".7">reja, moliya</text>
+          <text x="433" y="100">3. Ishlab</text><text x="433" y="116" font-size="11" opacity=".7">chiqish</text>
+          <text x="545" y="100">4. Sinov</text><text x="545" y="116" font-size="11" opacity=".7">validatsiya</text>
+          <text x="652" y="100">5. Joriy</text><text x="652" y="116" font-size="11" opacity=".7">etish</text>
+        </g>
+        <g fill="#FBBF24" font-size="11"><text x="133" y="198">Darvoza 1</text><text x="253" y="198">Darvoza 2</text><text x="373" y="198">Darvoza 3</text><text x="493" y="198">Darvoza 4</text><text x="603" y="198">Darvoza 5</text></g>
+        <text x="350" y="18" fill="currentColor" font-size="12" opacity=".8">Har bir darvozada qaror: davom etish (Go) · to‘xtatish (Kill) · to‘xtatib turish (Hold) · qayta ishlash (Recycle)</text>
+      </g>
+    </svg>
+    <figcaption><b>1.1-rasm.</b> Stage-Gate: g‘oyalar voronkasi bosqichlar va «darvozalar» orqali saralanadi</figcaption>
+  </figure>
+  <div class="callout tip"><span class="ct">Magistr uchun</span><p>Stage-Gate — <b>moliyaviy xavfni boshqarish</b> vositasi. Har darvozada loyihaga faqat keyingi bosqichga yetadigan pul ajratiladi. Venchur investorlarning «raund»lari (pre-seed, seed, A seriya…) aynan shu mantiqqa asoslangan.</p></div>
+
+  <h3>Simulyator: innovatsiya klassifikatori</h3>
+  <p>Har bir keys uchun <b>turini</b> (Oslo, 2005) va <b>yangilik darajasini</b> tanlang, so‘ng «Tekshirish»ni bosing.</p>
+  <div class="card" id="m01-klass">
+    <style>
+      #m01-klass .m01k-case{padding:14px 16px;border-radius:14px;background:var(--surface-2);border-left:4px solid var(--accent);font-size:1rem;line-height:1.5;min-height:70px}
+      #m01-klass .m01k-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;align-items:center}
+      #m01-klass .m01k-row b{min-width:120px;font-size:.86rem;color:var(--text-2)}
+      #m01-klass .m01k-row button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.2)}
+      #m01-klass .m01k-fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:.92rem;display:none}
+      #m01-klass .m01k-fb.ok{display:block;background:rgba(52,211,153,.12);border:1px solid var(--ok)}
+      #m01-klass .m01k-fb.no{display:block;background:rgba(251,113,133,.12);border:1px solid var(--bad)}
+      #m01-klass .m01k-bar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Innovatsiya klassifikatori <span class="m01k-n" style="font:600 .85rem var(--f-mono);color:var(--text-2)"></span></h4>
+    <div class="m01k-case"></div>
+    <div class="m01k-row m01k-tur"><b>Turi:</b></div>
+    <div class="m01k-row m01k-dar"><b>Darajasi:</b></div>
+    <div class="m01k-fb"></div>
+    <div class="m01k-bar"><span class="m01k-s" style="font-weight:600"></span><span><button type="button" class="btn sm primary m01k-chk">Tekshirish</button> <button type="button" class="btn sm m01k-nx">Keyingi →</button></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-klass'); if(!w) return;
+    var TUR=['Mahsulot','Jarayon','Marketing','Tashkiliy'], DAR=['Inkremental','Radikal','Buzuvchi'];
+    var C=[
+      {t:'Bank mobil ilovasida pul o‘tkazmalarini tasdiqlash 3 qadamdan 2 qadamga qisqardi.',tur:0,dar:0,e:'Mijoz foydalanadigan xizmat yaxshilandi (mahsulot), lekin tamoyil o‘zgarmadi — inkremental.'},
+      {t:'Kompaniya SOC’da hodisalarni saralashni qo‘lda emas, SOAR-platforma orqali avtomatik bajarishga o‘tdi.',tur:1,dar:0,e:'Ichki ish usuli o‘zgardi — jarayon innovatsiyasi. Texnologiya bozorda ma’lum, kompaniya uchun esa sezilarli yaxshilanish: odatda inkremental deb baholanadi.'},
+      {t:'Xavfsizlik auditi xizmati bir martalik shartnoma o‘rniga oylik obuna asosida sotila boshlandi.',tur:2,dar:0,e:'Narx belgilash va sotish usuli — marketing innovatsiyasi. Xizmatning o‘zi o‘zgarmadi.'},
+      {t:'Taksi xizmati o‘z mashina parkisiz, haydovchi va yo‘lovchini ilova orqali bog‘lovchi platformaga aylandi va arzonligi bilan an’anaviy dispetcherlik xizmatlarini siqib chiqardi.',tur:0,dar:2,e:'Mijozga yangi xizmat (mahsulot) va biznes-model darajasida buzuvchi: arzon, qulay, bozorni qayta qurdi.'},
+      {t:'IT kompaniya xavfsizlik bo‘yicha alohida bo‘lim o‘rniga har bir dasturchilar jamoasiga «security champion» rolini kiritdi.',tur:3,dar:0,e:'Ish taqsimoti va tashkiliy tuzilma o‘zgardi — tashkiliy innovatsiya.'},
+      {t:'Universitet laboratoriyasi kvant kalit taqsimoti (QKD) asosidagi shifrlash kanalini sinovdan o‘tkazib, bankka taklif qildi.',tur:0,dar:1,e:'Tubdan yangi fizik tamoyilga asoslangan mahsulot — radikal innovatsiya.'},
+      {t:'Kichik bizneslar uchun qimmat apparat xavfsizlik ekrani o‘rniga arzon bulutli xizmat chiqarildi; avval uni yirik mijozlar jiddiy qabul qilmadi.',tur:0,dar:2,e:'Arzon va sodda yechim bozorning «pastki» qismidan kiradi — Kristensen bo‘yicha klassik buzuvchi innovatsiya.'},
+      {t:'Do‘konlar tarmog‘i omborda RFID-yorliqlar bilan avtomatik inventarizatsiyani joriy etdi.',tur:1,dar:0,e:'Ichki logistika jarayoni yangilandi — jarayon innovatsiyasi, inkremental.'}
+    ];
+    var i=0, st=[], sel={tur:-1,dar:-1}, ball=0, checked=false;
+    function btns(box,arr,key){ arr.forEach(function(n,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=n; b.addEventListener('click',function(){ if(checked) return; sel[key]=k; Array.prototype.forEach.call(box.querySelectorAll('button'),function(x,j){ x.classList.toggle('on',j===k); }); }); box.appendChild(b); }); }
+    btns(w.querySelector('.m01k-tur'),TUR,'tur'); btns(w.querySelector('.m01k-dar'),DAR,'dar');
+    var fb=w.querySelector('.m01k-fb');
+    function show(){ var c=C[i]; checked=false; sel={tur:-1,dar:-1}; w.querySelector('.m01k-case').textContent=c.t; w.querySelector('.m01k-n').textContent=(i+1)+' / '+C.length; Array.prototype.forEach.call(w.querySelectorAll('.m01k-row button'),function(x){ x.classList.remove('on'); }); fb.className='m01k-fb'; fb.innerHTML=''; w.querySelector('.m01k-s').textContent='Ball: '+ball+' / '+(C.length*2); }
+    w.querySelector('.m01k-chk').addEventListener('click',function(){ if(checked) return; if(sel.tur<0||sel.dar<0){ fb.className='m01k-fb no'; fb.innerHTML='Avval turini ham, darajasini ham tanlang.'; return; } checked=true; var c=C[i], a=(sel.tur===c.tur?1:0)+(sel.dar===c.dar?1:0); ball+=a; fb.className='m01k-fb '+(a===2?'ok':'no'); fb.innerHTML=(a===2?':ik-ok: To‘g‘ri! ':(a===1?'Yarim to‘g‘ri. ':':ik-xato: Noto‘g‘ri. '))+'Javob: <b>'+TUR[c.tur]+'</b>, <b>'+DAR[c.dar]+'</b>. '+c.e; w.querySelector('.m01k-s').textContent='Ball: '+ball+' / '+(C.length*2); });
+    w.querySelector('.m01k-nx').addEventListener('click',function(){ if(i<C.length-1){ i++; show(); } else { fb.className='m01k-fb ok'; fb.innerHTML=':ik-kubok: Barcha keyslar tugadi. Yakuniy ball: <b>'+ball+' / '+(C.length*2)+'</b>. '+(ball>=13?'A’lo — siz innovatsiyani tasniflashni bilasiz! <span class="xp">+30 XP</span>':'Qayta boshlash uchun sahifani yangilang va xatolaringiz izohini qayta o‘qing.'); } });
+    show();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 1.1-mavzu"><script type="application/json">
+  [{"s":"Patent olingan, lekin hech qayerda qo‘llanmagan texnik yechim innovatsiya hisoblanadi.","a":false,"e":"Bu ixtiro. Innovatsiya bo‘lishi uchun u amaliyotga joriy etilishi va qiymat yaratishi kerak."},
+   {"s":"Mahsulotni muddatli to‘lov bilan sotishni boshlash — marketing innovatsiyasi.","a":true,"e":"Narx belgilash va sotish usuli — Oslo qo‘llanmasi (2005) bo‘yicha marketing innovatsiyasi."},
+   {"s":"Buzuvchi innovatsiya har doim eng yuqori texnologiyaga asoslanadi.","a":false,"e":"Ko‘pincha aksincha: u soddaroq va arzonroq bo‘ladi, buzuvchiligi biznes-modelda."},
+   {"s":"Stage-Gate modelida har bir «darvoza»da loyihani to‘xtatish qarori ham qabul qilinishi mumkin.","a":true,"e":"Darvoza qarorlari: Go, Kill, Hold, Recycle. Muvaffaqiyatsiz g‘oyani erta to‘xtatish — pulni tejash."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Iqtisodiy ahamiyati" data-sub="1.2-mavzu">
+  <h2>Innovatsiyalarning iqtisodiyot uchun ahamiyati</h2>
+  <p class="lead-p">Nega bir mamlakat boyib boradi, boshqasi esa joyida turadi? Iqtisodchilar javobining katta qismi bitta so‘zga kelib taqaladi: <b>texnologik taraqqiyot</b>, ya’ni innovatsiyalar. Kapital va ishchi kuchini cheksiz ko‘paytirib bo‘lmaydi, lekin ulardan foydalanish samaradorligini innovatsiya orqali oshirish mumkin.</p>
+
+  <h3>Shumpeter va «ijodiy buzilish»</h3>
+  <p>Shumpeter 1942-yilda <b>«ijodiy buzilish»</b> (creative destruction) tushunchasini kiritgan: yangi texnologiya va kompaniyalar eskilarini bozordan siqib chiqaradi, resurslar samaraliroq foydalanishga o‘tadi. Fotoplyonka o‘rnini raqamli kamera, uni esa smartfon kamerasi egalladi. Bu jarayon og‘riqli (ish o‘rinlari yo‘qoladi), lekin iqtisodiyotning umumiy unumdorligini oshiradi.</p>
+  <div class="callout note"><span class="ct">Iqtisodiy nazariyada</span><p>R. Solou o‘sish modeli (1950-yillar) ko‘rsatdiki, aholi jon boshiga daromad o‘sishining <b>katta qismi</b> kapital yoki ishchi kuchi miqdori bilan emas, balki «qoldiq» — texnologik taraqqiyot bilan izohlanadi. Keyinchalik P. Romer endogen o‘sish nazariyasida bilim va innovatsiyani iqtisodiyotning ichki omili sifatida modellashtirdi (2018-yilgi Nobel mukofoti).</p></div>
+
+  <h3>Kondratyev to‘lqinlari</h3>
+  <p>Rus iqtisodchisi Nikolay Kondratyev iqtisodiy faollikda taxminan <b>40–60 yillik uzun to‘lqinlar</b>ni aniqlagan. Shumpeter ularni asosiy texnologik inqiloblar bilan bog‘lagan: har bir to‘lqin yangi «tayanch texnologiya» klasteri bilan boshlanadi.</p>
+  <div class="table-wrap"><div class="cap">1.4-jadval. Uzun to‘lqinlar va tayanch texnologiyalar (taxminiy davrlar)</div>
+  <table><thead><tr><th>To‘lqin</th><th>Taxminiy davr</th><th>Tayanch texnologiyalar</th></tr></thead><tbody>
+    <tr><td>1</td><td>XVIII asr oxiri — XIX asr o‘rtasi</td><td>Mexanizatsiya, to‘qimachilik, bug‘ dvigateli</td></tr>
+    <tr><td>2</td><td>XIX asr o‘rtasi — oxiri</td><td>Temir yo‘llar, po‘lat</td></tr>
+    <tr><td>3</td><td>XIX asr oxiri — XX asr o‘rtasi</td><td>Elektr energiyasi, kimyo sanoati</td></tr>
+    <tr><td>4</td><td>XX asr o‘rtasi</td><td>Avtomobil, neft kimyosi, ommaviy ishlab chiqarish</td></tr>
+    <tr><td>5</td><td>XX asr oxiri — hozir</td><td>Mikroelektronika, kompyuter, Internet, mobil aloqa</td></tr>
+    <tr><td>6 (gipoteza)</td><td>XXI asr</td><td>Sun’iy intellekt, biotexnologiya, «yashil» energetika — tadqiqotchilar fikri turlicha</td></tr>
+  </tbody></table></div>
+
+  <h3>Innovatsion rivojlanishni qanday o‘lchaymiz?</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-grafik: Kirish ko‘rsatkichlari</h4><ul><li>Ilmiy tadqiqot va tajriba-konstruktorlik ishlariga (ITTKI, R&amp;D) xarajatlarning YaIMga nisbati</li><li>Tadqiqotchilar soni, oliy ta’lim qamrovi</li><li>Venchur investitsiyalar hajmi</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-osish: Chiqish ko‘rsatkichlari</h4><ul><li>Patentlar va ilmiy nashrlar</li><li>Yuqori texnologiyali mahsulot eksporti ulushi</li><li>Innovatsion faol korxonalar ulushi, IT xizmatlari eksporti</li></ul></div>
+  </div>
+  <p>Xalqaro miqyosda eng ko‘p tilga olinadigan reyting — Jahon intellektual mulk tashkiloti (WIPO) e’lon qiladigan <b>Global innovatsion indeks</b> (Global Innovation Index, GII). U yuzdan ortiq ko‘rsatkichni kirish va chiqish guruhlariga bo‘lib baholaydi. O‘zbekiston ham indeksga kiritilgan; mamlakatning joriy o‘rnini har yili WIPO saytidagi rasmiy hisobotdan tekshiring.</p>
+  <div class="callout info"><span class="ct">O‘zbekiston kontekstida</span><p>Mamlakatda innovatsion rivojlanish davlat siyosatining ustuvor yo‘nalishlaridan biri: innovatsion rivojlanish strategiyalari qabul qilingan, «O‘zbekiston — 2030» strategiyasida raqamli iqtisodiyot va IT xizmatlari eksporti alohida maqsad sifatida belgilangan. Amaliy infratuzilma — <b>Oliy ta’lim, fan va innovatsiyalar vazirligi</b> tizimidagi <b>Innovatsion rivojlanish agentligi</b> (innovatsion loyihalarni tanlov asosida moliyalashtirish), <b>IT Park</b> (rezidentlar uchun soliq imtiyozlari, inkubatsiya va akseleratsiya dasturlari), universitetlardagi startap inkubatorlari va texnoparklar.</p></div>
+
+  <h3>Diffuziya: innovatsiya jamiyatga qanday tarqaladi?</h3>
+  <p>Innovatsiyaning iqtisodiy samarasi u <b>keng tarqalgandagina</b> namoyon bo‘ladi. Amerikalik sotsiolog <b>Everett Rojers</b> (Everett Rogers) 1962-yilgi «Innovatsiyalar diffuziyasi» kitobida foydalanuvchilarni innovatsiyani qabul qilish tezligiga qarab beshta toifaga ajratgan. Taqsimot normal egri chiziqqa asoslanadi: chegaralar o‘rtacha qiymatdan standart og‘ishlar (σ) bilan belgilanadi.</p>
+  <div class="table-wrap"><div class="cap">1.5-jadval. Rojers bo‘yicha foydalanuvchi toifalari</div>
+  <table><thead><tr><th>Toifa</th><th>Ulushi</th><th>Xulq-atvori</th></tr></thead><tbody>
+    <tr><td>Innovatorlar</td><td>2,5%</td><td>Tavakkalchi, texnologiya ishqibozlari; xatolarga chidaydi</td></tr>
+    <tr><td>Erta qabul qiluvchilar</td><td>13,5%</td><td>Fikr yetakchilari; boshqalar ularga qarab qaror qiladi</td></tr>
+    <tr><td>Erta ko‘pchilik</td><td>34%</td><td>Pragmatik: isbotlangan foyda va qulaylikni kutadi</td></tr>
+    <tr><td>Kech ko‘pchilik</td><td>34%</td><td>Shubhali; ko‘pchilik ishlata boshlagach qo‘shiladi</td></tr>
+    <tr><td>Orqada qoluvchilar</td><td>16%</td><td>An’anaga sodiq; muqobil qolmaganda o‘tadi</td></tr>
+  </tbody></table></div>
+  <p>Jeffri Mur (G. Moore) «Crossing the Chasm» (1991) kitobida ko‘rsatdiki, texnologik startaplar ko‘pincha <b>erta qabul qiluvchilar</b> va <b>erta ko‘pchilik</b> o‘rtasidagi «jarlik»ka qulaydi: ishqibozlar mahsulotni yoqtiradi, lekin pragmatiklar ishonchlilik, qo‘llab-quvvatlash va tayyor yechimni talab qiladi.</p>
+
+  <h3>Simulyator: Rojers diffuziya egri chizig‘i</h3>
+  <p>Vaqt slayderini suring: qo‘ng‘iroqsimon egri — har davrda yangi qo‘shilganlar, S-egri — jami qamrov. Bozor hajmini o‘zgartirib, har toifada nechta mijoz borligini ko‘ring.</p>
+  <div class="card" id="m01-rog">
+    <style>
+      #m01-rog svg{width:100%;height:auto;display:block;background:var(--surface-2);border-radius:12px}
+      #m01-rog .m01r-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0}
+      #m01-rog .m01r-ctl label{font-size:.88rem;color:var(--text-2);display:flex;gap:8px;align-items:center}
+      #m01-rog input[type=number]{width:120px;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:600 .9rem var(--f-mono)}
+      #m01-rog table{width:100%;border-collapse:collapse;font-size:.88rem}
+      #m01-rog td,#m01-rog th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+      #m01-rog tr.on td{background:rgba(var(--accent-rgb),.15);font-weight:700}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: Diffuziya egri chizig‘i</h4>
+    <svg viewBox="0 0 640 240" aria-label="Rojers egri chizig‘i"><g class="m01r-g"></g></svg>
+    <div class="m01r-ctl">
+      <label>Vaqt (σ birligida): <input type="range" class="m01r-t" min="-300" max="300" value="-150" step="5"></label>
+      <label>Bozor hajmi: <input type="number" class="m01r-n" value="40000" min="100" step="100"></label>
+    </div>
+    <p class="m01r-out" style="margin:4px 0 8px;font-weight:600"></p>
+    <table><thead><tr><th>Toifa</th><th>Ulushi</th><th>Mijozlar soni</th></tr></thead><tbody class="m01r-tb"></tbody></table>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-rog'); if(!w) return;
+    var g=w.querySelector('.m01r-g'), T=w.querySelector('.m01r-t'), N=w.querySelector('.m01r-n');
+    var K=[['Innovatorlar',2.5,-3,-2,'#FB7185'],['Erta qabul qiluvchilar',13.5,-2,-1,'#FBBF24'],['Erta ko‘pchilik',34,-1,0,'#34D399'],['Kech ko‘pchilik',34,0,1,'#60A5FA'],['Orqada qoluvchilar',16,1,3,'#A78BFA']];
+    function erf(x){ var s=x<0?-1:1; x=Math.abs(x); var t=1/(1+0.3275911*x); var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x); return s*y; }
+    function cdf(z){ return 0.5*(1+erf(z/Math.SQRT2)); }
+    function X(z){ return 30+(z+3)/6*580; }
+    function Yb(z){ return 210-Math.exp(-z*z/2)*170; }
+    function Ys(z){ return 210-cdf(z)*170; }
+    function path(f,a,b){ var d='',z; for(z=a;z<=b+1e-9;z+=0.05){ d+=(d?'L':'M')+X(z).toFixed(1)+','+f(z).toFixed(1); } return d; }
+    function draw(){
+      var z=T.value/100, n=Math.max(0,parseInt(N.value,10)||0), s='';
+      K.forEach(function(k){ s+='<path d="'+path(Yb,k[2],k[3])+'L'+X(k[3]).toFixed(1)+',210L'+X(k[2]).toFixed(1)+',210Z" fill="'+k[4]+'" fill-opacity="'+(z>=k[2]&&z<k[3]?'.55':'.18')+'"/>'; });
+      s+='<path d="'+path(Yb,-3,3)+'" fill="none" stroke="currentColor" stroke-opacity=".6"/>';
+      s+='<path d="'+path(Ys,-3,3)+'" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-dasharray="6 4"/>';
+      s+='<line x1="'+X(z)+'" x2="'+X(z)+'" y1="20" y2="212" stroke="#FBBF24" stroke-width="2"/>';
+      s+='<circle cx="'+X(z)+'" cy="'+Ys(z)+'" r="5" fill="#A78BFA"/>';
+      s+='<line x1="30" x2="610" y1="210" y2="210" stroke="currentColor" stroke-opacity=".4"/>';
+      s+='<text x="36" y="34" font-size="11" fill="#A78BFA">S-egri: jami qamrov</text><text x="36" y="232" font-size="11" fill="currentColor" opacity=".7">vaqt →</text>';
+      g.innerHTML=s;
+      var cum=cdf(z)*100, cat=K[0][0]; K.forEach(function(k){ if(z>=k[2]&&z<k[3]) cat=k[0]; }); if(z>=3) cat=K[4][0];
+      w.querySelector('.m01r-out').textContent='Hozir qo‘shilayotganlar: '+cat+' · jami qamrov ≈ '+cum.toFixed(1)+'% ('+Math.round(n*cum/100).toLocaleString('ru-RU')+' mijoz)';
+      w.querySelector('.m01r-tb').innerHTML=K.map(function(k){ return '<tr class="'+(k[0]===cat?'on':'')+'"><td>'+k[0]+'</td><td>'+String(k[1]).replace('.',',')+'%</td><td>'+Math.round(n*k[1]/100).toLocaleString('ru-RU')+'</td></tr>'; }).join('');
+    }
+    T.addEventListener('input',draw); N.addEventListener('input',draw); draw();
+  })();
+  </script>
+  <div class="w-quiz" data-title="Diffuziya bo‘yicha savollar"><script type="application/json">
+  [{"q":"Yangi DLP-xizmati uchun maqsadli bozor 40 000 korxona. Rojers modeli bo‘yicha innovatorlar taxminan nechta?","o":["1 000","5 400","13 600","400"],"a":0,"e":"40 000 × 2,5% = 1 000."},
+   {"q":"Startapning dastlabki 200 mijozi texnologiya ishqibozlari edi, keyin sotuv to‘xtab qoldi. Mur bo‘yicha bu nima?","o":["«Jarlik» — erta ko‘pchilik pragmatik va boshqa narsani talab qiladi","Bozor to‘ydi","Orqada qoluvchilar ko‘p","Narx juda past"],"a":0,"e":"Erta ko‘pchilikka o‘tish uchun ishonchlilik, keyslar, qo‘llab-quvvatlash va to‘liq yechim kerak."},
+   {"q":"Jami qamrov 50% ga yetgan payt (egri cho‘qqisi) qaysi ikki toifa chegarasiga to‘g‘ri keladi?","o":["Erta ko‘pchilik va kech ko‘pchilik","Innovatorlar va erta qabul qiluvchilar","Kech ko‘pchilik va orqada qoluvchilar","Hech qaysi"],"a":0,"e":"2,5 + 13,5 + 34 = 50%."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Loyihadagi o‘rni" data-sub="1.3-mavzu">
+  <h2>Innovatsiyalarning loyihalardagi o‘rni</h2>
+  <p class="lead-p">G‘oya o‘z-o‘zidan bozorga chiqmaydi. Uni kimdir rejalashtirishi, byudjet ajratishi, jamoa yig‘ishi, muddat belgilashi va natijani topshirishi kerak. Mana shu ish <b>loyiha</b> deyiladi. Innovatsiya — «nima», loyiha — «qanday».</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Loyiha</strong> — noyob mahsulot, xizmat yoki natija yaratish uchun amalga oshiriladigan <b>vaqtinchalik</b> faoliyat (PMI, PMBOK qo‘llanmasi). Vaqtinchalik — boshlanishi va tugashi aniq; noyob — natija avval aynan shunday ko‘rinishda bo‘lmagan.</p></div>
+
+  <div class="table-wrap"><div class="cap">1.6-jadval. Loyiha va operatsion (joriy) faoliyat farqi</div>
+  <table><thead><tr><th>Belgi</th><th>Loyiha</th><th>Operatsion faoliyat</th></tr></thead><tbody>
+    <tr><td>Davomiyligi</td><td>Vaqtinchalik, tugash sanasi bor</td><td>Doimiy, takrorlanuvchi</td></tr>
+    <tr><td>Natija</td><td>Noyob (yangi SOC, yangi ilova)</td><td>Bir xil (kunlik monitoring, oylik hisobot)</td></tr>
+    <tr><td>Noaniqlik</td><td>Yuqori, ayniqsa boshida</td><td>Past, jarayon reglamentlangan</td></tr>
+    <tr><td>Jamoa</td><td>Vaqtinchalik, turli bo‘limlardan</td><td>Doimiy shtat</td></tr>
+    <tr><td>Misol (axborot xavfsizligi)</td><td>DLP tizimini joriy etish loyihasi</td><td>Joriy etilgan DLP hodisalarini har kuni tahlil qilish</td></tr>
+  </tbody></table></div>
+
+  <h3>Innovatsiya loyihaga qanday «aylanadi»?</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 700 150" role="img" aria-label="Innovatsiyadan loyihaga">
+      <g font-family="Manrope, sans-serif" font-size="13" text-anchor="middle">
+        <g stroke="#A78BFA" stroke-width="2" fill="#A78BFA" fill-opacity=".12">
+          <rect x="10" y="40" width="115" height="62" rx="12"/><rect x="150" y="40" width="115" height="62" rx="12"/><rect x="290" y="40" width="115" height="62" rx="12"/><rect x="430" y="40" width="115" height="62" rx="12"/><rect x="570" y="40" width="120" height="62" rx="12"/>
+        </g>
+        <g fill="currentColor"><text x="67" y="68">G‘oya</text><text x="67" y="86" font-size="11" opacity=".7">muammo + yechim</text>
+          <text x="207" y="68">Tahlil</text><text x="207" y="86" font-size="11" opacity=".7">bozor, TRL, xavf</text>
+          <text x="347" y="68">Loyiha</text><text x="347" y="86" font-size="11" opacity=".7">maqsad, reja, byudjet</text>
+          <text x="487" y="68">Joriy etish</text><text x="487" y="86" font-size="11" opacity=".7">ishlab chiqish, sinov</text>
+          <text x="630" y="68">Qiymat</text><text x="630" y="86" font-size="11" opacity=".7">bozor, foyda, ta’sir</text></g>
+        <g stroke="#FBBF24" stroke-width="2" fill="#FBBF24"><path d="M127,71 L146,71"/><path d="M267,71 L286,71"/><path d="M407,71 L426,71"/><path d="M547,71 L566,71"/></g>
+        <text x="350" y="130" fill="currentColor" font-size="12" opacity=".75">Innovatsiyaning «transport vositasi» — loyiha: har bir o‘q ortida aniq ishlar, muddatlar va mas’ullar turadi</text>
+      </g>
+    </svg>
+    <figcaption><b>1.2-rasm.</b> G‘oyadan qiymatgacha: innovatsion jarayon loyiha shaklida boshqariladi</figcaption>
+  </figure>
+  <p>Innovatsion loyiha oddiy (masalan, qurilish) loyihasidan <b>noaniqlik darajasi</b> bilan farq qiladi. Qurilishda nima qurilishi aniq, savol — qanday qilib arzon va tez. Innovatsion loyihada esa ko‘pincha natijaning o‘zi ham aniq emas: mijoz buni xohlaydimi? texnologiya ishlaydimi? Shuning uchun innovatsion loyihalarda <b>bosqichma-bosqich moliyalashtirish</b>, <b>minimal hayotiy mahsulot</b> (MVP) va <b>moslashuvchan (Agile)</b> usullar ko‘p qo‘llanadi.</p>
+
+  <h3>TRL: texnologiya qanchalik tayyor?</h3>
+  <p>Innovatsion loyihani rejalashda birinchi savol: texnologiya hozir qaysi bosqichda? Buning uchun <b>texnologik tayyorlik darajasi</b> (TRL) shkalasi ishlatiladi. U NASA’da ishlab chiqilgan va keyinchalik Yevropa Ittifoqining Horizon 2020 va Horizon Europe grant dasturlarida standart sifatida qabul qilingan.</p>
+  <div class="table-wrap"><div class="cap">1.7-jadval. TRL shkalasi va SOC uchun sun’iy intellektga asoslangan anomaliya detektori misoli</div>
+  <table><thead><tr><th>TRL</th><th>Mazmuni</th><th>Misol</th><th>Odatiy loyiha turi</th></tr></thead><tbody>
+    <tr><td>1</td><td>Asosiy tamoyillar kuzatilgan</td><td>Maqola: tarmoq trafigidagi anomaliyalarni neyron tarmoq aniqlay oladi</td><td rowspan="2">Fundamental tadqiqot</td></tr>
+    <tr><td>2</td><td>Texnologiya konsepsiyasi shakllantirilgan</td><td>SOC uchun detektor arxitekturasi taklif qilingan</td></tr>
+    <tr><td>3</td><td>Konsepsiya tajribada isbotlangan (proof of concept)</td><td>Ochiq datasetda prototip model sinaldi</td><td rowspan="3">Amaliy tadqiqot, innovatsion loyiha</td></tr>
+    <tr><td>4</td><td>Laboratoriyada tasdiqlangan</td><td>Universitet tarmog‘i nusxasida ishladi</td></tr>
+    <tr><td>5</td><td>Tegishli muhitda tasdiqlangan</td><td>Real trafik yozuvlarida sinaldi</td></tr>
+    <tr><td>6</td><td>Tegishli muhitda namoyish etilgan</td><td>Hamkor bankning sinov SOC’ida namoyish</td><td rowspan="2">Pilot, startap MVP</td></tr>
+    <tr><td>7</td><td>Prototip real ish muhitida namoyish etilgan</td><td>Bankning ishchi SOC’ida 3 oylik pilot</td></tr>
+    <tr><td>8</td><td>Tizim to‘liq tayyor va sinovdan o‘tgan</td><td>Sertifikatlangan, hujjatlashtirilgan mahsulot</td><td rowspan="2">Tijoratlashtirish</td></tr>
+    <tr><td>9</td><td>Tizim real ishlatishda isbotlangan</td><td>Bir nechta mijozda barqaror ishlayapti</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>TRL 4–6 oralig‘i ko‘pincha <b>«o‘lim vodiysi»</b> (valley of death) deyiladi: fundamental fan uchun ajratiladigan pul tugagan, investor esa hali tavakkal qilishga tayyor emas. Innovatsion grantlar va akseleratsiya dasturlari aynan shu bo‘shliqni yopishga qaratilgan.</p></div>
+
+  <div class="w-match" data-title="TRL va holatni moslang"><script type="application/json">
+  [["TRL 1","Ilmiy maqolada yangi kriptografik tamoyil e’lon qilindi"],["TRL 3","Tamoyil kichik dasturiy prototipda ishlashi isbotlandi"],["TRL 5","Prototip real ma’lumotlar yozuvlari bilan sinaldi"],["TRL 7","Prototip mijozning ishchi tizimida pilot rejimida ishlamoqda"],["TRL 9","Mahsulot ko‘plab mijozlarda yillar davomida barqaror ishlayapti"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Zamonaviy ahamiyat" data-sub="1.4-mavzu">
+  <h2>Innovatsiya va loyiha boshqaruvining zamonaviy ahamiyati va qo‘llanish sohalari</h2>
+  <p class="lead-p">Bugun loyihaviy ish — istisno emas, qoida. Bankdagi yangi to‘lov xizmati, hokimiyatning «xavfsiz shahar» tizimi, universitetdagi HEMIS modulini yangilash — hammasi loyiha. Loyiha menejmenti esa alohida kasb va xalqaro standartlarga ega soha.</p>
+
+  <h3>Asosiy standartlar va metodologiyalar</h3>
+  <div class="table-wrap"><div class="cap">1.8-jadval. Loyiha boshqaruvi standartlari va yondashuvlari</div>
+  <table><thead><tr><th>Standart / yondashuv</th><th>Kim chiqaradi</th><th>Mohiyati</th><th>Qachon mos?</th></tr></thead><tbody>
+    <tr><td><b>PMBOK Guide</b> (7-nashr, 2021)</td><td>PMI (AQSh)</td><td>12 tamoyil va 8 samaradorlik sohasi; oldingi 6-nashrda 5 jarayon guruhi va 10 bilim sohasi</td><td>Universal bilimlar to‘plami, PMP sertifikati asosi</td></tr>
+    <tr><td><b>PRINCE2</b></td><td>Buyuk Britaniya (hozir PeopleCert)</td><td>7 tamoyil, 7 tema, 7 jarayon; biznes-asoslash va bosqichlar bo‘yicha boshqaruv</td><td>Davlat va yirik korporativ loyihalar</td></tr>
+    <tr><td><b>Agile / Scrum</b></td><td>Agile manifest (2001), Scrum Guide (2020)</td><td>Qisqa iteratsiyalar (sprint), doimiy fikr-mulohaza; Scrum’da 3 mas’uliyat, 5 tadbir, 3 artefakt</td><td>Talablar noaniq, tez o‘zgaradigan dasturiy va innovatsion loyihalar</td></tr>
+    <tr><td><b>Kanban</b></td><td>Toyota tajribasidan IT’ga moslashgan</td><td>Ish oqimini vizuallashtirish, bajarilayotgan ishlar sonini cheklash (WIP)</td><td>Qo‘llab-quvvatlash, SOC navbatchiligi, doimiy oqimli ish</td></tr>
+    <tr><td><b>ISO 21502:2020</b></td><td>Xalqaro standartlashtirish tashkiloti</td><td>Loyiha boshqaruvi bo‘yicha xalqaro yo‘riqnoma (ISO 21500:2012 ning davomi)</td><td>Tashkilot ichki standartini tuzish, xalqaro hamkorlik</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Amaliy maslahat</span><p>Haqiqiy loyihalarda ko‘pincha <b>gibrid</b> yondashuv ishlatiladi: grant yoki davlat buyurtmasi uchun bosqichlar, muddatlar va byudjet klassik (PMBOK/PRINCE2) usulda rejalanadi, dasturiy qism esa Scrum sprintlari bilan ishlab chiqiladi.</p></div>
+
+  <h3>Gartner shov-shuv sikli (Hype Cycle)</h3>
+  <p>Yangi texnologiyaga bo‘lgan kutishlar odatda bir xil yo‘ldan o‘tadi. Tahliliy kompaniya <b>Gartner</b> buni 1995-yildan beri <b>shov-shuv sikli</b> (Hype Cycle) deb nomlangan grafik bilan tasvirlaydi va har yili turli sohalar uchun yangilangan versiyalarini chiqaradi. Innovatsion loyiha rahbari uchun bu — investitsiya vaqtini to‘g‘ri tanlash vositasi.</p>
+  <div class="table-wrap"><div class="cap">1.9-jadval. Shov-shuv siklining besh fazasi</div>
+  <table><thead><tr><th>Faza</th><th>Belgilari</th></tr></thead><tbody>
+    <tr><td>1. Innovatsion turtki (Innovation Trigger)</td><td>Tadqiqot yoki prototip haqida dastlabki xabarlar, tayyor mahsulot deyarli yo‘q</td></tr>
+    <tr><td>2. Oshirib yuborilgan kutishlar cho‘qqisi (Peak of Inflated Expectations)</td><td>Ommaviy OAVda shov-shuv, startaplar ko‘p, muvaffaqiyat hikoyalari va muvaffaqiyatsizliklar</td></tr>
+    <tr><td>3. Hafsala pir bo‘lishi chuquri (Trough of Disillusionment)</td><td>Joriy etishlar kutilgan natijani bermaydi, qiziqish so‘nadi, ayrim yetkazib beruvchilar yopiladi</td></tr>
+    <tr><td>4. Ma’rifat qiyaligi (Slope of Enlightenment)</td><td>Foyda qayerda va qanday olinishi tushunila boshlaydi, ikkinchi-uchinchi avlod mahsulotlari</td></tr>
+    <tr><td>5. Unumdorlik platosi (Plateau of Productivity)</td><td>Keng ommaviy qo‘llanish, aniq baholash mezonlari, barqaror bozor</td></tr>
+  </tbody></table></div>
+
+  <h3>O‘yin: fazani belgilang</h3>
+  <p>Har bir «bozor signali» qaysi fazaga mos? Tanlang va «Tekshirish»ni bosing — to‘g‘ri javoblar egri chiziqda nuqta bo‘lib chiqadi.</p>
+  <div class="card" id="m01-hype">
+    <style>
+      #m01-hype svg{width:100%;height:auto;background:var(--surface-2);border-radius:12px;display:block}
+      #m01-hype .m01h-l{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+      #m01-hype .m01h-l li{padding:9px 12px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--line-2);font-size:.92rem}
+      #m01-hype .m01h-l li.ok{border-left-color:var(--ok)} #m01-hype .m01h-l li.no{border-left-color:var(--bad)}
+      #m01-hype select{margin-top:6px;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:600 .85rem var(--f-body);max-width:100%}
+    </style>
+    <h4 style="margin-top:0">:ik-osish: Shov-shuv sikli: signal → faza</h4>
+    <svg viewBox="0 0 640 250" aria-label="Shov-shuv sikli">
+      <path d="M20,225 C80,225 105,30 150,30 C195,30 205,205 258,205 C320,205 360,120 450,104 C520,92 570,92 625,92" fill="none" stroke="#A78BFA" stroke-width="3"/>
+      <g font-size="10.5" fill="currentColor" opacity=".75" text-anchor="middle"><text x="70" y="244">1. Turtki</text><text x="150" y="20">2. Cho‘qqi</text><text x="258" y="230">3. Chuqur</text><text x="390" y="150">4. Qiyalik</text><text x="570" y="80">5. Plato</text></g>
+      <text x="14" y="14" font-size="10.5" fill="currentColor" opacity=".6">kutishlar ↑</text><text x="560" y="244" font-size="10.5" fill="currentColor" opacity=".6">vaqt →</text>
+      <g class="m01h-dots"></g>
+    </svg>
+    <ul class="m01h-l"></ul>
+    <p style="margin:10px 0 0"><button type="button" class="btn sm primary m01h-chk">Tekshirish</button> <span class="m01h-r" style="font-weight:600;margin-left:8px"></span></p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-hype'); if(!w) return;
+    var F=['1. Innovatsion turtki','2. Kutishlar cho‘qqisi','3. Hafsala pir bo‘lishi chuquri','4. Ma’rifat qiyaligi','5. Unumdorlik platosi'];
+    var P=[[70,205],[150,32],[258,205],[390,128],[570,92]];
+    var S=[
+      ['Konferensiyada universitet jamoasi yangi usulning laboratoriya prototipini taqdim etdi; tijoriy mahsulot hali yo‘q.',0],
+      ['Har kuni yangi startap «bu texnologiya kiberxavfsizlikni butunlay hal qiladi» deb e’lon qilmoqda, investorlar navbatda turibdi.',1],
+      ['Birinchi joriy etishlar qimmatga tushdi, ko‘p loyihalar to‘xtatildi, jurnalistlar «pufak yorildi» deb yozmoqda.',2],
+      ['Ikkinchi avlod mahsulotlari chiqdi, qaysi vazifalarda haqiqiy foyda berishi bo‘yicha amaliy qo‘llanmalar paydo bo‘ldi.',3],
+      ['Texnologiya ko‘pchilik tashkilotlarda odatiy vositaga aylangan, tanlash mezonlari va narxlar barqaror.',4],
+      ['Yetkazib beruvchilarning bir qismi bozordan chiqib ketdi, qolganlari mahsulotni real mijoz talablariga moslashtirmoqda.',2]
+    ];
+    var ul=w.querySelector('.m01h-l');
+    ul.innerHTML=S.map(function(s,i){ return '<li data-i="'+i+'">'+(i+1)+'. '+s[0]+'<br><select aria-label="Faza"><option value="-1">— fazani tanlang —</option>'+F.map(function(f,k){ return '<option value="'+k+'">'+f+'</option>'; }).join('')+'</select><span class="m01h-e" style="display:block;font-size:.85rem;margin-top:4px"></span></li>'; }).join('');
+    w.querySelector('.m01h-chk').addEventListener('click',function(){
+      var ok=0, dots='';
+      Array.prototype.forEach.call(ul.querySelectorAll('li'),function(li){ var i=+li.getAttribute('data-i'), v=+li.querySelector('select').value, good=v===S[i][1];
+        li.className=v<0?'':(good?'ok':'no'); li.querySelector('.m01h-e').textContent=v<0?'':(good?'✓ To‘g‘ri':'✗ To‘g‘ri javob: '+F[S[i][1]]);
+        if(good){ ok++; var p=P[v]; dots+='<circle cx="'+(p[0]+(i%2)*8)+'" cy="'+p[1]+'" r="7" fill="#FBBF24" stroke="#12101C"/><text x="'+(p[0]+(i%2)*8)+'" y="'+(p[1]+4)+'" font-size="9" text-anchor="middle" fill="#12101C">'+(i+1)+'</text>'; } });
+      w.querySelector('.m01h-dots').innerHTML=dots;
+      w.querySelector('.m01h-r').innerHTML=ok+' / '+S.length+(ok===S.length?' — a’lo! <span class="xp">+20 XP</span>':'');
+    });
+  })();
+  </script>
+
+  <h3>Qo‘llanish sohalari</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0">:ik-kompyuter: IT va startaplar</h4><p>IT Park rezidentlari mahsulotlarini Scrum bilan ishlab chiqadi; investorga MVP va yo‘l xaritasi (roadmap) bilan chiqadi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-pul: Fintex</h4><p>Payme, Click, Uzum kabi xizmatlarda har bir yangi funksiya — alohida loyiha: talablar, xavfsizlik tekshiruvi, regulyator talablariga moslik.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-bino: Davlat boshqaruvi</h4><p>my.gov.uz’ga yangi xizmat qo‘shish, hokimiyat loyihalari, «Xavfsiz shahar» — klassik loyiha boshqaruvi, davlat xaridlari talablari bilan.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qalqon: Axborot xavfsizligi</h4><p>SOC qurish, SIEM/DLP joriy etish, pentest dasturi, ISO/IEC 27001 bo‘yicha sertifikatlashga tayyorgarlik — hammasi muddat, byudjet va xavf bilan boshqariladigan loyihalar.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-talaba: Ta’lim va fan</h4><p>Fundamental va amaliy tadqiqot loyihalari, xalqaro grantlar (Erasmus+, Horizon Europe), universitet startap inkubatori.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-zavod: Sanoat va xizmatlar</h4><p>Korzinka kabi savdo tarmoqlarida yangi do‘kon ochish, logistika markazini avtomatlashtirish, ishlab chiqarishni raqamlashtirish.</p></div>
+  </div>
+  <div class="hayot">
+    <div><span class="e">:ik-qalqon:</span><b>SOC — loyiha sifatida</b>Tahlil → loyiha nizomi → texnologiya tanlash (SIEM, SOAR) → jamoa → pilot → ishga tushirish. Ishga tushgach, u operatsion faoliyatga aylanadi.</div>
+    <div><span class="e">:ik-odam:</span><b>Kasblar</b>Loyiha menejeri, product owner, Scrum master, CISO — barchasi bu fandagi bilimlarni kundalik ishlatadi.</div>
+    <div><span class="e">:ik-raketa:</span><b>Startap</b>Startap — bu katta noaniqlik sharoitida takrorlanadigan va kengaytiriladigan biznes-modelni qidirayotgan vaqtinchalik tashkilot.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato fikr</th><th>Nima uchun xato?</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Innovatsiya — bu yangi texnologiya»</td><td>Marketing va tashkiliy innovatsiyalar texnologiyasiz ham bo‘ladi</td><td>Innovatsiya — joriy etilgan va qiymat yaratgan har qanday yangilik</td></tr>
+    <tr><td>«Patent oldik — demak innovatsiya qildik»</td><td>Patent ixtironi himoya qiladi, bozorga chiqarmaydi</td><td>Tijoratlashtirish yoki amaliy joriy etishgacha — bu ixtiro</td></tr>
+    <tr><td>«Buzuvchi» = «juda zo‘r»</td><td>Kristensen ta’rifi — arzon va sodda yechim bilan bozorning pastki qismidan kirish</td><td>Atamani aniq ma’noda ishlating</td></tr>
+    <tr><td>Kundalik monitoringni «loyiha» deb atash</td><td>U takrorlanuvchi va doimiy</td><td>Bu operatsion faoliyat; uni joriy etish esa loyiha edi</td></tr>
+    <tr><td>TRL 3 dagi texnologiyani bir yilda «sotuvga chiqaramiz» deyish</td><td>«O‘lim vodiysi» va sinovlar hisobga olinmagan</td><td>Har bir TRL o‘tishi uchun alohida ish, muddat va byudjet rejalashtiring</td></tr>
+    <tr><td>Shov-shuv cho‘qqisida katta investitsiya qilish</td><td>Keyin hafsala pir bo‘lishi fazasi keladi</td><td>Kichik pilotlar bilan boshlang, natijani o‘lchang</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Innovatsiya = g‘oya + joriy etish + qiymat; ixtiro hali innovatsiya emas.</li>
+    <li>Oslo (2005): mahsulot, jarayon, marketing, tashkiliy; Oslo (2018): mahsulot va biznes-jarayon.</li>
+    <li>Daraja: inkremental → radikal; buzuvchi — biznes-model orqali bozorni qayta quradi (Kristensen).</li>
+    <li>Iqtisodiy o‘sish: Shumpeterning «ijodiy buzilishi», Kondratyev to‘lqinlari, Rojers diffuziyasi (2,5 / 13,5 / 34 / 34 / 16%).</li>
+    <li>Loyiha — vaqtinchalik, noyob natija; innovatsiya loyiha orqali joriy etiladi; TRL 1–9 tayyorlikni o‘lchaydi.</li>
+    <li>Standartlar: PMBOK, PRINCE2, Scrum, Kanban, ISO 21502; Gartner sikli — 5 faza.</li>
+  </ol></div>
+  <div class="w-match" data-title="Muallif va g‘oya"><script type="application/json">
+  [["Y. Shumpeter","Ijodiy buzilish, yangi kombinatsiyalar"],["K. Kristensen","Buzuvchi innovatsiya"],["E. Rojers","Innovatsiyalar diffuziyasi, 5 toifa"],["G. Chesbro","Ochiq innovatsiya"],["R. Kuper","Stage-Gate modeli"],["N. Kondratyev","Iqtisodiyotdagi uzun to‘lqinlar"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Oslo qo‘llanmasini OECD va Eurostat chiqaradi.","a":true,"e":"Innovatsiya statistikasining xalqaro asosi."},
+   {"s":"Rojers modelida erta ko‘pchilik va kech ko‘pchilik birgalikda 68% ni tashkil etadi.","a":true,"e":"34% + 34% = 68%."},
+   {"s":"Loyiha tugagach, uning natijasi ko‘pincha operatsion faoliyatga topshiriladi.","a":true,"e":"Masalan, qurilgan SOC kundalik monitoring xizmatiga aylanadi."},
+   {"s":"Scrum — loyihaning barcha bosqichlarini oldindan batafsil rejalashtirishni talab qiladi.","a":false,"e":"Scrum iterativ: reja har sprintda aniqlashtiriladi."},
+   {"s":"TRL 9 — texnologiya faqat laboratoriyada sinalgan bosqich.","a":false,"e":"TRL 9 — real ishlatishda isbotlangan tizim; laboratoriya — TRL 4."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="1-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Innovatsiyani ixtirodan ajratib turuvchi asosiy belgi qaysi?","o":["Amaliyotga joriy etilgani va qiymat yaratgani","Patent olingani","Yuqori texnologiyaga asoslangani","Universitetda yaratilgani"],"a":0,"e":"Innovatsiya — joriy etilgan yangilik."},
+   {"q":"Oslo qo‘llanmasining 2005-yilgi nashri innovatsiyaning nechta turini ajratadi?","o":["4","2","5","3"],"a":0,"e":"Mahsulot, jarayon, marketing, tashkiliy."},
+   {"q":"Kompaniya kiberxavfsizlik xizmatini bir martalik to‘lov o‘rniga oylik obunada sotishni boshladi. Bu qaysi tur?","o":["Marketing innovatsiyasi","Jarayon innovatsiyasi","Radikal mahsulot innovatsiyasi","Tashkiliy innovatsiya"],"a":0,"e":"Narxlash va sotish usuli o‘zgardi."},
+   {"q":"«Buzuvchi innovatsiya» tushunchasining muallifi kim?","o":["K. Kristensen","Y. Shumpeter","E. Rojers","M. Porter"],"a":0,"e":"«The Innovator’s Dilemma», 1997."},
+   {"q":"Shumpeterning «ijodiy buzilish» tushunchasi nimani anglatadi?","o":["Yangi texnologiya va kompaniyalar eskilarini siqib chiqarib, resurslarni samaraliroq ishlatishi","Inqiroz davrida korxonalarning yopilishi","Patentlarni bekor qilish","Ishchilar sonini qisqartirish siyosati"],"a":0,"e":"Iqtisodiy o‘sishning dvigateli sifatidagi innovatsiya."},
+   {"q":"Rojers modelida «erta qabul qiluvchilar» ulushi qancha?","o":["13,5%","2,5%","34%","16%"],"a":0,"e":"2,5 / 13,5 / 34 / 34 / 16."},
+   {"q":"Quyidagilardan qaysi biri loyiha emas, operatsion faoliyat?","o":["SOC tahlilchisining har kungi hodisalar navbatchiligi","SIEM tizimini joriy etish","Yangi to‘lov ilovasini ishlab chiqish","ISO/IEC 27001 sertifikatiga tayyorgarlik"],"a":0,"e":"Kundalik navbatchilik takrorlanuvchi va doimiy."},
+   {"q":"Texnologiya real ishchi muhitda prototip sifatida namoyish etildi. Bu qaysi TRL?","o":["TRL 7","TRL 3","TRL 9","TRL 1"],"a":0,"e":"TRL 7 — prototip real ish muhitida namoyish etilgan."},
+   {"q":"Gartner siklida joriy etishlar kutilgan natijani bermay, qiziqish so‘nadigan faza qaysi?","o":["Hafsala pir bo‘lishi chuquri","Innovatsion turtki","Unumdorlik platosi","Ma’rifat qiyaligi"],"a":0,"e":"Trough of Disillusionment."},
+   {"q":"Talablar noaniq va tez o‘zgaradigan dasturiy innovatsion loyiha uchun eng mos yondashuv qaysi?","o":["Agile / Scrum","Faqat qat’iy «sharshara» rejasi","Hech qanday reja kerak emas","Faqat Kanban doskasisiz ishlash"],"a":0,"e":"Qisqa iteratsiyalar va doimiy fikr-mulohaza noaniqlikni kamaytiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Innovatsiya va ixtiro o‘rtasidagi farq nimada?</summary><p>Ixtiro — yangi texnik yechim yoki g‘oya; innovatsiya — u amaliyotga joriy etilib, iqtisodiy yoki ijtimoiy qiymat yaratgan holat. Kodakning raqamli kamerasi ixtiro edi, smartfon kameralari ommaviy innovatsiyaga aylandi.</p></details>
+    <details class="qa"><summary>Shumpeterning beshta «yangi kombinatsiyasi»ni ayting.</summary><p>Yangi mahsulot; yangi ishlab chiqarish usuli; yangi bozor; xomashyoning yangi manbasi; ishlab chiqarishni yangicha tashkil etish.</p></details>
+    <details class="qa"><summary>Oslo qo‘llanmasining 2005 va 2018-yilgi nashrlaridagi tasnif qanday farq qiladi?</summary><p>2005: mahsulot, jarayon, marketing, tashkiliy (4 tur). 2018: mahsulot innovatsiyasi va biznes-jarayon innovatsiyasi (2 asosiy tur), qolganlari biznes-jarayon ichidagi funksional toifalar.</p></details>
+    <details class="qa"><summary>Inkremental, radikal va buzuvchi innovatsiyalarni misollar bilan farqlang.</summary><p>Inkremental — mavjudini yaxshilash (SIEM qoidalarini yangilash); radikal — tubdan yangi tamoyil (kvant kalit taqsimoti); buzuvchi — arzon va sodda yechim bilan bozorni qayta qurish (bulutli xavfsizlik xizmatlari, taksi platformalari).</p></details>
+    <details class="qa"><summary>Stage-Gate modeli qanday ishlaydi va qanday foyda beradi?</summary><p>G‘oya bosqichlardan o‘tadi, har bosqich oxirida «darvoza»da davom ettirish, to‘xtatish, kutish yoki qayta ishlash qarori qabul qilinadi. Natijada resurslar eng istiqbolli g‘oyalarga yo‘naltiriladi, muvaffaqiyatsizlari erta to‘xtatiladi.</p></details>
+    <details class="qa"><summary>Innovatsiyalar iqtisodiy o‘sishga qanday ta’sir qiladi?</summary><p>Ular omillar unumdorligini oshiradi, yangi bozorlar va tarmoqlar yaratadi, eski texnologiyalarni siqib chiqaradi (ijodiy buzilish); uzun to‘lqinlar yangi tayanch texnologiyalar bilan boshlanadi.</p></details>
+    <details class="qa"><summary>Rojers modeli bo‘yicha foydalanuvchi toifalarini va ulushlarini ayting. «Jarlik» nima?</summary><p>Innovatorlar 2,5%, erta qabul qiluvchilar 13,5%, erta ko‘pchilik 34%, kech ko‘pchilik 34%, orqada qoluvchilar 16%. «Jarlik» (Mur) — erta qabul qiluvchilardan pragmatik erta ko‘pchilikka o‘tishdagi qiyinchilik.</p></details>
+    <details class="qa"><summary>Loyiha operatsion faoliyatdan qanday farq qiladi?</summary><p>Loyiha vaqtinchalik, natijasi noyob, noaniqlik yuqori, jamoasi vaqtinchalik; operatsion faoliyat doimiy, takrorlanuvchi va reglamentlangan.</p></details>
+    <details class="qa"><summary>TRL shkalasi nima va u loyihani rejalashda qanday yordam beradi?</summary><p>Texnologik tayyorlikning 1–9 darajali shkalasi. U loyihaning turini (fundamental, amaliy, pilot, tijoratlashtirish), kerakli ishlar va moliyalashtirish manbasini aniqlashga yordam beradi.</p></details>
+    <details class="qa"><summary>Qaysi loyiha boshqaruvi standartlarini bilasiz va ular qachon qo‘llanadi?</summary><p>PMBOK (universal bilimlar to‘plami), PRINCE2 (bosqichli boshqaruv, davlat loyihalari), Scrum/Agile (noaniq talablar, dasturiy ta’minot), Kanban (doimiy ish oqimi), ISO 21502 (xalqaro yo‘riqnoma).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (9 soat): <b>«Innovatsiyaning turlari.Innovatsiya va loyihalarni boshqarish.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi tashkilot yoki sohada so‘nggi yillarda joriy etilgan <b>kamida 6 ta innovatsiya</b>ni toping (rasmiy saytlar, yangiliklar). Har birini Oslo (2005) turi va yangilik darajasi bo‘yicha tasniflab, jadval tuzing.</li>
+    <li>Ulardan bittasini tanlab, Stage-Gate bosqichlari bo‘yicha qanday o‘tgan bo‘lishi mumkinligini sxema shaklida tasvirlang (har darvozadagi mezonlar bilan).</li>
+    <li>Tanlangan innovatsiya uchun TRL darajasini va Rojers bo‘yicha hozirgi diffuziya bosqichini asoslang.</li>
+    <li>Axborot xavfsizligi sohasidan o‘z startap g‘oyangizni 1 sahifada bayon qiling: muammo, yechim, innovatsiya turi va darajasi, TRL, qaysi loyiha boshqaruvi yondashuvi mos va nima uchun.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: soha yoki tashkilot"><script type="application/json">
+  ["Tijorat banki (mobil banking va kartalar xavfsizligi)","To‘lov tizimi (P2P o‘tkazmalar, QR-to‘lovlar)","Onlayn savdo platformasi (marketpleys)","Taksi va yetkazib berish platformasi","Davlat xizmatlari portali (my.gov.uz tipidagi)","Mobil aloqa operatori","Savdo tarmog‘i (supermarketlar)","Universitet (HEMIS, masofaviy ta’lim, kampus xavfsizligi)","Shahar hokimiyati («aqlli shahar», videokuzatuv)","Klinika yoki tibbiyot markazi (elektron tibbiy karta)","IT Park rezidenti — kiberxavfsizlik xizmatlari kompaniyasi","Energetika korxonasi (aqlli hisoblagichlar, SCADA xavfsizligi)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>≥ 6 ta real innovatsiya, manbalari ko‘rsatilgan, to‘g‘ri tasniflangan</td><td>1,5</td></tr>
+    <tr><td>Stage-Gate sxemasi va darvoza mezonlari mantiqiy</td><td>1</td></tr>
+    <tr><td>TRL va diffuziya bosqichi dalillar bilan asoslangan</td><td>1</td></tr>
+    <tr><td>Startap g‘oyasi: muammo–yechim aniq, yondashuv tanlovi asoslangan</td><td>1,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Innovatsiya ≠ ixtiro</b>Innovatsiya — joriy etilgan va qiymat yaratgan yangilik.</div>
+    <div><b>Turlar</b>Oslo (2005): mahsulot, jarayon, marketing, tashkiliy; Oslo (2018): mahsulot va biznes-jarayon.</div>
+    <div><b>Daraja</b>Inkremental, radikal, buzuvchi — xavf va boshqaruv usuli shunga bog‘liq.</div>
+    <div><b>Boshqaruv</b>Voronka va Stage-Gate: ko‘p g‘oya, bosqichli saralash, bosqichli moliyalashtirish.</div>
+    <div><b>Iqtisodiyot</b>Ijodiy buzilish, uzun to‘lqinlar, unumdorlik o‘sishi — innovatsiya o‘sish dvigateli.</div>
+    <div><b>Diffuziya</b>2,5 / 13,5 / 34 / 34 / 16% va erta ko‘pchilik oldidagi «jarlik».</div>
+    <div><b>Loyiha</b>Innovatsiyaning transport vositasi; TRL tayyorlikni, loyiha turi va moliya manbasini belgilaydi.</div>
+    <div><b>Standartlar</b>PMBOK, PRINCE2, Scrum, Kanban, ISO 21502 va Gartner shov-shuv sikli.</div>
+  </div>
+</section>

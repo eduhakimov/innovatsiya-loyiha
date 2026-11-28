@@ -1,0 +1,403 @@
+<!--meta
+{
+  "lead": "6-amaliy mashg‘ulotda bitta pilotni tahlil qildingiz. Haqiqiy tashkilotda esa bir vaqtda o‘nlab innovatsion g‘oya pul talab qiladi, A/B natijalari esa ba’zan tasodif bo‘lib chiqadi. Bugun — magistr darajasidagi tahlil: <b>innovatsiya portfeli</b> (uch gorizont, 70/20/10), funksiyalarni <b>Kano modeli</b> bilan saralash, A/B natijaning <b>statistik ahamiyatliligi</b>, <b>Bass diffuziya modeli</b> bilan joriy etish prognozi va qarorning <b>sezgirlik tahlili</b>.",
+  "goals": [
+    "innovatsion g‘oyalarni uch gorizont bo‘yicha tasniflab, portfel taqsimotini 70/20/10 me’yori bilan solishtira olasiz",
+    "Kano so‘rovnomasi javoblaridan funksiya toifasini (majburiy, bir o‘lchamli, jozibador, befarq, teskari) aniqlay olasiz",
+    "ikki ulush uchun z-testni hisoblab, A/B natijaning statistik ahamiyatliligini baholay olasiz",
+    "Bass modeli bilan innovatsiyaning foydalanuvchilar orasida tarqalishini prognoz qila olasiz",
+    "vaznli baholash qarorining sezgirligini tekshira olasiz",
+    "cheklangan budjetda innovatsiya portfelini shakllantiruvchi algoritm yoza olasiz"
+  ],
+  "z": "Portfel, statistika, prognoz",
+  "pyto": "Magistr tahlilining belgisi — har bir raqam yonida savol: «Bu tasodif emasmi?», «Vazn sal o‘zgarsa nima bo‘ladi?», «Hamma qachon foydalanadi?». Bugun shu uch savolga hisob-kitob bilan javob beramiz."
+}
+-->
+<div class="hook"><b class="q">40 kishilik guruhda «lift 100%» — tabriklaymizmi?</b><p>Bank yangi fishing ogohlantirishini sinadi: A guruhda 40 xodimdan 2 tasi, B guruhda 40 tadan 4 tasi havolani bosdi. «B variant ikki baravar yomon!» — deydi bir menejer. «Yo‘q, bu shunchaki tasodif», — deydi boshqasi. Kim haq? Shu bilan birga innovatsiya qo‘mitasi stolida 7 ta g‘oya va bitta byudjet turibdi. Bugun bunday qarorlarni <b>sezgi bilan emas, hisob bilan</b> qabul qilishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Innovatsiya portfeli","d":"Tashkilot bir vaqtda boshqaradigan innovatsion loyihalar to‘plami; xavf, muddat va strategik yo‘nalish bo‘yicha muvozanatlanadi."},
+   {"t":"Uch gorizont (Three Horizons)","d":"McKinsey konsultantlari (Bagai, Kouli, Uayt, 1999): H1 — asosiy biznesni mustahkamlash, H2 — o‘sib kelayotgan yo‘nalishlar, H3 — kelajak imkoniyatlari (tajribalar)."},
+   {"t":"70/20/10 qoidasi","d":"Nagji va Taff (HBR, 2012) kuzatuvi: resurslarning taxminan 70% i asosiy, 20% i qo‘shni, 10% i transformatsion innovatsiyalarga. Nisbat sohaga qarab farq qiladi."},
+   {"t":"Kano modeli","d":"Noriaki Kano (1984): funksiyalarni mijoz qoniqishiga ta’siri bo‘yicha majburiy, bir o‘lchamli, jozibador, befarq va teskari toifalarga ajratish."},
+   {"t":"Statistik ahamiyatlilik","d":"Kuzatilgan farq tasodif bilan izohlanishi ehtimoli kichikligi. Ikki ulush uchun z-test: |z| ≥ 1,96 — 5% ahamiyatlilik darajasida farq ahamiyatli."},
+   {"t":"Bass diffuziya modeli","d":"Frank Bass (1969): yangi mahsulotni qabul qiluvchilar innovatorlar (p — innovatsiya koeffitsiyenti) va taqlidchilar (q — taqlid koeffitsiyenti) hisobiga ko‘payadi."},
+   {"t":"Sezgirlik tahlili","d":"Kirish parametrlari (masalan, mezon vaznlari) o‘zgarganda qaror o‘zgarish-o‘zgarmasligini tekshirish. Qaror o‘zgarsa — u «mo‘rt»."},
+   {"t":"Tijoratlashtirish (commercialization)","d":"Innovatsiya natijasini bozorga chiqarish va undan daromad olish: sotish, obuna, litsenziya, spin-off."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">15.1-jadval. Uch gorizont va bank axborot xavfsizligi misoli</div>
+  <table><thead><tr><th>Gorizont</th><th>Mazmuni</th><th>Xavf / noaniqlik</th><th>Misol</th><th>Taxminiy ulush</th></tr></thead><tbody>
+    <tr><td>H1 — asosiy</td><td>Mavjud tizimlarni yaxshilash</td><td>Past</td><td>SIEM ni yangilash, EDR ni filiallarga yoyish</td><td>~70%</td></tr>
+    <tr><td>H2 — qo‘shni</td><td>Yangi, lekin yaqin yo‘nalish</td><td>O‘rta</td><td>SI asosidagi antifrod, passkey pilotlari</td><td>~20%</td></tr>
+    <tr><td>H3 — transformatsion</td><td>Kelajak imkoniyatlari</td><td>Yuqori</td><td>Kvant-chidamli kriptografiya, gomomorf shifrlash tadqiqoti</td><td>~10%</td></tr>
+  </tbody></table></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Ikki ulush uchun z-test</h4><p><code>p = (xA + xB) / (nA + nB)</code><br><code>SE = √( p(1 − p)(1/nA + 1/nB) )</code><br><code>z = (pB − pA) / SE</code><br>|z| ≥ 1,96 → 5% darajada ahamiyatli. Kichik namunada katta farq ham ahamiyatsiz bo‘lishi mumkin.</p></div>
+    <div class="card"><h4 style="margin-top:0">Bass modeli (diskret)</h4><p><code>n(t) = (p + q · N(t−1) / m) · (m − N(t−1))</code><br>m — bozor salohiyati, N — jami qabul qilganlar. Meta-tahlillarda o‘rtacha qiymatlar sifatida p ≈ 0,03, q ≈ 0,38 atrofida keltiriladi. Uzluksiz modelda cho‘qqi vaqti: <code>t* = ln(q/p) / (p + q)</code>.</p></div>
+  </div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"H3 loyihalaridan tez va kafolatlangan daromad kutiladi.","a":false,"e":"H3 — kelajak uchun tajribalar; xavf yuqori, daromad uzoq va noaniq."},
+   {"s":"z = 1,5 bo‘lsa, 5% darajada farq ahamiyatli.","a":false,"e":"Kritik qiymat 1,96; 1,5 < 1,96 — ahamiyatsiz."},
+   {"s":"Bass modelida q katta bo‘lsa, tarqalish «og‘izdan-og‘izga» hisobiga tezlashadi.","a":true,"e":"q — taqlid koeffitsiyenti: allaqachon foydalanayotganlar ta’siri."},
+   {"s":"Kano bo‘yicha «majburiy» funksiya bo‘lmasa mijoz norozi bo‘ladi, bo‘lsa — shunchaki «normal» deb qabul qiladi.","a":true,"e":"Masalan, bank ilovasiga PIN yoki biometrik kirish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Portfel va tahlil amaliyoti" data-sub="15-amaliy">
+  <h2>Loyihalarga innovatsion yondashuv va uning natijalari taxlili</h2>
+  <p class="lead-p">Keys: <b>tijorat bankining innovatsiya qo‘mitasi</b>. Yillik byudjet — 1000 mln so‘m, stolda 7 ta axborot xavfsizligi g‘oyasi. Qo‘mita portfelni shakllantiradi, mobil ilovaning yangi xavfsizlik funksiyalarini Kano bilan saralaydi, A/B natijasini tekshiradi va passkey (parolsiz kirish) tarqalishini prognoz qiladi.</p>
+
+  <h3>Namunaviy topshiriq. Qo‘mita majlisi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Gorizontlarga ajratish</div><p>H1: SIEM yangilash (300), EDR filiallarga (350), parol siyosati (100). H2: SI antifrod (120), passkey pilot (90). H3: kvant-chidamli kriptografiya tadqiqoti (80), gomomorf shifrlash (60). Qavsda — mln so‘m.</p></li>
+    <li><div class="st-title">Budjetni 70/20/10 bo‘yicha taqsimlash</div><p>H1 — 700, H2 — 200, H3 — 100. Har gorizont ichida g‘oyalar ekspert bali bo‘yicha saralanib, budjet yetguncha tanlanadi (Boss level algoritmi). Natija: H1 — EDR va SIEM, H2 — antifrod, H3 — kvant-chidamli kripto; qoldiqlar keyingi chorakka.</p></li>
+    <li><div class="st-title">Kano bilan funksiyalar</div><p>Mobil ilova uchun: biometrik kirish — majburiy; shubhali tranzaksiya haqida bir zumda xabar — bir o‘lchamli; firibgar raqamlar xaritasi — jozibador. Avval majburiylar, keyin bir o‘lchamlilar, budjet qolsa — jozibadorlar.</p></li>
+    <li><div class="st-title">A/B natijasini tekshirish</div><p>Ogohlantirish banneri: A — 1000 tadan 20 bosish (2,0%), B — 1000 tadan 35 (3,5%). z ≈ 2,05 ≥ 1,96 → farq ahamiyatli: B variant <b>yomonroq</b>, A saqlanadi. 40 kishilik guruhdagi 2 va 4 esa z ≈ 0,85 — ahamiyatsiz.</p></li>
+    <li><div class="st-title">Tarqalish prognozi</div><p>Passkey 10 000 faol mijozga taklif qilinadi; p = 0,03, q = 0,38 deb olinsa, 6 davrda (masalan, 6 oy) taxminan 3 700 mijoz o‘tadi. Bu — qo‘llab-quvvatlash xizmati yuklamasini rejalashtirish uchun asos.</p></li>
+    <li><div class="st-title">Sezgirlik</div><p>6-amaliy mashg‘ulotdagi muqobillar (tijorat, ochiq kod, startap) uchun har bir vaznni ±10 ga o‘zgartirganda g‘olib o‘zgarmaydi — qaror <b>barqaror</b>.</p></li>
+  </ol>
+
+  <h3>Trenajyor 1. Kano modeli</h3>
+  <p>Kano so‘rovnomasida har bir funksiya uchun ikki savol beriladi: <b>funksional</b> («Funksiya bo‘lsa, qanday his qilasiz?») va <b>disfunksional</b> («Funksiya bo‘lmasa-chi?»). Javoblar: 1 — yoqadi, 2 — shunday bo‘lishi kerak, 3 — farqi yo‘q, 4 — chidayman, 5 — yoqmaydi. Juftlik baholash jadvali orqali toifaga aylanadi. Har bir funksiya toifasini aniqlang.</p>
+  <div class="card" id="a15-kano">
+    <style>
+      #a15-kano .a15k-g{display:grid;grid-template-columns:1fr minmax(0,300px);gap:16px}
+      @media (max-width:760px){#a15-kano .a15k-g{grid-template-columns:1fr}}
+      #a15-kano .a15k-c{padding:12px 14px;border-radius:14px;background:var(--surface-2);border-left:4px solid var(--accent);line-height:1.5;min-height:80px}
+      #a15-kano .a15k-b{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+      #a15-kano .a15k-f{padding:10px 12px;border-radius:12px;font-size:.92rem;display:none}
+      #a15-kano .a15k-f.ok{display:block;background:rgba(52,211,153,.12);border:1px solid var(--ok)}
+      #a15-kano .a15k-f.no{display:block;background:rgba(251,113,133,.12);border:1px solid var(--bad)}
+      #a15-kano table{border-collapse:collapse;font:600 .82rem var(--f-mono);width:100%}
+      #a15-kano th,#a15-kano td{border:1px solid var(--line);padding:5px;text-align:center}
+      #a15-kano td.hl{background:rgba(var(--accent-rgb),.35)}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Kano tasniflagichi: xavfsiz bank ilovasi <span class="a15k-n" style="font:600 .85rem var(--f-mono);color:var(--text-2)"></span></h4>
+    <div class="a15k-g">
+      <div>
+        <div class="a15k-c"></div>
+        <div class="a15k-b"></div>
+        <div class="a15k-f"></div>
+        <div class="row"><b class="a15k-s"></b> <button type="button" class="btn sm a15k-nx">Keyingi →</button></div>
+      </div>
+      <div><div class="table-wrap"><table class="a15k-t"></table></div><div style="font-size:.78rem;color:var(--text-2);margin-top:4px">Qator — funksional javob, ustun — disfunksional. A — jozibador, O — bir o‘lchamli, M — majburiy, I — befarq, R — teskari, Q — shubhali.</div></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a15-kano'); if(!w) return;
+    var T=[['Q','A','A','A','O'],['R','I','I','I','M'],['R','I','I','I','M'],['R','I','I','I','M'],['R','R','R','R','Q']];
+    var J=['yoqadi','shunday bo‘lishi kerak','farqi yo‘q','chidayman','yoqmaydi'];
+    var N={A:'Jozibador',O:'Bir o‘lchamli',M:'Majburiy',I:'Befarq',R:'Teskari',Q:'Shubhali'};
+    var F=[
+      {t:'Ilovaga PIN yoki biometriya bilan kirish',f:2,d:5,e:'Bo‘lishi «shart», bo‘lmasa — yoqmaydi: majburiy (M). Bu funksiya qoniqish bermaydi, faqat norozilikning oldini oladi.'},
+      {t:'Shubhali tranzaksiya haqida bir zumda push-xabar',f:1,d:5,e:'Bo‘lsa yoqadi, bo‘lmasa yoqmaydi: bir o‘lchamli (O) — qancha yaxshi bo‘lsa, shuncha qoniqish.'},
+      {t:'Firibgar telefon raqamlari haqida jamoaviy ogohlantirish xaritasi',f:1,d:3,e:'Bo‘lsa yoqadi, bo‘lmasa farqi yo‘q: jozibador (A) — «vau» effekti.'},
+      {t:'Ilova ikonkasini o‘zgartirish imkoniyati',f:3,d:3,e:'Ikki holatda ham farqi yo‘q: befarq (I) — resurs sarflamang.'},
+      {t:'Har bir kirishda uchta qo‘shimcha nazorat savoli',f:5,d:1,e:'Bo‘lsa yoqmaydi, bo‘lmasa yoqadi: teskari (R) — xavfsizlik va qulaylik muvozanatini qayta o‘ylang.'},
+      {t:'Respondent: funksiya bo‘lsa ham «yoqadi», bo‘lmasa ham «yoqadi» deb javob bergan',f:1,d:1,e:'Ziddiyatli javob — shubhali (Q): savol noto‘g‘ri tushunilgan yoki javob tasodifiy.'}
+    ];
+    var tb=w.querySelector('.a15k-t');
+    tb.innerHTML='<thead><tr><th></th>'+[1,2,3,4,5].map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+T.map(function(r,i){ return '<tr><th>'+(i+1)+'</th>'+r.map(function(c,j){ return '<td data-c="'+i+'-'+j+'">'+c+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody>';
+    var i=0, ball=0, done=false, fb=w.querySelector('.a15k-f');
+    Object.keys(N).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=k+' — '+N[k]; b.addEventListener('click',function(){ if(done) return; done=true; var f=F[i], a=T[f.f-1][f.d-1], ok=k===a; if(ok) ball++; var c=tb.querySelector('td[data-c="'+(f.f-1)+'-'+(f.d-1)+'"]'); if(c) c.classList.add('hl'); fb.className='a15k-f '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: To‘g‘ri! ':':ik-xato: Javob: <b>'+a+' — '+N[a]+'</b>. ')+f.e; w.querySelector('.a15k-s').textContent='Ball: '+ball+' / '+F.length; }); w.querySelector('.a15k-b').appendChild(b); });
+    function show(){ var f=F[i]; done=false; Array.prototype.forEach.call(tb.querySelectorAll('td.hl'),function(x){x.classList.remove('hl');}); w.querySelector('.a15k-c').innerHTML='<b>'+f.t+'</b><br>Funksional javob: <b>'+f.f+' — '+J[f.f-1]+'</b><br>Disfunksional javob: <b>'+f.d+' — '+J[f.d-1]+'</b>'; w.querySelector('.a15k-n').textContent=(i+1)+' / '+F.length; fb.className='a15k-f'; w.querySelector('.a15k-s').textContent='Ball: '+ball+' / '+F.length; }
+    w.querySelector('.a15k-nx').addEventListener('click',function(){ if(i<F.length-1){ i++; show(); } else { fb.className='a15k-f ok'; fb.innerHTML=':ik-kubok: Yakuniy ball: <b>'+ball+' / '+F.length+'</b>. '+(ball>=5?'Siz mahsulot menejeri kabi fikrlaysiz! <span class="xp">+30 XP</span>':'Baholash jadvalini yana bir bor ko‘rib chiqing.'); } });
+    show();
+  })();
+  </script>
+
+  <h3>Trenajyor 2. Bass diffuziya simulyatori</h3>
+  <p>p va q ni o‘zgartirib, passkey (parolsiz kirish) mijozlar orasida qanday tarqalishini kuzating. Ustunlar — har davrdagi yangi foydalanuvchilar, chiziq — jami ulush.</p>
+  <div class="card" id="a15-bass">
+    <style>
+      #a15-bass .a15b-c{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+      @media (max-width:640px){#a15-bass .a15b-c{grid-template-columns:1fr}}
+      #a15-bass label{display:block;font-size:.84rem;color:var(--text-2)}
+      #a15-bass input[type=range]{width:100%;accent-color:var(--accent)}
+      #a15-bass svg.a15b-svg{width:100%;height:auto;display:block;margin-top:10px}
+      #a15-bass .a15b-o{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+      #a15-bass .a15b-o div{padding:8px;border-radius:10px;background:var(--surface-2);text-align:center;font-size:.8rem;color:var(--text-2)}
+      #a15-bass .a15b-o b{display:block;font:700 1.1rem var(--f-mono);color:var(--text)}
+    </style>
+    <h4 style="margin-top:0">:ik-osish: Bass modeli: passkey’ning tarqalishi</h4>
+    <div class="a15b-c">
+      <div><label>p (innovatsiya): <b class="a15b-pv"></b></label><input type="range" class="a15b-p" min="0.005" max="0.1" step="0.005" value="0.03" aria-label="p"></div>
+      <div><label>q (taqlid): <b class="a15b-qv"></b></label><input type="range" class="a15b-q" min="0" max="0.8" step="0.02" value="0.38" aria-label="q"></div>
+      <div><label>m (bozor salohiyati): <b class="a15b-mv"></b></label><input type="range" class="a15b-m" min="1000" max="50000" step="1000" value="10000" aria-label="m"></div>
+    </div>
+    <svg class="a15b-svg" viewBox="0 0 620 240" role="img" aria-label="Bass modeli grafigi"><g class="a15b-g" font-family="Manrope, sans-serif" font-size="10"></g></svg>
+    <div class="a15b-o"><div><b class="a15b-pk">—</b>cho‘qqi davri (diskret)</div><div><b class="a15b-h">—</b>50% ga yetish davri</div><div><b class="a15b-6">—</b>6 davrda jami</div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a15-bass'); if(!w) return;
+    var P=w.querySelector('.a15b-p'), Q=w.querySelector('.a15b-q'), M=w.querySelector('.a15b-m'), g=w.querySelector('.a15b-g'), T=20;
+    function upd(){
+      var p=+P.value, q=+Q.value, m=+M.value, N=0, n=[], cum=[];
+      w.querySelector('.a15b-pv').textContent=p.toFixed(3); w.querySelector('.a15b-qv').textContent=q.toFixed(2); w.querySelector('.a15b-mv').textContent=m.toLocaleString('ru-RU');
+      for(var t=1;t<=T;t++){ var x=(p+q*N/m)*(m-N); N+=x; n.push(x); cum.push(N); }
+      var mx=Math.max.apply(null,n)||1, x0=40, y0=210, W=560, H=180, bw=W/T, s='';
+      s+='<path d="M'+x0+','+y0+' L'+(x0+W)+','+y0+' M'+x0+','+y0+' L'+x0+','+(y0-H)+'" stroke="currentColor" stroke-opacity=".4"/>';
+      n.forEach(function(v,i){ var h=v/mx*H; s+='<rect x="'+(x0+i*bw+3)+'" y="'+(y0-h)+'" width="'+(bw-6)+'" height="'+h+'" rx="3" fill="#A78BFA" fill-opacity=".55"/>'; if(i%2===0) s+='<text x="'+(x0+i*bw+bw/2)+'" y="'+(y0+14)+'" text-anchor="middle" fill="currentColor" opacity=".7">'+(i+1)+'</text>'; });
+      s+='<polyline fill="none" stroke="#F59E0B" stroke-width="2.5" points="'+cum.map(function(c,i){ return (x0+i*bw+bw/2)+','+(y0-c/m*H); }).join(' ')+'"/>';
+      s+='<text x="'+(x0-4)+'" y="'+(y0-H+4)+'" text-anchor="end" fill="#F59E0B">100%</text><text x="'+(x0-4)+'" y="'+(y0-H/2+4)+'" text-anchor="end" fill="#F59E0B">50%</text>';
+      s+='<path d="M'+x0+','+(y0-H/2)+' L'+(x0+W)+','+(y0-H/2)+'" stroke="#F59E0B" stroke-opacity=".3" stroke-dasharray="4 4"/>';
+      s+='<text x="'+(x0+W)+'" y="'+(y0+28)+'" text-anchor="end" fill="currentColor" opacity=".7">davr (masalan, oy) →</text>';
+      g.innerHTML=s;
+      var pk=n.indexOf(Math.max.apply(null,n))+1, half=cum.findIndex(function(c){return c>=m/2;});
+      w.querySelector('.a15b-pk').textContent=pk+' ('+(q>p?'uzluksiz t* ≈ '+(Math.log(q/p)/(p+q)).toFixed(1):'darhol')+')';
+      w.querySelector('.a15b-h').textContent=half>=0?(half+1):'> '+T;
+      w.querySelector('.a15b-6').textContent=Math.round(cum[5]).toLocaleString('ru-RU');
+    }
+    [P,Q,M].forEach(function(e){ e.addEventListener('input',upd); }); upd();
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Talqin</span><p>q = 0 bo‘lsa, tarqalish faqat «innovatorlar» hisobiga — eng ko‘p yangi foydalanuvchi birinchi davrda, keyin kamayadi. q katta bo‘lsa — klassik S-egri chiziq: avval sekin, keyin «og‘izdan-og‘izga» portlash, so‘ng to‘yinish. Rojers diffuziya nazariyasidagi qabul qiluvchilar toifalari (1-ma’ruza) aynan shu egri chiziqning bo‘laklari.</p></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Bashorat qiling"><script type="application/json">
+  [{"t":"Kichik namuna","task":"<p>Pastdagi 3-topshiriqda <code>40, 2, 40, 4</code> ni kiriting.</p>","predict":{"q":"Farq (5% va 10%) ahamiyatlimi?","o":["Ha, ikki baravar farq — albatta ahamiyatli","Yo‘q, z ≈ 0,85 — tasodif bilan izohlanishi mumkin","Hisoblab bo‘lmaydi","Ha, z ≈ 5"],"a":1},"result":"z = 0.85 → Ahamiyatsiz","why":"Namuna juda kichik: 2 va 4 ta hodisa orasidagi farq tasodifan ham bo‘lishi mumkin.","more":"Kerakli namuna hajmini sinovdan oldin hisoblash (power analysis) — A/B tajribalarni rejalashtirishning standart qadami."},
+   {"t":"Taqlidsiz tarqalish","task":"<p>Bass simulyatorida q ni 0 ga tushiring.</p>","predict":{"q":"Eng ko‘p yangi foydalanuvchi qaysi davrda bo‘ladi?","o":["Oxirgi davrda","Birinchi davrda","O‘rtada","Hech qachon"],"a":1},"result":"1-davrda, keyin kamayadi","why":"q = 0 da har davrda qolgan bozorning p ulushi qabul qiladi — kamayuvchi qator.","more":"Shuning uchun xavfsizlik funksiyalarini «elchi» foydalanuvchilar (champions) orqali targ‘ib qilish q ni oshiradi."},
+   {"t":"Mo‘rt qaror","task":"<p>5-topshiriqda <code>50 50</code>, <code>2</code>, <code>X;4;3</code>, <code>Y;3;4</code> ni kiriting.</p>","predict":{"q":"Natija qanday bo‘ladi?","o":["Barqaror","Mo‘rt: vaznning kichik o‘zgarishi g‘olibni almashtiradi","Xato","Ikkalasi ham yutqazadi"],"a":1},"result":"Mo‘rt: 1-mezon -10 -> Y","why":"X va Y bir xil ball olgan: vazn 10 ga o‘zgarishi yetarli. Bunday qaror qo‘shimcha ma’lumot talab qiladi.","more":"Mo‘rt qarorni «yaqin» deb hisobot qiling va qo‘shimcha mezon yoki pilot taklif qiling."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Magistr darajasidagi hisob-kitoblar. <code>input()</code> taklifsiz; chiqish namunadagidek.</p>
+
+  <div class="w-quiz" data-title="1. Gorizontni aniqlang"><script type="application/json">
+  [{"q":"Mavjud SIEM tizimiga yangi log manbalarini ulash va qoidalarni yangilash","o":["H1 — asosiy","H2 — qo‘shni","H3 — transformatsion","Portfelga kirmaydi"],"a":0,"e":"Mavjud yo‘nalishni mustahkamlash."},
+   {"q":"Bankning ichki antifrod modelini boshqa banklarga obuna sifatida sotish (yangi biznes yo‘nalishi)","o":["H2 — qo‘shni","H1 — asosiy","H3 — transformatsion","Operatsion faoliyat"],"a":0,"e":"Yaqin kompetensiya asosida yangi bozor."},
+   {"q":"Kvant kompyuterlarga chidamli shifrlashga o‘tish bo‘yicha tadqiqot va prototip","o":["H3 — transformatsion","H1 — asosiy","H2 — qo‘shni","Portfelga kirmaydi"],"a":0,"e":"Uzoq kelajak uchun yuqori noaniqlikdagi imkoniyat."}]
+  </script></div>
+
+  <div class="w-py" data-title="2. Portfel muvozanati (70/20/10)" data-desc="Uch qator: H1, H2, H3 ga ajratilgan budjet. Har birining ulushini «H1: X.X%» ko‘rinishida chiqaring. Oxirida: barcha ulushlar me’yordan (70, 20, 10) ko‘pi bilan 5 foiz punkt farq qilsa — «Muvozanatda», aks holda «Og‘ish: » va me’yordan chiqqan gorizontlar vergul bilan (masalan «Og‘ish: H1, H3»)." data-stdin="720\n180\n100">
+  <script type="text/plain" class="kod">
+h = [float(input()) for _ in range(3)]
+  </script>
+  <script type="application/json" class="testlar">[{"in":"720\n180\n100","out":"H1: 72.0%\nH2: 18.0%\nH3: 10.0%\nMuvozanatda"},{"in":"500\n300\n200","out":"H1: 50.0%\nH2: 30.0%\nH3: 20.0%\nOg‘ish: H1, H2, H3","nom":"juda tavakkal"},{"in":"850\n150\n0","out":"H1: 85.0%\nH2: 15.0%\nH3: 0.0%\nOg‘ish: H1, H3","nom":"kelajaksiz portfel"}]</script>
+  <script type="text/plain" class="yechim">
+h = [float(input()) for _ in range(3)]
+jami = sum(h)
+meyor = [70, 20, 10]
+ogish = []
+for i in range(3):
+    ulush = h[i] / jami * 100
+    print(f"H{i + 1}: {ulush:.1f}%")
+    if abs(ulush - meyor[i]) > 5:
+        ogish.append(f"H{i + 1}")
+print("Muvozanatda" if not ogish else "Og‘ish: " + ", ".join(ogish))
+  </script></div>
+
+  <div class="w-py" data-title="3. A/B natija: z-test" data-desc="To‘rt qator: nA, xA (A guruh hajmi va hodisalar soni), nB, xB. Chiqaring: «A: x.x%», «B: y.y%», «z = z.zz» (birlashgan ulush bilan ikki ulush z-testi, ikki kasr) va |z| ≥ 1.96 bo‘lsa «Ahamiyatli», aks holda «Ahamiyatsiz». math.sqrt dan foydalaning." data-stdin="1000\n20\n1000\n35">
+  <script type="text/plain" class="kod">
+import math
+nA = int(input())
+xA = int(input())
+nB = int(input())
+xB = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n35","out":"A: 2.0%\nB: 3.5%\nz = 2.05\nAhamiyatli"},{"in":"40\n2\n40\n4","out":"A: 5.0%\nB: 10.0%\nz = 0.85\nAhamiyatsiz","nom":"kichik namuna"},{"in":"500\n50\n500\n30","out":"A: 10.0%\nB: 6.0%\nz = -2.33\nAhamiyatli","nom":"manfiy z"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+nA = int(input())
+xA = int(input())
+nB = int(input())
+xB = int(input())
+pa = xA / nA
+pb = xB / nB
+p = (xA + xB) / (nA + nB)
+se = math.sqrt(p * (1 - p) * (1 / nA + 1 / nB))
+z = (pb - pa) / se
+print(f"A: {pa * 100:.1f}%")
+print(f"B: {pb * 100:.1f}%")
+print(f"z = {z:.2f}")
+print("Ahamiyatli" if abs(z) >= 1.96 else "Ahamiyatsiz")
+  </script></div>
+
+  <div class="w-py" data-title="4. Bass prognozi" data-desc="Bir qatorda bo‘sh joy bilan: p q m T. Diskret Bass modeli bo‘yicha (N(0) = 0) har bir davr uchun «t: n» (yangi foydalanuvchilar, round bilan butun) va oxirida «Jami: N» (round) chiqaring." data-stdin="0.03 0.38 10000 6">
+  <script type="text/plain" class="kod">
+p, q, m, T = input().split()
+p, q, m, T = float(p), float(q), float(m), int(T)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"0.03 0.38 10000 6","out":"1: 300\n2: 402\n3: 527\n4: 673\n5: 828\n6: 972\nJami: 3701"},{"in":"0.1 0.1 1000 3","out":"1: 100\n2: 99\n3: 96\nJami: 295"},{"in":"0.01 0.5 5000 8","out":"1: 50\n2: 74\n3: 109\n4: 159\n5: 227\n6: 315\n7: 421\n8: 530\nJami: 1886","nom":"kuchli taqlid"}]</script>
+  <script type="text/plain" class="yechim">
+p, q, m, T = input().split()
+p, q, m, T = float(p), float(q), float(m), int(T)
+N = 0
+for t in range(1, T + 1):
+    n = (p + q * N / m) * (m - N)
+    N += n
+    print(f"{t}: {round(n)}")
+print(f"Jami: {round(N)}")
+  </script></div>
+
+  <div class="w-py" data-title="5. Sezgirlik tahlili" data-desc="1-qator: mezon vaznlari. 2-qator: muqobillar soni k. Keyingi k qator: «Nomi;b1;b2;…». Avval «G‘olib: Nomi» (Σ b·v / Σ v; teng bo‘lsa — birinchisi). So‘ng mezonlarni tartib bilan, har biri uchun avval +10, keyin −10 o‘zgartiring (manfiy bo‘lsa 0). G‘olib o‘zgargan birinchi holatda «Mo‘rt: i-mezon +10 -> Nomi» (yoki -10) chiqarib to‘xtang; hech biri o‘zgartirmasa — «Barqaror»." data-stdin="40 25 15 20\n3\nTijorat;4;2;4;3\nOchiq;3;5;2;5\nStartap;4;4;4;4">
+  <script type="text/plain" class="kod">
+vazn = [int(x) for x in input().split()]
+k = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"40 25 15 20\n3\nTijorat;4;2;4;3\nOchiq;3;5;2;5\nStartap;4;4;4;4","out":"G‘olib: Startap\nBarqaror"},{"in":"30 20 50\n3\nA;1;4;5\nB;5;2;5\nC;3;5;1","out":"G‘olib: B\nBarqaror"},{"in":"50 50\n2\nX;4;3\nY;3;4","out":"G‘olib: X\nMo‘rt: 1-mezon -10 -> Y","nom":"teng ballar"}]</script>
+  <script type="text/plain" class="yechim">
+vazn = [int(x) for x in input().split()]
+k = int(input())
+muqobil = []
+for _ in range(k):
+    q = input().split(";")
+    muqobil.append((q[0], [int(x) for x in q[1:]]))
+
+def golib(v):
+    jami = sum(v)
+    eng_nom, eng = None, -1
+    for nom, b in muqobil:
+        ball = sum(x * y for x, y in zip(b, v)) / jami
+        if ball > eng:
+            eng_nom, eng = nom, ball
+    return eng_nom
+
+asosiy = golib(vazn)
+print("G‘olib:", asosiy)
+natija = "Barqaror"
+for i in range(len(vazn)):
+    for d in (10, -10):
+        v = list(vazn)
+        v[i] = max(0, v[i] + d)
+        yangi = golib(v)
+        if yangi != asosiy:
+            natija = f"Mo‘rt: {i + 1}-mezon {d:+d} -> {yangi}"
+            break
+    if natija != "Barqaror":
+        break
+print(natija)
+  </script></div>
+
+  <div class="w-match" data-title="6. Tijoratlashtirish yo‘li" data-desc="Innovatsiya natijasini mos tijoratlashtirish modeliga moslang."><script type="application/json">
+  [["Bank ichida yaratilgan antifrod modeli boshqa banklarga oylik to‘lov evaziga taqdim etiladi","Obuna (SaaS)"],["Universitet laboratoriyasi patentlangan algoritmdan foydalanish huquqini kompaniyaga beradi","Litsenziya"],["Ichki jamoa mahsulot bilan alohida kompaniya bo‘lib ajralib chiqadi","Spin-off"],["Startap mahsulotini yirik kompaniya to‘liq sotib oladi","Exit (sotib olinish)"],["Asosiy funksiyalar bepul, kengaytirilgan himoya pullik","Freemium"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="7. Natijani to‘g‘ri talqin qiling"><script type="application/json">
+  [{"q":"A/B test: z = 1,7. Menejer «B variant 30% yaxshi, darhol hammaga yoyamiz» demoqda. To‘g‘ri javob?","o":["5% darajada farq ahamiyatsiz — namunani oshirib, sinovni davom ettirish kerak","z musbat — demak yoyish mumkin","z ning ahamiyati yo‘q, faqat lift muhim","Testni to‘xtatib, A ni o‘chirish"],"a":0,"e":"|z| < 1,96: farq tasodif bo‘lishi mumkin."},
+   {"q":"Kano bo‘yicha «majburiy» funksiya va «jozibador» funksiya uchun budjet yetarli emas. Avval qaysi?","o":["Majburiy","Jozibador","Ikkalasi ham kerak emas","Befarq"],"a":0,"e":"Majburiysiz mijoz norozi bo‘ladi; jozibador — keyingi navbat."},
+   {"q":"Bass modelida p = 0,05, q = 0,05. Tarqalish qanday ko‘rinadi?","o":["Taqlid kuchsiz — egri chiziq S-shaklga deyarli ega emas, yangi foydalanuvchilar asta kamayadi","Keskin S-egri chiziq","Faqat oxirida portlash","Hech kim qabul qilmaydi"],"a":0,"e":"q ≈ p bo‘lsa, cho‘qqi deyarli boshida (t* = ln1/(p+q) = 0)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Portfelda faqat H1</td><td>Bugun xavfsiz, ertaga raqobatchilardan ortda</td><td>H2 va H3 uchun ham ulush ajratish</td></tr>
+    <tr><td>Portfelda faqat H3 «moda» loyihalari</td><td>Asosiy himoya zaiflashadi</td><td>H1 ni mustahkam saqlash</td></tr>
+    <tr><td>Lift bor — demak ahamiyatli</td><td>Tasodifiy farq asosida noto‘g‘ri yoyish</td><td>z-test va oldindan hisoblangan namuna hajmi</td></tr>
+    <tr><td>Kano javoblarini o‘rtacha qilish</td><td>Turli segmentlar «befarq» bo‘lib qoladi</td><td>Har respondent juftligini alohida tasniflab, taqsimotga qarash</td></tr>
+    <tr><td>Bass parametrlarini taxminsiz olish</td><td>Prognoz ishonchsiz</td><td>O‘xshash mahsulotlar tarixi yoki pilot ma’lumotlaridan baholash</td></tr>
+    <tr><td>Sezgirliksiz qaror</td><td>Kichik o‘zgarishda qaror ag‘dariladi</td><td>Vaznlarni ±10 bilan tekshirish, mo‘rt qarorni ochiq aytish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: innovatsiya qo‘mitasi uchun portfel algoritmi</h3>
+    <p>Kirish: 1-qator — jami budjet B (butun son); 2-qator — g‘oyalar soni n; keyingi n qator — «Nomi;gorizont;narx;ball». Gorizont budjetlari: H1 = B·70 // 100, H2 = B·20 // 100, H3 = qolgani. Har bir gorizont ichida g‘oyalarni ball bo‘yicha kamayish tartibida (teng ballda — kiritilgan tartibda) ko‘rib chiqing va narxi qolgan budjetga sig‘sa — tanlang. Chiqish: har gorizont uchun «H1: Nomi1, Nomi2 (qoldiq X)» (hech narsa tanlanmasa «H1: — (qoldiq X)»), oxirida «Jami tanlangan: k». <span class="xp">+60 XP</span></p>
+    <div class="w-py" data-title="Portfel algoritmi" data-stdin="1000\n7\nSIEM yangilash;1;300;7\nEDR filiallarga;1;350;8\nParol siyosati;1;100;6\nAntifrod SI;2;120;9\nPasskey pilot;2;90;7\nKvant-chidamli kripto;3;80;8\nGomomorf shifrlash;3;60;6" data-rows="16">
+    <script type="text/plain" class="kod">
+B = int(input())
+n = int(input())
+goyalar = []
+for _ in range(n):
+    nom, h, narx, ball = input().split(";")
+    goyalar.append((nom, int(h), int(narx), int(ball)))
+# portfelni shakllantiring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"1000\n7\nSIEM yangilash;1;300;7\nEDR filiallarga;1;350;8\nParol siyosati;1;100;6\nAntifrod SI;2;120;9\nPasskey pilot;2;90;7\nKvant-chidamli kripto;3;80;8\nGomomorf shifrlash;3;60;6","out":"H1: EDR filiallarga, SIEM yangilash (qoldiq 50)\nH2: Antifrod SI (qoldiq 80)\nH3: Kvant-chidamli kripto (qoldiq 20)\nJami tanlangan: 4","nom":"bank qo‘mitasi"},{"in":"100\n3\nA;1;50;5\nB;2;30;9\nC;3;20;4","out":"H1: A (qoldiq 20)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"sig‘maydiganlar"},{"in":"100\n3\nX;1;80;5\nY;1;10;9\nZ;3;40;8","out":"H1: Y (qoldiq 60)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"ball tartibi"}]</script>
+    <script type="text/plain" class="yechim">
+B = int(input())
+n = int(input())
+goyalar = []
+for _ in range(n):
+    nom, h, narx, ball = input().split(";")
+    goyalar.append((nom, int(h), int(narx), int(ball)))
+h1 = B * 70 // 100
+h2 = B * 20 // 100
+budjet = {1: h1, 2: h2, 3: B - h1 - h2}
+jami = 0
+for g in (1, 2, 3):
+    qoldiq = budjet[g]
+    tanlangan = []
+    nomzodlar = sorted([x for x in goyalar if x[1] == g], key=lambda x: -x[3])
+    for nom, h, narx, ball in nomzodlar:
+        if narx <= qoldiq:
+            tanlangan.append(nom)
+            qoldiq -= narx
+    jami += len(tanlangan)
+    royxat = ", ".join(tanlangan) if tanlangan else "—"
+    print(f"H{g}: {royxat} (qoldiq {qoldiq})")
+print("Jami tanlangan:", jami)
+    </script></div>
+    <p><b>Muhokama uchun:</b> bu «ochko‘z» (greedy) algoritm har doim eng yaxshi to‘plamni topadimi? 1-testda H1 da EDR (350) va SIEM (300) tanlandi, parol siyosati (100) esa sig‘madi. Agar ballar yig‘indisini maksimallashtirish kerak bo‘lsa, bu — ryukzak masalasi (knapsack problem); kichik portfellar uchun barcha kombinatsiyalarni tekshirish mumkin.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Budjet 1000: H1 — 600, H2 — 250, H3 — 150. 70/20/10 me’yoridan (±5 p.p.) qaysi gorizontlar chiqqan?","o":["H1 (60%) — 10 p.p. kam; H2 va H3 — 5 p.p. ichida","Hech biri","Faqat H3","Hammasi"],"a":0,"e":"H1 = 60% (−10), H2 = 25% (+5), H3 = 15% (+5)."},
+   {"q":"Kano: funksional — «yoqadi», disfunksional — «farqi yo‘q». Toifa?","o":["Jozibador","Majburiy","Bir o‘lchamli","Teskari"],"a":0,"e":"Jadvalning 1-qator, 3-ustuni — A."},
+   {"q":"z = −2,4. Xulosa?","o":["Farq ahamiyatli; B ning ulushi A nikidan past","Farq ahamiyatsiz","z manfiy bo‘lgani uchun test noto‘g‘ri","B ulushi yuqori"],"a":0,"e":"|z| ≥ 1,96; ishora pB < pA ni bildiradi."},
+   {"q":"Bass modelida q ni oshirish nimaga olib keladi?","o":["Tarqalish tezlashadi va cho‘qqi erta, balandroq bo‘ladi","Bozor salohiyati m kamayadi","Innovatorlar soni kamayadi","Hech narsa o‘zgarmaydi"],"a":0,"e":"Taqlid kuchaysa, S-egri chiziq tiklashadi."},
+   {"q":"Sezgirlik tahlilida vaznni ±10 ga o‘zgartirganda g‘olib almashdi. Qanday hisobot to‘g‘ri?","o":["Qaror mo‘rt: qo‘shimcha ma’lumot yoki pilot tavsiya etiladi","G‘olibni o‘zgarishsiz e’lon qilish","Vaznlarni yashirish","Tahlilni bekor qilish"],"a":0,"e":"Shaffoflik — qarorning ishonchliligini ham ko‘rsatish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Uch gorizont modeli nima va 70/20/10 qoidasi qanday talqin qilinadi?</summary><p>H1 — asosiy biznes, H2 — qo‘shni yo‘nalishlar, H3 — kelajak imkoniyatlari. 70/20/10 — Nagji va Taff kuzatgan taqsimot; qat’iy qonun emas, sohaga qarab farq qiladi.</p></details>
+    <details class="qa"><summary>Kano so‘rovnomasi qanday tuziladi va baholanadi?</summary><p>Har bir funksiya uchun funksional va disfunksional savol, 5 ta javob varianti; juftlik baholash jadvali orqali A, O, M, I, R yoki Q toifasiga aylanadi; respondentlar bo‘yicha taqsimot tahlil qilinadi.</p></details>
+    <details class="qa"><summary>Ikki ulush uchun z-test qanday hisoblanadi?</summary><p>Birlashgan ulush p, standart xato SE = √(p(1−p)(1/nA+1/nB)), z = (pB − pA)/SE; |z| ≥ 1,96 — 5% darajada ahamiyatli.</p></details>
+    <details class="qa"><summary>Nima uchun kichik namunada katta lift ham ahamiyatsiz bo‘lishi mumkin?</summary><p>Standart xato katta bo‘ladi: bir-ikki hodisa farqi tasodifan ham yuzaga keladi.</p></details>
+    <details class="qa"><summary>Bass modelidagi p va q parametrlarining ma’nosi?</summary><p>p — tashqi ta’sir (reklama, innovatorlar), q — ichki ta’sir (taqlid, og‘izdan-og‘izga). q/p katta bo‘lsa — kuchli S-egri chiziq.</p></details>
+    <details class="qa"><summary>Sezgirlik tahlili nima uchun kerak?</summary><p>Qaror kirish parametrlaridagi kichik o‘zgarishlarga qanchalik chidamli ekanini ko‘rsatadi; mo‘rt qaror qo‘shimcha dalil talab qiladi.</p></details>
+    <details class="qa"><summary>Greedy portfel algoritmining cheklovi nimada?</summary><p>Har doim optimal to‘plamni bermaydi; ball yig‘indisini maksimallashtirish — ryukzak masalasi.</p></details>
+    <details class="qa"><summary>Innovatsiya natijasini tijoratlashtirishning qanday yo‘llari bor?</summary><p>Sotish, obuna (SaaS), litsenziya, freemium, spin-off, sotib olinish (exit).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Innovatsiyalarni tijoratlashtirish. Tijoratlashtirish. Loyiha natijalarini tijoratlashtirish.»</b> (9 soat). Variantingizdagi tashkilot uchun: 1) kamida 6 ta g‘oyadan iborat innovatsiya portfelini uch gorizontga ajratib, Boss level algoritmi bilan tanlang; 2) mahsulot uchun 5 ta funksiyani Kano bo‘yicha (kamida 10 ta faraziy respondent javobi bilan) tasniflang; 3) bitta A/B tajriba rejasini tuzib, faraziy natijani z-test bilan baholang; 4) Bass modeli bilan 12 davrlik qabul prognozini tuzing va parametrlarni asoslang; 5) natijani tijoratlashtirish modelini (obuna, litsenziya, spin-off va h.k.) tanlab, asoslang.</p>
+  <div class="w-variant" data-title="Individual topshiriq: tashkilot"><script type="application/json">
+  ["Tijorat banki: mobil ilova xavfsizligi portfeli","Telekom operatori: abonentlarni firibgarlikdan himoyalash xizmatlari","Marketplace: sotuvchi va xaridor xavfsizligi funksiyalari","IT Park rezidenti: kichik bizneslar uchun MSSP mahsulot liniyasi","Universitet: kampus kiberxavfsizligi va o‘quv laboratoriyasi","Klinikalar tarmog‘i: tibbiy ma’lumotlar himoyasi","Taksi agregatori: haydovchi va yo‘lovchi xavfsizligi","Davlat xizmatlari portali: foydalanuvchi autentifikatsiyasi innovatsiyalari","Savdo tarmog‘i: kassa va sodiqlik dasturi xavfsizligi","Logistika kompaniyasi: yuk kuzatuvi va qurilmalar himoyasi","Ta’lim platformasi: onlayn imtihonlarda halollikni ta’minlash","Energetika korxonasi: sanoat boshqaruv tizimlari xavfsizligi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Portfel uch gorizontga to‘g‘ri ajratilgan va algoritm bilan tanlangan</td><td>1</td></tr>
+    <tr><td>Kano tasnifi jadval asosida to‘g‘ri</td><td>1</td></tr>
+    <tr><td>A/B reja va z-test hisob-kitobi to‘g‘ri, xulosa asoslangan</td><td>1</td></tr>
+    <tr><td>Bass prognozi va parametrlar asoslangan</td><td>1</td></tr>
+    <tr><td>Tijoratlashtirish modeli tanlovi mantiqiy</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Portfel</b>Uch gorizont; 70/20/10 — yo‘l-yo‘riq, qonun emas.</div>
+    <div><b>Kano</b>Avval majburiy, keyin bir o‘lchamli, so‘ng jozibador; teskari funksiyalardan qoching.</div>
+    <div><b>z-test</b>|z| ≥ 1,96 — ahamiyatli; kichik namunadan katta xulosa chiqarmang.</div>
+    <div><b>Bass</b>p — innovatorlar, q — taqlid; S-egri chiziq yuklamani rejalashtirishga yordam beradi.</div>
+    <div><b>Sezgirlik</b>Mo‘rt qarorni ochiq ayting va qo‘shimcha dalil yig‘ing.</div>
+    <div><b>Algoritm</b>Portfel tanlovini avtomatlashtirish shaffoflikni oshiradi; greedy cheklovlarini biling.</div>
+    <div><b>Tijoratlashtirish</b>Obuna, litsenziya, freemium, spin-off, exit — natijadan qiymat yaratish yo‘llari.</div>
+  </div>
+</section>

@@ -1,0 +1,427 @@
+<!--meta
+{
+  "lead": "Ma’ruzada loyiha turlari va TRL zinapoyasini ko‘rdik. Bugun — qo‘l bilan ishlash: loyihalarni bir nechta mezon bo‘yicha tasniflaysiz, uchlik cheklov simulyatorida «muddat — byudjet — ko‘lam» murosasini topasiz, loyiha pasportini (charter) generatorda tuzasiz va shartli smeta va ko‘lam hisoblarini avtomatik tekshiriladigan topshiriqlarda bajarasiz. Boss levelda universitet SOC laboratoriyasi loyihasining pasport hisob-kitobini yozasiz.",
+  "goals": [
+    "loyihani ko‘lam, muddat, moliyalashtirish manbai va R&D turi bo‘yicha bir vaqtda tasniflay olasiz",
+    "fundamental va amaliy loyihani maqsad, natija, TRL va hujjatlar bo‘yicha farqlab, misollar bilan asoslay olasiz",
+    "uchlik cheklov (ko‘lam, muddat, xarajat) o‘rtasidagi murosani hisob-kitob bilan ko‘rsata olasiz",
+    "loyiha pasportini (charter) to‘liq va SMART maqsad bilan tuza olasiz",
+    "soddalashtirilgan smeta va ko‘lam bo‘yicha hisob-kitob dasturlarini yoza olasiz",
+    "kamida 7 ta avtomatik tekshiriladigan topshiriqni bajara olasiz"
+  ],
+  "z": "Tasnifla, hisobla, rasmiylashtir",
+  "pyto": "Amaliyot qoidasi: loyihani tasniflashda <b>bitta savoldan</b> boshlang — «natija nima: bilim, texnologiya yoki bozordagi mahsulot?». Qolgan mezonlar (ko‘lam, muddat, manba) shundan keyin oson aniqlanadi."
+}
+-->
+<div class="hook"><b class="q">«40 ta filialga 4 oyda va 600 million so‘mga DLP joriy eting» — bu mumkinmi?</b><p>Bank direktori uchta talabni bir vaqtda qo‘ydi: ko‘lam, muddat va byudjet. Tajribasiz menejer «ha» deydi, keyin loyiha kechikadi yoki byudjetdan oshadi. Tajribali menejer kalkulyatorni ochib, <b>qaysi talab qaysi biriga zid ekanini raqamlar bilan</b> ko‘rsatadi va murosa taklif qiladi. Bugun aynan shu ko‘nikma, loyiha turini aniqlash va loyiha pasportini tuzish bilan ishlaymiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Loyiha pasporti (charter)","d":"Loyihani rasman boshlab, rahbarga vakolat beruvchi qisqa hujjat: maqsad, natijalar, muddat, byudjet, manfaatdor tomonlar, asosiy xavflar."},
+   {"t":"Homiy (sponsor)","d":"Loyihani moliyalashtiradigan va unga rahbariyat darajasida yordam beradigan shaxs yoki tashkilot."},
+   {"t":"Ko‘lam (scope)","d":"Loyiha doirasida yaratiladigan natijalar va bajariladigan ishlarning to‘liq ro‘yxati."},
+   {"t":"Kishi-kun (person-day)","d":"Bir kishining bir ish kunidagi mehnati. 360 kishi-kun = 6 kishi × 60 kun yoki 12 kishi × 30 kun (nazariy jihatdan)."},
+   {"t":"Brooks qonuni","d":"F.Brooks: «Kechikayotgan dasturiy loyihaga odam qo‘shish uni yanada kechiktiradi» — muloqot xarajatlari ortadi."},
+   {"t":"Ustama xarajatlar (overhead)","d":"Bevosita bir ishga bog‘lanmagan umumiy xarajatlar: boshqaruv, kommunal, ofis. Odatda bevosita xarajatlarga foiz sifatida qo‘shiladi."},
+   {"t":"Smeta","d":"Loyiha xarajatlarining moddalar bo‘yicha hisob-kitobi: ish haqi, uskunalar, materiallar, xizmatlar, ustama."},
+   {"t":"TRL o‘sishi","d":"Loyiha davomida texnologiya tayyorligi qancha pog‘onaga ko‘tarilishi (masalan, TRL 3 → TRL 5)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">3.1-jadval. Tasniflash uchun «shpargalka»</div>
+  <table><thead><tr><th>Mezon</th><th>Savol</th><th>Javob variantlari</th></tr></thead><tbody>
+    <tr><td>R&amp;D turi</td><td>Natija nima?</td><td>Bilim → fundamental; usul/namuna → amaliy; mahsulot bozorda/joriy etilgan → innovatsion</td></tr>
+    <tr><td>TRL</td><td>Texnologiya qayerdan qayergacha boradi?</td><td>1–3 fundamental, 4–6 amaliy, 7–9 innovatsion (soddalashtirilgan qoida)</td></tr>
+    <tr><td>Ko‘lam</td><td>Qancha pul va vaqt?</td><td>Kichik, o‘rta, yirik (bu darsda — shartli chegaralar bilan)</td></tr>
+    <tr><td>Manba</td><td>Kim to‘laydi?</td><td>Byudjet, grant, korporativ, investitsion, xalqaro</td></tr>
+    <tr><td>Buyurtmachi</td><td>Natija kimga?</td><td>Ichki yoki tashqi</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Shartli tasnif (shu darsdagi hisoblar uchun)</span><p>Ko‘lam bo‘yicha rasmiy chegaralar tashkilot va dasturga qarab farq qiladi. Bu darsda quyidagi <b>shartli</b> qoidadan foydalanamiz: byudjet <b>5000 mln so‘m va undan ko‘p</b> yoki muddat <b>36 oydan ortiq</b> — yirik; byudjet <b>500 mln so‘mdan kam</b> va muddat <b>12 oygacha</b> — kichik; qolganlari — o‘rta.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Bir loyiha ham «amaliy», ham «grant hisobidan», ham «o‘rta» bo‘lishi mumkin.","a":true,"e":"Har mezon mustaqil: R&amp;D turi, manba, ko‘lam."},
+   {"s":"Fundamental loyihaning asosiy natijasi — sotilgan litsenziyalar soni.","a":false,"e":"Fundamental natija — bilim: nashrlar, modellar, nazariy natijalar."},
+   {"s":"Loyiha pasporti loyihani rasman boshlaydi va rahbarga vakolat beradi.","a":true,"e":"PMBOK’da Project Charter aynan shu vazifani bajaradi."},
+   {"s":"Jamoani ikki barobar oshirsangiz, muddat doimo ikki barobar qisqaradi.","a":false,"e":"Muloqot xarajatlari tufayli samaradorlik kamayadi (Brooks qonuni)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Loyiha turlari amaliyoti" data-sub="3.1-mavzu">
+  <h2>Loyihalarning turlari va ularning mohiyati, Fundamental va amaliy loyihalar</h2>
+  <p class="lead-p">Namunaviy topshiriqda bitta g‘oyani ikki xil loyihaga aylantiramiz, keyin simulyator va generator bilan ishlaymiz.</p>
+
+  <h3>Namunaviy topshiriq. Bitta g‘oya — ikki loyiha</h3>
+  <p><b>Vaziyat:</b> kafedra «tarmoq trafigida shifrlangan zararli aloqalarni (C2 kanallarni) aniqlash» mavzusida ishlamoqchi. Ilmiy kengash ikki variant so‘radi: fundamental grant uchun va viloyat korxonasi buyurtmasi asosidagi amaliy loyiha uchun.</p>
+  <ol class="steps">
+    <li><div class="st-title">Natijani aniqlang</div><p><b>Fundamental:</b> shifrlangan trafikning statistik «izlari» (paket uzunligi, vaqt intervallari) va zararli aloqa o‘rtasidagi bog‘liqlikning matematik modeli. <b>Amaliy:</b> korxona tarmog‘ida ishlaydigan aniqlash moduli va uni qo‘llash metodikasi.</p></li>
+    <li><div class="st-title">TRL ni belgilang</div><p>Fundamental: TRL 1 → 3 (model va konsepsiya isboti). Amaliy: TRL 3 → 6 (laboratoriyadan tegishli muhitdagi namoyishgacha).</p></li>
+    <li><div class="st-title">Buyurtmachi va manbani yozing</div><p>Fundamental: davlat ilmiy grant tanlovi. Amaliy: korxona (hamkorlik shartnomasi) yoki amaliy loyihalar tanlovi.</p></li>
+    <li><div class="st-title">Natija o‘lchovini tanlang</div><p>Fundamental: nufuzli jurnallarda maqolalar, model, dissertatsiya bobi. Amaliy: modul prototipi, sinov bayonnomasi, joriy etish dalolatnomasi, dasturiy guvohnoma.</p></li>
+    <li><div class="st-title">Hujjatlar to‘plamini sanang</div><p>Fundamental: annotatsiya, ilmiy asoslash, kalendar reja, smeta, ijrochilar. Amaliy: + texnik topshiriq, hamkor xati, iqtisodiy samara hisobi, joriy etish rejasi.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">3.2-jadval. Namunaviy topshiriq natijasi</div>
+  <table><thead><tr><th>Mezon</th><th>Fundamental variant</th><th>Amaliy variant</th></tr></thead><tbody>
+    <tr><td>Maqsad</td><td>Shifrlangan zararli aloqa izlarining matematik modelini qurish</td><td>Korxona tarmog‘ida C2 aloqalarni aniqlash modulini yaratish va sinash</td></tr>
+    <tr><td>TRL</td><td>1 → 3</td><td>3 → 6</td></tr>
+    <tr><td>Muddat</td><td>36 oy</td><td>18 oy</td></tr>
+    <tr><td>Natija</td><td>Maqolalar, model</td><td>Prototip, guvohnoma, dalolatnoma</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: uchlik cheklov va Brooks qonuni</h3>
+  <p>Bankning talabi: kamida <b>30 ta filial</b>, <b>4 oydan oshmasin</b>, <b>600 mln so‘mdan oshmasin</b>. Bitta filialga 12 kishi-kun mehnat va 8 mln so‘m litsenziya kerak; bir mutaxassisning oyi 15 mln so‘m; oyda 21 ish kuni. Har qo‘shimcha odam muloqot tufayli jamoa samaradorligini 4% ga tushiradi. Slayderlarni surib, uchala shartni bajaradigan variantlarni toping.</p>
+  <div class="card" id="a03-tri">
+    <style>
+      #a03-tri .a03-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      @media (max-width:640px){#a03-tri .a03-g{grid-template-columns:1fr}}
+      #a03-tri input[type=range]{width:100%;accent-color:var(--accent)}
+      #a03-tri .a03-v{font:700 1.3rem var(--f-mono);color:var(--accent)}
+      #a03-tri .a03-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+      #a03-tri .a03-m div{padding:10px;border-radius:10px;background:var(--surface-2);text-align:center;border:2px solid transparent}
+      #a03-tri .a03-m div.ok{border-color:var(--ok)}
+      #a03-tri .a03-m div.no{border-color:var(--bad)}
+      #a03-tri .a03-m b{display:block;font:700 1.15rem var(--f-mono)}
+      #a03-tri .a03-r{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);min-height:44px}
+      #a03-tri .a03-f{margin-top:8px;font-size:.88rem;color:var(--text-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Ko‘lam — muddat — xarajat</h4>
+    <div class="a03-g">
+      <div><div>Ko‘lam (filiallar soni): <span class="a03-v a03-vs">30</span></div><input type="range" min="10" max="40" value="40" class="a03-s" aria-label="Ko‘lam"></div>
+      <div><div>Jamoa (mutaxassislar): <span class="a03-v a03-vn">4</span></div><input type="range" min="2" max="14" value="4" class="a03-n" aria-label="Jamoa"></div>
+    </div>
+    <div class="a03-m">
+      <div class="a03-k"><span>Ko‘lam</span><b></b><small>talab: ≥ 30</small></div>
+      <div class="a03-t"><span>Muddat</span><b></b><small>talab: ≤ 4 oy</small></div>
+      <div class="a03-c"><span>Xarajat</span><b></b><small>talab: ≤ 600 mln</small></div>
+    </div>
+    <div class="a03-r" aria-live="polite"></div>
+    <div class="a03-f">Formula: samaradorlik = 1 − 0,04·(n − 1); kunlar = 12·filial / (n · samaradorlik); oy = kunlar / 21; xarajat = n · oy · 15 + 8 · filial (mln so‘m).</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a03-tri'); if(!w) return;
+    var s=w.querySelector('.a03-s'), n=w.querySelector('.a03-n'), r=w.querySelector('.a03-r'), found={};
+    function upd(){
+      var f=+s.value, k=+n.value, eff=1-0.04*(k-1), days=12*f/(k*eff), oy=days/21, cost=k*oy*15+8*f;
+      w.querySelector('.a03-vs').textContent=f; w.querySelector('.a03-vn').textContent=k+' (samaradorlik '+Math.round(eff*100)+'%)';
+      var a=f>=30, b=oy<=4, c=cost<=600;
+      function set(cls,ok,txt){ var d=w.querySelector(cls); d.className=cls.slice(1)+' '+(ok?'ok':'no'); d.querySelector('b').textContent=txt; }
+      set('.a03-k',a,f+' ta'); set('.a03-t',b,oy.toFixed(2)+' oy'); set('.a03-c',c,Math.round(cost)+' mln');
+      if(a&&b&&c){ found[f+'/'+k]=1; r.innerHTML=':ik-ok: Uchala shart bajarildi! Topilgan variantlar: '+Object.keys(found).length+'. Endi ko‘lamni 40 ga ko‘tarib ko‘ring — biror jamoa hajmida bu mumkinmi?'+(Object.keys(found).length>=3?' <span class="xp">+20 XP</span>':''); }
+      else if(f>35&&a&&!(b&&c)){ r.innerHTML=':ik-ogoh: 40 filialni 4 oyda bajarish uchun ko‘p odam kerak, lekin unda byudjet oshadi. Bu — uchlik cheklovning klassik ziddiyati. Murosa: 1-bosqichda 30 filial, 2-bosqichda qolgani (alohida byudjet bilan).'; }
+      else if(!b&&k>10){ r.innerHTML='Odam ko‘p, lekin samaradorlik keskin tushdi — Brooks qonuni ishlayapti.'; }
+      else { r.textContent='Hozircha shartlar bajarilmadi: '+[a?'':'ko‘lam yetarli emas',b?'':'muddat oshib ketdi',c?'':'byudjet oshib ketdi'].filter(Boolean).join(', ')+'.'; }
+    }
+    s.addEventListener('input',upd); n.addEventListener('input',upd); upd();
+  })();
+  </script>
+  <div class="pyto"><p>Simulyatordan xulosa: 40 filialni berilgan shartlarda bajarishning iloji yo‘q. Menejerning vazifasi — buni <b>raqam bilan</b> ko‘rsatib, homiyga variantlar taklif qilish: ko‘lamni bosqichlarga bo‘lish, muddatni uzaytirish yoki byudjetni oshirish.</p></div>
+
+  <h3>Generator: loyiha pasporti (charter)</h3>
+  <p>Maydonlarni to‘ldiring yoki namunani yuklang. «Tuzish» tugmasi rasmiy ko‘rinishdagi pasportni hosil qiladi va sifat tekshiruvini o‘tkazadi: maqsad SMART’mi, TRL loyiha turiga mosmi, natija va xavflar yetarlimi.</p>
+  <div class="card" id="a03-ch">
+    <style>
+      #a03-ch .a03-fm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      @media (max-width:700px){#a03-ch .a03-fm{grid-template-columns:1fr}}
+      #a03-ch label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--text-2)}
+      #a03-ch input,#a03-ch select,#a03-ch textarea{padding:7px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:inherit;font-size:.9rem;box-sizing:border-box;width:100%}
+      #a03-ch textarea{min-height:64px;resize:vertical}
+      #a03-ch .a03-w{grid-column:1/-1}
+      #a03-ch .a03-doc{margin-top:12px;padding:16px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2);font-size:.92rem}
+      #a03-ch .a03-doc h4{margin:0 0 8px;text-align:center}
+      #a03-ch .a03-doc table{width:100%;border-collapse:collapse}
+      #a03-ch .a03-doc td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+      #a03-ch .a03-doc td:first-child{width:32%;font-weight:600;background:var(--surface-2)}
+      #a03-ch ul.a03-q{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:5px}
+      #a03-ch ul.a03-q li{padding:6px 10px;border-radius:8px;background:var(--surface-2);font-size:.88rem}
+      #a03-ch ul.a03-q li.ok{color:var(--ok)}
+      #a03-ch ul.a03-q li.no{color:var(--bad)}
+    </style>
+    <h4 style="margin-top:0">:ik-hujjat: Loyiha pasporti generatori</h4>
+    <div class="a03-fm">
+      <label>Loyiha nomi<input data-k="nom"></label>
+      <label>Homiy / buyurtmachi<input data-k="homiy"></label>
+      <label>Loyiha rahbari<input data-k="rahbar"></label>
+      <label>Loyiha turi<select data-k="tur"><option value="f">Fundamental</option><option value="a" selected>Amaliy</option><option value="i">Innovatsion</option></select></label>
+      <label>Boshlang‘ich TRL<input type="number" min="1" max="9" data-k="t1" value="3"></label>
+      <label>Yakuniy TRL<input type="number" min="1" max="9" data-k="t2" value="6"></label>
+      <label>Muddat (oy)<input type="number" min="1" data-k="oy"></label>
+      <label>Byudjet (mln so‘m)<input type="number" min="0" data-k="pul"></label>
+      <label class="a03-w">Maqsad (SMART)<textarea data-k="maqsad"></textarea></label>
+      <label class="a03-w">Asosiy natijalar (har biri yangi qatorda)<textarea data-k="natija"></textarea></label>
+      <label class="a03-w">Asosiy xavflar (har biri yangi qatorda)<textarea data-k="xavf"></textarea></label>
+      <label class="a03-w">Manfaatdor tomonlar (vergul bilan)<input data-k="mt"></label>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm a03-ex" type="button">Namunani yuklash</button> <button class="btn sm primary a03-go" type="button">:ik-hujjat: Tuzish</button></div>
+    <div class="a03-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a03-ch'); if(!w) return;
+    function g(k){ return w.querySelector('[data-k="'+k+'"]'); }
+    function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    var EX={nom:'Universitet tarmog‘ida shifrlangan zararli aloqalarni aniqlash moduli',homiy:'ADU va viloyat axborot texnologiyalari markazi',rahbar:'PhD, dotsent A.Karimov',tur:'a',t1:'3',t2:'6',oy:'18',pul:'850',
+      maqsad:'2028-yil 1-iyulgacha universitet tarmog‘ida shifrlangan trafikdagi C2 aloqalarni kamida 90% aniqlik bilan aniqlaydigan modulni yaratish va sinovdan o‘tkazish.',
+      natija:'Aniqlash moduli prototipi\nSinov bayonnomasi va qo‘llash metodikasi\nEHM uchun dasturni ro‘yxatdan o‘tkazish guvohnomasi\nJoriy etish dalolatnomasi',
+      xavf:'Real trafik ma’lumotlarini olishda maxfiylik cheklovlari\nModelning yolg‘on signallar soni yuqori bo‘lishi\nMutaxassislarning loyihadan ketishi',mt:'kafedra, universitet IT bo‘limi, viloyat markazi, talabalar'};
+    w.querySelector('.a03-ex').addEventListener('click',function(){ Object.keys(EX).forEach(function(k){ g(k).value=EX[k]; }); });
+    w.querySelector('.a03-go').addEventListener('click',function(){
+      var v={}; ['nom','homiy','rahbar','tur','t1','t2','oy','pul','maqsad','natija','xavf','mt'].forEach(function(k){ v[k]=g(k).value.trim(); });
+      var TN={f:'Fundamental',a:'Amaliy',i:'Innovatsion'}, t1=+v.t1, t2=+v.t2, Q=[];
+      var nat=v.natija.split(/\n/).filter(function(x){return x.trim();}), xv=v.xavf.split(/\n/).filter(function(x){return x.trim();});
+      Q.push([v.nom.length>=10&&v.homiy&&v.rahbar,'Nom, homiy va rahbar ko‘rsatilgan']);
+      Q.push([/\d/.test(v.maqsad)&&/(20\d\d|gacha|oy|ichida)/i.test(v.maqsad),'Maqsad o‘lchanadigan va muddatli (son va muddat bor)']);
+      var trlok=t1>=1&&t2<=9&&t2>t1&&(v.tur==='f'?t2<=3:v.tur==='a'?(t1>=3&&t2>=4&&t2<=6):t2>=7);
+      Q.push([trlok,'TRL loyiha turiga mos ('+TN[v.tur]+': '+(v.tur==='f'?'yakuniy TRL ≤ 4':v.tur==='a'?'3–7 oralig‘ida':'yakuniy TRL ≥ 7')+')']);
+      Q.push([+v.oy>0&&+v.pul>0,'Muddat va byudjet musbat son']);
+      Q.push([nat.length>=3,'Kamida 3 ta aniq natija ('+nat.length+' ta)']);
+      Q.push([xv.length>=2,'Kamida 2 ta xavf ('+xv.length+' ta)']);
+      Q.push([v.mt.split(',').filter(function(x){return x.trim();}).length>=3,'Kamida 3 ta manfaatdor tomon']);
+      var ok=Q.filter(function(q){return q[0];}).length;
+      var rows=[['Loyiha nomi',v.nom],['Homiy / buyurtmachi',v.homiy],['Loyiha rahbari',v.rahbar],['Loyiha turi',TN[v.tur]+' (TRL '+t1+' → '+t2+')'],['Muddat',v.oy+' oy'],['Byudjet',v.pul+' mln so‘m'],['Maqsad',v.maqsad],['Asosiy natijalar',nat.map(esc).join('<br>')],['Asosiy xavflar',xv.map(esc).join('<br>')],['Manfaatdor tomonlar',v.mt]];
+      w.querySelector('.a03-out').innerHTML='<div class="a03-doc"><h4>LOYIHA PASPORTI</h4><table>'+rows.map(function(r,i){ return '<tr><td>'+r[0]+'</td><td>'+(i===7||i===8?r[1]:esc(r[1]))+'</td></tr>'; }).join('')+'</table></div><ul class="a03-q">'+Q.map(function(q){ return '<li class="'+(q[0]?'ok':'no')+'">'+(q[0]?'✓ ':'✗ ')+q[1]+'</li>'; }).join('')+'</ul><p style="font-weight:700;margin-top:8px">Sifat: '+ok+' / '+Q.length+(ok===Q.length?' :ik-kubok: Pasport tasdiqlashga tayyor! <span class="xp">+25 XP</span>':'')+'</p>';
+    });
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"TRL va loyiha turi","task":"<p>Loyiha pasportida: «Turi — fundamental, TRL 5 → 8».</p>","predict":{"q":"Ekspert nima deydi?","o":["TRL turiga mos emas","Hammasi to‘g‘ri","Faqat muddat yetishmaydi","Byudjet kam"],"a":0},"result":"TRL turiga mos emas","why":"TRL 5–8 — amaliy ishlanma va joriy etish bosqichi; fundamental loyiha odatda TRL 1–3 da ishlaydi.","more":"Yo turni «amaliy/innovatsion» qiling, yo TRL rejasini qayta ko‘ring."},
+   {"t":"Jamoani oshirish","task":"<p>Simulyatorda 30 filial, jamoa 7 kishi: 3,22 oy. Jamoani 14 kishiga yetkazdik.</p>","predict":{"q":"Muddat qanday o‘zgaradi?","o":["Qisqaradi, lekin 2 barobar emas","Aynan 2 barobar qisqaradi","O‘zgarmaydi","Uzayadi"],"a":0},"result":"Taxminan 2,6 oy — qisqardi, lekin 2 barobar emas (samaradorlik 48% gacha tushdi)","why":"Samaradorlik 1 − 0,04·13 = 0,48; kunlik unumdorlik 14·0,48 = 6,7 kishi-kun, 7 kishida esa 5,3 edi.","more":"Xarajat esa sezilarli oshadi — bu murosa emas, isrof."},
+   {"t":"Ko‘lam bo‘yicha shartli tasnif","task":"<p>Byudjet 450 mln so‘m, muddat 18 oy.</p>","predict":{"q":"Shartli qoida bo‘yicha qaysi ko‘lam?","o":["O‘rta","Kichik","Yirik","Aniqlab bo‘lmaydi"],"a":0},"result":"O‘rta","why":"Kichik bo‘lishi uchun ikkala shart (byudjet &lt; 500 va muddat ≤ 12) bajarilishi kerak; muddat 18 oy.","more":"«va» sharti — ikkalasi ham kerak; «yoki» sharti — bittasi yetarli."},
+   {"t":"Operatsiya yoki loyiha","task":"<p>«SOC tahlilchilarining oylik smenalar jadvalini tuzish».</p>","predict":{"q":"Bu nima?","o":["Operatsion faoliyat","Fundamental loyiha","Amaliy loyiha","Innovatsion loyiha"],"a":0},"result":"Operatsion faoliyat","why":"Har oy takrorlanadi, noyob natija yaratmaydi.","more":"Smenalar jadvalini avtomatlashtiruvchi tizim yaratish esa loyiha bo‘lardi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. Kod topshiriqlarida <code>input()</code> ni taklif matnisiz yozing va «Tekshirish» tugmasini bosing.</p>
+
+  <div class="w-match" data-title="1. Loyiha va uning R&amp;D turi"><script type="application/json">
+  [["Kvant xavfsiz imzo sxemalarining nazariy chidamliligini isbotlash","Fundamental tadqiqot"],["Viloyat shifoxonalari uchun ma’lumotlar sizishini aniqlash modulini yaratib sinash","Amaliy tadqiqot"],["Tayyor fishing-filtrni 20 ta kompaniyaga obuna asosida sotish","Innovatsion (tijorat) loyiha"],["SIEM ogohlantirishlarini har kuni kuzatish","Operatsion faoliyat"],["Bir nechta bog‘liq xavfsizlik loyihalarini yagona maqsad ostida boshqarish","Dastur"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Ko‘p mezonli tasnif"><script type="application/json">
+  [{"q":"Erasmus+ doirasida 3 yillik «kiberxavfsizlik magistratura dasturi» loyihasi moliyalashtirish manbai bo‘yicha qaysi turga kiradi?","o":["Xalqaro","Investitsion (venchur)","Korporativ","Ichki"],"a":0,"e":"Yevropa Ittifoqi dasturi — xalqaro manba."},
+   {"q":"Bank o‘z xodimlari bilan o‘z ofisida 2FA joriy etmoqda. Buyurtmachi bo‘yicha bu…","o":["Ichki loyiha","Tashqi loyiha","Xalqaro loyiha","Fundamental loyiha"],"a":0,"e":"Natija o‘z tashkiloti uchun — ichki loyiha."},
+   {"q":"Muddati 4 yil bo‘lgan loyiha muddat bo‘yicha…","o":["Uzoq muddatli","Qisqa muddatli","O‘rta muddatli","Operatsion"],"a":0,"e":"3 yildan ortiq — uzoq muddatli."},
+   {"q":"«Ilk bor … modeli quriladi va uning to‘g‘riligi isbotlanadi» — bu jumla qaysi loyiha arizasiga xos?","o":["Fundamental","Innovatsion (startap)","Davlat xaridi","Operatsion reja"],"a":0,"e":"Ilmiy yangilik va isbot — fundamental tadqiqot belgisi."}]
+  </script></div>
+
+  <div class="w-order" data-title="3. Amaliy loyiha arizasini yig‘ing" data-desc="Amaliy loyiha arizasining bo‘limlarini mantiqiy tartibda joylashtiring."><script type="application/json">
+  ["Loyiha pasporti (nom, muddat, summa, rahbar)","Muammo va uning amaliy dolzarbligi","Maqsad va vazifalar","Texnik yechim va metodika","Kutilgan natijalar va joriy etish rejasi","Kalendar reja","Smeta va iqtisodiy samaradorlik hisobi","Hamkor korxona xati va ijrochilar ma’lumotlari"]
+  </script></div>
+
+  <div class="w-py" data-title="4. Ko‘lam bo‘yicha shartli tasnif" data-desc="Byudjet (mln so‘m, butun son) va muddat (oy, butun son) kiritiladi. Shartli qoida: byudjet ≥ 5000 yoki muddat > 36 → «Yirik loyiha»; byudjet &lt; 500 va muddat ≤ 12 → «Kichik loyiha»; aks holda «O‘rta loyiha»." data-stdin="450\n18">
+  <script type="text/plain" class="kod">
+byudjet = int(input())
+oy = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"450\n18","out":"O‘rta loyiha","nom":"muddat uzun"},{"in":"300\n12","out":"Kichik loyiha","nom":"chegara 12 oy"},{"in":"500\n6","out":"O‘rta loyiha","nom":"chegara 500"},{"in":"5000\n10","out":"Yirik loyiha","nom":"chegara 5000"},{"in":"1200\n48","out":"Yirik loyiha","nom":"uzoq muddat"},{"in":"2000\n36","out":"O‘rta loyiha","nom":"chegara 36"}]</script>
+  <script type="text/plain" class="yechim">
+byudjet = int(input())
+oy = int(input())
+if byudjet >= 5000 or oy > 36:
+    print("Yirik loyiha")
+elif byudjet < 500 and oy <= 12:
+    print("Kichik loyiha")
+else:
+    print("O‘rta loyiha")
+  </script></div>
+
+  <div class="w-py" data-title="5. TRL bo‘yicha loyiha turi" data-desc="Butun son — yakuniy TRL kiritiladi. Soddalashtirilgan qoida: 1–3 → «Fundamental», 4–6 → «Amaliy», 7–9 → «Innovatsion», boshqa son → «Noto‘g‘ri TRL»." data-stdin="5">
+  <script type="text/plain" class="kod">
+trl = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1","out":"Fundamental"},{"in":"3","out":"Fundamental"},{"in":"4","out":"Amaliy"},{"in":"6","out":"Amaliy"},{"in":"7","out":"Innovatsion"},{"in":"9","out":"Innovatsion"},{"in":"0","out":"Noto‘g‘ri TRL"},{"in":"10","out":"Noto‘g‘ri TRL"}]</script>
+  <script type="text/plain" class="yechim">
+trl = int(input())
+if 1 <= trl <= 3:
+    print("Fundamental")
+elif 4 <= trl <= 6:
+    print("Amaliy")
+elif 7 <= trl <= 9:
+    print("Innovatsion")
+else:
+    print("Noto‘g‘ri TRL")
+  </script></div>
+
+  <div class="w-py" data-title="6. Soddalashtirilgan smeta" data-desc="Kiritiladi: ijrochilar soni n, muddat (oy) m, bir kishining oylik ish haqi s (ming so‘m), uskunalar e (ming so‘m), ustama foizi p (butun). Ish haqi = n·m·s; bevosita = ish haqi + e; ustama = bevosita·p // 100; jami = bevosita + ustama. Uch qator chiqaring: «Ish haqi: X», «Ustama: Y», «Jami: Z»." data-stdin="4\n12\n9000\n120000\n10">
+  <script type="text/plain" class="kod">
+n = int(input())
+m = int(input())
+s = int(input())
+e = int(input())
+p = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\n12\n9000\n120000\n10","out":"Ish haqi: 432000\nUstama: 55200\nJami: 607200"},{"in":"2\n6\n8000\n0\n15","out":"Ish haqi: 96000\nUstama: 14400\nJami: 110400"},{"in":"5\n24\n10000\n350000\n0","out":"Ish haqi: 1200000\nUstama: 0\nJami: 1550000"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+m = int(input())
+s = int(input())
+e = int(input())
+p = int(input())
+ish_haqi = n * m * s
+bevosita = ish_haqi + e
+ustama = bevosita * p // 100
+print("Ish haqi:", ish_haqi)
+print("Ustama:", ustama)
+print("Jami:", bevosita + ustama)
+  </script></div>
+
+  <div class="w-py" data-title="7. Uchlik cheklov kalkulyatori" data-desc="Kiritiladi: filiallar soni f va jamoa n (butun). Simulyator formulasi: samaradorlik = 1 − 0.04·(n − 1); oy = 12·f / (n·samaradorlik) / 21; xarajat = n·oy·15 + 8·f. Ikki qator: «Muddat: X oy» va «Xarajat: Y mln» (ikkalasi 1 xona aniqlikda, :.1f). Uchinchi qatorda shartlar (f ≥ 30, oy ≤ 4, xarajat ≤ 600) hammasi bajarilsa «Mos», aks holda «Mos emas»." data-stdin="30\n7">
+  <script type="text/plain" class="kod">
+f = int(input())
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"30\n7","out":"Muddat: 3.2 oy\nXarajat: 578.3 mln\nMos"},{"in":"40\n8","out":"Muddat: 4.0 oy\nXarajat: 796.2 mln\nMos emas"},{"in":"30\n5","out":"Muddat: 4.1 oy\nXarajat: 546.1 mln\nMos emas"},{"in":"20\n4","out":"Muddat: 3.2 oy\nXarajat: 354.8 mln\nMos emas"}]</script>
+  <script type="text/plain" class="yechim">
+f = int(input())
+n = int(input())
+sam = 1 - 0.04 * (n - 1)
+oy = 12 * f / (n * sam) / 21
+xarajat = n * oy * 15 + 8 * f
+print(f"Muddat: {oy:.1f} oy")
+print(f"Xarajat: {xarajat:.1f} mln")
+if f >= 30 and oy <= 4 and xarajat <= 600:
+    print("Mos")
+else:
+    print("Mos emas")
+  </script></div>
+
+  <div class="w-tf" data-title="8. Fundamental yoki amaliy hujjat?"><script type="application/json">
+  [{"s":"Joriy etish dalolatnomasi fundamental loyihaning asosiy natija hujjati.","a":false,"e":"Bu amaliy loyihaga xos hujjat."},
+   {"s":"Amaliy loyiha arizasida hamkor korxona xati ko‘pincha talab qilinadi.","a":true,"e":"Natija kimga kerakligini tasdiqlaydi."},
+   {"s":"Fundamental loyihada «jahon holati va bo‘shliq» bo‘limi muhim emas.","a":false,"e":"Ilmiy yangilikni aynan shu bo‘lim asoslaydi."},
+   {"s":"Iqtisodiy samaradorlik hisobi amaliy loyiha arizasida o‘rinli.","a":true,"e":"Amaliy natija korxonaga qancha foyda keltirishi ko‘rsatiladi."},
+   {"s":"Loyiha pasportida xavflar ko‘rsatilmaydi, ular faqat yakuniy hisobotda yoziladi.","a":false,"e":"Asosiy xavflar pasportning o‘zida bo‘lishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="grid c2">
+    <div class="callout bad"><span class="ct">Xato</span><p>Loyihani faqat bitta mezon bilan tasniflash («bu IT loyiha») — tanlov va hujjatlarni noto‘g‘ri tanlashga olib keladi.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Kamida 4 mezon: R&amp;D turi, ko‘lam, manba, buyurtmachi.</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Muddat qisqarsa, «odam qo‘shamiz» deb avtomatik javob berish.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Samaradorlik pasayishini hisoblash, ko‘lamni bosqichlarga bo‘lish variantini ham ko‘rsatish.</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Shartli tasnifdagi «va» va «yoki» shartlarini aralashtirish (450 mln, 18 oy → «Kichik»).</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Kichik — ikkala shart birga; yirik — bittasi yetarli. Chegaraviy qiymatlarni (500, 12, 36, 5000) alohida sinang.</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Pasportdagi maqsad: «zamonaviy aniqlash tizimini yaratish».</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>«2028-yil iyulgacha … kamida 90% aniqlik bilan … modulni yaratish va sinash».</p></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>:ik-toj: Boss level: SOC laboratoriyasi loyihasining pasport hisobi</h3>
+    <p>Universitet ichki tanlovi uchun loyiha pasportlarini avtomatik tekshiruvchi dastur yozing. Kiritiladi (har biri alohida qatorda): loyiha nomi, boshlang‘ich TRL, yakuniy TRL, muddat (oy), byudjet (mln so‘m, butun).</p>
+    <ul>
+      <li>Agar TRL 1–9 oralig‘ida bo‘lmasa yoki yakuniy TRL boshlang‘ichdan katta bo‘lmasa — faqat <code>Xato: TRL noto‘g‘ri</code> chiqaring.</li>
+      <li>Aks holda 5 qator: <code>Loyiha: NOM</code>; <code>Turi: …</code> (yakuniy TRL bo‘yicha 5-topshiriq qoidasi); <code>Ko‘lami: …</code> (4-topshiriq qoidasi); <code>Oylik xarajat: X mln</code> (byudjet/oy, :.1f); oxirgi qator — TRL o‘sishi 3 dan katta bo‘lsa <code>Diqqat: TRL o‘sishi juda katta</code>, aks holda <code>TRL rejasi real</code>.</li>
+    </ul>
+    <p>Kodni yozib, «Tekshirish» tugmasini bosing <span class="xp">+40 XP</span></p>
+    <div class="w-py" data-title="Pasport tekshiruvchi" data-stdin="SOC laboratoriyasi\n3\n6\n18\n900" data-rows="16">
+    <script type="text/plain" class="kod">
+nom = input()
+t1 = int(input())
+t2 = int(input())
+oy = int(input())
+byudjet = int(input())
+    </script>
+    <script type="application/json" class="testlar">[{"in":"SOC laboratoriyasi\n3\n6\n18\n900","out":"Loyiha: SOC laboratoriyasi\nTuri: Amaliy\nKo‘lami: O‘rta loyiha\nOylik xarajat: 50.0 mln\nTRL rejasi real","nom":"namuna"},{"in":"Post-kvant tahlil\n1\n3\n36\n400","out":"Loyiha: Post-kvant tahlil\nTuri: Fundamental\nKo‘lami: O‘rta loyiha\nOylik xarajat: 11.1 mln\nTRL rejasi real","nom":"fundamental"},{"in":"Fishing-filtr\n2\n8\n12\n450","out":"Loyiha: Fishing-filtr\nTuri: Innovatsion\nKo‘lami: Kichik loyiha\nOylik xarajat: 37.5 mln\nDiqqat: TRL o‘sishi juda katta","nom":"katta sakrash"},{"in":"X\n5\n5\n10\n100","out":"Xato: TRL noto‘g‘ri","nom":"o‘sish yo‘q"},{"in":"Y\n0\n4\n10\n100","out":"Xato: TRL noto‘g‘ri","nom":"0 TRL"},{"in":"Milliy SOC\n6\n9\n48\n12000","out":"Loyiha: Milliy SOC\nTuri: Innovatsion\nKo‘lami: Yirik loyiha\nOylik xarajat: 250.0 mln\nTRL rejasi real","nom":"yirik"}]</script>
+    <script type="text/plain" class="yechim">
+nom = input()
+t1 = int(input())
+t2 = int(input())
+oy = int(input())
+byudjet = int(input())
+if not (1 <= t1 <= 9 and 1 <= t2 <= 9) or t2 <= t1:
+    print("Xato: TRL noto‘g‘ri")
+else:
+    if t2 <= 3:
+        tur = "Fundamental"
+    elif t2 <= 6:
+        tur = "Amaliy"
+    else:
+        tur = "Innovatsion"
+    if byudjet >= 5000 or oy > 36:
+        kolam = "Yirik loyiha"
+    elif byudjet < 500 and oy <= 12:
+        kolam = "Kichik loyiha"
+    else:
+        kolam = "O‘rta loyiha"
+    print("Loyiha:", nom)
+    print("Turi:", tur)
+    print("Ko‘lami:", kolam)
+    print(f"Oylik xarajat: {byudjet / oy:.1f} mln")
+    if t2 - t1 > 3:
+        print("Diqqat: TRL o‘sishi juda katta")
+    else:
+        print("TRL rejasi real")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Loyiha pasporti (charter) qaysi vazifani bajaradi?","o":["Loyihani rasman boshlaydi va rahbarga vakolat beradi","Yakuniy moliyaviy hisobot hisoblanadi","Faqat jamoa a’zolarini sanaydi","Shartnomani almashtiradi"],"a":0,"e":"Project Charter — loyihaning «tug‘ilganlik guvohnomasi»."},
+   {"q":"Simulyatorda 40 filialni 4 oyda bajarish uchun jamoani oshirsak, nima bo‘ladi?","o":["Muddat qisqaradi, lekin byudjet 600 mln dan oshadi","Hamma shart bajariladi","Xarajat kamayadi","Muddat o‘zgarmaydi"],"a":0,"e":"Uchlik cheklov ziddiyati: muddat ↓ → xarajat ↑."},
+   {"q":"Fundamental loyiha uchun qaysi TRL oralig‘i xos?","o":["1–3","4–6","7–9","Faqat 9"],"a":0,"e":"Asosiy tamoyillar va konsepsiya isboti."},
+   {"q":"Byudjet 300 mln, muddat 14 oy. Shartli qoida bo‘yicha ko‘lam?","o":["O‘rta","Kichik","Yirik","Mikro"],"a":0,"e":"Muddat 12 oydan ortiq — kichik emas."},
+   {"q":"Amaliy loyihada fundamentaldan farqli ravishda ko‘pincha talab qilinadigan hujjat?","o":["Hamkor korxona xati va joriy etish rejasi","Annotatsiya","Smeta","Ijrochilar ro‘yxati"],"a":0,"e":"Amaliy natija qayerda qo‘llanishi ko‘rsatilishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Loyihani tasniflashda qaysi mezonlardan foydalanasiz va nega bitta mezon yetarli emas?</summary><p>R&amp;D turi, TRL, ko‘lam, muddat, moliyalashtirish manbai, buyurtmachi. Bitta mezon loyiha hujjatlari, tanlov va boshqaruv usulini aniqlashga yetmaydi.</p></details>
+    <details class="qa"><summary>Bitta g‘oyani fundamental va amaliy loyihaga aylantirganda nimalar o‘zgaradi?</summary><p>Maqsad (bilim ↔ usul/namuna), TRL oralig‘i, buyurtmachi va manba, natija o‘lchovi (maqola ↔ prototip, dalolatnoma) va hujjatlar to‘plami.</p></details>
+    <details class="qa"><summary>Uchlik cheklovni simulyator misolida tushuntiring.</summary><p>Ko‘lam 40 filialga oshsa, 4 oyda tugatish uchun jamoa kattalashadi va byudjet oshadi; byudjet cheklangan bo‘lsa, ko‘lamni kamaytirish yoki muddatni uzaytirish kerak.</p></details>
+    <details class="qa"><summary>Brooks qonuni nima va u loyiha rejalashtirishga qanday ta’sir qiladi?</summary><p>Kechikayotgan loyihaga odam qo‘shish uni yanada kechiktirishi mumkin: o‘qitish va muloqot xarajatlari ortadi. Shuning uchun jamoani oshirish har doim ham muddatni proporsional qisqartirmaydi.</p></details>
+    <details class="qa"><summary>Loyiha pasportida qaysi bo‘limlar bo‘lishi shart?</summary><p>Nom, homiy, rahbar, tur va TRL, maqsad (SMART), natijalar, muddat, byudjet, asosiy xavflar, manfaatdor tomonlar.</p></details>
+    <details class="qa"><summary>Smetada ustama xarajatlar qanday hisoblanadi?</summary><p>Odatda bevosita xarajatlarga (ish haqi + uskunalar va boshqalar) belgilangan foiz sifatida qo‘shiladi; foiz tanlov nizomi yoki tashkilot siyosatida belgilanadi.</p></details>
+    <details class="qa"><summary>TRL rejasi qachon «real emas» deb baholanadi?</summary><p>Bir loyiha davomida juda ko‘p pog‘ona (masalan, 2 → 8) ko‘tarilishi rejalashtirilganda yoki TRL loyiha turiga mos kelmaganda.</p></details>
+    <details class="qa"><summary>Operatsion faoliyatni loyihaga qanday aylantirish mumkin? Misol keltiring.</summary><p>Takroriy ishni o‘zgartiruvchi vaqtinchalik tashabbus orqali: smenalar jadvalini qo‘lda tuzish — operatsiya; uni avtomatlashtiruvchi tizimni yaratish — loyiha.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Innovatsiyalarning loyihalardagi o‘rni. Loyihalarning turlari va ularning o‘rni, mohiyatini o‘rganish.»</b> (9 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tashkilot uchun 3 ta loyiha g‘oyasini yozing: fundamental, amaliy va innovatsion; har birini 5 mezon bo‘yicha jadvalda tasniflang.</li>
+    <li>Amaliy loyiha uchun pasport generatorida pasport tuzing (sifat 7/7) va uni hujjat ko‘rinishida saqlang.</li>
+    <li>Shu loyiha uchun soddalashtirilgan smetani (6-topshiriq formulasi bilan) hisoblang va uchlik cheklov bo‘yicha 2 ta murosa variantini taklif qiling.</li>
+    <li>Innovatsiya bu loyihalarning har birida qanday rol o‘ynashini 5–7 jumlada tushuntiring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual tashkilot"><script type="application/json">
+  ["Tijorat banki (40 filial)","Viloyat hokimiyati","Mobil aloqa operatori","Universitet","Ko‘p tarmoqli shifoxona","Elektron savdo platformasi","Davlat soliq xizmati hududiy boshqarmasi","Energetika korxonasi (podstansiyalar tarmog‘i)","IT Park rezidenti — dasturiy ta’minot kompaniyasi","To‘lov tizimi operatori","Logistika va yetkazib berish kompaniyasi","Davlat xizmatlari markazi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (jami 5 ball)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>3 ta g‘oya to‘g‘ri turlarga ajratilgan va 5 mezon bo‘yicha tasniflangan</td><td>1,5</td></tr>
+    <tr><td>Pasport to‘liq, maqsad SMART, TRL turiga mos</td><td>1,5</td></tr>
+    <tr><td>Smeta to‘g‘ri hisoblangan, murosa variantlari asoslangan</td><td>1</td></tr>
+    <tr><td>Innovatsiyaning roli haqidagi xulosa mantiqiy va savodli</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ko‘p mezon</b>R&amp;D turi, TRL, ko‘lam, muddat, manba, buyurtmachi — birgalikda.</div>
+    <div><b>Bitta g‘oya</b>Fundamental (bilim, TRL 1–3) yoki amaliy (namuna, TRL 3–6) bo‘lishi mumkin.</div>
+    <div><b>Uchlik cheklov</b>Ko‘lam–muddat–xarajat ziddiyatini raqam bilan ko‘rsating.</div>
+    <div><b>Brooks qonuni</b>Odam qo‘shish muddatni proporsional qisqartirmaydi.</div>
+    <div><b>Pasport</b>Nom, homiy, rahbar, SMART maqsad, natijalar, xavflar, TRL.</div>
+    <div><b>Smeta</b>Ish haqi + uskunalar = bevosita; + ustama foiz = jami.</div>
+    <div><b>Chegaralar</b>«va»/«yoki» shartlarini va chegaraviy qiymatlarni alohida sinang.</div>
+  </div>
+</section>

@@ -1,0 +1,419 @@
+<!--meta
+{
+  "lead": "3-amaliy mashg‘ulotda loyihalarni tasnifladik va pasport tuzdik. Bugun — ikkinchi, chuqurroq bosqich: amaliy loyihaning <b>to‘liq hujjatlar paketini</b> tayyorlaymiz. Ishlar tuzilmasini (WBS) quramiz, kalendar rejani Gantt diagrammasi va kritik yo‘l usuli (CPM) bilan hisoblaymiz, PERT bilan muddat noaniqligini baholaymiz, smetani tanlov nizomi talablariga moslaymiz va oxirida o‘zingiz ekspert bo‘lib arizani ballaysiz.",
+  "goals": [
+    "loyiha natijasini ishlar tuzilmasiga (WBS) 3 darajagacha ajrata olasiz",
+    "kritik yo‘l usuli (CPM) bilan ishlarning eng erta/eng kech muddatlarini va zaxira vaqtini hisoblay olasiz",
+    "Gantt diagrammasida kritik yo‘lni topib, loyihani qisqartirishning to‘g‘ri yo‘lini tanlay olasiz",
+    "PERT formulasi bilan kutilgan muddat va standart og‘ishni hisoblay olasiz",
+    "smetani moddalar bo‘yicha tuzib, tanlov nizomi cheklovlariga moslay olasiz",
+    "arizani ekspert mezonlari bo‘yicha vaznli ball bilan baholay olasiz"
+  ],
+  "z": "Arizadan to‘liq paketgacha",
+  "pyto": "Kalendar rejadagi eng keng tarqalgan xato — <b>kritik bo‘lmagan</b> ishni tezlashtirishga pul sarflash. Avval kritik yo‘lni toping: faqat undagi ishlarni qisqartirish loyiha muddatini qisqartiradi."
+}
+-->
+<div class="hook"><b class="q">Nega loyihadagi eng uzun ishni qisqartirish loyihani qisqartirmadi?</b><p>Jamoa shifoxonalar uchun ma’lumotlar sizishini aniqlash tizimi loyihasini rejalashtirdi: 44 hafta chiqdi, tanlov esa 40 haftadan oshmasligini talab qiladi. Dasturchilar «integratsiya modulini 10 haftadan 6 haftaga tushiramiz» deb qo‘shimcha mutaxassis yolladi — loyiha baribir 44 hafta. Sabab: integratsiya modulining <b>zaxira vaqti</b> bor edi, u kritik yo‘lda emas. Bugun kritik yo‘lni topishni, smetani nizomga moslashni va arizani ekspert ko‘zi bilan o‘qishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"WBS (ishlar tuzilmasi)","d":"Work Breakdown Structure — loyiha natijasini daraxt ko‘rinishida boshqariladigan qismlarga ajratish. Eng pastki daraja — ish paketi."},
+   {"t":"Ish paketi (work package)","d":"WBS’ning eng quyi elementi: muddati, mas’uli va xarajati baholanadigan ish bo‘lagi."},
+   {"t":"Gantt diagrammasi","d":"Ishlarni vaqt o‘qida gorizontal chiziqlar bilan ko‘rsatuvchi kalendar reja. H.Gantt nomi bilan ataladi."},
+   {"t":"Kritik yo‘l (CPM)","d":"Loyiha boshidan oxirigacha eng uzun bog‘liq ishlar zanjiri. Undagi har qanday kechikish butun loyihani kechiktiradi."},
+   {"t":"Zaxira vaqt (float, slack)","d":"Ishni loyiha muddatiga ta’sir qilmasdan qancha kechiktirish mumkinligi: LS − ES."},
+   {"t":"ES, EF, LS, LF","d":"Eng erta boshlanish/tugash va eng kech boshlanish/tugash. To‘g‘ri yurish (ES, EF) va teskari yurish (LS, LF) bilan hisoblanadi."},
+   {"t":"PERT","d":"Uch baho usuli: optimistik (o), ehtimoliy (m), pessimistik (p). Kutilgan muddat t = (o + 4m + p) / 6, standart og‘ish σ = (p − o) / 6."},
+   {"t":"Nazorat nuqtasi (milestone)","d":"Davomiyligi nol bo‘lgan muhim voqea: «TT tasdiqlandi», «pilot yakunlandi». Hisobot va to‘lovlar ko‘pincha shunga bog‘lanadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Amaliy loyihaning to‘liq hujjatlar paketi pasportdan ancha katta. 3-amaliy mashg‘ulotda pasport va soddalashtirilgan smetani tuzdik; endi paketning «muhandislik» qismini qo‘shamiz.</p>
+  <div class="table-wrap"><div class="cap">12.1-jadval. Amaliy loyiha arizasining to‘liq paketi</div>
+  <table><thead><tr><th>Hujjat</th><th>Asosiy vosita</th><th>Ekspert nimaga qaraydi</th></tr></thead><tbody>
+    <tr><td>Pasport va annotatsiya</td><td>Charter, SMART maqsad</td><td>Aniqlik, tanlov yo‘nalishiga mosligi</td></tr>
+    <tr><td>Texnik qism</td><td>WBS, texnik topshiriq, metodika</td><td>Yechimning puxtaligi va yangiligi</td></tr>
+    <tr><td>Kalendar reja</td><td>Gantt, CPM, nazorat nuqtalari</td><td>Muddatlar realligi, bosqich natijalari</td></tr>
+    <tr><td>Smeta</td><td>Moddalar, ustama, asoslash</td><td>Har modda ishlarga bog‘langanmi, cheklovlar bajarilganmi</td></tr>
+    <tr><td>Joriy etish va samaradorlik</td><td>Hamkor xati, iqtisodiy samara hisobi</td><td>Natija kimga va qanchalik kerak</td></tr>
+    <tr><td>Jamoa</td><td>Ijrochilar, rollar, malaka</td><td>Shu jamoa uddalay oladimi</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Kritik yo‘ldagi ishlarning zaxira vaqti nolga teng.","a":true,"e":"Ta’rif bo‘yicha: LS = ES."},
+   {"s":"Eng uzun davom etadigan ish doimo kritik yo‘lda bo‘ladi.","a":false,"e":"Uzun ish parallel tarmoqda bo‘lib, zaxiraga ega bo‘lishi mumkin."},
+   {"s":"PERT’da ehtimoliy baho (m) 4 marta og‘irroq hisobga olinadi.","a":true,"e":"t = (o + 4m + p) / 6."},
+   {"s":"WBS ishlar ketma-ketligini (kim kimdan keyin) ko‘rsatadi.","a":false,"e":"WBS — tarkib (nima), ketma-ketlik esa tarmoq grafigi va Gantt’da ko‘rsatiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="To‘liq hujjatlar paketi" data-sub="12.1-mavzu">
+  <h2>Loyihalarning turlari va ularning mohiyati, Fundamental va amaliy loyihalar</h2>
+  <p class="lead-p">Keys: amaliy loyiha «Viloyat shifoxonalarida bemor ma’lumotlarining sizib chiqishini aniqlash tizimi» (TRL 3 → 6, amaliy loyihalar tanlovi, hamkor — viloyat sog‘liqni saqlash boshqarmasi). Qadamma-qadam to‘liq paketni yig‘amiz.</p>
+
+  <h3>1-qadam. Ishlar tuzilmasi (WBS)</h3>
+  <ol class="steps">
+    <li><div class="st-title">Yuqoridan pastga ajrating</div><p>0-daraja — loyiha natijasi. 1-daraja — asosiy natija bloklari (boshqaruv, talablar, ishlanma, sinov, joriy etish). 2–3-daraja — ish paketlari.</p></li>
+    <li><div class="st-title">100% qoidasi</div><p>Bolalar elementlari ota elementning ishini to‘liq qamrashi kerak — na ortiq, na kam. Hisobot tayyorlash va loyiha boshqaruvi ham alohida tarmoq.</p></li>
+    <li><div class="st-title">Ish paketi o‘lchami</div><p>Amaliyotda ish paketi bir necha haftalik va bitta mas’ulli bo‘lishi qulay: uni rejalashtirish va nazorat qilish oson.</p></li>
+  </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 780 250" role="img" aria-label="WBS daraxti" style="max-width:780px">
+      <g font-size="11.5" text-anchor="middle">
+        <rect x="270" y="8" width="240" height="38" rx="9" fill="rgba(var(--accent-rgb),.18)" stroke="var(--accent)"/><text x="390" y="31" fill="var(--text)" font-weight="700">0. Sizishni aniqlash tizimi</text>
+        <g stroke="var(--line-2)"><line x1="390" y1="46" x2="390" y2="66"/><line x1="80" y1="66" x2="700" y2="66"/><line x1="80" y1="66" x2="80" y2="84"/><line x1="235" y1="66" x2="235" y2="84"/><line x1="390" y1="66" x2="390" y2="84"/><line x1="545" y1="66" x2="545" y2="84"/><line x1="700" y1="66" x2="700" y2="84"/></g>
+        <rect x="15" y="84" width="130" height="34" rx="8" fill="var(--surface-2)" stroke="var(--line-2)"/><text x="80" y="105" fill="var(--text)">1. Boshqaruv</text>
+        <rect x="170" y="84" width="130" height="34" rx="8" fill="var(--surface-2)" stroke="var(--line-2)"/><text x="235" y="105" fill="var(--text)">2. Talablar</text>
+        <rect x="325" y="84" width="130" height="34" rx="8" fill="var(--surface-2)" stroke="var(--line-2)"/><text x="390" y="105" fill="var(--text)">3. Ishlanma</text>
+        <rect x="480" y="84" width="130" height="34" rx="8" fill="var(--surface-2)" stroke="var(--line-2)"/><text x="545" y="105" fill="var(--text)">4. Sinov</text>
+        <rect x="635" y="84" width="130" height="34" rx="8" fill="var(--surface-2)" stroke="var(--line-2)"/><text x="700" y="105" fill="var(--text)">5. Joriy etish</text>
+        <g fill="var(--text-2)" font-size="10.5">
+          <text x="80" y="140">1.1 Reja va reyestr</text><text x="80" y="158">1.2 Hisobotlar</text><text x="80" y="176">1.3 Xavflar</text>
+          <text x="235" y="140">2.1 Intervyular</text><text x="235" y="158">2.2 Texnik topshiriq</text><text x="235" y="176">2.3 Analoglar tahlili</text>
+          <text x="390" y="140">3.1 Arxitektura</text><text x="390" y="158">3.2 Ma’lumotlar to‘plami</text><text x="390" y="176">3.3 Aniqlash modeli</text><text x="390" y="194">3.4 Integratsiya moduli</text>
+          <text x="545" y="140">4.1 Laboratoriya sinovi</text><text x="545" y="158">4.2 Pilot (1 shifoxona)</text>
+          <text x="700" y="140">5.1 Qo‘llanma, o‘qitish</text><text x="700" y="158">5.2 DGU va dalolatnoma</text>
+        </g>
+        <text x="390" y="236" fill="var(--text-2)" font-size="11">2-daraja: ish paketlari — har birining muddati, mas’uli va xarajati baholanadi</text>
+      </g>
+    </svg>
+    <figcaption>12.1-rasm. Keys loyihaning WBS daraxti (3 daraja).</figcaption>
+  </figure>
+
+  <h3>2-qadam. Kalendar reja: Gantt va kritik yo‘l</h3>
+  <p>Ish paketlarini bog‘liqliklar bilan tarmoqqa joylaymiz. To‘g‘ri yurish: <b>ES</b> = oldingi ishlar <b>EF</b> larining eng kattasi, <b>EF</b> = ES + davomiylik. Teskari yurish: <b>LF</b> = keyingi ishlar <b>LS</b> larining eng kichigi, <b>LS</b> = LF − davomiylik. Zaxira = LS − ES. Quyidagi quruvchida davomiyliklarni (haftalarda) o‘zgartiring: maqsad — loyihani <b>40 haftaga</b> sig‘dirish.</p>
+  <div class="card" id="a12-gantt">
+    <style>
+      #a12-gantt .a12-tb{width:100%;border-collapse:collapse;font-size:.86rem}
+      #a12-gantt .a12-tb td,#a12-gantt .a12-tb th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+      #a12-gantt .a12-tb input{width:52px;padding:3px 5px;border-radius:6px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:600 .85rem var(--f-mono)}
+      #a12-gantt .a12-tb tr.kr td:first-child{color:var(--bad);font-weight:700}
+      #a12-gantt svg.a12-svg{width:100%;height:auto;display:block;margin-top:10px}
+      #a12-gantt .a12-res{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-weight:600}
+      #a12-gantt .a12-lg{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--text-2);margin-top:6px}
+      #a12-gantt .a12-lg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: Gantt + CPM quruvchi</h4>
+    <div class="table-wrap" style="margin:0"><table class="a12-tb"><thead><tr><th>Ish</th><th>Hafta</th><th>Oldingi ishlar</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Zaxira</th></tr></thead><tbody></tbody></table></div>
+    <svg class="a12-svg" viewBox="0 0 760 260" role="img" aria-label="Gantt diagrammasi"></svg>
+    <div class="a12-lg"><span><i style="background:var(--bad)"></i>kritik ish</span><span><i style="background:var(--accent)"></i>kritik bo‘lmagan ish</span><span><i style="background:rgba(var(--accent-rgb),.22)"></i>zaxira vaqt</span><span><i style="background:var(--accent-2)"></i>40-hafta chegarasi</span></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm a12-rst" type="button">Asl rejaga qaytarish</button></div>
+    <div class="a12-res" aria-live="polite"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a12-gantt'); if(!w) return;
+    var A0=[['A','Talablar va TT',6,[]],['B','Analoglar tahlili',4,[]],['C','Arxitektura',5,['A','B']],['D','Ma’lumotlar to‘plami',8,['A']],['E','Aniqlash modeli',12,['C','D']],['F','Integratsiya moduli',10,['C']],['G','Laboratoriya sinovi',6,['E','F']],['H','Shifoxonada pilot',8,['G']],['I','Hisobot, DGU, dalolatnoma',4,['H']]];
+    var T, tb=w.querySelector('tbody'), svg=w.querySelector('svg'), res=w.querySelector('.a12-res'), NS='http://www.w3.org/2000/svg', helped={};
+    function reset(){ T=A0.map(function(x){ return {id:x[0],n:x[1],d:x[2],p:x[3].slice()}; }); build(); }
+    function build(){ tb.innerHTML=''; T.forEach(function(t){ var tr=document.createElement('tr'); tr.innerHTML='<td>'+t.id+'. '+t.n+'</td><td><input type="number" min="1" max="30" value="'+t.d+'" aria-label="hafta"></td><td>'+(t.p.join(', ')||'—')+'</td><td class="es"></td><td class="ef"></td><td class="ls"></td><td class="lf"></td><td class="fl"></td>';
+      tr.querySelector('input').addEventListener('input',function(){ var v=parseInt(this.value,10); t.d=isNaN(v)||v<1?1:Math.min(v,30); calc(); }); t.tr=tr; tb.appendChild(tr); }); calc(); }
+    function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+    function calc(){
+      var by={}; T.forEach(function(t){ by[t.id]=t; });
+      T.forEach(function(t){ t.es=t.p.reduce(function(m,x){ return Math.max(m,by[x].ef); },0); t.ef=t.es+t.d; });
+      var D=Math.max.apply(null,T.map(function(t){return t.ef;}));
+      for(var i=T.length-1;i>=0;i--){ var t=T[i]; var s=T.filter(function(x){ return x.p.indexOf(t.id)>=0; }); t.lf=s.length?Math.min.apply(null,s.map(function(x){return x.ls;})):D; t.ls=t.lf-t.d; }
+      T.forEach(function(t){ var f=t.ls-t.es; t.tr.className=f===0?'kr':''; ['es','ef','ls','lf'].forEach(function(k){ t.tr.querySelector('.'+k).textContent=t[k]; }); t.tr.querySelector('.fl').textContent=f; });
+      while(svg.firstChild) svg.removeChild(svg.firstChild);
+      var L=150, W=600, S=Math.max(D,40)+2, k=W/S, rh=24;
+      for(var x=0;x<=S;x+=4){ svg.appendChild(el('line',{x1:L+x*k,y1:4,x2:L+x*k,y2:T.length*rh+8,stroke:'var(--line)'})); var tx=el('text',{x:L+x*k,y:T.length*rh+22,'font-size':10,'text-anchor':'middle',fill:'var(--text-2)'}); tx.textContent=x; svg.appendChild(tx); }
+      T.forEach(function(t,i){ var y=8+i*rh, f=t.ls-t.es;
+        var lb=el('text',{x:4,y:y+13,'font-size':11,fill:f===0?'var(--bad)':'var(--text)'}); lb.textContent=t.id+'. '+t.n; svg.appendChild(lb);
+        if(f>0) svg.appendChild(el('rect',{x:L+t.ef*k,y:y+3,width:f*k,height:rh-10,rx:3,fill:'rgba(var(--accent-rgb),.22)'}));
+        svg.appendChild(el('rect',{x:L+t.es*k,y:y,width:t.d*k,height:rh-4,rx:4,fill:f===0?'var(--bad)':'var(--accent)'})); });
+      svg.appendChild(el('line',{x1:L+40*k,y1:0,x2:L+40*k,y2:T.length*rh+10,stroke:'var(--accent-2)','stroke-width':2.5,'stroke-dasharray':'5 3'}));
+      svg.setAttribute('viewBox','0 0 760 '+(T.length*rh+30));
+      var kr=T.filter(function(t){ return t.ls===t.es; }).map(function(t){ return t.id; }).join('-');
+      var changedNonCrit=T.some(function(t,i){ return t.d<A0[i][2] && (A0[i][0]==='F'||A0[i][0]==='B'); });
+      if(D<=40){ res.innerHTML=':ik-kubok: Davomiylik '+D+' hafta — talab bajarildi! Kritik yo‘l: '+kr+'. Qaysi ishni qisqartirdingiz? Agar kritik yo‘ldagi ishni — to‘g‘ri yo‘l. <span class="xp">+25 XP</span>'; }
+      else { res.innerHTML='Davomiylik: <b>'+D+'</b> hafta (talab ≤ 40). Kritik yo‘l: <b>'+kr+'</b>.'+(changedNonCrit?' :ik-ogoh: Siz zaxirasi bor ishni qisqartirdingiz — loyiha muddati o‘zgarmadi.':' Qisqartirish uchun ish tanlang.'); }
+    }
+    w.querySelector('.a12-rst').addEventListener('click',reset); reset();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Qisqartirish usullari</span><p><b>Crashing</b> — kritik ishga resurs qo‘shib qisqartirish (xarajat oshadi). <b>Fast-tracking</b> — ketma-ket ishlarni qisman parallel bajarish (xavf oshadi). Masalan, «Aniqlash modeli» ishini ma’lumotlar to‘plami to‘liq tayyor bo‘lishini kutmasdan, uning birinchi yarmi bilan boshlash.</p></div>
+
+  <h3>3-qadam. Smeta: nizom talablariga moslash</h3>
+  <p>Shartli tanlov nizomi talablari (bu darsdagi mashq uchun): jami — <b>1500 mln so‘mdan oshmasin</b>; uskunalar — jami summaning <b>40% idan</b> oshmasin; ustama — <b>10% dan</b> oshmasin; ijrochilar mehnatiga — kamida <b>35%</b>; natijalarni rasmiylashtirish (nashr, EHM dasturi guvohnomasi (DGU), patent) moddasi bo‘sh bo‘lmasin. Dastlabki smeta ikkita talabni buzadi — tuzating.</p>
+  <div class="card" id="a12-smeta">
+    <style>
+      #a12-smeta .a12-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+      #a12-smeta label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-radius:9px;background:var(--surface-2);font-size:.88rem}
+      #a12-smeta input{width:84px;padding:4px 6px;border-radius:7px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:600 .88rem var(--f-mono)}
+      #a12-smeta .a12-bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0 4px;border:1px solid var(--line)}
+      #a12-smeta .a12-bar span{display:block;height:100%}
+      #a12-smeta ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:5px}
+      #a12-smeta li{padding:6px 10px;border-radius:8px;background:var(--surface-2);font-size:.9rem}
+      #a12-smeta li.ok{color:var(--ok)}
+      #a12-smeta li.no{color:var(--bad)}
+      #a12-smeta .a12-lg{display:flex;flex-wrap:wrap;gap:10px;font-size:.8rem;color:var(--text-2)}
+      #a12-smeta .a12-lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Smeta rejalashtiruvchi (mln so‘m)</h4>
+    <div class="a12-g"></div>
+    <div class="a12-bar"></div>
+    <div class="a12-lg"></div>
+    <div class="a12-tot" style="font:700 1.05rem var(--f-mono);margin-top:6px"></div>
+    <ul class="a12-ch"></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a12-smeta'); if(!w) return;
+    var M=[['ish','Ijrochilar mehnati',520,'#A78BFA'],['usk','Uskunalar va dasturiy ta’minot',640,'#60A5FA'],['saf','Xizmat safarlari',30,'#34D399'],['mat','Materiallar va xizmatlar',90,'#FBBF24'],['nas','Natijalarni rasmiylashtirish',25,'#F472B6'],['ust','Ustama foizi (%)',12,null]];
+    var g=w.querySelector('.a12-g'), V={}, done=false;
+    M.forEach(function(m){ V[m[0]]=m[2]; var l=document.createElement('label'); l.innerHTML='<span>'+m[1]+'</span><input type="number" min="0" value="'+m[2]+'">';
+      l.querySelector('input').addEventListener('input',function(){ var v=parseFloat(this.value); V[m[0]]=isNaN(v)||v<0?0:v; calc(); }); g.appendChild(l); });
+    w.querySelector('.a12-lg').innerHTML=M.filter(function(m){return m[3];}).map(function(m){ return '<span><i style="background:'+m[3]+'"></i>'+m[1]+'</span>'; }).join('')+'<span><i style="background:#94A3B8"></i>Ustama</span>';
+    function calc(){
+      var base=V.ish+V.usk+V.saf+V.mat+V.nas, ust=base*V.ust/100, J=base+ust;
+      var parts=M.filter(function(m){return m[3];}).map(function(m){ return [V[m[0]],m[3]]; }).concat([[ust,'#94A3B8']]);
+      w.querySelector('.a12-bar').innerHTML=J>0?parts.map(function(p){ return '<span style="width:'+(p[0]/J*100)+'%;background:'+p[1]+'"></span>'; }).join(''):'';
+      w.querySelector('.a12-tot').textContent='Jami: '+J.toFixed(1)+' mln so‘m (bevosita '+base.toFixed(1)+' + ustama '+ust.toFixed(1)+')';
+      var R=[[J<=1500,'Jami ≤ 1500 mln ('+J.toFixed(0)+')'],[J>0&&V.usk/J<=0.40,'Uskunalar ≤ 40% ('+(J?(V.usk/J*100).toFixed(1):0)+'%)'],[V.ust<=10,'Ustama ≤ 10% ('+V.ust+'%)'],[J>0&&V.ish/J>=0.35,'Ijrochilar mehnati ≥ 35% ('+(J?(V.ish/J*100).toFixed(1):0)+'%)'],[V.nas>0,'Natijalarni rasmiylashtirish moddasi bor']];
+      var ok=R.filter(function(r){return r[0];}).length;
+      w.querySelector('.a12-ch').innerHTML=R.map(function(r){ return '<li class="'+(r[0]?'ok':'no')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</li>'; }).join('')+(ok===R.length?'<li class="ok">:ik-kubok: Smeta nizomga to‘liq mos! Endi har moddani ishlar (WBS) bilan asoslang. <span class="xp">+20 XP</span></li>':'');
+    }
+    calc();
+  })();
+  </script>
+
+  <h3>4-qadam. Ekspert ko‘zi bilan: baholash mezonlari</h3>
+  <p>Ko‘p tanlovlarda ariza mezonlar bo‘yicha balllanadi va vaznli yig‘indi hisoblanadi; ba’zi mezonlarda juda past ball avtomatik rad etishga olib keladi. Shartli shkala:</p>
+  <div class="table-wrap"><div class="cap">12.2-jadval. Shartli ekspert shkalasi (har mezon 0–10 ball)</div>
+  <table><thead><tr><th>Mezon</th><th>Vazn</th><th>Yuqori ball uchun dalil</th></tr></thead><tbody>
+    <tr><td>Dolzarblik</td><td>20%</td><td>Muammo raqamlar va manbalar bilan asoslangan</td></tr>
+    <tr><td>Yangilik</td><td>25%</td><td>Analoglardan aniq farq, «ilk bor» da’vosi asosli</td></tr>
+    <tr><td>Metodika va reja</td><td>25%</td><td>WBS, CPM, bosqich natijalari, sinov usuli</td></tr>
+    <tr><td>Jamoa</td><td>15%</td><td>Tegishli tajriba, nashrlar, rollar aniq</td></tr>
+    <tr><td>Byudjet asoslanganligi</td><td>15%</td><td>Har modda ishga bog‘langan, nizom cheklovlari bajarilgan</td></tr>
+  </tbody></table></div>
+  <p>Qaror qoidasi: istalgan mezon <b>3 dan past</b> bo‘lsa — rad etish; aks holda vaznli ball ≥ 70 — moliyalashtirishga tavsiya, 50–69 — qayta ishlashga qaytarish, &lt; 50 — rad etish.</p>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Kritik bo‘lmagan ishni qisqartirish","task":"<p>Gantt quruvchida F (integratsiya) 10 → 5 hafta qilindi.</p>","predict":{"q":"Loyiha davomiyligi?","o":["44 hafta — o‘zgarmaydi","39 hafta","40 hafta","34 hafta"],"a":0},"result":"44 hafta","why":"F ning zaxirasi 5 hafta edi; uni qisqartirish faqat zaxirani oshiradi. Kritik yo‘l A-D-E-G-H-I o‘zgarmadi.","more":"Pul va kuchni faqat kritik ishlarga sarflang."},
+   {"t":"Kritik ishni qisqartirish","task":"<p>E (aniqlash modeli) 12 → 8 hafta qilindi.</p>","predict":{"q":"Loyiha davomiyligi?","o":["40 hafta","44 hafta","36 hafta","42 hafta"],"a":0},"result":"40 hafta","why":"E 4 haftaga qisqardi → G endi max(E tugashi 22, F tugashi 21) = 22-haftada boshlanadi; jami 44 − 4 = 40.","more":"Yana qisqartirsangiz, F ham kritik bo‘lib qoladi — kritik yo‘l «ko‘chadi»."},
+   {"t":"PERT bahosi","task":"<p>Pilot sinov: o = 4, m = 6, p = 14 hafta.</p>","predict":{"q":"Kutilgan muddat t?","o":["7 hafta","6 hafta","8 hafta","8,5 hafta"],"a":0},"result":"t = (4 + 24 + 14) / 6 = 7 hafta; σ ≈ 1,67","why":"Pessimistik baho katta bo‘lgani uchun kutilgan muddat ehtimoliydan uzunroq.","more":"Rejaga 6 emas, kamida 7 hafta yozish realroq."},
+   {"t":"Ekspert qarori","task":"<p>Baholar: dolzarblik 9, yangilik 9, metodika 2, jamoa 9, byudjet 9.</p>","predict":{"q":"Qaror?","o":["Rad etish","Moliyalashtirishga tavsiya","Qayta ishlash","Aniqlab bo‘lmaydi"],"a":0},"result":"Rad etish","why":"Vaznli ball 72,5 bo‘lsa ham, metodika 3 dan past — kritik mezon.","more":"Kuchli g‘oya zaif rejani qutqarmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq: oson → qiyin. Kod topshiriqlarida <code>input()</code> taklifsiz, chiqish formati aynan shartdagidek bo‘lsin.</p>
+
+  <div class="w-match" data-title="1. Atama va uning ma’nosi"><script type="application/json">
+  [["Ish paketi","WBS’ning muddat, mas’ul va xarajat baholanadigan eng quyi elementi"],["Zaxira vaqt","LS − ES: loyihani kechiktirmasdan ishni surish mumkin bo‘lgan vaqt"],["Kritik yo‘l","Eng uzun bog‘liq ishlar zanjiri"],["Crashing","Kritik ishga resurs qo‘shib qisqartirish"],["Fast-tracking","Ketma-ket ishlarni qisman parallel bajarish"],["Milestone","Davomiyligi nol bo‘lgan muhim voqea"]]
+  </script></div>
+
+  <div class="w-order" data-title="2. CPM hisoblash tartibi" data-desc="Kritik yo‘l usulining qadamlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["WBS bo‘yicha ishlar ro‘yxatini tuzish","Har ish davomiyligini baholash","Ishlar o‘rtasidagi bog‘liqliklarni aniqlash","To‘g‘ri yurish: ES va EF ni hisoblash","Teskari yurish: LF va LS ni hisoblash","Zaxira vaqtni (LS − ES) topish","Zaxirasi nol bo‘lgan ishlardan kritik yo‘lni aniqlash"]
+  </script></div>
+
+  <div class="w-py" data-title="3. PERT bahosi" data-desc="Uch qatorda o, m, p (butun sonlar, hafta) kiritiladi. Ikki qator chiqaring: «Kutilgan muddat: X hafta» (t = (o + 4m + p) / 6, :.1f) va «Standart og‘ish: Y» (σ = (p − o) / 6, :.2f)." data-stdin="4\n6\n14">
+  <script type="text/plain" class="kod">
+o = int(input())
+m = int(input())
+p = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\n6\n14","out":"Kutilgan muddat: 7.0 hafta\nStandart og‘ish: 1.67"},{"in":"2\n5\n8","out":"Kutilgan muddat: 5.0 hafta\nStandart og‘ish: 1.00"},{"in":"10\n12\n20","out":"Kutilgan muddat: 13.0 hafta\nStandart og‘ish: 1.67"},{"in":"3\n3\n3","out":"Kutilgan muddat: 3.0 hafta\nStandart og‘ish: 0.00"}]</script>
+  <script type="text/plain" class="yechim">
+o = int(input())
+m = int(input())
+p = int(input())
+t = (o + 4 * m + p) / 6
+s = (p - o) / 6
+print(f"Kutilgan muddat: {t:.1f} hafta")
+print(f"Standart og‘ish: {s:.2f}")
+  </script></div>
+
+  <div class="w-py" data-title="4. Ekspert ballari" data-desc="Bitta qatorda 5 ta butun ball (0–10) probel bilan: dolzarblik, yangilik, metodika, jamoa, byudjet. Vaznlar: 20%, 25%, 25%, 15%, 15% (100 ballik shkala: ball × vazn × 10 / 100, ya’ni koeffitsientlar 2; 2.5; 2.5; 1.5; 1.5). Chiqaring: «Ball: X» (:.1f) va «Qaror: …». Istalgan ball 3 dan kichik bo‘lsa — «Qaror: Rad etish (kritik mezon past)»; aks holda ≥ 70 — «Qaror: Moliyalashtirishga tavsiya», ≥ 50 — «Qaror: Qayta ishlashga qaytarish», qolgani — «Qaror: Rad etish»." data-stdin="8 7 9 6 7">
+  <script type="text/plain" class="kod">
+b = list(map(int, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"8 7 9 6 7","out":"Ball: 75.5\nQaror: Moliyalashtirishga tavsiya"},{"in":"6 5 6 7 5","out":"Ball: 57.5\nQaror: Qayta ishlashga qaytarish"},{"in":"9 9 2 9 9","out":"Ball: 72.5\nQaror: Rad etish (kritik mezon past)"},{"in":"4 4 5 3 4","out":"Ball: 41.0\nQaror: Rad etish"},{"in":"7 7 7 7 7","out":"Ball: 70.0\nQaror: Moliyalashtirishga tavsiya"}]</script>
+  <script type="text/plain" class="yechim">
+b = list(map(int, input().split()))
+k = [2, 2.5, 2.5, 1.5, 1.5]
+ball = sum(x * y for x, y in zip(b, k))
+print(f"Ball: {ball:.1f}")
+if min(b) < 3:
+    print("Qaror: Rad etish (kritik mezon past)")
+elif ball >= 70:
+    print("Qaror: Moliyalashtirishga tavsiya")
+elif ball >= 50:
+    print("Qaror: Qayta ishlashga qaytarish")
+else:
+    print("Qaror: Rad etish")
+  </script></div>
+
+  <div class="w-py" data-title="5. Smeta nazoratchisi" data-desc="Olti qator: ijrochilar mehnati, uskunalar, safarlar, materiallar, natijalarni rasmiylashtirish (butun, mln so‘m) va ustama foizi (butun). Ustama = bevosita × foiz / 100, jami = bevosita + ustama. Avval «Jami: X mln» (:.1f). So‘ng tartib bilan tekshiring va har buzilish uchun qator chiqaring: uskunalar jamining 40% idan ko‘p — «Xato: uskunalar ulushi Y%» (:.1f); ustama foizi 10 dan katta — «Xato: ustama P% (ruxsat 10%)»; rasmiylashtirish 0 — «Xato: natijalarni rasmiylashtirish moddasi bo‘sh». Buzilish bo‘lmasa — «Smeta talablarga mos»." data-stdin="600\n500\n40\n60\n30\n10">
+  <script type="text/plain" class="kod">
+ish = int(input())
+usk = int(input())
+saf = int(input())
+mat = int(input())
+nas = int(input())
+ust = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"600\n500\n40\n60\n30\n10","out":"Jami: 1353.0 mln\nSmeta talablarga mos","nom":"mos"},{"in":"400\n700\n20\n50\n30\n12","out":"Jami: 1344.0 mln\nXato: uskunalar ulushi 52.1%\nXato: ustama 12% (ruxsat 10%)","nom":"ikki xato"},{"in":"500\n300\n0\n100\n0\n8","out":"Jami: 972.0 mln\nXato: natijalarni rasmiylashtirish moddasi bo‘sh","nom":"nashr yo‘q"}]</script>
+  <script type="text/plain" class="yechim">
+ish = int(input())
+usk = int(input())
+saf = int(input())
+mat = int(input())
+nas = int(input())
+ust = int(input())
+bevosita = ish + usk + saf + mat + nas
+jami = bevosita + bevosita * ust / 100
+print(f"Jami: {jami:.1f} mln")
+xato = False
+if usk / jami > 0.40:
+    print(f"Xato: uskunalar ulushi {usk / jami * 100:.1f}%")
+    xato = True
+if ust > 10:
+    print(f"Xato: ustama {ust}% (ruxsat 10%)")
+    xato = True
+if nas == 0:
+    print("Xato: natijalarni rasmiylashtirish moddasi bo‘sh")
+    xato = True
+if not xato:
+    print("Smeta talablarga mos")
+  </script></div>
+
+  <div class="w-quiz" data-title="6. Kalendar rejani o‘qing"><script type="application/json">
+  [{"q":"Gantt quruvchidagi asl rejada B (analoglar tahlili) ishining zaxirasi necha hafta?","o":["5","0","3","2"],"a":0,"e":"ES = 0, LS = 5 (C ishi 9-haftagacha kechikishi mumkin, chunki E 14-haftada boshlanadi)."},
+   {"q":"C (arxitektura) ishi 3 haftaga kechiksa, loyiha muddati…","o":["O‘zgarmaydi","3 haftaga uzayadi","1 haftaga uzayadi","Qisqaradi"],"a":0,"e":"C ning zaxirasi 3 hafta — aynan shuncha kechikish ta’sir qilmaydi."},
+   {"q":"Qaysi ishning kechikishi loyihani darhol kechiktiradi?","o":["D — ma’lumotlar to‘plami","B — analoglar tahlili","F — integratsiya moduli","C — arxitektura"],"a":0,"e":"D kritik yo‘lda (zaxira 0)."},
+   {"q":"Nazorat nuqtasi (milestone) uchun eng to‘g‘ri misol?","o":["«Pilot sinov bayonnomasi imzolandi»","«Ma’lumotlar to‘plamini tayyorlash, 8 hafta»","«Dasturchi ish haqi»","«WBS 3-daraja»"],"a":0,"e":"Milestone — davomiyligi yo‘q voqea."}]
+  </script></div>
+
+  <div class="w-tf" data-title="7. Paket bo‘yicha fikrlar"><script type="application/json">
+  [{"s":"WBS’da «100% qoidasi» bolalar elementlari ota elementning ishini to‘liq qamrashini talab qiladi.","a":true,"e":"Na ortiq, na kam."},
+   {"s":"Smetadagi har modda WBS ish paketlari bilan bog‘lanishi ekspert uchun ijobiy belgi.","a":true,"e":"Bu byudjet asoslanganligini ko‘rsatadi."},
+   {"s":"Fast-tracking loyiha xavfini kamaytiradi.","a":false,"e":"Ishlar parallel bo‘lganda qayta ishlash xavfi ortadi."},
+   {"s":"PERT’da pessimistik baho katta bo‘lsa, kutilgan muddat ehtimoliy bahodan uzun bo‘ladi.","a":true,"e":"Taqsimot o‘ngga og‘adi."},
+   {"s":"Ekspert vaznli ball 72 bo‘lsa, ariza har doim moliyalashtiriladi.","a":false,"e":"Kritik mezon past bo‘lsa yoki mablag‘ yetmasa — rad etilishi mumkin; tavsiya yakuniy qaror emas."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="grid c2">
+    <div class="callout bad"><span class="ct">Xato</span><p>Kalendar rejada barcha ishlarni ketma-ket yozish — parallel imkoniyatlar yo‘qoladi, muddat sun’iy uzayadi.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Har ish uchun «undan oldin nima tugashi shart?» deb so‘rang va faqat haqiqiy bog‘liqliklarni yozing.</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Teskari yurishda keyingi ishlarning LS laridan <b>eng kattasini</b> olish.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>LF = keyingi ishlar LS larining <b>eng kichigi</b>; ES = oldingi ishlar EF larining <b>eng kattasi</b>.</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Smetada «uskunalar — 640 mln» deb yozib, nimaga kerakligini ko‘rsatmaslik.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Har bir pozitsiya: nomi, soni, narxi, qaysi ish paketiga kerak, nega ijaraga emas, xaridga.</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Hamma ishga «ehtimoliy» bahoni yozish va noaniqlikni e’tiborsiz qoldirish.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Xavfli ishlar uchun PERT: σ katta bo‘lsa, kalendar rejaga zaxira qo‘shing.</p></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>:ik-toj: Boss level: CPM kalkulyatori</h3>
+    <p>Ixtiyoriy loyiha uchun kritik yo‘lni hisoblovchi dastur yozing. Birinchi qatorda ishlar soni n, keyingi n qatorda: <code>nom davomiylik oldingilar</code>, oldingilar vergul bilan yoki <code>-</code> (yo‘q). Ishlar shunday tartibda beriladiki, har ishning oldingilari undan oldin keladi.</p>
+    <p>Har ish uchun kiritilish tartibida qator chiqaring: <code>A ES=0 EF=6 LS=0 LF=6 zaxira=0</code>, so‘ng <code>Davomiylik: T</code> va <code>Kritik yo‘l: A-D-E</code> (zaxirasi 0 bo‘lgan ishlar, kiritilish tartibida, «-» bilan). <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="CPM kalkulyatori" data-stdin="4\nA 3 -\nB 2 A\nC 4 A\nD 1 B,C" data-rows="22">
+    <script type="text/plain" class="kod">
+n = int(input())
+ishlar = []
+for _ in range(n):
+    q = input().split()
+    # q[0] - nom, q[1] - davomiylik, q[2] - oldingilar
+    </script>
+    <script type="application/json" class="testlar">[{"in":"4\nA 3 -\nB 2 A\nC 4 A\nD 1 B,C","out":"A ES=0 EF=3 LS=0 LF=3 zaxira=0\nB ES=3 EF=5 LS=5 LF=7 zaxira=2\nC ES=3 EF=7 LS=3 LF=7 zaxira=0\nD ES=7 EF=8 LS=7 LF=8 zaxira=0\nDavomiylik: 8\nKritik yo‘l: A-C-D","nom":"kichik tarmoq"},{"in":"9\nA 6 -\nB 4 -\nC 5 A,B\nD 8 A\nE 12 C,D\nF 10 C\nG 6 E,F\nH 8 G\nI 4 H","out":"A ES=0 EF=6 LS=0 LF=6 zaxira=0\nB ES=0 EF=4 LS=5 LF=9 zaxira=5\nC ES=6 EF=11 LS=9 LF=14 zaxira=3\nD ES=6 EF=14 LS=6 LF=14 zaxira=0\nE ES=14 EF=26 LS=14 LF=26 zaxira=0\nF ES=11 EF=21 LS=16 LF=26 zaxira=5\nG ES=26 EF=32 LS=26 LF=32 zaxira=0\nH ES=32 EF=40 LS=32 LF=40 zaxira=0\nI ES=40 EF=44 LS=40 LF=44 zaxira=0\nDavomiylik: 44\nKritik yo‘l: A-D-E-G-H-I","nom":"keys loyiha"},{"in":"5\nP 2 -\nQ 3 -\nR 4 P\nS 2 Q\nT 1 R,S","out":"P ES=0 EF=2 LS=0 LF=2 zaxira=0\nQ ES=0 EF=3 LS=1 LF=4 zaxira=1\nR ES=2 EF=6 LS=2 LF=6 zaxira=0\nS ES=3 EF=5 LS=4 LF=6 zaxira=1\nT ES=6 EF=7 LS=6 LF=7 zaxira=0\nDavomiylik: 7\nKritik yo‘l: P-R-T","nom":"ikki boshlang‘ich"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+ishlar = []
+for _ in range(n):
+    q = input().split()
+    nom, d = q[0], int(q[1])
+    deps = [] if q[2] == "-" else q[2].split(",")
+    ishlar.append((nom, d, deps))
+ES, EF = {}, {}
+for nom, d, deps in ishlar:
+    ES[nom] = max([EF[x] for x in deps], default=0)
+    EF[nom] = ES[nom] + d
+T = max(EF.values())
+LS, LF = {}, {}
+for nom, d, deps in reversed(ishlar):
+    keyingi = [LS[x[0]] for x in ishlar if nom in x[2]]
+    LF[nom] = min(keyingi, default=T)
+    LS[nom] = LF[nom] - d
+for nom, d, deps in ishlar:
+    print(f"{nom} ES={ES[nom]} EF={EF[nom]} LS={LS[nom]} LF={LF[nom]} zaxira={LS[nom] - ES[nom]}")
+print("Davomiylik:", T)
+print("Kritik yo‘l:", "-".join(x[0] for x in ishlar if LS[x[0]] == ES[x[0]]))
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"ES = 6, LS = 9 bo‘lgan ishning zaxirasi?","o":["3","6","9","15"],"a":0,"e":"Zaxira = LS − ES."},
+   {"q":"Loyihani qisqartirish uchun qaysi ishga resurs qo‘shish kerak?","o":["Kritik yo‘ldagi ishga","Eng arzon ishga","Zaxirasi eng katta ishga","Eng birinchi ishga"],"a":0,"e":"Faqat kritik ishni qisqartirish umumiy muddatni qisqartiradi."},
+   {"q":"o = 2, m = 4, p = 12 bo‘lsa, PERT kutilgan muddati?","o":["5","4","6","6,5"],"a":0,"e":"(2 + 16 + 12) / 6 = 5."},
+   {"q":"WBS’ning eng quyi elementi qanday ataladi?","o":["Ish paketi","Milestone","Kritik yo‘l","Portfel"],"a":0,"e":"Work package."},
+   {"q":"Shartli nizomda uskunalar ulushi 52% chiqdi. Eng to‘g‘ri tuzatish?","o":["Ba’zi uskunalarni ijaraga olish yoki hamkor bazasidan foydalanish","Ustamani oshirish","Ish haqini kamaytirish","Natijalarni rasmiylashtirishni olib tashlash"],"a":0,"e":"Uskunalar summasini kamaytirish kerak; boshqa moddalarni buzish yangi xatolarga olib keladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Amaliy loyiha arizasining to‘liq paketi qaysi hujjatlardan iborat?</summary><p>Pasport va annotatsiya, texnik qism (WBS, TT, metodika), kalendar reja, smeta, joriy etish va samaradorlik hisobi, jamoa ma’lumotlari va hamkor xatlari.</p></details>
+    <details class="qa"><summary>WBS nima va «100% qoidasi» nimani talab qiladi?</summary><p>Loyiha natijasini daraxt ko‘rinishida qismlarga ajratish; bolalar elementlari ota element ishini to‘liq (ortiqcha va kam bo‘lmasdan) qamrashi kerak.</p></details>
+    <details class="qa"><summary>CPM’da to‘g‘ri va teskari yurish qanday bajariladi?</summary><p>To‘g‘ri: ES = oldingilar EF larining maksimumi, EF = ES + d. Teskari: LF = keyingilar LS larining minimumi (oxirgi ishda — loyiha muddati), LS = LF − d.</p></details>
+    <details class="qa"><summary>Zaxira vaqt nima va u boshqaruvda qanday ishlatiladi?</summary><p>LS − ES: ishni loyihani kechiktirmay surish mumkin bo‘lgan vaqt. Resurslarni zaxirali ishlardan kritik ishlarga vaqtincha o‘tkazish mumkin.</p></details>
+    <details class="qa"><summary>Nega kritik bo‘lmagan ishni qisqartirish loyiha muddatini qisqartirmaydi?</summary><p>Uning tugashi loyiha oxiriga ta’sir qilmaydi — faqat zaxirasi ortadi; muddatni kritik yo‘l belgilaydi.</p></details>
+    <details class="qa"><summary>Crashing va fast-tracking farqi nimada?</summary><p>Crashing — resurs qo‘shib qisqartirish (xarajat oshadi); fast-tracking — ishlarni qisman parallel bajarish (xavf oshadi).</p></details>
+    <details class="qa"><summary>PERT formulasini yozing va uning ma’nosini tushuntiring.</summary><p>t = (o + 4m + p) / 6, σ = (p − o) / 6. Noaniqlikni hisobga olib kutilgan muddatni va uning tarqoqligini baholaydi.</p></details>
+    <details class="qa"><summary>Ekspert arizani qanday baholaydi va qachon yuqori umumiy ball ham yordam bermaydi?</summary><p>Mezonlar bo‘yicha ball va vaznli yig‘indi; biror kritik mezon (masalan, metodika) chegaradan past bo‘lsa, ariza rad etilishi mumkin.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Korxona va tashkilotlar tomonidan e’lon qilinadigan loyihalar. Fundamental loyihalarga tegishli xujjatlar. Amaliy loyihalarga tegishli xujjatlar tayyorlash»</b> (9 soat). Ushbu mashg‘ulotda mavzuning «amaliy loyiha hujjatlarini tayyorlash» qismini to‘liq bajaramiz.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi amaliy loyiha uchun 3 darajali WBS tuzing (kamida 12 ta ish paketi).</li>
+    <li>Kamida 8 ta ish uchun davomiylik va bog‘liqliklarni yozib, CPM kalkulyatorida (Boss level) kritik yo‘lni hisoblang; Gantt diagrammasini istalgan vositada (jadval muharriri, loyiha dasturi) chizing.</li>
+    <li>Eng noaniq 3 ta ish uchun PERT bahosini bering.</li>
+    <li>Smetani 5 modda bo‘yicha tuzib, shartli nizom talablariga moslang (smeta nazoratchisi bilan tekshiring) va har moddani 1–2 jumlada asoslang.</li>
+    <li>O‘z arizangizni 12.2-jadval bo‘yicha o‘zingiz baholang va eng zaif mezonni qanday kuchaytirishni yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual amaliy loyiha"><script type="application/json">
+  ["Viloyat shifoxonalarida bemor ma’lumotlari sizishini aniqlash tizimi","Universitet uchun markazlashgan log yig‘ish va tahlil tizimi","Hokimiyat veb-saytlari zaifliklarini muntazam skanerlash xizmati","Maktablar uchun xavfsiz Wi-Fi va kontent filtrlash yechimi","Bank xodimlari uchun fishing-simulyatsiya platformasi","Kichik biznes uchun zaxira nusxalash va tiklash xizmati","Davlat xizmatlari markazida ikki omilli autentifikatsiyani joriy etish","Energetika podstansiyalarida SCADA trafigini kuzatish moduli","Elektron savdo platformasi uchun firibgar buyurtmalarni aniqlash moduli","Logistika kompaniyasi uchun GPS-trekerlar xavfsizligini tekshirish","Talabalar turar joyi tarmog‘ida anomaliyalarni aniqlash","Kutubxona elektron resurslariga ruxsatlarni boshqarish tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (jami 5 ball)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>WBS 3 darajali, 100% qoidasiga amal qilingan</td><td>1</td></tr>
+    <tr><td>CPM to‘g‘ri hisoblangan, kritik yo‘l va zaxiralar ko‘rsatilgan, Gantt chizilgan</td><td>1,5</td></tr>
+    <tr><td>PERT baholari va xulosasi</td><td>0,5</td></tr>
+    <tr><td>Smeta nizomga mos va moddalar asoslangan</td><td>1</td></tr>
+    <tr><td>O‘z-o‘zini ekspert baholash va takomillashtirish rejasi</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>To‘liq paket</b>Pasport, texnik qism, kalendar reja, smeta, joriy etish, jamoa.</div>
+    <div><b>WBS</b>Natijani 3 darajagacha ajrating, 100% qoidasi.</div>
+    <div><b>CPM</b>ES/EF oldinga, LS/LF orqaga; zaxira = LS − ES.</div>
+    <div><b>Kritik yo‘l</b>Faqat undagi ishlarni qisqartirish muddatni qisqartiradi.</div>
+    <div><b>PERT</b>t = (o + 4m + p)/6; σ katta — zaxira qo‘shing.</div>
+    <div><b>Smeta</b>Nizom cheklovlari + har moddaning WBS bilan asoslanishi.</div>
+    <div><b>Ekspert</b>Vaznli ball va kritik mezonlar: zaif reja kuchli g‘oyani yiqitadi.</div>
+  </div>
+</section>

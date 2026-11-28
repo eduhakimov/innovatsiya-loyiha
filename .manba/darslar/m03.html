@@ -1,0 +1,480 @@
+<!--meta
+{
+  "lead": "Universitetdagi SOC laboratoriyasi, bankdagi DLP joriy etish, post-kvant kriptografiya bo‘yicha ilmiy grant — uchalasi ham «loyiha», lekin maqsadi, natijasi va hujjatlari butunlay boshqacha. Bu ma’ruzada loyiha nima ekanini xalqaro standartlar (PMBOK, PRINCE2) tilida aniqlaymiz, loyihalarni turlarga ajratamiz, <b>fundamental</b> va <b>amaliy</b> loyihalarni TRL shkalasi bilan farqlaymiz, tender va grant e’lonlarini «o‘qish»ni hamda fundamental loyiha hujjatlari to‘plamini o‘rganamiz.",
+  "goals": [
+    "loyihani PMBOK va PRINCE2 ta’riflari asosida operatsion faoliyat, dastur va portfeldan farqlay olasiz",
+    "loyihalarni ko‘lam, soha, natija, muddat va moliyalashtirish manbai bo‘yicha tasniflay olasiz",
+    "fundamental, amaliy tadqiqot va tajriba-konstruktorlik ishlarini Frascati qo‘llanmasi va TRL darajalari orqali ajrata olasiz",
+    "loyihalarning tashkilot va iqtisodiyot uchun zarurligini «uchlik cheklov» va strategiya nuqtai nazaridan asoslay olasiz",
+    "tender, grant va korporativ buyurtma (RFP) e’lonidan asosiy talablarni ajratib ola olasiz",
+    "fundamental loyiha arizasining tarkibiy qismlari va hisobot hujjatlarini sanab, ularni to‘g‘ri tartibda tuza olasiz"
+  ],
+  "z": "Har loyiha — o‘z hujjati bilan",
+  "pyto": "Bugungi asosiy savol: <b>«Bu loyiha nimani yaratadi — bilimmi, texnologiyami yoki bozordagi mahsulotmi?»</b>. Javobga qarab loyiha turi, TRL darajasi, moliyalashtirish manbai va hujjatlar to‘plami o‘zgaradi."
+}
+-->
+<div class="hook"><b class="q">Nega bir xil «kiberxavfsizlik» g‘oyasi uchta turli idoraga uch xil hujjat bilan topshiriladi?</b><p>Magistrant Dilnoza fishing xatlarni aniqlaydigan model ustida ishlayapti. Agar u <b>yangi matematik usulni isbotlamoqchi</b> bo‘lsa — bu fundamental tadqiqot, ilmiy grant tanloviga ariza yoziladi. Agar <b>tayyor usulni bank pochtasiga moslab, laboratoriyada sinamoqchi</b> bo‘lsa — amaliy loyiha. Agar <b>tayyor mahsulotni bozorga chiqarib, mijozlardan pul olmoqchi</b> bo‘lsa — startap, unga pitch-deck va biznes-reja kerak. Bitta g‘oya — uchta loyiha turi, uchta hujjat to‘plami. Bugun ularni adashtirmaslikni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamani o‘zingiz izohlab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Loyiha (project)","d":"Noyob mahsulot, xizmat yoki natija yaratish uchun amalga oshiriladigan vaqtinchalik faoliyat (PMBOK). Boshlanishi va tugashi aniq."},
+   {"t":"Operatsion faoliyat (operations)","d":"Doimiy, takrorlanuvchi ish: SOC’da kunlik monitoring, hisobot, parol tiklash. Loyiha natijasi keyin operatsiyaga topshiriladi."},
+   {"t":"Dastur (programme)","d":"Umumiy maqsadga xizmat qiluvchi, birgalikda boshqariladigan o‘zaro bog‘liq loyihalar guruhi. Masalan, «Raqamli bank xavfsizligi» dasturi."},
+   {"t":"Portfel (portfolio)","d":"Tashkilotning strategik maqsadlariga erishish uchun tanlangan barcha loyiha va dasturlar to‘plami."},
+   {"t":"Uchlik cheklov (triple constraint)","d":"Ko‘lam, muddat va xarajat o‘rtasidagi bog‘liqlik: birini o‘zgartirsangiz, kamida bittasi o‘zgaradi; sifat — markazda."},
+   {"t":"Fundamental tadqiqot (basic research)","d":"Aniq amaliy qo‘llanishni ko‘zlamasdan yangi bilim olishga qaratilgan nazariy yoki eksperimental ish (OECD, Frascati qo‘llanmasi)."},
+   {"t":"Amaliy tadqiqot (applied research)","d":"Yangi bilim olish, lekin aniq amaliy maqsad yoki muammoni hal qilish uchun."},
+   {"t":"TRL (Technology Readiness Level)","d":"Texnologiyaning tayyorlik darajasi: 1 (asosiy tamoyillar kuzatilgan) dan 9 gacha (tizim real sharoitda isbotlangan)."},
+   {"t":"RFP (Request for Proposal)","d":"Takliflar so‘rovi: buyurtmachi ehtiyojini, talablarini va baholash mezonlarini e’lon qilib, ijrochilardan taklif kutadigan hujjat."},
+   {"t":"Texnik topshiriq (TT, ТЗ)","d":"Loyiha natijasiga qo‘yiladigan funksional, texnik, xavfsizlik va qabul qilish talablarini belgilovchi asosiy hujjat."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Loyiha tushunchasi" data-sub="3.1-mavzu">
+  <h2>Loyiha</h2>
+  <p>Kundalik hayotda «loyiha» so‘zini har qanday ishga ishlatamiz: «kurs ishi loyihasi», «uy ta’miri loyihasi». Menejmentda esa uning aniq ta’rifi bor va u xalqaro standartlarda deyarli bir xil yangraydi.</p>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Loyiha</strong> — noyob mahsulot, xizmat yoki natija yaratish uchun amalga oshiriladigan <b>vaqtinchalik</b> faoliyat (PMI, <i>PMBOK Guide</i>). PRINCE2 metodologiyasida loyiha — kelishilgan <b>biznes-asoslash</b> (business case) bo‘yicha bir yoki bir nechta mahsulotni yetkazib berish uchun yaratilgan vaqtinchalik tashkilot.</p></div>
+  <p>Ta’rifdan loyihaning oltita ajralmas belgisi kelib chiqadi:</p>
+  <div class="grid c3">
+    <div class="feature"><h4>:ik-vaqt: Vaqtinchalik</h4><p>Boshlanish va tugash sanasi bor. Tugash — natija yaratilganda, maqsadga erishib bo‘lmasligi aniq bo‘lganda yoki ehtiyoj yo‘qolganda.</p></div>
+    <div class="feature"><h4>:ik-yulduz: Noyob natija</h4><p>Ikkinchi SOC ham birinchisidan farq qiladi: boshqa tarmoq, boshqa jamoa, boshqa tahdidlar.</p></div>
+    <div class="feature"><h4>:ik-maqsad: Aniq maqsad</h4><p>O‘lchanadigan natija: «6 oyda 500 ta ish joyida DLP agentini ishga tushirish».</p></div>
+    <div class="feature"><h4>:ik-tanga: Cheklangan resurslar</h4><p>Byudjet, odamlar, uskunalar va vaqt chegaralangan — ularni rejalashtirish shart.</p></div>
+    <div class="feature"><h4>:ik-qadam: Bosqichma-bosqich aniqlashtirish</h4><p>Boshida reja umumiy bo‘ladi, loyiha borishi bilan batafsillashadi (progressive elaboration).</p></div>
+    <div class="feature"><h4>:ik-odamlar: Manfaatdor tomonlar</h4><p>Buyurtmachi, homiy, rahbar, jamoa, foydalanuvchi, regulyator — har birining kutilmasi bor.</p></div>
+  </div>
+
+  <h3>Loyiha va operatsion faoliyat</h3>
+  <p>Axborot xavfsizligi bo‘limidagi ishlarning ko‘pchiligi <b>operatsion</b>: har kuni loglarni ko‘rish, ruxsatlarni berish, zaxira nusxa olish. Loyiha esa bu tizimni <b>o‘zgartiradi</b> yoki yangisini quradi.</p>
+  <div class="table-wrap"><div class="cap">3.1-jadval. Loyiha va operatsion faoliyat farqi</div>
+  <table><thead><tr><th>Belgi</th><th>Loyiha</th><th>Operatsion faoliyat</th></tr></thead><tbody>
+    <tr><td>Muddat</td><td>Vaqtinchalik, aniq tugash nuqtasi bor</td><td>Doimiy, uzluksiz</td></tr>
+    <tr><td>Natija</td><td>Noyob (yangi SOC, yangi siyosat)</td><td>Takrorlanuvchi (kunlik hisobot)</td></tr>
+    <tr><td>Jamoa</td><td>Loyiha uchun yig‘iladi, keyin tarqaladi</td><td>Doimiy bo‘lim xodimlari</td></tr>
+    <tr><td>Maqsad</td><td>O‘zgarish kiritish</td><td>Barqarorlikni saqlash</td></tr>
+    <tr><td>Xavf</td><td>Noaniqlik yuqori</td><td>Jarayon sinalgan, xavf past</td></tr>
+    <tr><td>Misol (AX)</td><td>SIEM tizimini joriy etish</td><td>SIEM ogohlantirishlarini 24/7 kuzatish</td></tr>
+  </tbody></table></div>
+
+  <h3>Uchlik cheklov: ko‘lam, muddat, xarajat</h3>
+  <p>Har qanday loyiha uchta chegara ichida yashaydi. Bankka DLP joriy etayotganda direktor «ikki hafta tezroq» desa, yo xarajat oshadi (qo‘shimcha mutaxassis), yo ko‘lam qisqaradi (avval faqat bosh ofis), yo sifat tushadi (sinov qisqaradi). «Hammasini tez, arzon va to‘liq» qilishning iloji yo‘q.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 520 260" role="img" aria-label="Uchlik cheklov uchburchagi" style="max-width:520px">
+      <polygon points="260,20 470,230 50,230" fill="rgba(var(--accent-rgb),.10)" stroke="var(--accent)" stroke-width="3"/>
+      <circle cx="260" cy="160" r="44" fill="var(--surface-2)" stroke="var(--accent-2)" stroke-width="2"/>
+      <text x="260" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)">Sifat</text>
+      <text x="260" y="176" text-anchor="middle" font-size="11" fill="var(--text-2)">(natija talabga mosligi)</text>
+      <text x="260" y="14" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">KO‘LAM</text>
+      <text x="40" y="252" font-size="15" font-weight="700" fill="var(--accent)">MUDDAT</text>
+      <text x="420" y="252" font-size="15" font-weight="700" fill="var(--accent)">XARAJAT</text>
+      <text x="120" y="118" font-size="11" fill="var(--text-2)">nima qilinadi</text>
+      <text x="350" y="118" font-size="11" fill="var(--text-2)">qancha turadi</text>
+      <text x="215" y="222" font-size="11" fill="var(--text-2)">qachon tugaydi</text>
+    </svg>
+    <figcaption>3.1-rasm. Uchlik cheklov (PMBOK’ning yangi nashrlarida u risk va resurs kabi cheklovlar bilan kengaytirilgan, lekin mohiyati o‘zgarmagan).</figcaption>
+  </figure>
+
+  <h3>Loyiha, dastur va portfel</h3>
+  <div class="table-wrap"><div class="cap">3.2-jadval. Boshqaruv darajalari (bank misolida)</div>
+  <table><thead><tr><th>Daraja</th><th>Savol</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><b>Portfel</b></td><td>To‘g‘ri ishlarni tanlayapmizmi?</td><td>Bankning 2026-yilgi barcha IT va xavfsizlik tashabbuslari</td></tr>
+    <tr><td><b>Dastur</b></td><td>Bog‘liq loyihalar birgalikda foyda beryaptimi?</td><td>«Masofaviy bank xizmatlari xavfsizligi» dasturi</td></tr>
+    <tr><td><b>Loyiha</b></td><td>Ishni to‘g‘ri bajaryapmizmi?</td><td>Mobil ilova uchun ikki omilli autentifikatsiyani joriy etish</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>PMBOK — AQShdagi Project Management Institute (PMI) nashri, PRINCE2 — Buyuk Britaniyada davlat sektori uchun ishlab chiqilgan metodologiya, ISO 21502 — loyiha boshqaruvi bo‘yicha xalqaro standart. Uchalasida ham «vaqtinchalik» va «noyob» so‘zlari loyiha ta’rifining yuragi.</p></div>
+  <div class="w-tf" data-title="Tez tekshiruv: bu loyihami?"><script type="application/json">
+  [{"s":"Bank SOC markazida har kuni ogohlantirishlarni tahlil qilish — loyiha.","a":false,"e":"Bu doimiy, takrorlanuvchi operatsion faoliyat. Loyiha — SOC’ni qurish yoki unga yangi SOAR modulini joriy etish."},
+   {"s":"Universitetda 4 oy ichida ISO/IEC 27001 talablariga moslik auditiga tayyorgarlik — loyiha.","a":true,"e":"Boshlanish va tugash bor, natija noyob (sertifikatlashga tayyor tizim)."},
+   {"s":"Loyiha muddatini qisqartirish uning xarajati yoki ko‘lamiga ta’sir qilmaydi.","a":false,"e":"Uchlik cheklov: muddat qisqarsa, odatda xarajat oshadi yoki ko‘lam/sifat qisqaradi."},
+   {"s":"Dastur — umumiy maqsadga xizmat qiluvchi o‘zaro bog‘liq loyihalar guruhi.","a":true,"e":"Masalan, «Raqamli hukumat xavfsizligi» dasturi bir nechta loyihani birlashtiradi."},
+   {"s":"Loyiha rejasini boshidanoq barcha tafsilotlari bilan to‘liq yozish kerak, keyin o‘zgarmaydi.","a":false,"e":"Loyihalarda bosqichma-bosqich aniqlashtirish (progressive elaboration) tabiiy holat."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Loyiha turlari" data-sub="3.2-mavzu">
+  <h2>Loyiha turlari</h2>
+  <p>Loyihalarni bitta mezon bilan tasniflab bo‘lmaydi. Bir loyiha bir vaqtning o‘zida «o‘rta», «innovatsion», «grant hisobidan moliyalanadigan» va «qisqa muddatli» bo‘lishi mumkin. Shuning uchun tasniflashni <b>mezonlar</b> bo‘yicha qilamiz.</p>
+  <div class="table-wrap"><div class="cap">3.3-jadval. Loyihalarning asosiy tasnifi</div>
+  <table><thead><tr><th>Mezon</th><th>Turlari</th><th>Axborot xavfsizligidan misol</th></tr></thead><tbody>
+    <tr><td>Ko‘lami</td><td>Kichik, o‘rta, yirik, megaloyiha</td><td>Kafedra serverini himoyalash → milliy kiberxavfsizlik markazini qurish</td></tr>
+    <tr><td>Tarkibi</td><td>Monoloyiha, multiloyiha (dastur), megaloyiha</td><td>Bitta DLP joriy etish → bir nechta filialda xavfsizlik dasturi</td></tr>
+    <tr><td>Soha (natija mazmuni)</td><td>Texnik, tashkiliy, iqtisodiy, ijtimoiy, ilmiy-tadqiqot, ta’lim, innovatsion, investitsion</td><td>Xodimlarga kibergigiena kursi (ta’lim), xavfsizlik siyosati (tashkiliy)</td></tr>
+    <tr><td>Muddati</td><td>Qisqa (1 yilgacha), o‘rta (1–3 yil), uzoq (3 yildan ortiq)</td><td>Penetratsion test (haftalar) → 3 yillik ilmiy grant</td></tr>
+    <tr><td>Moliyalashtirish manbai</td><td>Davlat byudjeti, grant, korporativ, investitsion (venchur), xalqaro, aralash</td><td>Davlat ilmiy grant, bank buyurtmasi, xalqaro Erasmus+ loyihasi</td></tr>
+    <tr><td>Buyurtmachi</td><td>Ichki (o‘z tashkiloti uchun) va tashqi (shartnoma asosida)</td><td>O‘z SOC’ingiz ↔ boshqa bank uchun SOC xizmati</td></tr>
+    <tr><td>Natijaning yangiligi</td><td>Odatiy (takroriy) va innovatsion</td><td>Tayyor antivirusni o‘rnatish ↔ o‘z anomaliya aniqlash algoritmini yaratish</td></tr>
+  </tbody></table></div>
+
+  <h3>Fundamental, amaliy va tajriba-konstruktorlik loyihalari</h3>
+  <p>Fan dasturimizning asosiy tasnifi — ilmiy-tadqiqot va tajriba-konstruktorlik ishlari (ITTKI, ingl. R&amp;D) bo‘yicha. Xalqaro miqyosda bu bo‘linish OECD’ning <b>Frascati qo‘llanmasida</b> (Frascati Manual) belgilangan: R&amp;D uch turdan iborat.</p>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Fundamental tadqiqot</h4><p><b>Savol:</b> «Nima uchun shunday?»<br><b>Natija:</b> yangi bilim — teorema, model, qonuniyat, maqola.<br><b>Misol:</b> panjara (lattice) asosidagi kriptotizimlar xavfsizligini nazariy baholashning yangi usuli.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Amaliy tadqiqot</h4><p><b>Savol:</b> «Bu bilimni qanday muammoga qo‘llash mumkin?»<br><b>Natija:</b> usul, algoritm, laboratoriya namunasi, tavsiyalar.<br><b>Misol:</b> o‘zbek tilidagi fishing xatlarni aniqlovchi modelni ishlab chiqish va sinash.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Tajriba-konstruktorlik (development)</h4><p><b>Savol:</b> «Uni qanday mahsulotga aylantiramiz?»<br><b>Natija:</b> prototip, tajriba namunasi, texnologiya, dasturiy mahsulot.<br><b>Misol:</b> pochta serveriga ulanadigan fishing-filtr prototipini bankda sinovdan o‘tkazish.</p></div>
+  </div>
+  <p>Innovatsion loyiha esa bundan ham bir qadam nari: natija <b>bozorga chiqariladi</b> yoki amaliyotga joriy etiladi (keyingi ma’ruza mavzusi). Bu zanjirni texnologiyaning tayyorlik darajasi — <b>TRL</b> bilan o‘lchash qulay. TRL shkalasi NASA’da yaratilgan, keyinchalik Yevropa Ittifoqining Horizon dasturlarida ham qabul qilingan.</p>
+
+  <h3>TRL zinapoyasi: interaktiv xarita</h3>
+  <p>Pog‘onani bosing — uning ma’nosi, axborot xavfsizligidan misol va odatda qaysi turdagi loyiha shu pog‘onada ishlashi ko‘rinadi.</p>
+  <div class="card" id="m03-trl">
+    <style>
+      #m03-trl .m03-st{display:flex;align-items:flex-end;gap:6px;height:210px;padding:6px 0}
+      #m03-trl .m03-st button{flex:1;min-width:0;border:1px solid var(--line-2);border-radius:10px 10px 4px 4px;background:var(--surface-2);color:var(--text);font:700 .95rem var(--f-mono);cursor:pointer;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;transition:transform .15s}
+      #m03-trl .m03-st button:hover{transform:translateY(-3px)}
+      #m03-trl .m03-st button.f{background:rgba(96,165,250,.18)}
+      #m03-trl .m03-st button.a{background:rgba(251,191,36,.20)}
+      #m03-trl .m03-st button.i{background:rgba(52,211,153,.20)}
+      #m03-trl .m03-st button.on{outline:3px solid var(--accent);outline-offset:1px}
+      #m03-trl .m03-lg{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--text-2);margin:6px 0}
+      #m03-trl .m03-lg span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+      #m03-trl .m03-box{padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent);min-height:96px}
+      #m03-trl .m03-box h4{margin:0 0 6px}
+      #m03-trl .m03-box p{margin:4px 0}
+    </style>
+    <h4 style="margin-top:0">:ik-raketa: TRL 1–9: g‘oyadan real tizimgacha</h4>
+    <div class="m03-lg"><span style="--c:rgba(96,165,250,.6)">fundamental tadqiqot</span><span style="--c:rgba(251,191,36,.7)">amaliy tadqiqot va ishlanma</span><span style="--c:rgba(52,211,153,.7)">innovatsion / tijorat bosqichi</span></div>
+    <div class="m03-st"></div>
+    <div class="m03-box" aria-live="polite"><p>Pog‘onani tanlang…</p></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-trl'); if(!w) return;
+    var L=[
+      ['f','Asosiy tamoyillar kuzatilgan','Hodisa yoki matematik qonuniyat aniqlangan, hali hech qanday texnologiya yo‘q.','Yangi algebraik tuzilmada «qiyin masala» borligini nazariy ko‘rsatish.'],
+      ['f','Texnologiya konsepsiyasi shakllantirilgan','Tamoyilni qayerda qo‘llash mumkinligi taklif qilingan, lekin isbot yo‘q.','Bu masala asosida kalit almashish protokoli qurish g‘oyasi.'],
+      ['f','Konsepsiyaning eksperimental isboti (proof of concept)','Muhim funksiyalar hisob-kitob yoki laboratoriya tajribasida tasdiqlangan.','Protokolning ishlashi va xavfsizlik isboti dastlabki kodda tekshirilgan.'],
+      ['a','Laboratoriyada tasdiqlangan texnologiya','Komponentlar birgalikda laboratoriya sharoitida ishlaydi.','Fishing-filtr modeli test to‘plamida aniqlik ko‘rsatkichlarini bergan.'],
+      ['a','Tegishli muhitda tasdiqlangan texnologiya','Real muhitga yaqin sharoitda (haqiqiy ma’lumotlarga o‘xshash) sinalgan.','Filtr bankning anonimlashtirilgan pochta oqimida sinalgan.'],
+      ['a','Tegishli muhitda namoyish etilgan texnologiya','Prototip tizim real muhitga yaqin sharoitda to‘liq namoyish etilgan.','Filtr test pochta serveriga ulanib, bir oy ishlagan.'],
+      ['i','Operatsion muhitda tizim prototipi namoyishi','Prototip haqiqiy ish muhitida sinovdan o‘tgan.','Bankning bitta filialida haqiqiy xodimlar pochtasi bilan pilot.'],
+      ['i','Tizim to‘liq tayyor va sinovdan o‘tgan (qualified)','Yakuniy mahsulot sinovlar, sertifikatlash va hujjatlashtirishdan o‘tgan.','Mahsulot xavfsizlik ekspertizasidan o‘tgan, foydalanuvchi qo‘llanmasi tayyor.'],
+      ['i','Real operatsion muhitda isbotlangan tizim','Tizim haqiqiy foydalanishda muvaffaqiyatli ishlamoqda.','Fishing-filtr bir necha bankda tijorat asosida ishlamoqda.']
+    ];
+    var T={f:'Fundamental tadqiqot loyihasi',a:'Amaliy tadqiqot / tajriba-konstruktorlik loyihasi',i:'Innovatsion (tijoratlashtirish, joriy etish) loyihasi'};
+    var st=w.querySelector('.m03-st'), box=w.querySelector('.m03-box');
+    L.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.className=x[0]; b.style.height=(22+i*20)+'px'; b.textContent=(i+1); b.setAttribute('aria-label','TRL '+(i+1));
+      b.addEventListener('click',function(){ [].forEach.call(st.children,function(c){c.classList.remove('on');}); b.classList.add('on');
+        box.innerHTML='<h4>TRL '+(i+1)+'. '+x[1]+'</h4><p>'+x[2]+'</p><p><b>AX misoli:</b> '+x[3]+'</p><p><b>Odatiy loyiha turi:</b> '+T[x[0]]+'</p>'; });
+      st.appendChild(b); });
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Chegaralar qat’iy emas: TRL 3–4 da fundamental va amaliy tadqiqot ustma-ust tushishi mumkin. Tanlov nizomlari odatda loyihaning <b>boshlang‘ich va yakuniy TRL</b>ini ko‘rsatishni so‘raydi — masalan, «TRL 3 dan TRL 5 gacha».</p></div>
+
+  <h3>Fundamental va amaliy loyiha: yonma-yon</h3>
+  <div class="table-wrap"><div class="cap">3.4-jadval. Fundamental va amaliy loyihalarni solishtirish</div>
+  <table><thead><tr><th>Belgi</th><th>Fundamental loyiha</th><th>Amaliy loyiha</th></tr></thead><tbody>
+    <tr><td>Maqsad</td><td>Yangi bilim, qonuniyat, nazariya</td><td>Aniq muammoni yechuvchi usul, texnologiya, namuna</td></tr>
+    <tr><td>Natija o‘lchovi</td><td>Ilmiy maqolalar (nufuzli jurnallar), monografiya, dissertatsiya, nazariy model</td><td>Dasturiy mahsulot, prototip, metodika, patent yoki DGU (dasturiy guvohnoma), joriy etish dalolatnomasi</td></tr>
+    <tr><td>Buyurtmachi</td><td>Odatda davlat (ilmiy fondlar, grant tanlovlari)</td><td>Davlat, tarmoq korxonalari, bank, operatorlar</td></tr>
+    <tr><td>Xavf (noaniqlik)</td><td>Juda yuqori: natija bo‘lmasligi ham natija</td><td>O‘rtacha: texnik xavf bor, lekin maqsad aniq</td></tr>
+    <tr><td>Muddat</td><td>Ko‘pincha 2–5 yil</td><td>Ko‘pincha 1–3 yil</td></tr>
+    <tr><td>Asosiy hujjat</td><td>Ilmiy asoslash, metodologiya, ilmiy yangilik</td><td>Texnik topshiriq, joriy etish rejasi, iqtisodiy samara hisobi</td></tr>
+    <tr><td>TRL</td><td>1–3</td><td>3–6 (ba’zan 7 gacha)</td></tr>
+  </tbody></table></div>
+
+  <h3>O‘yin: loyihani turini aniqlang</h3>
+  <p>Har bir loyiha tavsifini o‘qing va turini tanlang. Kalit so‘zlarga e’tibor bering: <i>«isbotlash», «nazariy model»</i> → fundamental; <i>«ishlab chiqish va sinash»</i> → amaliy; <i>«bozorga chiqarish», «mijozlar», «sotish»</i> → innovatsion.</p>
+  <div class="card" id="m03-sort">
+    <style>
+      #m03-sort .m03-q{padding:12px 14px;border-radius:12px;background:var(--surface-2);margin:8px 0;font-weight:600;min-height:64px}
+      #m03-sort .m03-b{display:flex;flex-wrap:wrap;gap:8px}
+      #m03-sort .m03-fb{margin-top:10px;min-height:44px}
+      #m03-sort .m03-fb.ok{color:var(--ok)}
+      #m03-sort .m03-fb.bad{color:var(--bad)}
+      #m03-sort .m03-p{height:8px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+      #m03-sort .m03-p i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Tasniflovchi: 8 ta loyiha</h4>
+    <div class="m03-n" style="color:var(--text-2);font-size:.9rem"></div>
+    <div class="m03-q"></div>
+    <div class="m03-b">
+      <button class="btn sm" type="button" data-v="f">Fundamental</button>
+      <button class="btn sm" type="button" data-v="a">Amaliy</button>
+      <button class="btn sm" type="button" data-v="i">Innovatsion</button>
+    </div>
+    <div class="m03-fb" aria-live="polite"></div>
+    <div class="m03-p"><i></i></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-sort'); if(!w) return;
+    var Q=[
+      ['Elliptik egri chiziqlar ustidagi yangi turdagi izogeniyalar uchun hisoblash murakkabligining quyi chegarasini isbotlash.','f','«Isbotlash», «quyi chegara» — sof nazariy bilim. TRL 1–2.'],
+      ['Davlat idoralari uchun o‘zbek tilidagi fishing xatlarni aniqlovchi neyron tarmoq modelini ishlab chiqish va laboratoriyada sinash.','a','Aniq amaliy muammo, usul ishlab chiqiladi va sinaladi — amaliy tadqiqot (TRL 3–5).'],
+      ['Kichik biznes uchun obuna asosidagi «SOC-xizmat» startapini ishga tushirib, birinchi 20 ta mijozni jalb qilish.','i','Bozor, mijozlar, obuna daromadi — innovatsion (tijoratlashtirish) loyiha.'],
+      ['Tarmoq trafigidagi anomaliyalarning statistik xususiyatlarini o‘rganib, ularning matematik modelini qurish.','f','Qonuniyat va model — yangi bilim. Amaliy qo‘llash hali ko‘zlanmagan.'],
+      ['Universitet tarmog‘i uchun mavjud ochiq kodli IDS asosida moslashtirilgan aniqlash qoidalari to‘plamini yaratish va sinovdan o‘tkazish.','a','Mavjud bilim aniq muhitga qo‘llanadi va sinaladi — amaliy ishlanma.'],
+      ['Ishlab chiqilgan parol menejeri ilovasini App Store va Google Play’ga chiqarib, pullik versiyasini sotish.','i','Tayyor mahsulot bozorga chiqmoqda, daromad modeli bor — innovatsion loyiha.'],
+      ['Kvant kompyuterlari paydo bo‘lgan holatda mavjud ochiq kalitli tizimlar xavfsizligi qanday o‘zgarishini nazariy tahlil qilish.','f','Nazariy tahlil va prognoz — fundamental tadqiqot.'],
+      ['Bank to‘lov tizimi uchun ishlab chiqilgan firibgarlikni aniqlash modulini bankning ikki filialida pilot rejimida joriy etish.','i','Real operatsion muhitda joriy etish (TRL 7) — innovatsion loyiha bosqichi.']
+    ];
+    var i=0, ball=0, lock=false, q=w.querySelector('.m03-q'), fb=w.querySelector('.m03-fb'), n=w.querySelector('.m03-n'), bar=w.querySelector('.m03-p i');
+    var NOM={f:'Fundamental',a:'Amaliy',i:'Innovatsion'};
+    function show(){ if(i>=Q.length){ q.textContent='Yakun: '+ball+' / '+Q.length+' to‘g‘ri.'; fb.className='m03-fb '+(ball>=6?'ok':'bad'); fb.innerHTML=ball>=6?':ik-kubok: Ajoyib! Tasniflash mezonlarini tushundingiz. <span class="xp">+20 XP</span>':'Yana bir bor urinib ko‘ring — jadvaldagi «Natija o‘lchovi» qatoriga qarang. <button class="btn sm" type="button">Qaytadan</button>'; var rb=fb.querySelector('button'); if(rb) rb.onclick=function(){ i=0; ball=0; show(); }; return; }
+      n.textContent=(i+1)+' / '+Q.length+' · to‘g‘ri: '+ball; q.textContent=Q[i][0]; fb.className='m03-fb'; fb.textContent=''; bar.style.width=(i/Q.length*100)+'%'; lock=false; }
+    [].forEach.call(w.querySelectorAll('.m03-b button'),function(b){ b.addEventListener('click',function(){ if(lock||i>=Q.length) return; lock=true;
+      var ok=b.getAttribute('data-v')===Q[i][1]; if(ok) ball++;
+      fb.className='m03-fb '+(ok?'ok':'bad'); fb.innerHTML=(ok?':ik-ok: To‘g‘ri. ':':ik-yoq: Aslida — '+NOM[Q[i][1]]+'. ')+Q[i][2];
+      setTimeout(function(){ i++; show(); }, ok?1400:2600); }); });
+    show();
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Zarurligi va ahamiyati" data-sub="3.3-mavzu">
+  <h2>Loyihalarning zarurligi va axamiyati</h2>
+  <p>Tashkilot o‘zgarishni ikki yo‘l bilan qiladi: «kundalik ish orasida» (tartibsiz va sekin) yoki <b>loyiha</b> sifatida (maqsad, muddat, byudjet, mas’ul shaxs bilan). Strategiya qog‘ozda qolmasligi uchun u loyihalar portfeliga aylantiriladi. Shuning uchun aytishadi: <i>loyiha — strategiyani amalga oshirish vositasi</i>.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-bino: Tashkilot uchun</h4><ul>
+      <li>strategik maqsadni aniq natijaga aylantiradi (masalan, «2027-yilgacha mijoz ma’lumotlari sizib chiqishini nolga yaqinlashtirish» → DLP loyihasi);</li>
+      <li>resurslarni bir maqsadga jamlaydi va xarajatni nazorat qiladi;</li>
+      <li>javobgarlikni aniq qiladi: kim, nima, qachon;</li>
+      <li>regulyator talablariga (masalan, shaxsga doir ma’lumotlarni himoya qilish qonunchiligi) muddatida moslashish imkonini beradi.</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-globus: Iqtisodiyot va jamiyat uchun</h4><ul>
+      <li>investitsiyalar loyihalar orqali iqtisodiyotga kiradi: yangi ish o‘rinlari, yangi mahsulotlar;</li>
+      <li>fundamental loyihalar kelajak texnologiyalarining «zaxira bilimi»ni yaratadi;</li>
+      <li>amaliy loyihalar ilm-fan va ishlab chiqarishni bog‘laydi (universitet–sanoat hamkorligi);</li>
+      <li>davlat dasturlari (raqamlashtirish, elektron hukumat) yuzlab loyihalar orqali amalga oshadi.</li></ul></div>
+  </div>
+  <div class="hayot"><p><b>Hayotiy misol.</b> my.gov.uz yagona interaktiv davlat xizmatlari portali bir kunda paydo bo‘lgani yo‘q: unga xizmatlarni ulash, idoralararo integratsiya, identifikatsiya, xavfsizlik — bularning har biri alohida loyiha sifatida rejalashtirilgan va bosqichma-bosqich ishga tushirilgan. Agar ular «loyiha» sifatida boshqarilmasa, xizmatlar bir-biriga ulanmay, har idora o‘z «orolida» qolib ketardi.</p></div>
+  <h3>Loyiha qachon zarur? Asoslash (business case) savollari</h3>
+  <p>Har qanday loyiha boshlanishidan oldin «Nega bu loyiha kerak?» degan savolga yozma javob berilishi kerak. PRINCE2 bu hujjatni <b>biznes-asoslash</b> deydi va loyiha davomida u qayta-qayta tekshiriladi: agar asos yo‘qolsa, loyiha to‘xtatiladi.</p>
+  <ol class="num-list">
+    <li><b>Muammo/imkoniyat:</b> qanday muammo bor? (masalan, so‘nggi chorakda fishing orqali 3 ta hisob buzilgan).</li>
+    <li><b>Variantlar:</b> hech narsa qilmaslik, minimal yechim, to‘liq yechim — har birining narxi va oqibati.</li>
+    <li><b>Kutilgan foyda:</b> o‘lchanadigan foydalar (yo‘qotish kamayishi, vaqt tejalishi, jarima xavfining kamayishi).</li>
+    <li><b>Xarajat va muddat:</b> taxminiy byudjet va kalendar.</li>
+    <li><b>Asosiy xavflar:</b> nima loyihani to‘xtatishi mumkin.</li>
+  </ol>
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Axborot xavfsizligi loyihalarini asoslashning eng kuchli usuli — <b>xavf tilida</b> gapirish: «himoya qilinmasa, kutilayotgan yillik yo‘qotish shuncha; loyiha uni shunchaga kamaytiradi». Rahbar texnologiyani emas, xavf va pulni tushunadi.</p></div>
+  <div class="w-quiz" data-title="3.3-mavzu: tushunchani tekshiring"><script type="application/json">
+  [{"q":"«Loyiha — strategiyani amalga oshirish vositasi» degani nimani bildiradi?","o":["Strategik maqsadlar aniq loyihalar portfeli orqali natijaga aylanadi","Strategiyani loyiha rahbari yozadi","Loyihalar strategiyadan mustaqil bo‘lishi kerak","Strategiya faqat operatsion faoliyat orqali bajariladi"],"a":0,"e":"Portfel boshqaruvi strategiyani loyihalar to‘plamiga «tarjima» qiladi."},
+   {"q":"PRINCE2’da loyiha davomida biznes-asoslash yo‘qolsa nima qilinadi?","o":["Loyiha to‘xtatilishi kerak","Byudjet ikki barobar oshiriladi","Loyiha baribir tugatiladi","Asoslash hujjati o‘chiriladi"],"a":0,"e":"«Doimiy biznes-asoslash» tamoyili: asos yo‘q — loyiha ham yo‘q."},
+   {"q":"Qaysi biri AX loyihasini rahbariyatga asoslashning eng to‘g‘ri usuli?","o":["Xavf va yo‘qotishni pul ko‘rinishida solishtirish","Texnologiya brendining mashhurligini aytish","Raqobatchilar ham qilayotganini aytish","Texnik atamalar ko‘p ishlatilgan taqdimot"],"a":0,"e":"Rahbariyat qaror qabul qilishi uchun xavf va foyda o‘lchanadigan ko‘rinishda bo‘lishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="E’lon qilinadigan loyihalar" data-sub="3.4-mavzu">
+  <h2>Korxona va tashkilotlar tomonidan e’lon qilinadigan loyihalar</h2>
+  <p>Ko‘p loyihalar «pastdan» (g‘oyadan) emas, «yuqoridan» — kimdir <b>e’lon</b> qilgani uchun boshlanadi. Buyurtmachi ehtiyojini ochiq aytadi va ijrochilar raqobatlashadi. Magistr sifatida siz ham ijrochi (taklif yozuvchi), ham buyurtmachi (e’lon tayyorlovchi) rolida bo‘lishingiz mumkin.</p>
+  <div class="table-wrap"><div class="cap">3.5-jadval. E’lon qilinadigan loyihalar turlari</div>
+  <table><thead><tr><th>Turi</th><th>Kim e’lon qiladi</th><th>Nima yuboriladi</th><th>AX misoli</th></tr></thead><tbody>
+    <tr><td><b>Davlat xaridlari (tender, konkurs)</b></td><td>Davlat idoralari, davlat ulushi bor korxonalar</td><td>Texnik va narx taklifi, malaka hujjatlari</td><td>Hokimiyat uchun axborot xavfsizligi auditini o‘tkazish</td></tr>
+    <tr><td><b>Ilmiy va innovatsion grant tanlovlari</b></td><td>Vakolatli davlat organi, fondlar</td><td>Loyiha arizasi, ilmiy asoslash, smeta</td><td>Kriptografik protokollarni tahlil qilish bo‘yicha fundamental loyiha</td></tr>
+    <tr><td><b>Korporativ buyurtma (RFI/RFP/RFQ)</b></td><td>Banklar, operatorlar, yirik kompaniyalar</td><td>Tijorat taklifi, yechim arxitekturasi</td><td>Bank uchun SOC xizmatini ko‘rsatish</td></tr>
+    <tr><td><b>Xalqaro chaqiriqlar (call for proposals)</b></td><td>Xalqaro tashkilotlar, Yevropa Ittifoqi dasturlari</td><td>Konsortsium arizasi (ingliz tilida)</td><td>Erasmus+ doirasida kiberxavfsizlik o‘quv dasturini yaratish</td></tr>
+    <tr><td><b>Ichki tanlovlar, akseleratorlar, hakatonlar</b></td><td>Universitet, IT Park, korporatsiyalar</td><td>G‘oya taqdimoti, pitch, prototip</td><td>Universitet startap inkubatoriga SOC-startap g‘oyasi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">O‘zbekiston konteksti</span><p>Davlat xaridlari «Davlat xaridlari to‘g‘risida»gi Qonun asosida elektron shaklda, maxsus axborot portali orqali (masalan, xarid.uzex.uz) o‘tkaziladi. Ilmiy va innovatsion loyihalar tanlovlarini Oliy ta’lim, fan va innovatsiyalar vazirligi tizimidagi Innovatsion rivojlanish agentligi tashkil etadi; tanlov shartlari, muddatlar va moliyalashtirish hajmi har bir e’londa alohida ko‘rsatiladi — ularni doimo rasmiy e’lon matnidan oling.</p></div>
+
+  <h3>RFI, RFP va RFQ farqi</h3>
+  <div class="grid c3">
+    <div class="feature"><h4>RFI — ma’lumot so‘rovi</h4><p>«Bozorda qanday yechimlar bor?» Buyurtmachi hali aniq bilmaydi, faqat o‘rganadi.</p></div>
+    <div class="feature"><h4>RFP — taklif so‘rovi</h4><p>«Muammomizni qanday hal qilasiz va qanchaga?» Yechim, metodika, jamoa, narx baholanadi.</p></div>
+    <div class="feature"><h4>RFQ — narx so‘rovi</h4><p>«Aynan shu uskunani qanchaga yetkazasiz?» Talab aniq, asosan narx solishtiriladi.</p></div>
+  </div>
+
+  <h3>E’lon hayotiy sikli</h3>
+  <div class="w-order" data-title="Tanlov e’lonining bosqichlarini tartiblang" data-desc="Buyurtmachi tomonidan e’lon qilingan loyiha tanlovi qanday bosqichlardan o‘tadi? Sudrang yoki ↑ ↓ bilan tartiblang."><script type="application/json">
+  ["Buyurtmachi ehtiyojni aniqlaydi va texnik topshiriq tayyorlaydi","E’lon (RFP yoki tanlov shartlari) rasmiy kanalda e’lon qilinadi","Ishtirokchilarning savollariga rasmiy tushuntirish beriladi","Ishtirokchilar takliflarini (arizalarini) belgilangan muddatgacha topshiradi","Ekspert komissiyasi takliflarni mezonlar bo‘yicha baholaydi","G‘olib aniqlanadi va natijalar e’lon qilinadi","Shartnoma imzolanadi va loyiha boshlanadi"]
+  </script></div>
+
+  <h3>Laboratoriya: e’lon matnini «dekodlash»</h3>
+  <p>Quyida shartli bank RFP e’loni. Chapdan maydonni tanlang, so‘ng matndan unga mos <b>jumlani</b> bosing. Tajribali ijrochi e’lonni o‘qiganda birinchi navbatda aynan shu 6 ta narsani qidiradi.</p>
+  <div class="card" id="m03-rfp">
+    <style>
+      #m03-rfp .m03-g{display:grid;grid-template-columns:220px 1fr;gap:14px}
+      @media (max-width:700px){#m03-rfp .m03-g{grid-template-columns:1fr}}
+      #m03-rfp .m03-f{display:flex;flex-direction:column;gap:6px}
+      #m03-rfp .m03-f button{text-align:left}
+      #m03-rfp .m03-f button.cur{outline:2px solid var(--accent)}
+      #m03-rfp .m03-f button.done{border-color:var(--ok);color:var(--ok)}
+      #m03-rfp .m03-t{padding:14px;border-radius:12px;background:var(--surface-2);line-height:1.75;font-size:.95rem}
+      #m03-rfp .m03-t span{cursor:pointer;border-radius:5px;padding:1px 2px;transition:background .2s}
+      #m03-rfp .m03-t span:hover{background:rgba(var(--accent-rgb),.15)}
+      #m03-rfp .m03-t span.ok{background:rgba(52,211,153,.25)}
+      #m03-rfp .m03-t span.no{background:rgba(251,113,133,.3)}
+      #m03-rfp .m03-r{margin-top:10px;font-weight:600;min-height:24px}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: RFP dekoderi</h4>
+    <div class="m03-g">
+      <div class="m03-f"></div>
+      <div class="m03-t">
+        <b>E’lon № 17/2026 (shartli misol).</b>
+        <span data-f="b">«Sharq Raqamli Bank» ATB axborot xavfsizligi departamenti</span> quyidagi loyiha bo‘yicha takliflar qabul qiladi.
+        <span data-f="p">Loyiha predmeti: bankning 40 ta filialida ma’lumotlar sizib chiqishining oldini olish (DLP) tizimini joriy etish va xodimlarni o‘qitish.</span>
+        Bank so‘nggi yillarda raqamli xizmatlarni faol rivojlantirmoqda.
+        <span data-f="m">Ishlar shartnoma imzolangan kundan boshlab 6 oy ichida yakunlanishi lozim.</span>
+        <span data-f="t">Ishtirokchi kamida 2 ta bankda DLP joriy etgan bo‘lishi va jamoasida kamida 3 ta sertifikatlangan mutaxassis bo‘lishi talab etiladi.</span>
+        Bank zamonaviy ofis binosida joylashgan.
+        <span data-f="k">Takliflar texnik yechim sifati (50%), narx (30%) va jamoa tajribasi (20%) mezonlari bo‘yicha baholanadi.</span>
+        <span data-f="d">Takliflar 2026-yil 15-dekabr soat 18:00 gacha elektron pochta orqali qabul qilinadi.</span>
+        Savollar bo‘yicha bankning xaridlar bo‘limiga murojaat qilish mumkin.
+      </div>
+    </div>
+    <div class="m03-r" aria-live="polite"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-rfp'); if(!w) return;
+    var F=[['b','Buyurtmachi'],['p','Loyiha predmeti (ko‘lam)'],['m','Ijro muddati'],['t','Malaka talablari'],['k','Baholash mezonlari'],['d','Topshirish muddati (deadline)']];
+    var fl=w.querySelector('.m03-f'), r=w.querySelector('.m03-r'), cur=null, done={}, xato=0;
+    F.forEach(function(f){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=f[1]; b.setAttribute('data-k',f[0]);
+      b.onclick=function(){ if(done[f[0]]) return; cur=f[0]; [].forEach.call(fl.children,function(c){c.classList.remove('cur');}); b.classList.add('cur'); r.textContent='Endi matndan «'+f[1]+'» jumlasini bosing.'; };
+      fl.appendChild(b); });
+    [].forEach.call(w.querySelectorAll('.m03-t span'),function(s){ s.addEventListener('click',function(){
+      if(!cur){ r.textContent='Avval chapdan maydonni tanlang.'; return; }
+      if(s.getAttribute('data-f')===cur){ s.className='ok'; done[cur]=1; fl.querySelector('[data-k="'+cur+'"]').className='btn sm done'; cur=null;
+        var n=Object.keys(done).length; r.innerHTML=n===F.length?':ik-kubok: Barcha 6 maydon topildi'+(xato?' ('+xato+' ta xato bilan)':' — xatosiz!')+' Endi siz taklif yozishdan oldin e’lonning «skeletini» ko‘ra olasiz. <span class="xp">+20 XP</span>':':ik-ok: To‘g‘ri! Topildi: '+n+' / '+F.length;
+      } else { xato++; s.className='no'; setTimeout(function(){ if(s.className==='no') s.className=''; },700); r.textContent='Bu jumla boshqa maydonga tegishli. Yana urinib ko‘ring.'; }
+    }); });
+    r.textContent='Maydonni tanlang (chapda).';
+  })();
+  </script>
+  <div class="pyto"><p>E’londagi «suv» jumlalari («bank zamonaviy binoda joylashgan») taklifga ta’sir qilmaydi. <b>Baholash mezonlari</b> esa eng muhimi: texnik sifat 50% bo‘lsa, eng arzon taklif emas, eng puxta yechim yutadi — taklifingizni shunga qarab quring.</p></div>
+</section>
+
+<section class="sec" data-toc="Fundamental loyiha hujjatlari" data-sub="3.5-mavzu">
+  <h2>Fundamental loyihalarga tegishli xujjatlar</h2>
+  <p>Fundamental loyihaning «mahsuloti» — bilim. Uni oldindan ko‘rsatib bo‘lmaydi, shuning uchun ekspertlar arizada <b>g‘oyaning ilmiy qimmati, metodologiyaning puxtaligi va jamoaning salohiyati</b>ga qaraydi. Hujjatlar to‘plami uch bosqichga bo‘linadi: ariza (tanlovga), ijro (shartnomadan keyin) va hisobot.</p>
+  <div class="table-wrap"><div class="cap">3.6-jadval. Fundamental loyihaning odatiy hujjatlar to‘plami (aniq shakllar tanlov nizomida beriladi)</div>
+  <table><thead><tr><th>Bosqich</th><th>Hujjat</th><th>Mazmuni</th></tr></thead><tbody>
+    <tr><td rowspan="6">Ariza</td><td>Ariza shakli va loyiha pasporti</td><td>Nomi, yo‘nalishi, muddati, so‘ralgan mablag‘, tashkilot va rahbar ma’lumotlari</td></tr>
+    <tr><td>Annotatsiya</td><td>1 sahifagacha: muammo, maqsad, usul, kutilgan natija</td></tr>
+    <tr><td>Ilmiy-texnik asoslash</td><td>Dolzarblik, adabiyotlar tahlili (jahon holati), ilmiy yangilik, gipoteza, maqsad va vazifalar, metodologiya, kutilgan natijalar</td></tr>
+    <tr><td>Kalendar reja</td><td>Bosqichlar, ishlar, muddatlar, har bosqich natijasi</td></tr>
+    <tr><td>Xarajatlar smetasi</td><td>Ish haqi, uskunalar, materiallar, xizmat safarlari, nashr xarajatlari, ustama xarajatlar</td></tr>
+    <tr><td>Ijrochilar ro‘yxati va ma’lumotnomalar</td><td>Rahbar va ijrochilarning ilmiy darajasi, nashrlari, loyihadagi roli; tashkilot kafolat xati</td></tr>
+    <tr><td rowspan="2">Ijro</td><td>Shartnoma va texnik topshiriq</td><td>Tomonlar majburiyatlari, bosqichlar va qabul qilish tartibi</td></tr>
+    <tr><td>Ilmiy-texnik kengash qarorlari</td><td>Oraliq natijalarni muhokama qilish, rejaga o‘zgartirishlar</td></tr>
+    <tr><td rowspan="2">Hisobot</td><td>Oraliq (bosqich) hisobotlari</td><td>Bajarilgan ishlar, natijalar, nashrlar, mablag‘ sarfi</td></tr>
+    <tr><td>Yakuniy ilmiy hisobot va ekspertiza xulosasi</td><td>Barcha natijalar, maqsadga erishilganlik darajasi, nashrlar ro‘yxati, keyingi tadqiqot yo‘nalishlari</td></tr>
+  </tbody></table></div>
+
+  <h3>Ilmiy-texnik asoslashning «yuragi»: 6 ta savol</h3>
+  <ol class="steps">
+    <li><div class="st-title">Dolzarblik</div><p>Nega aynan hozir? Masalan: «Kvant hisoblash rivoji klassik ochiq kalitli tizimlarga tahdid soladi; post-kvant algoritmlarning amaliy chidamliligi hali yetarli o‘rganilmagan».</p></li>
+    <li><div class="st-title">Jahon holati (state of the art)</div><p>Kim nima qilgan, qanday bo‘shliq qolgan? Nufuzli manbalarga havolalar bilan.</p></li>
+    <li><div class="st-title">Ilmiy yangilik</div><p>Sizdan oldin hech kim qilmagan nima? «Birinchi marta …» bilan boshlanadigan 2–4 ta aniq da’vo.</p></li>
+    <li><div class="st-title">Maqsad va vazifalar</div><p>Bitta maqsad, 3–5 ta vazifa. Har bir vazifa — kalendar rejadagi bosqichga mos.</p></li>
+    <li><div class="st-title">Metodologiya</div><p>Qaysi usullar bilan: matematik modellashtirish, eksperiment, simulyatsiya; qanday dalil yetarli hisoblanadi.</p></li>
+    <li><div class="st-title">Kutilgan natijalar va ularning o‘lchovi</div><p>Nechta maqola (qaysi darajadagi jurnallarda), model, algoritm, dissertatsiya; natijalar qayerda qo‘llanishi mumkin.</p></li>
+  </ol>
+  <div class="callout note"><span class="ct">Namuna annotatsiya (shartli)</span><p><i>«Loyiha panjara asosidagi post-kvant kalit almashish sxemalarining vaqt bo‘yicha yon kanal hujumlariga chidamliligini nazariy baholashga qaratilgan. Ilk bor sxemaning arifmetik amallari va sizib chiqish modeli o‘rtasidagi bog‘liqlikning formal modeli quriladi. Tadqiqotda matematik modellashtirish va boshqariladigan simulyatsiya usullari qo‘llanadi. Natijada chidamlilik mezonlari tizimi, xalqaro jurnallarda maqolalar va ilmiy daraja uchun dissertatsiya tayyorlanadi.»</i> — 4 jumlada muammo, yangilik, usul va natija bor.</p></div>
+
+  <h3>Amaliy loyiha hujjatlari bilan farqi</h3>
+  <p>Amaliy loyihada yuqoridagilarga qo‘shimcha ravishda <b>texnik topshiriq</b>, <b>joriy etish rejasi</b>, ko‘pincha buyurtmachi (tarmoq korxonasi) bilan <b>hamkorlik xati</b>, <b>iqtisodiy samaradorlik hisobi</b> va natijada <b>joriy etish dalolatnomasi</b> talab qilinadi. Fundamental loyihada esa bular o‘rnini ilmiy nashrlar va dissertatsiya egallaydi.</p>
+  <div class="w-order" data-title="Ilmiy-texnik asoslash bo‘limlarini tartiblang" data-desc="Ekspert o‘qiydigan mantiqiy ketma-ketlikni tiklang."><script type="application/json">
+  ["Annotatsiya","Muammoning dolzarbligi","Jahon miqyosidagi holat va bo‘shliq","Ilmiy yangilik","Maqsad va vazifalar","Tadqiqot metodologiyasi","Kutilgan natijalar va ularni qo‘llash sohalari","Kalendar reja va smeta"]
+  </script></div>
+  <div class="w-match" data-title="Hujjat va uning vazifasi"><script type="application/json">
+  [["Annotatsiya","Loyihaning 1 sahifagacha qisqa mazmuni"],["Smeta","Moddalar bo‘yicha xarajatlar hisobi"],["Kalendar reja","Bosqichlar, muddatlar va bosqich natijalari"],["Kafolat xati","Tashkilot loyihani qo‘llab-quvvatlashini tasdiqlaydi"],["Oraliq hisobot","Bosqich yakunidagi natijalar va mablag‘ sarfi"],["Joriy etish dalolatnomasi","Amaliy natija korxonada qo‘llanganini tasdiqlaydi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="grid c2">
+    <div class="callout bad"><span class="ct">Xato</span><p>Operatsion ishni loyiha deb atash: «SOC monitoringi loyihasi» muddatsiz davom etadi va hech qachon «tugamaydi».</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Loyiha — o‘zgarishni yaratadi (SOC qurish), keyin natija operatsiyaga topshiriladi (monitoring).</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Fundamental grant arizasida «mahsulot sotamiz, foyda olamiz» deb yozish.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Fundamental loyihada natija — bilim va nashrlar; tijorat — innovatsion loyiha bosqichi.</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Ilmiy yangilikni umumiy so‘zlar bilan yozish: «zamonaviy usullar qo‘llanadi».</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Aniq da’vo: «ilk bor … uchun … modeli quriladi va … isbotlanadi».</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>RFP’dagi baholash mezonlarini o‘qimasdan, faqat narxni pasaytirish.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Taklifni mezonlar ulushiga mos qurish: qaysi mezon ko‘p ball bersa, o‘sha qism eng puxta bo‘lsin.</p></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Loyiha — vaqtinchalik, noyob natijali, maqsadli faoliyat; operatsiya — doimiy va takroriy.</li>
+    <li>Uchlik cheklov: ko‘lam, muddat, xarajat; markazda — sifat.</li>
+    <li>Loyiha → dastur → portfel: ishni to‘g‘ri qilish → to‘g‘ri ishlarni tanlash.</li>
+    <li>R&amp;D: fundamental (bilim), amaliy (qo‘llash), tajriba-konstruktorlik (mahsulot/namuna).</li>
+    <li>TRL 1–3 fundamental, 3–6 amaliy, 7–9 joriy etish va tijorat.</li>
+    <li>E’londa 6 narsani qidiring: buyurtmachi, predmet, muddat, talablar, mezonlar, deadline.</li>
+    <li>Fundamental ariza yuragi: dolzarblik, yangilik, metodologiya, kutilgan natija.</li>
+  </ol></div>
+  <div class="hayot"><p><b>Hayotda.</b> IT Park rezidenti bo‘lgan kiberxavfsizlik kompaniyasi bir yilda bir nechta «loyiha»da ishlaydi: davlat tenderi bo‘yicha audit (tashqi, amaliy), o‘z mahsulotini yaratish (innovatsion), universitet bilan birgalikda ilmiy grant (fundamental/amaliy). Har biriga turli jamoa, hujjat va hisobot kerak — loyiha turini to‘g‘ri aniqlash vaqt va pulni tejaydi.</p></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Frascati qo‘llanmasi R&amp;D’ni fundamental, amaliy tadqiqot va tajriba-konstruktorlik ishlariga ajratadi.","a":true,"e":"Bu OECD’ning ilmiy statistika bo‘yicha asosiy qo‘llanmasi."},
+   {"s":"TRL 9 — g‘oya endigina paydo bo‘lgan bosqich.","a":false,"e":"TRL 9 — tizim real operatsion muhitda isbotlangan. G‘oya bosqichi — TRL 1–2."},
+   {"s":"RFQ’da asosan narx solishtiriladi, chunki talab aniq.","a":true,"e":"RFQ — narx so‘rovi; RFP’da esa yechim va metodika ham baholanadi."},
+   {"s":"Fundamental loyihada joriy etish dalolatnomasi asosiy natija hujjati hisoblanadi.","a":false,"e":"Bu amaliy loyihaga xos. Fundamental loyihada asosiy natija — ilmiy nashrlar va hisobot."},
+   {"s":"Bir loyiha bir vaqtda bir nechta tasnif mezoni bo‘yicha turlarga kirishi mumkin.","a":true,"e":"Masalan, o‘rta, amaliy, grant hisobidan, 2 yillik loyiha."},
+   {"s":"Portfel boshqaruvining asosiy savoli — «ishni to‘g‘ri bajaryapmizmi?».","a":false,"e":"Bu loyiha darajasi savoli. Portfel: «to‘g‘ri ishlarni tanlayapmizmi?»."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="3-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"PMBOK bo‘yicha loyihaning ikki asosiy belgisi qaysi?","o":["Vaqtinchalik va noyob natija","Doimiy va takroriy","Arzon va tez","Davlat tomonidan moliyalashtirilgan va yirik"],"a":0,"e":"Temporary endeavor, unique product/service/result."},
+   {"q":"Quyidagilardan qaysi biri loyiha emas?","o":["SOC’da 24/7 ogohlantirishlarni kuzatish","SIEM tizimini joriy etish","Xodimlar uchun kibergigiena kursini ishlab chiqish","ISO/IEC 27001 auditiga tayyorgarlik"],"a":0,"e":"Kuzatish — doimiy operatsion faoliyat."},
+   {"q":"Mijoz loyihani 2 hafta tezroq tugatishni talab qildi, ko‘lam o‘zgarmaydi. Uchlik cheklov bo‘yicha ehtimoliy oqibat?","o":["Xarajat oshadi yoki sifat xavf ostida qoladi","Hech narsa o‘zgarmaydi","Xarajat kamayadi","Ko‘lam avtomatik ortadi"],"a":0,"e":"Muddat qisqarsa, resurs (xarajat) oshiriladi yoki sifat/sinovlar qisqaradi."},
+   {"q":"«Yangi bilim olishga qaratilgan, lekin aniq amaliy maqsad uchun» tadqiqot — bu…","o":["Amaliy tadqiqot","Fundamental tadqiqot","Tajriba-konstruktorlik ishi","Operatsion faoliyat"],"a":0,"e":"Frascati ta’rifi bo‘yicha amaliy tadqiqot."},
+   {"q":"TRL 7 nimani bildiradi?","o":["Prototip real operatsion muhitda namoyish etilgan","Asosiy tamoyillar kuzatilgan","Faqat laboratoriyada tasdiqlangan","Tizim bozorda yillar davomida ishlamoqda"],"a":0,"e":"TRL 7 — system prototype demonstration in operational environment."},
+   {"q":"Bir nechta o‘zaro bog‘liq loyihani umumiy maqsad uchun birgalikda boshqarish — bu…","o":["Dastur","Portfel","Operatsiya","Bosqich"],"a":0,"e":"Programme — related projects managed in a coordinated way."},
+   {"q":"Buyurtmachi bozordagi yechimlarni o‘rganish uchun yuboradigan so‘rov qaysi?","o":["RFI","RFP","RFQ","Shartnoma"],"a":0,"e":"Request for Information — ma’lumot so‘rovi."},
+   {"q":"RFP’da «texnik yechim — 50%, narx — 30%, tajriba — 20%» yozilgan. Taklif yozishda nimaga ko‘proq e’tibor berish kerak?","o":["Texnik yechimning puxtaligiga","Faqat narxni eng past qilishga","Jamoa fotosuratlariga","Bank tarixiga"],"a":0,"e":"Eng katta ulushli mezon — texnik yechim."},
+   {"q":"Fundamental loyiha arizasidagi «ilmiy yangilik» bo‘limida nima yoziladi?","o":["Ilgari hech kim qilmagan aniq ilmiy natijalar da’vosi","Tashkilot manzili","Uskunalar narxi","Xodimlarning ish vaqti"],"a":0,"e":"«Ilk bor … » ko‘rinishidagi aniq da’volar."},
+   {"q":"Qaysi hujjat amaliy loyihaga xos, fundamentalga esa odatda talab qilinmaydi?","o":["Joriy etish dalolatnomasi","Annotatsiya","Kalendar reja","Xarajatlar smetasi"],"a":0,"e":"Natija korxonada qo‘llanganini tasdiqlovchi hujjat amaliy loyihaga xos."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Loyihaga PMBOK va PRINCE2 qanday ta’rif beradi?</summary><p>PMBOK: noyob mahsulot, xizmat yoki natija yaratish uchun vaqtinchalik faoliyat. PRINCE2: kelishilgan biznes-asoslash bo‘yicha mahsulot yetkazib berish uchun tuzilgan vaqtinchalik tashkilot.</p></details>
+    <details class="qa"><summary>Loyiha operatsion faoliyatdan qanday farq qiladi? AX misolida tushuntiring.</summary><p>Loyiha vaqtinchalik va noyob (SIEM joriy etish), operatsiya doimiy va takroriy (SIEM ogohlantirishlarini kuzatish). Loyiha o‘zgarish yaratadi, operatsiya barqarorlikni saqlaydi.</p></details>
+    <details class="qa"><summary>Uchlik cheklov nima va u qaror qabul qilishda qanday yordam beradi?</summary><p>Ko‘lam, muddat va xarajat bog‘liqligi; bittasini o‘zgartirish boshqalariga ta’sir qiladi. Rahbar o‘zgarish so‘raganda oqibatini oldindan ko‘rsatish imkonini beradi.</p></details>
+    <details class="qa"><summary>Loyiha, dastur va portfelni farqlang.</summary><p>Loyiha — alohida vaqtinchalik ish; dastur — umumiy maqsadli bog‘liq loyihalar guruhi; portfel — tashkilot strategiyasiga xizmat qiluvchi barcha loyiha va dasturlar.</p></details>
+    <details class="qa"><summary>Loyihalar qaysi mezonlar bo‘yicha tasniflanadi?</summary><p>Ko‘lam, tarkib, soha, muddat, moliyalashtirish manbai, buyurtmachi (ichki/tashqi), natijaning yangiligi.</p></details>
+    <details class="qa"><summary>Fundamental, amaliy va tajriba-konstruktorlik ishlari qanday farqlanadi?</summary><p>Fundamental — yangi bilim (amaliy maqsadsiz), amaliy — aniq maqsad uchun yangi bilim, tajriba-konstruktorlik — bilimni prototip, mahsulot yoki texnologiyaga aylantirish.</p></details>
+    <details class="qa"><summary>TRL shkalasi nima va loyiha turlari bilan qanday bog‘liq?</summary><p>Texnologiya tayyorligining 9 darajali shkalasi. Taxminan: 1–3 fundamental, 3–6 amaliy ishlanma, 7–9 joriy etish va tijoratlashtirish.</p></details>
+    <details class="qa"><summary>Qanday turdagi loyihalar korxona va tashkilotlar tomonidan e’lon qilinadi?</summary><p>Davlat xaridlari (tender), ilmiy va innovatsion grant tanlovlari, korporativ RFI/RFP/RFQ, xalqaro chaqiriqlar, ichki tanlov va akseleratorlar.</p></details>
+    <details class="qa"><summary>Tanlov e’lonidan qaysi ma’lumotlarni birinchi navbatda ajratib olish kerak?</summary><p>Buyurtmachi, loyiha predmeti, ijro muddati, malaka talablari, baholash mezonlari, taklif topshirish muddati.</p></details>
+    <details class="qa"><summary>Fundamental loyiha arizasi qanday hujjatlardan iborat?</summary><p>Ariza shakli/pasport, annotatsiya, ilmiy-texnik asoslash (dolzarblik, jahon holati, yangilik, maqsad-vazifalar, metodologiya, kutilgan natijalar), kalendar reja, smeta, ijrochilar ma’lumotlari va kafolat xati.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Korxona va tashkilotlar tomonidan e’lon qilinadigan loyihalar. Fundamental loyihalarga tegishli xujjatlar. Amaliy loyihalarga tegishli xujjatlar tayyorlash»</b> (9 soat).</p>
+  <ol class="num-list">
+    <li>Rasmiy manbalardan (davlat xaridlari portali, vazirlik yoki agentlik sayti, xalqaro dastur sayti) bitta haqiqiy loyiha e’lonini toping va RFP dekoderidagi 6 maydon bo‘yicha jadval tuzing (manba havolasi bilan).</li>
+    <li>Variantingizdagi mavzu bo‘yicha <b>fundamental</b> loyiha uchun annotatsiya (150–200 so‘z) va «ilmiy yangilik» bo‘limini (3 ta da’vo) yozing.</li>
+    <li>Xuddi shu mavzuni <b>amaliy</b> loyihaga aylantiring: maqsad, TRL (boshlang‘ich → yakuniy), buyurtmachi va 5 ta asosiy hujjat ro‘yxatini tuzing.</li>
+    <li>Ikki variantni 3.4-jadval asosida solishtiruvchi qisqa xulosa yozing (yarim sahifa).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual mavzu"><script type="application/json">
+  ["Post-kvant kalit almashish sxemalarining yon kanal hujumlariga chidamliligi","O‘zbek tilidagi fishing xatlarni mashinali o‘qitish yordamida aniqlash","Tarmoq trafigidagi anomaliyalarni statistik modellashtirish","Biometrik autentifikatsiyada soxta namunalarni (spoofing) aniqlash","IoT qurilmalari uchun yengil (lightweight) shifrlash algoritmlari","Bank tranzaksiyalarida firibgarlikni grafik tahlil asosida aniqlash","Blokcheyn asosidagi hujjat aylanishi tizimining xavfsizligi","Smart-kontraktlardagi zaifliklarni avtomatik aniqlash","Elektron hukumat xizmatlarida shaxsga doir ma’lumotlarni anonimlashtirish","Steganografik usullar bilan yashirilgan ma’lumotni aniqlash (steganaliz)","Zararli dasturlarni xatti-harakat bo‘yicha tasniflash","SCADA tizimlarida hujumlarni erta aniqlash"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (jami 5 ball)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Haqiqiy e’lon topilgan va 6 maydon to‘g‘ri ajratilgan (manba bilan)</td><td>1</td></tr>
+    <tr><td>Fundamental annotatsiya: muammo, yangilik, usul, natija aniq</td><td>1,5</td></tr>
+    <tr><td>Amaliy variant: TRL, buyurtmachi va hujjatlar ro‘yxati mantiqan to‘g‘ri</td><td>1,5</td></tr>
+    <tr><td>Solishtirma xulosa, savodli yozuv va o‘z vaqtida topshirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Loyiha</b>Vaqtinchalik, noyob natijali, maqsadli faoliyat (PMBOK, PRINCE2).</div>
+    <div><b>Operatsiya emas</b>Loyiha o‘zgarish yaratadi, natijasi keyin operatsiyaga topshiriladi.</div>
+    <div><b>Uchlik cheklov</b>Ko‘lam–muddat–xarajat; birini o‘zgartirsangiz, boshqasi ham o‘zgaradi.</div>
+    <div><b>Tasnif</b>Ko‘lam, soha, muddat, moliyalashtirish, buyurtmachi, yangilik bo‘yicha.</div>
+    <div><b>R&amp;D</b>Fundamental → amaliy → tajriba-konstruktorlik; o‘lchovi — TRL 1–9.</div>
+    <div><b>Ahamiyat</b>Loyiha — strategiyani natijaga aylantiruvchi vosita; asosi — biznes-asoslash.</div>
+    <div><b>E’lonlar</b>Tender, grant, RFI/RFP/RFQ, xalqaro chaqiriq: avval mezonlarni o‘qing.</div>
+    <div><b>Fundamental hujjatlar</b>Annotatsiya, ilmiy asoslash, kalendar reja, smeta, ijrochilar, hisobotlar.</div>
+  </div>
+</section>

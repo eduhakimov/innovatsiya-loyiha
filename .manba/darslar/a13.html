@@ -1,0 +1,448 @@
+<!--meta
+{
+  "lead": "4-amaliy mashg‘ulotda startap g‘oyasini tekshirdik va konsortsium yig‘dik. Bugun — investor va xalqaro grant beruvchi stoli. Investitsiya raundlarini, pre-money va post-money baholashni, ulush «suyulishi»ni (dilution) kapital jadvali simulyatorida ko‘rasiz, unit-iqtisodiyot (LTV, CAC) va runway’ni hisoblaysiz, due diligence uchun «data room» tayyorlaysiz, so‘ng xalqaro loyiha uchun mantiqiy matritsa (logframe) tuzasiz. Boss levelda investor memorandumini hisoblovchi dastur yozasiz.",
+  "goals": [
+    "startap moliyalashtirish manbalari va raundlarini bosqichlarga mos tanlay olasiz",
+    "pre-money, post-money va investor ulushini hisoblab, bir necha raunddan keyingi asoschilar ulushini aniqlay olasiz",
+    "unit-iqtisodiyot ko‘rsatkichlarini (LTV, CAC, LTV/CAC, qoplash muddati) hisoblab, biznes-model sog‘lomligini baholay olasiz",
+    "burn rate va runway asosida keyingi raund vaqtini belgilay olasiz",
+    "due diligence uchun hujjatlar to‘plamini (data room) tayyorlay olasiz",
+    "xalqaro loyiha uchun mantiqiy matritsa (logframe) va ta’sir ko‘rsatkichlarini tuza olasiz"
+  ],
+  "z": "Investor ko‘zi bilan qara",
+  "pyto": "Investor ikki narsaga qaraydi: <b>bitta mijoz foyda keltiradimi</b> (LTV/CAC) va <b>pul qachon tugaydi</b> (runway). Bu ikki raqam yaxshi bo‘lsa, baholash haqida gaplashish mumkin. Yomon bo‘lsa — eng chiroyli pitch-deck ham yordam bermaydi."
+}
+-->
+<div class="hook"><b class="q">Nega 100% ulushga ega asoschi 3 raunddan keyin 48% bilan qoldi — va bu yaxshi xabar bo‘lishi mumkin?</b><p>«PhishGuard UZ» asoschisi birinchi investorga ulush berishdan qo‘rqadi: «Kompaniya meniki bo‘lmay qoladi!». Lekin 100% ulush kichik kompaniyada katta kompaniyadagi 48% dan ancha arzon bo‘lishi mumkin. Har raundda ulush kamayadi, kompaniya qiymati esa oshadi. Bugun bu matematikani simulyatorda ko‘ramiz, investor so‘raydigan raqamlarni hisoblaymiz va xalqaro loyiha arizasining «mantiqiy skeleti»ni quramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Pre-money / Post-money","d":"Investitsiyadan oldingi va keyingi kompaniya bahosi. Post-money = pre-money + investitsiya; investor ulushi = investitsiya / post-money."},
+   {"t":"Suyulish (dilution)","d":"Yangi aksiya chiqarilganda mavjud egalari ulushining kamayishi. Har raundda: yangi ulush = eski ulush × pre / post."},
+   {"t":"Kapital jadvali (cap table)","d":"Kompaniya egalari, ularning ulushlari va har raunddan keyingi o‘zgarishlar jadvali."},
+   {"t":"Opsion puli (option pool)","d":"Kelajakdagi xodimlarni rag‘batlantirish uchun ajratilgan ulush zaxirasi; u ham mavjud egalarni suyultiradi."},
+   {"t":"LTV va CAC","d":"Mijozning butun hayoti davomidagi yalpi foydasi (lifetime value) va bitta mijozni jalb qilish xarajati (customer acquisition cost)."},
+   {"t":"Burn rate va runway","d":"Oylik sof sarf (xarajat − daromad) va mavjud pul shu sarf bilan necha oyga yetishi."},
+   {"t":"Due diligence","d":"Investor tomonidan kompaniyaning huquqiy, moliyaviy, texnik va IM holatini chuqur tekshirish."},
+   {"t":"Mantiqiy matritsa (logframe)","d":"Xalqaro loyihalarda keng qo‘llanadigan jadval: maqsad, vazifa, natijalar, faoliyat; ularning ko‘rsatkichlari, tekshirish manbalari va farazlar."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">13.1-jadval. Startap moliyalashtirish bosqichlari (umumiy sxema)</div>
+  <table><thead><tr><th>Bosqich</th><th>Odatiy manba</th><th>Nimani isbotlash kerak</th></tr></thead><tbody>
+    <tr><td>G‘oya</td><td>O‘z mablag‘i (bootstrapping), oila va do‘stlar, universitet granti</td><td>Muammo haqiqiy</td></tr>
+    <tr><td>Pre-seed</td><td>Biznes-farishtalar, akseleratorlar, davlat innovatsion grantlari</td><td>Jamoa MVP’ni yarata oladi</td></tr>
+    <tr><td>Seed</td><td>Farishtalar sindikati, seed venchur fondlar</td><td>Birinchi to‘lovchi mijozlar, unit-iqtisodiyot</td></tr>
+    <tr><td>Series A va keyingi</td><td>Venchur fondlar, korporativ investorlar</td><td>Masshtablanadigan o‘sish</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Pre-money 2000, investitsiya 500 bo‘lsa, investor ulushi 25%.","a":false,"e":"500 / (2000 + 500) = 20%. 25% — investitsiyani pre-money’ga bo‘lganda chiqadi (xato)."},
+   {"s":"Har raundda asoschilar ulushi kamayadi, lekin ulushlarining pul qiymati oshishi mumkin.","a":true,"e":"Masalan, 100% × 2,0 mlrd < 48% × 40 mlrd."},
+   {"s":"LTV/CAC = 0,8 — bitta mijoz jalb qilish undan olinadigan foydadan qimmat.","a":true,"e":"Har yangi mijoz zarar keltiradi; o‘sish zararni kattalashtiradi."},
+   {"s":"Runway — kompaniyaning yillik daromadi.","a":false,"e":"Runway — mavjud pul sof sarf bilan necha oyga yetishi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Investitsiya amaliyoti" data-sub="13.1-mavzu">
+  <h2>Innovatsion va STARTAP loyihalar</h2>
+  <p class="lead-p">Namunaviy topshiriq: «PhishGuard UZ» seed raundiga tayyorlanmoqda. Investor uchun raqamlarni hisoblaymiz va hujjatlarni yig‘amiz.</p>
+
+  <h3>Namunaviy topshiriq. Seed raundiga tayyorgarlik</h3>
+  <ol class="steps">
+    <li><div class="st-title">Unit-iqtisodiyotni hisoblang</div><p>Bitta mijoz oyiga o‘rtacha 3 mln so‘m to‘laydi (ARPU), yalpi marja 70%, oylik ketish (churn) 4%, bitta mijozni jalb qilish 12 mln so‘m. LTV = 3 × 0,70 / 0,04 = <b>52,5 mln</b>; LTV/CAC = <b>4,38</b>; CAC qoplanishi = 12 / (3 × 0,70) ≈ <b>5,7 oy</b>. Investor uchun yaxshi signal: odatda LTV/CAC ≥ 3 va qoplanish 12 oydan kam bo‘lishi ma’qul ko‘riladi.</p></li>
+    <li><div class="st-title">Runway’ni aniqlang</div><p>Hisobda 1200 mln, oylik xarajat 180 mln, daromad 60 mln → sof sarf 120 mln/oy → runway <b>10 oy</b>. Raund odatda bir necha oy davom etadi, shuning uchun uni runway tugashidan ancha oldin boshlash kerak.</p></li>
+    <li><div class="st-title">Baholash va ulushni kelishing</div><p>Investor 500 mln taklif qildi, pre-money 2000 mln → post-money 2500 mln, investor ulushi <b>20%</b>.</p></li>
+    <li><div class="st-title">Kapital jadvalini modellashtiring</div><p>Keyingi raundlarni ham hisobga olib, asoschilar nazoratni qachon yo‘qotishini oldindan ko‘ring (simulyator).</p></li>
+    <li><div class="st-title">Data room’ni tayyorlang</div><p>Investor due diligence uchun so‘raydigan hujjatlarni bir joyga, kirish huquqlari nazorati bilan joylang.</p></li>
+  </ol>
+
+  <h3>Simulyator: kapital jadvali va suyulish</h3>
+  <p>Raundlar parametrlarini o‘zgartiring. Har ustun — raunddan keyingi holat. Opsion puli barcha mavjud egalarni bir xil nisbatda suyultiradi.</p>
+  <div class="card" id="a13-cap">
+    <style>
+      #a13-cap .a13-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:10px}
+      #a13-cap .a13-in fieldset{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0}
+      #a13-cap legend{font-size:.82rem;font-weight:700;color:var(--accent)}
+      #a13-cap label{display:flex;justify-content:space-between;gap:6px;font-size:.82rem;margin:3px 0}
+      #a13-cap input{width:80px;padding:3px 5px;border-radius:6px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:600 .82rem var(--f-mono)}
+      #a13-cap .a13-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end}
+      #a13-cap .a13-col{display:flex;flex-direction:column;height:220px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+      #a13-cap .a13-col span{display:block;width:100%}
+      #a13-cap .a13-cap{font-size:.78rem;text-align:center;color:var(--text-2);margin-top:4px}
+      #a13-cap .a13-lg{display:flex;flex-wrap:wrap;gap:10px;font-size:.8rem;color:var(--text-2);margin:8px 0}
+      #a13-cap .a13-lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+      #a13-cap table{width:100%;border-collapse:collapse;font-size:.84rem}
+      #a13-cap td,#a13-cap th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+      #a13-cap td:first-child,#a13-cap th:first-child{text-align:left}
+      #a13-cap .a13-res{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-weight:600}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: Kapital jadvali simulyatori (mln so‘m)</h4>
+    <div class="a13-in">
+      <fieldset><legend>Asoschilar</legend><label>Asoschi A, %<input type="number" data-k="fa" value="60" min="0" max="100"></label><label>Asoschi B, %<input type="number" data-k="fb" value="40" min="0" max="100"></label></fieldset>
+      <fieldset><legend>Farishta raundi</legend><label>Pre-money<input type="number" data-k="p1" value="2000" min="1"></label><label>Investitsiya<input type="number" data-k="i1" value="500" min="0"></label></fieldset>
+      <fieldset><legend>Opsion puli</legend><label>Ulush, %<input type="number" data-k="op" value="10" min="0" max="30"></label></fieldset>
+      <fieldset><legend>Seed</legend><label>Pre-money<input type="number" data-k="p2" value="8000" min="1"></label><label>Investitsiya<input type="number" data-k="i2" value="2000" min="0"></label></fieldset>
+      <fieldset><legend>Series A</legend><label>Pre-money<input type="number" data-k="p3" value="30000" min="1"></label><label>Investitsiya<input type="number" data-k="i3" value="10000" min="0"></label></fieldset>
+    </div>
+    <div class="a13-bars"></div>
+    <div class="a13-lg"></div>
+    <div class="table-wrap" style="margin:0"><table class="a13-tb"></table></div>
+    <div class="a13-res" aria-live="polite"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a13-cap'); if(!w) return;
+    var H=[['A','Asoschi A','#A78BFA'],['B','Asoschi B','#C4B5FD'],['O','Opsion puli','#94A3B8'],['F','Farishta','#FBBF24'],['S','Seed fondi','#34D399'],['R','Series A fondi','#60A5FA']];
+    var ST=['Boshlanish','Farishta','Opsion puli','Seed','Series A'];
+    function v(k){ var x=parseFloat(w.querySelector('[data-k="'+k+'"]').value); return isNaN(x)||x<0?0:x; }
+    function scale(o,f){ var r={}; for(var k in o) r[k]=o[k]*f; return r; }
+    function calc(){
+      var fa=v('fa'), fb=v('fb'), s=fa+fb||1, st=[], c={A:fa/s*100,B:fb/s*100};
+      st.push(c);
+      var p1=v('p1')||1,i1=v('i1'); c=scale(c,p1/(p1+i1)); c.F=i1/(p1+i1)*100; st.push(c);
+      var op=Math.min(v('op'),30); c=scale(c,1-op/100); c.O=op; st.push(c);
+      var p2=v('p2')||1,i2=v('i2'); c=scale(c,p2/(p2+i2)); c.S=i2/(p2+i2)*100; st.push(c);
+      var p3=v('p3')||1,i3=v('i3'); c=scale(c,p3/(p3+i3)); c.R=i3/(p3+i3)*100; st.push(c);
+      var post=[p1+i1,p1+i1,p1+i1,p2+i2,p3+i3];
+      w.querySelector('.a13-bars').innerHTML=st.map(function(x,j){ return '<div><div class="a13-col">'+H.slice().reverse().map(function(h){ return x[h[0]]?'<span style="height:'+x[h[0]]+'%;background:'+h[2]+'" title="'+h[1]+': '+x[h[0]].toFixed(1)+'%"></span>':''; }).join('')+'</div><div class="a13-cap">'+ST[j]+'</div></div>'; }).join('');
+      w.querySelector('.a13-lg').innerHTML=H.map(function(h){ return '<span><i style="background:'+h[2]+'"></i>'+h[1]+'</span>'; }).join('');
+      w.querySelector('.a13-tb').innerHTML='<tr><th>Egasi</th>'+ST.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr>'+H.map(function(h){ return '<tr><td>'+h[1]+'</td>'+st.map(function(x){ return '<td>'+(x[h[0]]?x[h[0]].toFixed(1)+'%':'—')+'</td>'; }).join('')+'</tr>'; }).join('')+'<tr><td><b>Asoschilar jami</b></td>'+st.map(function(x){ return '<td><b>'+(x.A+x.B).toFixed(1)+'%</b></td>'; }).join('')+'</tr>';
+      var last=st[4], fj=last.A+last.B, val=fj/100*post[4];
+      var loseAt=-1; for(var j=0;j<st.length;j++){ if(st[j].A+st[j].B<=50){ loseAt=j; break; } }
+      w.querySelector('.a13-res').innerHTML='Series A’dan keyin asoschilar: <b>'+fj.toFixed(1)+'%</b>, ulushlari qiymati ≈ <b>'+Math.round(val).toLocaleString('ru-RU')+' mln so‘m</b> (boshida 100% × '+Math.round(p1)+' mln). '+(loseAt>=0?':ik-ogoh: Asoschilar «'+ST[loseAt]+'» bosqichida 50% dan kam ulushga tushadi — boshqaruv huquqlarini (direktorlar kengashi, veto) term sheetda alohida kelishish kerak.':':ik-ok: Asoschilar barcha raundlarda ko‘pchilik ulushni saqlaydi.');
+    }
+    [].forEach.call(w.querySelectorAll('input'),function(x){ x.addEventListener('input',calc); }); calc();
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Term sheetdagi asosiy shartlar (umumiy tushuncha)</span><p><b>Baholash va summa</b>; <b>likvidatsiya imtiyozi</b> (kompaniya sotilsa, investor pulini birinchi qaytarib olishi); <b>vesting</b> (asoschilar ulushi vaqt davomida bosqichma-bosqich «ishlab olinadi»); <b>pro-rata</b> (keyingi raundlarda ulushni saqlash uchun investitsiya qilish huquqi); <b>boshqaruv huquqlari</b> (kengashdagi o‘rin, veto). Aniq shartlar har kelishuvda alohida va yuridik maslahat bilan belgilanadi.</p></div>
+
+  <h3>Panel: unit-iqtisodiyot</h3>
+  <p>Biznes-modelning «sog‘lig‘i»ni tekshiring. Qaysi parametr LTV/CAC ga eng kuchli ta’sir qilishini toping.</p>
+  <div class="card" id="a13-unit">
+    <style>
+      #a13-unit .a13-g{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+      @media (max-width:640px){#a13-unit .a13-g{grid-template-columns:1fr}}
+      #a13-unit label{font-size:.86rem;font-weight:600}
+      #a13-unit input[type=range]{width:100%;accent-color:var(--accent)}
+      #a13-unit .a13-v{font:700 .9rem var(--f-mono);color:var(--accent)}
+      #a13-unit .a13-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+      #a13-unit .a13-k div{padding:10px;border-radius:10px;background:var(--surface-2);text-align:center;font-size:.85rem}
+      #a13-unit .a13-k b{display:block;font:700 1.15rem var(--f-mono)}
+      #a13-unit .a13-gz{position:relative;height:14px;border-radius:7px;margin:14px 0 4px;background:linear-gradient(90deg,var(--bad) 0 20%,var(--warn) 20% 60%,var(--ok) 60% 100%)}
+      #a13-unit .a13-gz i{position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;background:var(--text);transition:left .2s}
+      #a13-unit .a13-sc{display:flex;justify-content:space-between;font-size:.75rem;color:var(--text-2)}
+      #a13-unit .a13-res{margin-top:8px;font-weight:600}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: LTV / CAC paneli</h4>
+    <div class="a13-g">
+      <div><label>ARPU, mln so‘m/oy: <span class="a13-v a13-va"></span></label><input type="range" class="a13-a" min="0.5" max="10" step="0.5" value="3" aria-label="ARPU"></div>
+      <div><label>Yalpi marja, %: <span class="a13-v a13-vm"></span></label><input type="range" class="a13-m" min="20" max="90" step="5" value="70" aria-label="marja"></div>
+      <div><label>Oylik churn, %: <span class="a13-v a13-vc"></span></label><input type="range" class="a13-c" min="1" max="20" step="0.5" value="4" aria-label="churn"></div>
+      <div><label>CAC, mln so‘m: <span class="a13-v a13-vq"></span></label><input type="range" class="a13-q" min="1" max="60" step="1" value="12" aria-label="CAC"></div>
+    </div>
+    <div class="a13-k"><div>LTV<b class="a13-o1"></b></div><div>LTV / CAC<b class="a13-o2"></b></div><div>CAC qoplanishi<b class="a13-o3"></b></div></div>
+    <div class="a13-gz"><i></i></div><div class="a13-sc"><span>0</span><span>1</span><span>3</span><span>5+</span></div>
+    <div class="a13-res" aria-live="polite"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a13-unit'); if(!w) return;
+    var a=w.querySelector('.a13-a'), m=w.querySelector('.a13-m'), c=w.querySelector('.a13-c'), q=w.querySelector('.a13-q');
+    function upd(){
+      var A=+a.value, M=+m.value, C=+c.value, Q=+q.value, g=A*M/100, ltv=g/(C/100), r=ltv/Q, pb=Q/g;
+      w.querySelector('.a13-va').textContent=A; w.querySelector('.a13-vm').textContent=M; w.querySelector('.a13-vc').textContent=C; w.querySelector('.a13-vq').textContent=Q;
+      w.querySelector('.a13-o1').textContent=ltv.toFixed(1)+' mln'; w.querySelector('.a13-o2').textContent=r.toFixed(2); w.querySelector('.a13-o3').textContent=pb.toFixed(1)+' oy';
+      w.querySelector('.a13-gz i').style.left='calc('+Math.min(r/5*100,100)+'% - 2px)';
+      var res=w.querySelector('.a13-res');
+      if(r<1) res.innerHTML=':ik-yoq: Har bir yangi mijoz zarar keltiradi. Avval churn’ni kamaytiring yoki CAC’ni arzonroq kanallar bilan pasaytiring.';
+      else if(r<3||pb>12) res.innerHTML=':ik-ogoh: Model ishlaydi, lekin investor uchun zaif: LTV/CAC ≥ 3 va qoplanish ≤ 12 oy maqsad qilinadi. Qaysi slayder eng ko‘p ta’sir qilyapti?';
+      else res.innerHTML=':ik-ok: Sog‘lom unit-iqtisodiyot. E’tibor bering: churn’ni 4% dan 2% ga tushirish LTV’ni ikki barobar oshiradi — ushlab qolish ko‘pincha jalb qilishdan arzon.';
+    }
+    [a,m,c,q].forEach(function(x){ x.addEventListener('input',upd); }); upd();
+  })();
+  </script>
+
+  <h3>Data room: due diligence uchun hujjatlar</h3>
+  <p>Investor «ha» deyishdan oldin hujjatlarni tekshiradi. Tayyor hujjatlarni belgilang — har biri ball beradi. Kiberxavfsizlik startapi uchun xavfsizlik bo‘limi ayniqsa muhim: o‘z mahsulotini himoya qila olmagan axborot xavfsizligi kompaniyasiga ishonish qiyin.</p>
+  <ul class="checklist">
+    <li data-pts="2">Yuridik: ta’sis hujjatlari, ustav, ro‘yxatdan o‘tganlik guvohnomasi, joriy kapital jadvali</li>
+    <li data-pts="2">Asoschilar kelishuvi va vesting shartlari</li>
+    <li data-pts="3">IM: kod va boshqa natijalar huquqi kompaniyaga o‘tkazilganligi, ishlatilgan ochiq kodli komponentlar litsenziyalari ro‘yxati</li>
+    <li data-pts="2">Moliya: oylik hisobotlar, moliyaviy model, unit-iqtisodiyot hisob-kitobi</li>
+    <li data-pts="2">Tijorat: mijoz va pilot shartnomalari, NDA’lar</li>
+    <li data-pts="3">Xavfsizlik: mahsulot xavfsizligi siyosati, penetratsion test xulosasi, shaxsga doir ma’lumotlarni qayta ishlash tartibi</li>
+    <li data-pts="1">Jamoa: tashkiliy tuzilma, asosiy xodimlar bilan mehnat shartnomalari</li>
+  </ul>
+  <div class="callout warn"><span class="ct">Data room xavfsizligi</span><p>Data room — maxfiy hujjatlar ombori: kirish faqat NDA imzolagan investorga, shaxsiy havola va muddat bilan, yuklab olishlar jurnali yuritiladi, hujjatlarga suv belgisi qo‘yiladi. Bu ham sizning axborot xavfsizligi bo‘yicha kompetensiyangizni ko‘rsatadi.</p></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Ikki raund suyulishi","task":"<p>Asoschi 100%. 1-raund: pre 4000, investitsiya 1000. 2-raund: pre 12 000, investitsiya 4000.</p>","predict":{"q":"Asoschining yakuniy ulushi?","o":["60%","50%","75%","80%"],"a":0},"result":"100 × 0,8 × 0,75 = 60%","why":"Har raundda ulush pre / post ga ko‘paytiriladi: 4000/5000 = 0,8; 12 000/16 000 = 0,75.","more":"Ulushlarni ayirib emas, ko‘paytirib hisoblang."},
+   {"t":"Churn ta’siri","task":"<p>ARPU 3 mln, marja 70%, CAC 12 mln. Churn 4% → 8% ga oshdi.</p>","predict":{"q":"LTV/CAC qanday o‘zgaradi?","o":["Ikki barobar kamayadi (≈2,19)","O‘zgarmaydi","Ikki barobar oshadi","Biroz kamayadi (≈4,0)"],"a":0},"result":"LTV 52,5 → 26,25 mln; LTV/CAC 4,38 → 2,19","why":"LTV churn’ga teskari proporsional: mijoz o‘rtacha 1/churn oy qoladi.","more":"Shuning uchun investorlar churn’ni birinchi so‘raydi."},
+   {"t":"Runway","task":"<p>Hisobda 600 mln, xarajat 150 mln/oy, daromad 40 mln/oy.</p>","predict":{"q":"Runway?","o":["≈5,5 oy","4 oy","15 oy","6 oy"],"a":0},"result":"600 / (150 − 40) ≈ 5,5 oy","why":"Daromadni hisobga olgan holda sof sarf 110 mln/oy.","more":"6 oydan kam — yangi raundni darhol boshlash yoki xarajatni kesish signali."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xalqaro loyiha arizasi" data-sub="13.2-mavzu">
+  <h2>Xorijiy: xalqaro, hamkorlikdagi loyihalar va innovatsiyalarga ta’siri</h2>
+  <p>4-amaliy mashg‘ulotda konsortsium yig‘dik. Endi arizaning «mantiqiy skeleti» — <b>mantiqiy matritsa</b> (logframe) bilan ishlaymiz. U Yevropa Ittifoqi va boshqa xalqaro donorlar loyihalarida keng qo‘llanadi va ekspertga loyiha ichki mantiqini bir varaqda ko‘rsatadi: <i>agar faoliyatlar bajarilsa → natijalar paydo bo‘ladi → vazifa bajariladi → umumiy maqsadga hissa qo‘shiladi</i>.</p>
+  <div class="table-wrap"><div class="cap">13.2-jadval. Mantiqiy matritsa (namuna: kiberxavfsizlik ta’limi loyihasi)</div>
+  <table><thead><tr><th>Daraja</th><th>Mazmun</th><th>Ko‘rsatkich</th><th>Tekshirish manbai</th><th>Faraz (tashqi shart)</th></tr></thead><tbody>
+    <tr><td><b>Umumiy maqsad</b></td><td>Mintaqada kiberxavfsizlik kadrlari salohiyatini oshirish</td><td>Sohada ishlayotgan bitiruvchilar ulushi o‘sishi</td><td>Bitiruvchilar monitoringi</td><td>—</td></tr>
+    <tr><td><b>Vazifa</b></td><td>Hamkor OTMlarda amaliyotga yo‘naltirilgan magistratura dasturini joriy etish</td><td>Dastur akkreditatsiya qilingan; har yili belgilangan miqdorda talaba qabul qilinadi</td><td>Akkreditatsiya hujjati, qabul buyrug‘i</td><td>Davlat ta’lim siyosati qo‘llab-quvvatlaydi</td></tr>
+    <tr><td><b>Natijalar</b></td><td>1) O‘quv dasturi; 2) kiber-poligon laboratoriyasi; 3) malakasi oshgan o‘qituvchilar</td><td>8 ta yangi kurs; 1 laboratoriya; 20 o‘qituvchi sertifikati</td><td>O‘quv rejasi, dalolatnoma, sertifikatlar</td><td>Uskunalar o‘z vaqtida yetkaziladi</td></tr>
+    <tr><td><b>Faoliyatlar</b></td><td>Ehtiyojlar tahlili, kurslarni ishlab chiqish, xarid, stajirovkalar, sinov semestri</td><td>Resurslar: byudjet, kishi-oylar</td><td>Moliyaviy va texnik hisobotlar</td><td>O‘qituvchilar loyihada qoladi</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Ko‘rsatkichlar qoidasi</span><p>Ko‘rsatkich — <b>SMART</b>: «o‘qituvchilar malakasi oshadi» emas, «2027-yil oxirigacha 20 o‘qituvchi xalqaro sertifikat oladi». Har ko‘rsatkichning <b>boshlang‘ich qiymati</b> (baseline) va <b>tekshirish manbai</b> bo‘lishi shart.</p></div>
+  <h3>Ta’sir yo‘li (impact pathway)</h3>
+  <p>Horizon Europe kabi dasturlarda «Impact» bo‘limi natijadan keng ta’sirgacha bo‘lgan yo‘lni so‘raydi: <b>natijalar</b> (outputs) → <b>samaralar</b> (outcomes — foydalanuvchilar xulq-atvoridagi o‘zgarish) → <b>ta’sir</b> (impact — jamiyat, iqtisodiyot darajasidagi o‘zgarish). Milliy innovatsiyalarga ta’sirni aynan shu zanjir bilan asoslang: laboratoriya (natija) → talabalar real hujumlarni tahlil qilishni o‘rganadi (samara) → korxonalarda insidentlarga javob sifati oshadi (ta’sir).</p>
+  <div class="w-order" data-title="Ta’sir zanjirini tiklang" data-desc="Faoliyatdan ta’sirgacha bo‘lgan mantiqiy zanjirni tartiblang."><script type="application/json">
+  ["Faoliyat: o‘qituvchilar xorijiy hamkorda stajirovka o‘taydi","Natija: 8 ta yangi amaliy kurs ishlab chiqiladi","Natija: kiber-poligon laboratoriyasi ishga tushadi","Samara: talabalar real hujum ssenariylarida amaliyot o‘taydi","Samara: bitiruvchilar SOC va bank xavfsizlik bo‘limlariga ishga kiradi","Ta’sir: mintaqa korxonalarida insidentlarga javob sifati oshadi"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">8 ta topshiriq, oson → qiyin. Kod topshiriqlarida <code>input()</code> taklifsiz; sonlar formati shartdagidek.</p>
+
+  <div class="w-match" data-title="1. Moliyalashtirish manbai va bosqich"><script type="application/json">
+  [["O‘z mablag‘i va oila-do‘stlar","G‘oya bosqichi"],["Biznes-farishta","Pre-seed / seed"],["Venchur fond (Series A)","Masshtablanadigan o‘sish bosqichi"],["Davlat innovatsion granti","Ilmiy-texnik xavfi yuqori ishlanma"],["Korporativ investor","Strategik hamkorlik va texnologiya integratsiyasi"],["Xalqaro donor granti","Konsortsium asosidagi ta’lim yoki tadqiqot loyihasi"]]
+  </script></div>
+
+  <div class="w-py" data-title="2. Post-money va investor ulushi" data-desc="Ikki qator: pre-money va investitsiya (mln so‘m, butun). Chiqaring: «Post-money: X mln» va «Investor ulushi: Y%» (:.1f)." data-stdin="2000\n500">
+  <script type="text/plain" class="kod">
+pre = int(input())
+inv = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2000\n500","out":"Post-money: 2500 mln\nInvestor ulushi: 20.0%"},{"in":"3500\n1500","out":"Post-money: 5000 mln\nInvestor ulushi: 30.0%"},{"in":"1000\n300","out":"Post-money: 1300 mln\nInvestor ulushi: 23.1%"}]</script>
+  <script type="text/plain" class="yechim">
+pre = int(input())
+inv = int(input())
+post = pre + inv
+print(f"Post-money: {post} mln")
+print(f"Investor ulushi: {inv / post * 100:.1f}%")
+  </script></div>
+
+  <div class="w-py" data-title="3. Raundlar bo‘yicha suyulish" data-desc="1-qator: asoschining boshlang‘ich ulushi f (%, butun); 2-qator: raundlar soni n; keyingi n qator: «pre inv» (probel bilan). Har raunddan keyin «k-raund: X%» (:.1f) chiqaring, oxirida ulush 50 dan katta bo‘lsa «Nazorat: bor», aks holda «Nazorat: yo‘q»." data-stdin="100\n3\n2000 500\n8000 2000\n30000 10000">
+  <script type="text/plain" class="kod">
+f = int(input())
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"100\n3\n2000 500\n8000 2000\n30000 10000","out":"1-raund: 80.0%\n2-raund: 64.0%\n3-raund: 48.0%\nNazorat: yo‘q"},{"in":"100\n2\n4000 1000\n12000 4000","out":"1-raund: 80.0%\n2-raund: 60.0%\nNazorat: bor"},{"in":"60\n1\n1500 500","out":"1-raund: 45.0%\nNazorat: yo‘q"}]</script>
+  <script type="text/plain" class="yechim">
+f = int(input())
+n = int(input())
+for k in range(1, n + 1):
+    pre, inv = map(int, input().split())
+    f = f * pre / (pre + inv)
+    print(f"{k}-raund: {f:.1f}%")
+if f > 50:
+    print("Nazorat: bor")
+else:
+    print("Nazorat: yo‘q")
+  </script></div>
+
+  <div class="w-py" data-title="4. Burn rate va runway" data-desc="Uch qator: hisobdagi pul, oylik xarajat, oylik daromad (mln so‘m, butun). Sof sarf ≤ 0 bo‘lsa — faqat «Startap o‘zini qoplaydi». Aks holda: «Sof sarf: X mln/oy», «Runway: Y oy» (:.1f) va runway 6 dan kichik bo‘lsa «Ogohlantirish: yangi raundni hozir boshlang», aks holda «Holat: barqaror»." data-stdin="1200\n180\n60">
+  <script type="text/plain" class="kod">
+pul = int(input())
+xarajat = int(input())
+daromad = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1200\n180\n60","out":"Sof sarf: 120 mln/oy\nRunway: 10.0 oy\nHolat: barqaror"},{"in":"600\n150\n40","out":"Sof sarf: 110 mln/oy\nRunway: 5.5 oy\nOgohlantirish: yangi raundni hozir boshlang"},{"in":"500\n90\n100","out":"Startap o‘zini qoplaydi"},{"in":"720\n200\n80","out":"Sof sarf: 120 mln/oy\nRunway: 6.0 oy\nHolat: barqaror"}]</script>
+  <script type="text/plain" class="yechim">
+pul = int(input())
+xarajat = int(input())
+daromad = int(input())
+sarf = xarajat - daromad
+if sarf <= 0:
+    print("Startap o‘zini qoplaydi")
+else:
+    r = pul / sarf
+    print(f"Sof sarf: {sarf} mln/oy")
+    print(f"Runway: {r:.1f} oy")
+    if r < 6:
+        print("Ogohlantirish: yangi raundni hozir boshlang")
+    else:
+        print("Holat: barqaror")
+  </script></div>
+
+  <div class="w-py" data-title="5. Unit-iqtisodiyot" data-desc="To‘rt qator: ARPU (mln so‘m/oy), yalpi marja (%), oylik churn (%), CAC (mln so‘m) — kasr bo‘lishi mumkin. LTV = ARPU·marja/100 / (churn/100); qoplanish = CAC / (ARPU·marja/100). Chiqaring: «LTV: X mln» (:.1f), «LTV/CAC: Y» (:.2f), «Qoplanish: Z oy» (:.1f) va baho: LTV/CAC &lt; 1 — «Baho: har mijozda zarar»; LTV/CAC ≥ 3 va qoplanish ≤ 12 — «Baho: sog‘lom»; aks holda — «Baho: takomillashtirish kerak»." data-stdin="3\n70\n4\n12">
+  <script type="text/plain" class="kod">
+arpu = float(input())
+marja = float(input())
+churn = float(input())
+cac = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\n70\n4\n12","out":"LTV: 52.5 mln\nLTV/CAC: 4.38\nQoplanish: 5.7 oy\nBaho: sog‘lom"},{"in":"2\n60\n8\n10","out":"LTV: 15.0 mln\nLTV/CAC: 1.50\nQoplanish: 8.3 oy\nBaho: takomillashtirish kerak"},{"in":"1.5\n50\n10\n9","out":"LTV: 7.5 mln\nLTV/CAC: 0.83\nQoplanish: 12.0 oy\nBaho: har mijozda zarar"},{"in":"5\n80\n2\n30","out":"LTV: 200.0 mln\nLTV/CAC: 6.67\nQoplanish: 7.5 oy\nBaho: sog‘lom"}]</script>
+  <script type="text/plain" class="yechim">
+arpu = float(input())
+marja = float(input())
+churn = float(input())
+cac = float(input())
+yalpi = arpu * marja / 100
+ltv = yalpi / (churn / 100)
+r = ltv / cac
+q = cac / yalpi
+print(f"LTV: {ltv:.1f} mln")
+print(f"LTV/CAC: {r:.2f}")
+print(f"Qoplanish: {q:.1f} oy")
+if r < 1:
+    print("Baho: har mijozda zarar")
+elif r >= 3 and q <= 12:
+    print("Baho: sog‘lom")
+else:
+    print("Baho: takomillashtirish kerak")
+  </script></div>
+
+  <div class="w-match" data-title="6. Mantiqiy matritsa ustunlari"><script type="application/json">
+  [["Ko‘rsatkich","«2027-yil oxirigacha 20 o‘qituvchi sertifikat oladi»"],["Tekshirish manbai","Sertifikatlar nusxalari va stajirovka hisobotlari"],["Faraz","Uskunalar bojxonadan o‘z vaqtida o‘tadi"],["Natija (output)","Kiber-poligon laboratoriyasi ishga tushirildi"],["Vazifa (specific objective)","Hamkor OTMlarda yangi magistratura dasturini joriy etish"],["Umumiy maqsad","Mintaqada kiberxavfsizlik kadrlari salohiyatini oshirish"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="7. Term sheet va xalqaro ariza"><script type="application/json">
+  [{"q":"Kompaniya sotilganda investor o‘z pulini boshqalardan oldin qaytarib olishini kafolatlaydigan shart?","o":["Likvidatsiya imtiyozi","Vesting","Pro-rata","Opsion puli"],"a":0,"e":"Liquidation preference."},
+   {"q":"Asoschi 1 yildan keyin ketib qolsa, ulushining hammasini olib ketmasligini ta’minlovchi mexanizm?","o":["Vesting","Pro-rata","Due diligence","Post-money"],"a":0,"e":"Ulush vaqt davomida bosqichma-bosqich «ishlab olinadi»."},
+   {"q":"Logframe’da «Uskunalar o‘z vaqtida yetkaziladi» qaysi ustunga yoziladi?","o":["Farazlar","Ko‘rsatkichlar","Natijalar","Umumiy maqsad"],"a":0,"e":"Loyiha nazoratidan tashqaridagi shart — faraz."},
+   {"q":"«Bitiruvchilar SOC’larga ishga kiradi» — ta’sir zanjirining qaysi darajasi?","o":["Samara (outcome)","Faoliyat","Natija (output)","Resurs"],"a":0,"e":"Foydalanuvchilar (bitiruvchilar) holatidagi o‘zgarish — samara."}]
+  </script></div>
+
+  <div class="w-tf" data-title="8. Due diligence va data room"><script type="application/json">
+  [{"s":"Ochiq kodli komponentlar litsenziyalari ro‘yxati IM due diligence’ining bir qismi.","a":true,"e":"Ba’zi litsenziyalar tijorat foydalanishiga shartlar qo‘yadi."},
+   {"s":"Data room havolasini ochiq ijtimoiy tarmoqda e’lon qilish qulay va xavfsiz.","a":false,"e":"Kirish faqat NDA asosida, shaxsiy va muddatli havolalar bilan."},
+   {"s":"Asoschilar kelishuvi va vesting investor uchun muhim hujjatlar.","a":true,"e":"Jamoa barqarorligini ko‘rsatadi."},
+   {"s":"Axborot xavfsizligi startapi uchun penetratsion test xulosasi data room’da ortiqcha.","a":false,"e":"Aksincha — o‘z mahsulotining xavfsizligini isbotlash ishonchni oshiradi."},
+   {"s":"Due diligence faqat moliyaviy hisobotlarni tekshirish bilan cheklanadi.","a":false,"e":"Huquqiy, IM, texnik, tijorat va jamoa jihatlari ham tekshiriladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="grid c2">
+    <div class="callout bad"><span class="ct">Xato</span><p>Investor ulushini investitsiya / pre-money deb hisoblash (500 / 2000 = 25%).</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Ulush = investitsiya / post-money = 500 / 2500 = 20%.</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Raundlar ulushini ayirish: 100 − 20 − 20 − 25 = 35%.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Ko‘paytirish: 100 × 0,8 × 0,8 × 0,75 = 48%.</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Runway’ni faqat xarajat bilan hisoblash va daromadni unutish (yoki aksincha, kelajakdagi kutilgan daromadni hozir hisobga olish).</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>Joriy sof sarf: haqiqiy xarajat − haqiqiy daromad; prognozni alohida ssenariy sifatida ko‘rsating.</p></div>
+    <div class="callout bad"><span class="ct">Xato</span><p>Logframe’da ko‘rsatkich: «sifat yaxshilanadi», tekshirish manbai yo‘q.</p></div>
+    <div class="callout tip"><span class="ct">To‘g‘ri</span><p>SMART ko‘rsatkich + boshlang‘ich qiymat + tekshirish manbai.</p></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>:ik-toj: Boss level: investor memorandumi</h3>
+    <p>Venchur fond tahlilchisi sifatida startaplar uchun qisqa memo hisoblovchi dastur yozing. To‘qqiz qator (har biri alohida): hisobdagi pul, oylik xarajat, oylik daromad (butun, mln); ARPU, marja %, churn %, CAC (kasr bo‘lishi mumkin); pre-money, investitsiya (butun, mln).</p>
+    <p>Chiqish (4 qator): <code>Runway: X oy</code> (:.1f) yoki sof sarf ≤ 0 bo‘lsa <code>Runway: cheksiz</code>; <code>LTV/CAC: Y</code> (:.2f); <code>Investor ulushi: Z%</code> (:.1f); <code>Qaror: …</code> — tartib bilan: LTV/CAC &lt; 1 → «rad etish»; ulush &gt; 30 → «baholashni qayta ko‘rib chiqish»; runway chekli va &lt; 6 hamda LTV/CAC ≥ 3 → «tezkor investitsiya»; LTV/CAC ≥ 3 → «investitsiya qilish»; aks holda → «kuzatishda qoldirish». <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="Investor memo" data-stdin="1200\n180\n60\n3\n70\n4\n12\n2000\n500" data-rows="22">
+    <script type="text/plain" class="kod">
+pul = int(input())
+xarajat = int(input())
+daromad = int(input())
+arpu = float(input())
+marja = float(input())
+churn = float(input())
+cac = float(input())
+pre = int(input())
+inv = int(input())
+    </script>
+    <script type="application/json" class="testlar">[{"in":"1200\n180\n60\n3\n70\n4\n12\n2000\n500","out":"Runway: 10.0 oy\nLTV/CAC: 4.38\nInvestor ulushi: 20.0%\nQaror: investitsiya qilish","nom":"oddiy"},{"in":"600\n150\n40\n3\n70\n4\n12\n4000\n1000","out":"Runway: 5.5 oy\nLTV/CAC: 4.38\nInvestor ulushi: 20.0%\nQaror: tezkor investitsiya","nom":"pul kam"},{"in":"1200\n180\n60\n1.5\n50\n10\n9\n2000\n500","out":"Runway: 10.0 oy\nLTV/CAC: 0.83\nInvestor ulushi: 20.0%\nQaror: rad etish","nom":"zarar"},{"in":"500\n90\n100\n2\n60\n8\n10\n2000\n1000","out":"Runway: cheksiz\nLTV/CAC: 1.50\nInvestor ulushi: 33.3%\nQaror: baholashni qayta ko‘rib chiqish","nom":"ulush katta"},{"in":"500\n90\n100\n2\n60\n8\n10\n3000\n500","out":"Runway: cheksiz\nLTV/CAC: 1.50\nInvestor ulushi: 14.3%\nQaror: kuzatishda qoldirish","nom":"kuzatish"}]</script>
+    <script type="text/plain" class="yechim">
+pul = int(input())
+xarajat = int(input())
+daromad = int(input())
+arpu = float(input())
+marja = float(input())
+churn = float(input())
+cac = float(input())
+pre = int(input())
+inv = int(input())
+sarf = xarajat - daromad
+runway = pul / sarf if sarf > 0 else None
+if runway is None:
+    print("Runway: cheksiz")
+else:
+    print(f"Runway: {runway:.1f} oy")
+ltv = arpu * marja / 100 / (churn / 100)
+r = ltv / cac
+ulush = inv / (pre + inv) * 100
+print(f"LTV/CAC: {r:.2f}")
+print(f"Investor ulushi: {ulush:.1f}%")
+if r < 1:
+    print("Qaror: rad etish")
+elif ulush > 30:
+    print("Qaror: baholashni qayta ko‘rib chiqish")
+elif runway is not None and runway < 6 and r >= 3:
+    print("Qaror: tezkor investitsiya")
+elif r >= 3:
+    print("Qaror: investitsiya qilish")
+else:
+    print("Qaror: kuzatishda qoldirish")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Pre-money 3000, investitsiya 1000. Investor ulushi?","o":["25%","33,3%","30%","20%"],"a":0,"e":"1000 / 4000 = 25%."},
+   {"q":"Asoschi 80% ulushga ega; yangi raund: pre 6000, investitsiya 2000. Yangi ulush?","o":["60%","70%","56%","64%"],"a":0,"e":"80 × 6000 / 8000 = 60%."},
+   {"q":"ARPU 2 mln, marja 50%, churn 5%. LTV?","o":["20 mln","40 mln","10 mln","2 mln"],"a":0,"e":"2 × 0,5 / 0,05 = 20 mln."},
+   {"q":"Hisobda 900 mln, sof sarf 150 mln/oy. Runway?","o":["6 oy","9 oy","15 oy","4 oy"],"a":0,"e":"900 / 150 = 6."},
+   {"q":"Logframe’ning qaysi ustuni ko‘rsatkich haqiqatan bajarilganini qayerdan bilishni ko‘rsatadi?","o":["Tekshirish manbai","Farazlar","Faoliyatlar","Umumiy maqsad"],"a":0,"e":"Means/sources of verification."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Startap moliyalashtirishning asosiy bosqichlari va manbalarini ayting.</summary><p>G‘oya (o‘z mablag‘i, oila-do‘stlar, grant), pre-seed (farishtalar, akseleratorlar, davlat grantlari), seed (farishtalar sindikati, seed fondlar), Series A va keyingi (venchur va korporativ investorlar).</p></details>
+    <details class="qa"><summary>Pre-money, post-money va investor ulushi qanday bog‘langan?</summary><p>Post-money = pre-money + investitsiya; investor ulushi = investitsiya / post-money.</p></details>
+    <details class="qa"><summary>Suyulish qanday hisoblanadi va nega u har doim ham yomon emas?</summary><p>Har raundda ulush pre/post ga ko‘paytiriladi. Kompaniya qiymati tezroq o‘ssa, kichikroq ulushning pul qiymati kattaroq bo‘ladi.</p></details>
+    <details class="qa"><summary>LTV, CAC va ularning nisbati nimani ko‘rsatadi?</summary><p>LTV — mijozdan butun davr davomida olinadigan yalpi foyda, CAC — uni jalb qilish xarajati. LTV/CAC ≥ 3 odatda sog‘lom model belgisi deb qaraladi.</p></details>
+    <details class="qa"><summary>Burn rate va runway qanday hisoblanadi, runway qisqa bo‘lsa nima qilish kerak?</summary><p>Burn = xarajat − daromad; runway = pul / burn. Qisqa bo‘lsa — raundni darhol boshlash, xarajatlarni qisqartirish yoki daromadni tezlashtirish.</p></details>
+    <details class="qa"><summary>Term sheetdagi asosiy shartlarni sanang.</summary><p>Baholash va summa, likvidatsiya imtiyozi, vesting, pro-rata, boshqaruv huquqlari (kengash, veto).</p></details>
+    <details class="qa"><summary>Data room’ga qanday hujjatlar joylanadi va uni qanday himoyalash kerak?</summary><p>Yuridik, IM, moliya, tijorat, xavfsizlik va jamoa hujjatlari; kirish NDA asosida, shaxsiy va muddatli havolalar, jurnal va suv belgilari bilan.</p></details>
+    <details class="qa"><summary>Mantiqiy matritsa qanday tuzilgan va ta’sir yo‘li bilan qanday bog‘liq?</summary><p>Qatorlar: umumiy maqsad, vazifa, natijalar, faoliyatlar; ustunlar: mazmun, ko‘rsatkich, tekshirish manbai, farazlar. Ta’sir yo‘li natija → samara → ta’sir zanjirini ochib beradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Investitsiyalarni jalb qilish va uning samaradorligi. Loyihalarning investitsion jozibadorligi tahlil qilish.»</b> (9 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi startap uchun shartli moliyaviy ko‘rsatkichlarni asoslab tanlang (ARPU, marja, churn, CAC, xarajat, daromad) va unit-iqtisodiyot hamda runway’ni hisoblang.</li>
+    <li>Uch raundli kapital jadvalini tuzing (simulyator yoki jadval muharriri), asoschilar nazoratni qachon yo‘qotishini ko‘rsating.</li>
+    <li>Investor memorandumi dasturi (Boss level) yordamida qaror oling va uni 5–7 jumlada sharhlang: loyihaning investitsion jozibadorligini nima oshiradi, nima pasaytiradi.</li>
+    <li>Data room uchun hujjatlar ro‘yxati va kirish huquqlari siyosatini (kim, qachon, qanday) yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual startap"><script type="application/json">
+  ["Kichik biznes uchun SOC-xizmat (obuna)","Fishing-simulyatsiya va o‘qitish platformasi","Mobil ilovalar xavfsizligini avtomatik tekshirish xizmati","Bulutli zaxira nusxalash va tiklash xizmati","Parol menejeri va korporativ kirish boshqaruvi","Onlayn do‘konlar uchun firibgarlikka qarshi modul","Klinikalar uchun bemor ma’lumotlarini himoyalash yechimi","Ta’lim muassasalari uchun kontent filtrlash xizmati","IoT qurilmalar xavfsizligi monitoringi","Kibergigiena bo‘yicha o‘yinlashtirilgan korporativ kurs","Hujjatlarni suv belgisi bilan himoyalash xizmati","Bug bounty platformasi (mahalliy kompaniyalar uchun)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (jami 5 ball)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ko‘rsatkichlar asoslangan, unit-iqtisodiyot va runway to‘g‘ri</td><td>1,5</td></tr>
+    <tr><td>Kapital jadvali to‘g‘ri hisoblangan (ko‘paytirish usuli)</td><td>1</td></tr>
+    <tr><td>Investitsion jozibadorlik tahlili mantiqiy</td><td>1,5</td></tr>
+    <tr><td>Data room ro‘yxati va kirish siyosati axborot xavfsizligi talablariga mos</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Raundlar</b>G‘oya → pre-seed → seed → Series A: har birida boshqa dalil kerak.</div>
+    <div><b>Baholash</b>Post = pre + investitsiya; ulush = investitsiya / post.</div>
+    <div><b>Suyulish</b>Ulushlar ko‘paytiriladi (pre/post), ayirilmaydi.</div>
+    <div><b>Unit-iqtisodiyot</b>LTV = ARPU·marja/churn; LTV/CAC ≥ 3, qoplanish ≤ 12 oy.</div>
+    <div><b>Runway</b>Pul / sof sarf; 6 oydan kam — xavf signali.</div>
+    <div><b>Data room</b>Yuridik, IM, moliya, tijorat, xavfsizlik — himoyalangan kirish bilan.</div>
+    <div><b>Logframe</b>Maqsad → vazifa → natija → faoliyat; ko‘rsatkich, manba, faraz.</div>
+    <div><b>Ta’sir</b>Natija → samara → ta’sir: milliy innovatsiyaga hissani shunday asoslang.</div>
+  </div>
+</section>

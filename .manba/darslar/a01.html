@@ -1,0 +1,390 @@
+<!--meta
+{
+  "lead": "Bugun siz universitet startap inkubatorining ekspertisiz: kelgan g‘oyalarni innovatsiya turi va darajasi bo‘yicha saralaysiz, texnologik tayyorligini (TRL) baholaysiz, diffuziya hisoblarini bajarasiz, «temir uchburchak» simulyatorida SOC qurish loyihasining muddat, byudjet va hajmini muvozanatlaysiz va boss levelda o‘z g‘oyangiz uchun <b>innovatsiya pasporti</b>ni tuzasiz.",
+  "goals": [
+    "real keyslarni Oslo qo‘llanmasi turlari va yangilik darajasi bo‘yicha tasniflay olasiz",
+    "texnologiyaning TRL darajasini va diffuziya bosqichini aniqlay olasiz",
+    "Rojers modeli bo‘yicha bozor toifalarini hisoblovchi kichik dastur yoza olasiz",
+    "loyiha va operatsion faoliyatni, loyiha boshqaruvi standartlarini farqlay olasiz",
+    "muddat, byudjet va hajm o‘rtasidagi bog‘liqlikni («temir uchburchak») hisob-kitob bilan ko‘rsata olasiz",
+    "o‘z startap g‘oyangiz uchun innovatsiya pasportini tuza olasiz"
+  ],
+  "z": "Saralash, baholash, pasport",
+  "pyto": "Har bir keysda uchta savol bering: <b>Nima yangi?</b> (turi), <b>Qanchalik yangi?</b> (darajasi), <b>Qanchalik tayyor?</b> (TRL). Shu uch javob bo‘lsa, loyihani qanday boshqarish kerakligi ham ancha oydinlashadi."
+}
+-->
+<div class="hook"><b class="q">Inkubatorga 30 ta ariza keldi. Qaysi biri innovatsiya?</b><p>Universitet startap inkubatori har semestr talabalardan g‘oyalar qabul qiladi. Bir ariza — «sayt uchun chiroyli dizayn», ikkinchisi — «laboratoriyada sinalgan SI asosidagi fishing-detektor», uchinchisi — «universitet SOC’ini qurish». Hammasi ham innovatsiya emas, hammasi ham bir xil boshqarilmaydi. Bugun aynan shu saralashni o‘rganamiz — xuddi haqiqiy ekspert kabi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Innovatsiya pasporti","d":"G‘oyaning qisqa tavsifi: muammo, yechim, mijoz, innovatsiya turi va darajasi, TRL, asosiy cheklovlar. Inkubator va grant tanlovlarida birinchi so‘raladigan hujjat."},
+   {"t":"Temir uchburchak (triple constraint)","d":"Loyihaning uch asosiy cheklovi: hajm (scope), muddat (time), byudjet (cost). Bittasi o‘zgarsa, kamida bittasi yoki sifat o‘zgaradi."},
+   {"t":"Loyiha hayotiy sikli","d":"Loyihaning boshlanishidan tugashigacha bo‘lgan bosqichlar: initsiatsiya, rejalashtirish, ijro, monitoring va nazorat, yopish."},
+   {"t":"Manfaatdor tomonlar (stakeholders)","d":"Loyihaga ta’sir qiladigan yoki loyihadan ta’sirlanadigan shaxs va tashkilotlar: buyurtmachi, foydalanuvchi, investor, regulyator, jamoa."},
+   {"t":"SMART maqsad","d":"Aniq (Specific), o‘lchanadigan (Measurable), erishiladigan (Achievable), dolzarb (Relevant), muddati belgilangan (Time-bound) maqsad."},
+   {"t":"MVP","d":"Minimal hayotiy mahsulot (Minimum Viable Product): asosiy farazni real mijozlarda sinash uchun yetarli eng kichik versiya."},
+   {"t":"Kishi-hafta (person-week)","d":"Mehnat hajmi o‘lchovi: 1 kishining 1 haftalik ishi. 6 kishi × 12 hafta = 72 kishi-hafta."},
+   {"t":"Diffuziya bosqichi","d":"Innovatsiya bozorda qanchalik tarqalgani: Rojers bo‘yicha jami qamrov ulushiga qarab — innovatorlardan orqada qoluvchilargacha."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">1.1-jadval. Amaliyot uchun kerakli qoidalar</div>
+  <table><thead><tr><th>Nima?</th><th>Qoida</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Innovatsiya mezoni</td><td>Yangi yoki sezilarli yaxshilangan + <b>joriy etilgan</b> + qiymat yaratgan</td><td>Laboratoriyadagi prototip — hali ixtiro</td></tr>
+    <tr><td>Oslo (2005) turlari</td><td>Mahsulot · jarayon · marketing · tashkiliy</td><td>Obuna asosida sotish — marketing</td></tr>
+    <tr><td>Yangilik darajasi</td><td>Inkremental · radikal · buzuvchi</td><td>Bulutli arzon xizmat yirik apparat yechimlarni siqib chiqarmoqda — buzuvchi</td></tr>
+    <tr><td>Rojers chegaralari (jami qamrov)</td><td>2,5% · 16% · 50% · 84% · 100%</td><td>Jami 30% — erta ko‘pchilik qo‘shilmoqda</td></tr>
+    <tr><td>TRL guruhlari</td><td>1–2 fundamental · 3–5 amaliy tadqiqot · 6–7 pilot · 8–9 tijorat</td><td>Bankda pilot — TRL 7</td></tr>
+    <tr><td>Temir uchburchak</td><td>Mehnat = jamoa × muddat; byudjet ≈ mehnat narxi + boshqa xarajatlar</td><td>6 kishi × 12 hafta = 72 kishi-hafta</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Jami qamrov 16% dan oshganda erta ko‘pchilik qo‘shila boshlaydi.","a":true,"e":"2,5 + 13,5 = 16%. Keyingi 34% — erta ko‘pchilik."},
+   {"s":"Hajm o‘zgarmay, muddat ikki baravar qisqartirilsa, odatda jamoa yoki byudjet oshishi kerak.","a":true,"e":"Mehnat hajmi o‘sha — uni qisqa vaqtga sig‘dirish uchun ko‘proq odam (va pul) kerak."},
+   {"s":"Universitet saytining rangini o‘zgartirish — radikal innovatsiya.","a":false,"e":"Bu hatto sezilarli yaxshilanish ham bo‘lmasligi mumkin; ko‘pi bilan kichik inkremental o‘zgarish."},
+   {"s":"Laboratoriyada tasdiqlangan texnologiya TRL 4 ga mos keladi.","a":true,"e":"TRL 4 — laboratoriya sharoitida tasdiqlangan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Inkubator amaliyoti" data-sub="1-amaliy">
+  <h2>Innovatsiya va loyihalarni boshqarish faniga kirish</h2>
+  <p class="lead-p">Avval ikkita namunaviy topshiriqni qadamma-qadam bajaramiz: real keysni to‘liq tasniflash va SOC loyihasining «temir uchburchagi». Keyin — 8 ta mustaqil topshiriq va boss level.</p>
+
+  <h3>Namunaviy topshiriq 1. Keysni to‘liq tasniflash</h3>
+  <p><b>Keys:</b> universitet talabalari jamoasi elektron xatlardagi fishingni aniqlovchi SI modelini yaratdi. Model ochiq ma’lumotlar to‘plamida yuqori aniqlik ko‘rsatdi va universitet pochta serverining sinov nusxasida bir oy ishladi. Hozircha hech bir tashkilot undan doimiy foydalanmayapti.</p>
+  <ol class="steps">
+    <li><div class="st-title">Innovatsiyami yoki ixtiro?</div><p>Hali amaliyotga joriy etilmagan, mijoz yo‘q — bu hozircha <b>ixtiro / prototip</b>. Innovatsiyaga aylanishi uchun u real tashkilotda ishlatilib, qiymat yaratishi kerak.</p></li>
+    <li><div class="st-title">Joriy etilsa, qaysi tur?</div><p>Agar mijozlarga xizmat sifatida sotilsa — <b>mahsulot</b> innovatsiyasi. Agar universitet o‘z ichki pochta himoyasida ishlatsa — <b>jarayon</b> innovatsiyasi (ichki ish usuli yangilanadi).</p></li>
+    <li><div class="st-title">Darajasi</div><p>Fishing filtrlari bozorda bor, SI usullari ham ma’lum. Mahalliy til va mahalliy fishing namunalariga moslashtirish — <b>inkremental</b> (bozor uchun), lekin universitet uchun sezilarli yangilik.</p></li>
+    <li><div class="st-title">TRL</div><p>Ochiq datasetda sinov — TRL 3–4; real pochta serverining sinov nusxasida bir oy — <b>TRL 5</b> (tegishli muhitda tasdiqlangan). Keyingi qadam — real muhitda namoyish (TRL 6–7).</p></li>
+    <li><div class="st-title">Qanday loyiha kerak?</div><p>Pilot loyiha: hamkor tashkilotda 2–3 oylik sinov, sifat ko‘rsatkichlari (aniqlik, noto‘g‘ri signallar ulushi), qisqa iteratsiyalar (Scrum). Moliya manbasi — innovatsion grant yoki inkubator.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. «Temir uchburchak»: universitet SOC’i</h3>
+  <p><b>Shartli model</b> (o‘quv maqsadida soddalashtirilgan): SOC’ga ulanadigan har bir axborot tizimi (pochta, HEMIS, sayt, tarmoq qurilmalari…) <b>3 kishi-hafta</b> mehnat talab qiladi, loyiha boshqaruvi va hujjatlar — qo‘shimcha <b>10 kishi-hafta</b>. Bir kishi-haftaning narxi — <b>4 mln so‘m</b>, SIEM litsenziyasi va uskunalar — <b>50 mln so‘m</b>.</p>
+  <ol class="steps">
+    <li><div class="st-title">Mehnat hajmini hisoblang</div><p>20 ta tizim: 20 × 3 + 10 = <b>70 kishi-hafta</b>.</p></li>
+    <li><div class="st-title">Jamoani tanlang</div><p>Muddat 12 hafta. 70 / 12 ≈ 5,8 → kamida <b>6 kishi</b> (6 × 12 = 72 ≥ 70).</p></li>
+    <li><div class="st-title">Byudjetni tekshiring</div><p>6 × 12 × 4 + 50 = <b>338 mln so‘m</b>. Limit 400 mln bo‘lsa — sig‘adi.</p></li>
+    <li><div class="st-title">Cheklov o‘zgardi</div><p>Rahbariyat byudjetni 250 mln ga qisqartirdi, muddat o‘sha. Mehnatga qoladi: (250 − 50) / 4 = 50 kishi-hafta. Lekin odamlar butun son: 12 haftada 4 kishi = 48 kishi-hafta (5 kishi limitdan oshadi). (48 − 10) / 3 ≈ 12,7 → atigi <b>12 ta tizim</b>. Ya’ni <b>hajmni qisqartirish</b> kerak — yoki muddatni uzaytirib, kamroq odam bilan ishlash (lekin bu byudjetni kamaytirmaydi!).</p></li>
+  </ol>
+  <p>Endi buni simulyatorda o‘zingiz sinab ko‘ring. Missiyalarni bajaring.</p>
+  <div class="card" id="a01-uch">
+    <style>
+      #a01-uch .a01u-w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+      @media(max-width:720px){#a01-uch .a01u-w{grid-template-columns:1fr}}
+      #a01-uch label{display:block;font-size:.88rem;margin:8px 0;color:var(--text-2)}
+      #a01-uch label b{color:var(--text);font-family:var(--f-mono)}
+      #a01-uch input[type=range]{width:100%}
+      #a01-uch .a01u-k{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+      #a01-uch .a01u-k div{padding:10px;border-radius:12px;background:var(--surface-2);font-size:.82rem;color:var(--text-2)}
+      #a01-uch .a01u-k div b{display:block;font:700 1.05rem var(--f-mono);color:var(--text)}
+      #a01-uch .a01u-bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+      #a01-uch .a01u-bar i{display:block;height:100%;background:var(--ok);transition:width .2s}
+      #a01-uch .a01u-m{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+      #a01-uch .a01u-m li{padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:.88rem;border-left:3px solid var(--line-2)}
+      #a01-uch .a01u-m li.ok{border-left-color:var(--ok)}
+      #a01-uch .a01u-m li.ok:before{content:"✓ ";color:var(--ok);font-weight:700}
+      #a01-uch svg{width:100%;max-width:300px;display:block;margin:6px auto 0}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Temir uchburchak simulyatori — universitet SOC’i</h4>
+    <div class="a01u-w">
+      <div>
+        <label>Hajm — ulanadigan tizimlar soni: <b class="a01u-vs">20</b><input type="range" class="a01u-s" min="5" max="30" value="20"></label>
+        <label>Muddat (hafta): <b class="a01u-vw">12</b><input type="range" class="a01u-t" min="4" max="26" value="12"></label>
+        <label>Jamoa (kishi): <b class="a01u-vp">4</b><input type="range" class="a01u-p" min="1" max="12" value="4"></label>
+        <label>Byudjet limiti (mln so‘m): <b class="a01u-vl">400</b><input type="range" class="a01u-l" min="150" max="600" step="10" value="400"></label>
+      </div>
+      <div>
+        <div class="a01u-k">
+          <div>Kerakli mehnat<b class="a01u-need"></b></div>
+          <div>Jamoa salohiyati<b class="a01u-cap"></b></div>
+          <div>Xarajat<b class="a01u-cost"></b></div>
+          <div>Bajarilish darajasi<b class="a01u-q"></b></div>
+        </div>
+        <div class="a01u-bar"><i></i></div>
+        <svg viewBox="0 0 300 150" aria-label="Uchburchak"><g class="a01u-tri"></g></svg>
+      </div>
+    </div>
+    <p class="a01u-v" style="margin:8px 0 0;font-weight:600"></p>
+    <ul class="a01u-m"></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a01-uch'); if(!w) return;
+    function g(c){ return w.querySelector(c); }
+    var M=[['m1','Missiya 1: 20 ta tizim, 12 hafta, limit 400 mln — 100% bajariladigan va limitga sig‘adigan eng kichik jamoani toping.'],['m2','Missiya 2: limit 250 mln, muddat 12 hafta — 100% bajariladigan eng katta hajmni (tizimlar sonini) toping.'],['m3','Missiya 3: 20 ta tizimni 8 haftada bitiring va limit 400 mln dan oshmasin.']], done={};
+    function tri(a,b,c){ var C=[[150,12],[20,138],[280,138]], s='<path d="M150,12L20,138L280,138Z" fill="none" stroke="currentColor" stroke-opacity=".3"/>'; var r=[a,b,c].map(function(x){ return Math.max(.15,Math.min(1,x)); }); var cx=150,cy=96, d=''; C.forEach(function(p,i){ d+=(i?'L':'M')+(cx+(p[0]-cx)*r[i]).toFixed(1)+','+(cy+(p[1]-cy)*r[i]).toFixed(1); }); s+='<path d="'+d+'Z" fill="#A78BFA" fill-opacity=".35" stroke="#A78BFA" stroke-width="2"/>'; s+='<text x="150" y="10" font-size="11" text-anchor="middle" fill="currentColor">Hajm</text><text x="20" y="150" font-size="11" fill="currentColor">Muddat</text><text x="280" y="150" font-size="11" text-anchor="end" fill="currentColor">Byudjet</text>'; g('.a01u-tri').innerHTML=s; }
+    function mark(k){ if(!done[k]){ done[k]=1; } }
+    function upd(){
+      var S=+g('.a01u-s').value, T=+g('.a01u-t').value, P=+g('.a01u-p').value, L=+g('.a01u-l').value;
+      g('.a01u-vs').textContent=S; g('.a01u-vw').textContent=T; g('.a01u-vp').textContent=P; g('.a01u-vl').textContent=L;
+      var need=3*S+10, cap=P*T, cost=P*T*4+50, q=Math.min(1,cap/need);
+      g('.a01u-need').textContent=need+' kishi-hafta'; g('.a01u-cap').textContent=cap+' kishi-hafta'; g('.a01u-cost').textContent=cost+' mln'; g('.a01u-q').textContent=Math.round(q*100)+'%';
+      var bar=g('.a01u-bar i'); bar.style.width=Math.round(q*100)+'%'; bar.style.background=q>=1?'var(--ok)':(q>=.8?'var(--warn)':'var(--bad)');
+      var v; if(q<1&&cost>L) v=':ik-xato: Na muddatga, na byudjetga sig‘maydi.'; else if(q<1) v=':ik-ogoh: Jamoa salohiyati yetmaydi: hajmning '+Math.round(q*100)+'% i bajariladi — hajmni qisqartiring, muddatni yoki jamoani oshiring.'; else if(cost>L) v=':ik-ogoh: Ish bajariladi, lekin byudjet limiti '+(cost-L)+' mln ga oshib ketdi.'; else v=':ik-ok: Loyiha muvozanatda: hajm bajariladi, xarajat limit ichida. Zaxira: '+(L-cost)+' mln, ortiqcha salohiyat: '+(cap-need)+' kishi-hafta.';
+      g('.a01u-v').innerHTML=v;
+      tri(q, T/26, Math.min(1,cost/600));
+      if(S===20&&T===12&&L>=400&&P===6) mark('m1');
+      if(T===12&&L===250&&S===12&&q>=1&&cost<=L) mark('m2');
+      if(S===20&&T===8&&q>=1&&cost<=400&&L>=cost) mark('m3');
+      var n=0; g('.a01u-m').innerHTML=M.map(function(m){ if(done[m[0]]) n++; return '<li class="'+(done[m[0]]?'ok':'')+'">'+m[1]+'</li>'; }).join('')+(n===M.length?'<li class="ok">Barcha missiyalar bajarildi! Xulosa: muddatni qisqartirish jamoani oshirishni talab qiladi, byudjetni qisqartirish esa hajmni kesishni. <span class="xp">+30 XP</span></li>':'');
+    }
+    Array.prototype.forEach.call(w.querySelectorAll('input'),function(i){ i.addEventListener('input',upd); });
+    upd();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Hayotda bunday chiziqli emas</span><p>Simulyatorda mehnat kishilar soniga to‘g‘ri proporsional. Real loyihada yangi odamlarni o‘rgatish va kommunikatsiya vaqt oladi. F. Bruks («Afsonaviy kishi-oy», 1975) qoidasi: <b>kechikayotgan dasturiy loyihaga odam qo‘shish uni yanada kechiktiradi</b>. Shuning uchun muddatni jamoa hisobiga cheksiz qisqartirib bo‘lmaydi.</p></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Muddatni qisqartirish","task":"<p>Simulyatorda: 20 ta tizim, 12 hafta, 6 kishi. Endi muddatni <b>6 hafta</b>ga tushiring, jamoani o‘zgartirmang.</p>","predict":{"q":"Bajarilish darajasi qancha bo‘ladi?","o":["100%","Taxminan 51%","Taxminan 85%","0%"],"a":1},"result":"6 × 6 = 36 kishi-hafta; 36 / 70 ≈ 51%.","why":"Mehnat hajmi o‘zgarmadi, salohiyat ikki barobar kamaydi — ishning yarmi bajarilmay qoladi."},
+   {"t":"Hajmni kengaytirish","task":"<p>20 ta tizim, 12 hafta, 6 kishi, limit 400. Endi hajmni <b>25 ta</b> tizimga oshiring.</p>","predict":{"q":"Nima bo‘ladi?","o":["Hech narsa o‘zgarmaydi","Bajarilish 100% dan pastga tushadi","Xarajat avtomatik kamayadi","Byudjet limiti oshib ketadi"],"a":1},"result":"Mehnat 85 kishi-hafta, salohiyat 72 — taxminan 85%.","why":"«Hajmning sudralib kengayishi» (scope creep) — loyihalarning eng keng tarqalgan muammosi: talab qo‘shildi, resurs qo‘shilmadi."},
+   {"t":"Rojers hisobi","task":"<p>Kichik biznes uchun antivirus-xizmat bozori: 12 000 korxona.</p>","predict":{"q":"Erta ko‘pchilik nechta korxona?","o":["4 080","1 620","300","6 000"],"a":0},"result":"12 000 × 34% = 4 080.","why":"Erta ko‘pchilik — 34%. Eng katta va eng pragmatik segment."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">8 ta topshiriq: tasniflash, tartiblash va 3 ta Python dasturi (<b>Tekshirish</b> tugmasi testlar bilan). <code>input()</code> ni taklif matnisiz yozing.</p>
+
+  <div class="w-match" data-title="1. Keys va innovatsiya turi (Oslo, 2005)"><script type="application/json">
+  [["Bank ilovasiga yuz orqali kirish funksiyasi qo‘shildi","Mahsulot"],["Zaifliklarni skanerlash dasturchilarning har bir kod yuklashida avtomatik ishga tushadigan qilindi","Jarayon"],["Pentest xizmati «natija bo‘lmasa — to‘lov yo‘q» shartida sotila boshlandi","Marketing"],["Xavfsizlik bo‘limi har bir IT jamoaga biriktirilgan «security champion»lar tarmog‘iga aylantirildi","Tashkiliy"],["Do‘kon tovarlarini onlayn platformada muddatli to‘lov bilan sotishni boshladi","Marketing"],["Ombor hisobini qog‘ozdan shtrix-kod skanerlariga o‘tkazish","Jarayon"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Yangilik darajasini aniqlang"><script type="application/json">
+  [{"q":"Antivirus dasturining tahdidlar bazasini yangilash tezligi ikki barobar oshirildi.","o":["Inkremental","Radikal","Buzuvchi","Innovatsiya emas"],"a":0,"e":"Mavjud mahsulot yaxshilandi, tamoyil o‘sha."},
+   {"q":"Parol o‘rniga kriptografik kalitlar juftligiga asoslangan parolsiz kirish (passkey) joriy etildi.","o":["Radikal","Inkremental","Marketing","Buzuvchi"],"a":0,"e":"Autentifikatsiya tamoyili tubdan o‘zgaradi."},
+   {"q":"Arzon bulutli xizmat avval kichik firmalarga xizmat qildi, so‘ng yirik kompaniyalarning qimmat apparat yechimlarini siqib chiqara boshladi.","o":["Buzuvchi","Inkremental","Tashkiliy","Radikal, lekin buzuvchi emas"],"a":0,"e":"Kristensen ta’rifi bo‘yicha klassik buzuvchi innovatsiya."},
+   {"q":"Startap ichki elektron jadvalni chiroyliroq rangga bo‘yadi.","o":["Innovatsiya emas (sezilarli yaxshilanish yo‘q)","Radikal","Buzuvchi","Mahsulot innovatsiyasi"],"a":0,"e":"Oslo qo‘llanmasi «sezilarli» yaxshilanishni talab qiladi."}]
+  </script></div>
+
+  <div class="w-order" data-title="3. DLP tizimining yo‘li: TRL bo‘yicha tartiblang" data-desc="Mahalliy DLP mahsuloti rivojlanishining bosqichlarini TRL o‘sishi tartibida joylang."><script type="application/json">
+  ["Ilmiy maqolada hujjatlarni mazmuni bo‘yicha tasniflash usuli taklif qilindi","Usul kichik dasturiy prototipda ishlashi isbotlandi","Prototip laboratoriyada sintetik hujjatlarda tasdiqlandi","Tizim real tashkilot hujjatlari nusxasida sinaldi","Hamkor bankning ishchi tarmog‘ida pilot rejimida ishladi","Mahsulot sertifikatlanib, bir nechta mijozda barqaror ishlamoqda"]
+  </script></div>
+
+  <div class="w-py" data-title="4. Rojers kalkulyatori" data-desc="Bozor hajmi N (butun son) kiritiladi. Besh qator chiqaring: toifa nomi va mijozlar soni. Butun qismini oling: N*25//1000, N*135//1000, N*340//1000, N*340//1000, N*160//1000." data-stdin="40000">
+  <script type="text/plain" class="kod">
+N = int(input())
+print("Innovatorlar:", N * 25 // 1000)
+# qolgan to‘rt qatorni yozing
+  </script>
+  <script type="application/json" class="testlar">[{"in":"40000","out":"Innovatorlar: 1000\nErta qabul qiluvchilar: 5400\nErta ko‘pchilik: 13600\nKech ko‘pchilik: 13600\nOrqada qoluvchilar: 6400"},{"in":"1234","out":"Innovatorlar: 30\nErta qabul qiluvchilar: 166\nErta ko‘pchilik: 419\nKech ko‘pchilik: 419\nOrqada qoluvchilar: 197","nom":"kasr qismi tashlanadi"},{"in":"100","out":"Innovatorlar: 2\nErta qabul qiluvchilar: 13\nErta ko‘pchilik: 34\nKech ko‘pchilik: 34\nOrqada qoluvchilar: 16"}]</script>
+  <script type="text/plain" class="yechim">
+N = int(input())
+print("Innovatorlar:", N * 25 // 1000)
+print("Erta qabul qiluvchilar:", N * 135 // 1000)
+print("Erta ko‘pchilik:", N * 340 // 1000)
+print("Kech ko‘pchilik:", N * 340 // 1000)
+print("Orqada qoluvchilar:", N * 160 // 1000)
+  </script></div>
+
+  <div class="w-tf" data-title="5. Loyihami yoki operatsion faoliyatmi?"><script type="application/json">
+  [{"s":"SOC tahlilchisining har kungi hodisalar navbatchiligi — loyiha.","a":false,"e":"Takrorlanuvchi, doimiy — operatsion faoliyat."},
+   {"s":"Universitetda ISO/IEC 27001 sertifikatiga tayyorgarlik — loyiha.","a":true,"e":"Aniq natija (sertifikat) va muddatga ega vaqtinchalik ish."},
+   {"s":"Har oy xodimlarga fishing haqida eslatma yuborish — loyiha.","a":false,"e":"Doimiy takrorlanuvchi ish. Ammo bu tizimni birinchi marta yaratish loyiha bo‘lgan."},
+   {"s":"Hokimiyat uchun videokuzatuv tizimini o‘rnatish — loyiha.","a":true,"e":"Noyob natija, boshlanishi va tugashi bor."},
+   {"s":"Bank mobil ilovasining yangi versiyasini ishlab chiqish — loyiha.","a":true,"e":"Har bir reliz — aniq natijali vaqtinchalik ish."}]
+  </script></div>
+
+  <div class="w-match" data-title="6. Standart yoki yondashuv va uning belgisi"><script type="application/json">
+  [["PMBOK Guide","PMI chiqaradigan, tamoyillar va samaradorlik sohalariga asoslangan bilimlar to‘plami"],["PRINCE2","Biznes-asoslash va bosqichlar bo‘yicha boshqaruv; 7 tamoyil, 7 tema, 7 jarayon"],["Scrum","Sprintlar, Product Owner, Scrum Master va dasturchilar"],["Kanban","Ish oqimini vizuallashtirish va bajarilayotgan ishlar sonini cheklash"],["ISO 21502","Loyiha boshqaruvi bo‘yicha xalqaro standart yo‘riqnomasi"],["Stage-Gate","G‘oyalarni bosqichlar va darvozalar orqali saralash"]]
+  </script></div>
+
+  <div class="w-py" data-title="7. Diffuziya bosqichi" data-desc="Jami qamrov foizi (kasr bo‘lishi mumkin) kiritiladi. Hozir qaysi toifa qo‘shilayotganini chiqaring: ≤ 2.5 — «Innovatorlar», ≤ 16 — «Erta qabul qiluvchilar», ≤ 50 — «Erta ko‘pchilik», ≤ 84 — «Kech ko‘pchilik», ≤ 100 — «Orqada qoluvchilar». 0 dan kichik yoki 100 dan katta bo‘lsa — «Noto‘g‘ri qiymat»." data-stdin="30">
+  <script type="text/plain" class="kod">
+p = float(input())
+# chegaralarni tekshiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"30","out":"Erta ko‘pchilik"},{"in":"2.5","out":"Innovatorlar","nom":"chegara 2.5"},{"in":"2.6","out":"Erta qabul qiluvchilar"},{"in":"16","out":"Erta qabul qiluvchilar","nom":"chegara 16"},{"in":"50","out":"Erta ko‘pchilik","nom":"chegara 50"},{"in":"84.1","out":"Orqada qoluvchilar"},{"in":"84","out":"Kech ko‘pchilik"},{"in":"120","out":"Noto‘g‘ri qiymat"},{"in":"-1","out":"Noto‘g‘ri qiymat"}]</script>
+  <script type="text/plain" class="yechim">
+p = float(input())
+if p < 0 or p > 100:
+    print("Noto‘g‘ri qiymat")
+elif p <= 2.5:
+    print("Innovatorlar")
+elif p <= 16:
+    print("Erta qabul qiluvchilar")
+elif p <= 50:
+    print("Erta ko‘pchilik")
+elif p <= 84:
+    print("Kech ko‘pchilik")
+else:
+    print("Orqada qoluvchilar")
+  </script></div>
+
+  <div class="w-py" data-title="8. Temir uchburchak kalkulyatori" data-desc="Uch qator kiritiladi: tizimlar soni S, muddat W (hafta), byudjet limiti L (mln so‘m). Shartli model: mehnat = 3·S + 10 kishi-hafta; kerakli jamoa = mehnat / W ning yuqoriga yaxlitlangani; xarajat = jamoa · W · 4 + 50. Chiqish: «Jamoa: X kishi», «Xarajat: Y mln so‘m» va «Byudjetga sig‘adi» yoki «Byudjetga sig‘maydi»." data-stdin="20\n12\n400">
+  <script type="text/plain" class="kod">
+import math
+S = int(input())
+W = int(input())
+L = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"20\n12\n400","out":"Jamoa: 6 kishi\nXarajat: 338 mln so‘m\nByudjetga sig‘adi"},{"in":"30\n10\n400","out":"Jamoa: 10 kishi\nXarajat: 450 mln so‘m\nByudjetga sig‘maydi"},{"in":"10\n4\n200","out":"Jamoa: 10 kishi\nXarajat: 210 mln so‘m\nByudjetga sig‘maydi","nom":"qisqa muddat"},{"in":"10\n10\n210","out":"Jamoa: 4 kishi\nXarajat: 210 mln so‘m\nByudjetga sig‘adi","nom":"limitga teng"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+S = int(input())
+W = int(input())
+L = int(input())
+mehnat = 3 * S + 10
+jamoa = math.ceil(mehnat / W)
+xarajat = jamoa * W * 4 + 50
+print("Jamoa:", jamoa, "kishi")
+print("Xarajat:", xarajat, "mln so‘m")
+if xarajat <= L:
+    print("Byudjetga sig‘adi")
+else:
+    print("Byudjetga sig‘maydi")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Prototipni «innovatsiya» deb yozish</td><td>Ekspert arizani «ixtiro» deb baholaydi</td><td>«Joriy etilsa, … innovatsiyasi bo‘ladi» deb aniq yozing</td></tr>
+    <tr><td>Bir keysga bir nechta turni «hammasi» deb qo‘yish</td><td>Tahlil chuqurligi yo‘qoladi</td><td>Asosiy turini belgilang, ikkilamchisini izohda ayting</td></tr>
+    <tr><td>TRL ni «his-tuyg‘u» bilan qo‘yish</td><td>Grant arizasida asossiz da’vo</td><td>Har bir TRL uchun dalil: qayerda, qanday sharoitda sinalgan</td></tr>
+    <tr><td>Kerakli jamoani oddiy bo‘lish bilan pastga yaxlitlash</td><td>5,8 → 5 kishi — ish bitmaydi</td><td>Odamlar butun son: yuqoriga yaxlitlang (<code>math.ceil</code>)</td></tr>
+    <tr><td>Byudjetga faqat ish haqini kiritish</td><td>Litsenziya, uskuna, xavf zaxirasi unutiladi</td><td>Mehnat + boshqa to‘g‘ridan-to‘g‘ri xarajatlar + zaxira</td></tr>
+    <tr><td>Rojers foizlarini jami qamrov bilan aralashtirish</td><td>«Erta ko‘pchilik — 34% gacha» degan xato</td><td>Toifa ulushi 34%, lekin jami qamrov chegarasi 50%</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: innovatsiya pasporti</h3>
+    <p>Axborot xavfsizligi sohasidan o‘z startap g‘oyangiz uchun inkubatorga topshiriladigan <b>innovatsiya pasporti</b>ni to‘ldiring. Tizim pasportni ekspert talablari bo‘yicha tekshiradi. Barcha talablar bajarilsa, pasport kartasini rasmga olib, Discord’dagi dars postiga yuboring. <span class="xp">+60 XP</span></p>
+    <div class="card" id="a01-pas">
+      <style>
+        #a01-pas .a01p-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+        @media(max-width:720px){#a01-pas .a01p-f{grid-template-columns:1fr}}
+        #a01-pas label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--text-2)}
+        #a01-pas input,#a01-pas select,#a01-pas textarea{padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:500 .92rem var(--f-body)}
+        #a01-pas textarea{min-height:64px;resize:vertical}
+        #a01-pas .a01p-w{grid-column:1/-1}
+        #a01-pas .a01p-r{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:5px}
+        #a01-pas .a01p-r li{font-size:.88rem;padding:6px 10px;border-radius:8px;background:var(--surface-2)}
+        #a01-pas .a01p-r li.ok{color:var(--ok)} #a01-pas .a01p-r li.no{color:var(--bad)}
+        #a01-pas .a01p-card{margin-top:12px;padding:16px 18px;border-radius:16px;border:2px solid var(--accent);background:rgba(var(--accent-rgb),.08);display:none}
+        #a01-pas .a01p-card h4{margin:0 0 8px}
+        #a01-pas .a01p-card table{width:100%;border-collapse:collapse;font-size:.9rem}
+        #a01-pas .a01p-card td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+        #a01-pas .a01p-card td:first-child{width:34%;color:var(--text-2)}
+      </style>
+      <div class="a01p-f">
+        <label>Loyiha nomi<input data-k="nom" placeholder="masalan: PhishGuard UZ"></label>
+        <label>Maqsadli mijoz (segment)<input data-k="mijoz" placeholder="masalan: viloyat tijorat banklari"></label>
+        <label class="a01p-w">Muammo (kamida 40 belgi)<textarea data-k="muammo" placeholder="Mijozning qaysi og‘rig‘ini hal qilasiz? Raqam yoki fakt bilan."></textarea></label>
+        <label class="a01p-w">Yechim (kamida 40 belgi)<textarea data-k="yechim" placeholder="Nima taklif qilasiz va u mavjud yechimlardan nimasi bilan farq qiladi?"></textarea></label>
+        <label>Innovatsiya turi (Oslo, 2005)<select data-k="tur"><option value="">— tanlang —</option><option>Mahsulot</option><option>Jarayon</option><option>Marketing</option><option>Tashkiliy</option></select></label>
+        <label>Yangilik darajasi<select data-k="daraja"><option value="">— tanlang —</option><option>Inkremental</option><option>Radikal</option><option>Buzuvchi</option></select></label>
+        <label>TRL (1–9)<input data-k="trl" type="number" min="1" max="9"></label>
+        <label>TRL dalili (qayerda sinalgan?)<input data-k="dalil" placeholder="masalan: universitet pochtasi nusxasida 1 oy"></label>
+        <label class="a01p-w">SMART maqsad (raqam va muddat bo‘lsin)<input data-k="smart" placeholder="masalan: 2027-yil iyunigacha 3 ta bankda pilot, noto‘g‘ri signallar 5% dan kam"></label>
+        <label>Manfaatdor tomonlar (vergul bilan, kamida 3 ta)<input data-k="mt" placeholder="bank, regulyator, jamoa, investor"></label>
+        <label>Muddat (oy) va byudjet (mln so‘m)<input data-k="mb" placeholder="masalan: 9 oy, 350 mln"></label>
+      </div>
+      <p style="margin:12px 0 0"><button type="button" class="btn sm primary a01p-go">Pasportni tekshirish</button></p>
+      <ul class="a01p-r"></ul>
+      <div class="a01p-card"></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a01-pas'); if(!w) return;
+      function v(k){ var e=w.querySelector('[data-k="'+k+'"]'); return (e.value||'').trim(); }
+      function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+      w.querySelector('.a01p-go').addEventListener('click',function(){
+        var t=+v('trl'), R=[
+          ['Nom berilgan',v('nom').length>=3],
+          ['Maqsadli mijoz aniq',v('mijoz').length>=5],
+          ['Muammo kamida 40 belgi',v('muammo').length>=40],
+          ['Yechim kamida 40 belgi',v('yechim').length>=40],
+          ['Innovatsiya turi va darajasi tanlangan',!!v('tur')&&!!v('daraja')],
+          ['TRL 1–9 oralig‘ida va dalil bilan',t>=1&&t<=9&&Math.floor(t)===t&&v('dalil').length>=10],
+          ['Radikal yoki buzuvchi deb yozilgan bo‘lsa, yechimda farq izohlangan (kamida 80 belgi)',(v('daraja')==='Inkremental'||!v('daraja'))?true:v('yechim').length>=80],
+          ['SMART maqsadda raqam bor',/\d/.test(v('smart'))],
+          ['SMART maqsadda muddat bor (yil, oy yoki sana)',/(20\d\d|yil|oy|hafta|kun|\d{1,2}\.\d{1,2})/i.test(v('smart'))],
+          ['Kamida 3 ta manfaatdor tomon',v('mt').split(',').filter(function(x){ return x.trim().length>1; }).length>=3],
+          ['Muddat va byudjet raqam bilan',(v('mb').match(/\d+/g)||[]).length>=2]
+        ], n=0;
+        w.querySelector('.a01p-r').innerHTML=R.map(function(r){ if(r[1]) n++; return '<li class="'+(r[1]?'ok':'no')+'">'+(r[1]?'✓ ':'✗ ')+r[0]+'</li>'; }).join('')+'<li><b>Natija: '+n+' / '+R.length+'</b></li>';
+        var c=w.querySelector('.a01p-card');
+        if(n===R.length){ c.style.display='block'; c.innerHTML='<h4>:ik-hujjat: Innovatsiya pasporti — '+esc(v('nom'))+'</h4><table>'+[['Mijoz',v('mijoz')],['Muammo',v('muammo')],['Yechim',v('yechim')],['Tur / daraja',v('tur')+' / '+v('daraja')],['TRL',t+' — '+v('dalil')],['SMART maqsad',v('smart')],['Manfaatdor tomonlar',v('mt')],['Muddat va byudjet',v('mb')]].map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>'; }).join('')+'</table><p style="margin:10px 0 0;font-weight:600">:ik-kubok: Pasport ekspert talablariga javob beradi. <span class="xp">+60 XP</span></p>'; }
+        else { c.style.display='none'; }
+      });
+    })();
+    </script>
+    <p><b>Muhokama:</b> pasportingizdagi TRL va daraja qaysi loyiha boshqaruvi yondashuvini (klassik yoki Agile) talab qiladi? Javobni pasport ostiga 2–3 gap bilan yozing.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Prototip universitet pochtasining sinov nusxasida bir oy muvaffaqiyatli ishladi. Eng mos TRL?","o":["TRL 5","TRL 1","TRL 9","TRL 8"],"a":0,"e":"Tegishli (real ma’lumotlarga yaqin) muhitda tasdiqlangan."},
+   {"q":"Bozor 8 000 korxona. Erta qabul qiluvchilar nechta?","o":["1 080","200","2 720","1 280"],"a":0,"e":"8 000 × 13,5% = 1 080."},
+   {"q":"Mehnat 70 kishi-hafta, muddat 10 hafta. Kamida necha kishi kerak?","o":["7","6","8","10"],"a":0,"e":"70 / 10 = 7 (yuqoriga yaxlitlash shart emas — aniq bo‘linadi)."},
+   {"q":"Byudjet qisqartirildi, muddat o‘zgarmadi. Hajmni saqlab qolish uchun nima qilish kerak?","o":["Bu modelda imkonsiz — hajmni kesish yoki sifatni pasaytirish kerak","Jamoani oshirish","Hech narsa","Muddatni qisqartirish"],"a":0,"e":"Jamoani oshirish xarajatni yanada oshiradi."},
+   {"q":"Narxni oylik obuna ko‘rinishiga o‘tkazish qaysi innovatsiya turi?","o":["Marketing","Mahsulot","Jarayon","Tashkiliy"],"a":0,"e":"Narx belgilash usuli — marketing."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Keysni tasniflashda qaysi uchta savol beriladi?</summary><p>Nima yangi (Oslo bo‘yicha tur)? Qanchalik yangi (inkremental, radikal, buzuvchi)? Qanchalik tayyor (TRL)? Qo‘shimcha — innovatsiyami yoki hali ixtiromi (joriy etilganmi)?</p></details>
+    <details class="qa"><summary>Bitta yechim ham mahsulot, ham jarayon innovatsiyasi bo‘lishi mumkinmi?</summary><p>Ha, kontekstga bog‘liq: mijozga sotilsa — ishlab chiquvchi uchun mahsulot innovatsiyasi; xaridor uni o‘z ichki ishida qo‘llasa — xaridor uchun jarayon innovatsiyasi.</p></details>
+    <details class="qa"><summary>TRL ni qanday asoslash kerak?</summary><p>Qayerda (laboratoriya, tegishli muhit, real ishchi muhit), qanday ma’lumotlar bilan va qancha vaqt sinalganini ko‘rsatib; dalilsiz TRL — ekspert uchun ishonchsiz.</p></details>
+    <details class="qa"><summary>Rojers modelida toifa ulushi va jami qamrov chegarasi farqini tushuntiring.</summary><p>Toifa ulushi — shu toifaning o‘zi (erta ko‘pchilik 34%); jami qamrov chegarasi — oldingi toifalar bilan birga (erta ko‘pchilik tugaganda jami 50%).</p></details>
+    <details class="qa"><summary>«Temir uchburchak» nima va uning elementlari qanday bog‘langan?</summary><p>Hajm, muddat va byudjet. Biri o‘zgarsa, muvozanatni saqlash uchun boshqasi (yoki sifat) o‘zgaradi: muddat qisqarsa — jamoa va byudjet oshadi, byudjet qisqarsa — hajm kesiladi.</p></details>
+    <details class="qa"><summary>Bruks qonuni nima deydi?</summary><p>Kechikayotgan dasturiy loyihaga odam qo‘shish uni yanada kechiktiradi: yangi a’zolarni o‘rgatish va kommunikatsiya xarajatlari ortadi.</p></details>
+    <details class="qa"><summary>Innovatsiya pasportida nimalar bo‘lishi kerak?</summary><p>Nom, mijoz segmenti, muammo, yechim va farqi, innovatsiya turi va darajasi, TRL va dalili, SMART maqsad, manfaatdor tomonlar, muddat va byudjet.</p></details>
+    <details class="qa"><summary>SMART maqsadning beshta mezonini ayting va misol keltiring.</summary><p>Aniq, o‘lchanadigan, erishiladigan, dolzarb, muddatli. Masalan: «2027-yil iyunigacha 3 ta bankda pilot, noto‘g‘ri signallar 5% dan kam».</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (9 soat): <b>«Innovatsiyalarning loyihalardagi o‘rni. Loyihalarning turlari va ularning o‘rni, mohiyatini o‘rganish.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi tashkilot uchun <b>3 ta innovatsion loyiha</b> g‘oyasini taklif qiling: biri inkremental, biri radikal, biri buzuvchi xarakterda.</li>
+    <li>Har biri uchun: Oslo turi, TRL (taxminiy, asos bilan), loyiha turi (tadqiqot, pilot, joriy etish, tijoratlashtirish) va mos boshqaruv yondashuvi (PMBOK/PRINCE2, Scrum, gibrid).</li>
+    <li>Bittasini tanlab, «temir uchburchak» hisobini o‘z shartli raqamlaringiz bilan bajaring (mehnat, jamoa, xarajat) va byudjet 20% qisqarsa nima qurbon qilinishini yozing.</li>
+    <li>Boss leveldagi innovatsiya pasportini shu loyiha uchun to‘ldirib, kartani ilova qiling.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: tashkilot"><script type="application/json">
+  ["Viloyat tijorat banki","To‘lov tizimi operatori","Onlayn savdo platformasi","Taksi va yetkazib berish xizmati","Mobil aloqa operatori","Shahar hokimiyati","Universitet","Ko‘p tarmoqli klinika","Savdo tarmog‘i (supermarketlar)","Energetika taqsimlash korxonasi","IT Park rezidenti — dasturiy ta’minot ishlab chiqaruvchi","Logistika kompaniyasi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>3 ta loyiha g‘oyasi turli darajada va to‘g‘ri tasniflangan</td><td>1,5</td></tr>
+    <tr><td>TRL, loyiha turi va boshqaruv yondashuvi asoslangan</td><td>1,5</td></tr>
+    <tr><td>Temir uchburchak hisobi va qisqartirish ssenariysi</td><td>1</td></tr>
+    <tr><td>Innovatsiya pasporti to‘liq (barcha talablar bajarilgan)</td><td>1</td></tr>
+  </tbody></table></div>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul: fan, amaliy mashg‘ulot raqami va mavzusi, F.I.Sh., guruh, variant</li>
+    <li data-pts="2">Mustaqil topshiriqlar natijalari (ekran rasmlari: barcha testlar yashil)</li>
+    <li data-pts="1">Temir uchburchak simulyatorining uchala missiyasi bajarilgan ekran rasmi</li>
+    <li data-pts="1">Innovatsiya pasporti kartasi va muhokama savoliga javob</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Uch savol</b>Nima yangi? Qanchalik yangi? Qanchalik tayyor? — tur, daraja, TRL.</div>
+    <div><b>Ixtiro → innovatsiya</b>Joriy etilmagan prototip hali innovatsiya emas.</div>
+    <div><b>TRL dalil bilan</b>Har bir daraja — qayerda va qanday sinalganining isboti.</div>
+    <div><b>Rojers</b>Toifa ulushi va jami qamrov chegaralari: 2,5 · 16 · 50 · 84 · 100%.</div>
+    <div><b>Loyiha ≠ operatsiya</b>Vaqtinchalik va noyob — loyiha; doimiy va takroriy — operatsiya.</div>
+    <div><b>Temir uchburchak</b>Hajm, muddat, byudjet: biri o‘zgarsa, boshqasi ham o‘zgaradi.</div>
+    <div><b>Pasport</b>Muammo, yechim, mijoz, tur, TRL, SMART maqsad — inkubatorga kirish chiptasi.</div>
+  </div>
+</section>

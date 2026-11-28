@@ -1,0 +1,604 @@
+<!--meta
+{
+  "lead": "Grant komissiyasi a’zosi bitta arizani o‘rtacha bir necha daqiqada «saralaydi»: byudjet jamlanmasa, maqsad o‘lchab bo‘lmasa yoki shakl to‘liq bo‘lmasa — g‘oya qanchalik zo‘r bo‘lmasin, ariza o‘qilmay qoladi. Bu darsda loyiha hujjatlari qanday bosqichlarda tayyorlanishi va takomillashtirilishini, loyiha qiymati qanday hisoblanishini (smeta, NPV, IRR, qoplash muddati) va tanlov «shakl»larini xatosiz to‘ldirishni o‘rganasiz.",
+  "goals": [
+    "loyiha hayotiy siklining har bir bosqichida qaysi hujjatlar tayyorlanishini va ularni kim tasdiqlashini ayta olasiz",
+    "hujjat tayyorlashning qoralama → ekspertiza → tasdiq → bazaviy versiya → o‘zgarishlar nazorati zanjirini qo‘llay olasiz",
+    "loyiha nizomini (project charter) SMART maqsadlar va aniq doira bilan tuza olasiz",
+    "xarajatlarni tasniflab (CAPEX/OPEX, to‘g‘ridan-to‘g‘ri/bilvosita, zaxiralar) loyiha smetasini shakllantira olasiz",
+    "NPV, IRR, PI, oddiy va diskontlangan qoplash muddatini hisoblab, loyihaning moliyaviy samaradorligini baholay olasiz",
+    "axborot xavfsizligi loyihalari uchun ALE va ROSI ko‘rsatkichlarini qo‘llay olasiz",
+    "grant va tanlov arizalaridagi standart shakllarni (ariza, smeta, kalendar reja, logframe) xatosiz to‘ldira olasiz"
+  ],
+  "z": "Hujjat — loyihaning yuzi",
+  "pyto": "Semestr boshida tanlagan axborot xavfsizligi g‘oyangizni (SOC, DLP, kiberxavfsizlik startapi…) shu darsda «qog‘ozga» tushiramiz: nizom, smeta va NPV. Sahifadagi kalkulyatorlarga o‘z raqamlaringizni kiritib boring — dars oxirida tayyor qoralamangiz bo‘ladi."
+}
+-->
+<div class="hook"><b class="q">Nega zo‘r g‘oya grantdan o‘tmaydi?</b><p>Tasavvur qiling: jamoangiz universitet uchun arzon SOC (xavfsizlik monitoringi markazi) g‘oyasini topdi. Texnik qismi ajoyib. Lekin arizada «maqsad — xavfsizlikni oshirish» deb yozilgan (qancha? qachongacha?), smetadagi qatorlar yig‘indisi «Jami» katagiga mos kelmaydi, kalendar rejada 14 oylik ish 12 oylik loyihaga «sig‘dirilgan». Ekspert bunday arizani ko‘pincha mazmuniga o‘tmasdan chetga qo‘yadi. <b>Loyiha hujjati — g‘oyaning yuzi</b>: uni tayyorlash ham, takomillashtirish ham alohida mahorat.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Loyiha nizomi (Project Charter)","d":"Loyihani rasman boshlovchi va rahbarga vakolat beruvchi qisqa hujjat: maqsad, doira, muddat, byudjet, homiy, asosiy xavflar."},
+   {"t":"Biznes-keys (Business case)","d":"Loyiha nima uchun kerakligini asoslovchi hujjat: muammo, variantlar, foyda va xarajatlar, tavsiya etilgan variant."},
+   {"t":"TIA / TEO (Feasibility study)","d":"Texnik-iqtisodiy asoslash: loyiha texnik jihatdan bajariladimi va iqtisodiy jihatdan o‘zini oqlaydimi — degan savolga javob."},
+   {"t":"Bazaviy reja (Baseline)","d":"Tasdiqlangan va «muzlatilgan» doira, jadval va xarajat rejasi. Haqiqiy natijalar aynan shu bilan solishtiriladi."},
+   {"t":"O‘zgarishlarni boshqarish (Change control)","d":"Bazaviy rejaga har qanday o‘zgartirish faqat so‘rov, ta’sir tahlili va tasdiq orqali kiritiladigan tartib."},
+   {"t":"Smeta (Budget)","d":"Loyiha xarajatlarining moddalar bo‘yicha batafsil hisob-kitobi va ularning jami."},
+   {"t":"Logframe (mantiqiy freym matritsasi)","d":"Maqsad – vazifa – natijalar – tadbirlarni ko‘rsatkichlar, tekshirish manbalari va farazlar bilan bog‘lovchi 4×4 jadval. Xalqaro grantlarda keng ishlatiladi."},
+   {"t":"NPV (sof joriy qiymat)","d":"Kelajakdagi pul oqimlarining bugungi qiymatlari yig‘indisidan boshlang‘ich investitsiyani ayirish. NPV &gt; 0 — loyiha talab qilingan daromadlilikdan ko‘proq beradi."},
+   {"t":"IRR (ichki daromadlilik me’yori)","d":"NPV nolga teng bo‘ladigan diskont stavkasi. IRR kapital narxidan yuqori bo‘lsa, loyiha jozibador."},
+   {"t":"Zaxira (Reserve)","d":"Kutilmagan xarajatlar uchun mablag‘: favqulodda zaxira (contingency, ma’lum xavflar uchun) va boshqaruv zaxirasi (management reserve, noma’lum xavflar uchun)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Hujjatlarni shakllantirish" data-sub="7.1-mavzu">
+  <h2>Loyiha xujjatlarni shakllantirish</h2>
+  <p class="lead-p">Loyiha hujjatlari — bu «qog‘ozbozlik» emas, balki loyiha haqidagi <b>kelishuvlarning yozma xotirasi</b>. Nima qilamiz, nima qilmaymiz, qancha pul va vaqt ketadi, kim nimaga javob beradi — bularning hammasi og‘zaki aytilsa, uch oydan keyin har kim o‘zicha eslaydi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Loyiha hujjatlari</strong> — loyihaning maqsadi, doirasi, rejalari, resurslari, holati va natijalarini qayd etuvchi, belgilangan tartibda tayyorlanadigan, kelishiladigan va tasdiqlanadigan hujjatlar majmui. Ular loyiha hayotiy siklining har bir bosqichida yaratiladi va yangilanadi.</p></div>
+
+  <h3>Hayotiy sikl bosqichlari bo‘yicha hujjatlar</h3>
+  <p>PMBOK va PRINCE2 kabi standartlar hujjatlarni loyiha bosqichlariga bog‘laydi. Quyidagi jadval — universitetda SOC qurish loyihasi misolida eng ko‘p uchraydigan to‘plam.</p>
+  <div class="table-wrap"><div class="cap">7.1-jadval. Loyiha bosqichlari va asosiy hujjatlar</div>
+  <table><thead><tr><th>Bosqich</th><th>Hujjatlar</th><th>Savol</th><th>Kim tasdiqlaydi</th></tr></thead><tbody>
+    <tr><td><b>Tashabbus</b> (Initiating)</td><td>Konsepsiya (g‘oya varaqasi), biznes-keys, TIA, loyiha nizomi</td><td>Nima uchun? Arziydimi?</td><td>Homiy, rahbariyat, investor</td></tr>
+    <tr><td><b>Rejalashtirish</b> (Planning)</td><td>Loyihani boshqarish rejasi, ishlar tuzilmasi (WBS), kalendar reja (Gantt), smeta, xavflar reyestri, RACI matritsasi, kommunikatsiya rejasi, texnik topshiriq</td><td>Qanday, qachon, qancha?</td><td>Loyiha qo‘mitasi, homiy</td></tr>
+    <tr><td><b>Ijro</b> (Executing)</td><td>Shartnomalar, xaridlar hujjatlari, ish hujjatlari, uchrashuv bayonnomalari</td><td>Reja bo‘yicha bajarilyaptimi?</td><td>Loyiha rahbari</td></tr>
+    <tr><td><b>Monitoring</b> (Monitoring &amp; Controlling)</td><td>Holat hisobotlari, o‘zgarish so‘rovlari, muammolar jurnali, xavflar reyestrining yangilanishi</td><td>Rejadan og‘ish bormi?</td><td>Loyiha rahbari, qo‘mita</td></tr>
+    <tr><td><b>Yakunlash</b> (Closing)</td><td>Qabul-topshirish dalolatnomasi, yakuniy hisobot, «olingan saboqlar» (lessons learned)</td><td>Maqsadga erishdikmi?</td><td>Buyurtmachi, homiy</td></tr>
+  </tbody></table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 170" role="img" aria-label="Loyiha hujjatlari oqimi">
+      <defs><marker id="m07a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/></marker></defs>
+      <g font-family="Manrope, sans-serif" font-size="12" text-anchor="middle">
+        <rect x="8" y="50" width="100" height="56" rx="12" fill="#F59E0B" fill-opacity=".14" stroke="#F59E0B"/><text x="58" y="74" fill="currentColor" font-weight="700">Konsepsiya</text><text x="58" y="92" fill="currentColor" opacity=".75">1–2 bet</text>
+        <rect x="128" y="50" width="100" height="56" rx="12" fill="#F59E0B" fill-opacity=".14" stroke="#F59E0B"/><text x="178" y="74" fill="currentColor" font-weight="700">Biznes-keys</text><text x="178" y="92" fill="currentColor" opacity=".75">TIA, variantlar</text>
+        <rect x="248" y="50" width="100" height="56" rx="12" fill="#6366F1" fill-opacity=".14" stroke="#6366F1"/><text x="298" y="74" fill="currentColor" font-weight="700">Nizom</text><text x="298" y="92" fill="currentColor" opacity=".75">start + vakolat</text>
+        <rect x="368" y="50" width="100" height="56" rx="12" fill="#6366F1" fill-opacity=".14" stroke="#6366F1"/><text x="418" y="74" fill="currentColor" font-weight="700">Reja paketi</text><text x="418" y="92" fill="currentColor" opacity=".75">WBS, Gantt, smeta</text>
+        <rect x="488" y="50" width="100" height="56" rx="12" fill="#10B981" fill-opacity=".14" stroke="#10B981"/><text x="538" y="74" fill="currentColor" font-weight="700">Hisobotlar</text><text x="538" y="92" fill="currentColor" opacity=".75">holat, o‘zgarish</text>
+        <rect x="608" y="50" width="104" height="56" rx="12" fill="#10B981" fill-opacity=".14" stroke="#10B981"/><text x="660" y="74" fill="currentColor" font-weight="700">Yakuniy hisobot</text><text x="660" y="92" fill="currentColor" opacity=".75">saboqlar</text>
+        <g stroke="#F59E0B" stroke-width="2" marker-end="url(#m07a1)"><line x1="108" y1="78" x2="126" y2="78"/><line x1="228" y1="78" x2="246" y2="78"/><line x1="348" y1="78" x2="366" y2="78"/><line x1="468" y1="78" x2="486" y2="78"/><line x1="588" y1="78" x2="606" y2="78"/></g>
+        <text x="118" y="30" fill="#F59E0B" font-weight="700">«Arziydimi?»</text><text x="358" y="30" fill="#6366F1" font-weight="700">«Qanday qilamiz?»</text><text x="600" y="30" fill="#10B981" font-weight="700">«Qanday ketyapti?»</text>
+        <text x="360" y="140" fill="currentColor" opacity=".8">Har bir o‘tishda «darvoza»: hujjat tasdiqlanmaguncha keyingi bosqichga pul ajratilmaydi</text>
+      </g>
+    </svg>
+    <figcaption><b>7.1-rasm.</b> Loyiha hujjatlari zanjiri: har bir hujjat keyingisining asosi bo‘ladi</figcaption>
+  </figure>
+
+  <h3>Hujjat tayyorlashning 8 bosqichi</h3>
+  <p>Har qanday jiddiy hujjat — nizom, texnik topshiriq yoki grant arizasi — bir xil «konveyer»dan o‘tadi. Professional tashkilotlarda bu bosqichlar ichki reglament bilan mustahkamlanadi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Talablarni o‘rganish</div><p>Shablon, tanlov shartlari, baholash mezonlari, hajm cheklovlari. Ekspert nimaga ball qo‘yishini bilmasdan yozish — ko‘r-ko‘rona o‘q otish.</p></li>
+    <li><div class="st-title">Tuzilma (outline)</div><p>Bo‘limlar va har biriga ajratilgan hajm. Baholash mezonlariga mos sarlavhalar — ekspertga ham, sizga ham qulay.</p></li>
+    <li><div class="st-title">Qoralama (draft, v0.x)</div><p>Avval mazmun, keyin uslub. Raqamlar (smeta, muddat) bir joyda — jadvalda hisoblanadi va matnga o‘sha yerdan olinadi.</p></li>
+    <li><div class="st-title">Ichki ekspertiza (review)</div><p>Hamkasb ko‘rigi va «qizil jamoa» (red team) ko‘rigi: mustaqil odam hujjatni ekspert ko‘zi bilan baholaydi va zaif joylarni ko‘rsatadi.</p></li>
+    <li><div class="st-title">Tuzatish va kelishish</div><p>Izohlar bo‘yicha tuzatish, manfaatdor tomonlar (moliya bo‘limi, yurist, hamkor) bilan kelishish.</p></li>
+    <li><div class="st-title">Tasdiqlash (v1.0)</div><p>Imzo, muhr yoki elektron raqamli imzo (ERI). Shu paytdan hujjat rasmiy kuchga kiradi.</p></li>
+    <li><div class="st-title">Bazaviy versiya</div><p>Tasdiqlangan reja «muzlatiladi» — monitoringda haqiqiy holat aynan shu versiya bilan solishtiriladi.</p></li>
+    <li><div class="st-title">O‘zgarishlar nazorati (v1.1, v2.0)</div><p>Har bir o‘zgarish: so‘rov → ta’sir tahlili (muddat, xarajat, sifat, xavf) → qaror → yangi versiya va o‘zgarishlar jurnalidagi yozuv.</p></li>
+  </ol>
+
+  <div class="table-wrap"><div class="cap">7.2-jadval. Versiyalash — oddiy, lekin hayotni qutqaradigan qoida</div>
+  <table><thead><tr><th>Versiya</th><th>Holati</th><th>Misol fayl nomi</th></tr></thead><tbody>
+    <tr><td><code>v0.1 – v0.8</code></td><td>Ishchi qoralama</td><td><code>SOC_nizom_v0.3_2026-03-02.docx</code></td></tr>
+    <tr><td><code>v0.9</code></td><td>Ekspertizaga yuborilgan</td><td><code>SOC_nizom_v0.9_review.docx</code></td></tr>
+    <tr><td><code>v1.0</code></td><td>Tasdiqlangan (bazaviy)</td><td><code>SOC_nizom_v1.0_tasdiq.pdf</code></td></tr>
+    <tr><td><code>v1.1</code></td><td>Kichik tasdiqlangan o‘zgarish</td><td><code>SOC_nizom_v1.1_CR-004.pdf</code></td></tr>
+    <tr><td><code>v2.0</code></td><td>Katta o‘zgarish (doira, byudjet)</td><td><code>SOC_nizom_v2.0.pdf</code></td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>«yakuniy.docx», «yakuniy_2.docx», «yakuniy_ROSTDAN_yakuniy.docx» — eng ko‘p uchraydigan va eng xavfli odat. Axborot xavfsizligi mutaxassisi uchun bu yana bir muammo: qaysi versiya kimga yuborilgani noma’lum bo‘lsa, maxfiy ma’lumot sizib chiqishini nazorat qilib bo‘lmaydi.</p></div>
+
+  <h3>Loyiha nizomi: eng muhim bitta sahifa</h3>
+  <p>Nizom (charter) — loyihaning «tug‘ilganlik guvohnomasi». PMBOK bo‘yicha u loyihaning mavjudligini rasman tan oladi va loyiha rahbariga tashkilot resurslarini ishlatish <b>vakolatini</b> beradi. Odatda 1–3 sahifa bo‘ladi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Nizomning majburiy qismlari</h4><ul>
+      <li>Loyiha nomi va asoslanishi (muammo)</li>
+      <li>SMART maqsad(lar) va muvaffaqiyat mezonlari</li>
+      <li>Doira: nima <b>kiradi</b> va nima <b>kirmaydi</b></li>
+      <li>Asosiy natijalar va nazorat nuqtalari (milestones)</li>
+      <li>Umumiy byudjet va muddat</li>
+      <li>Homiy, loyiha rahbari va uning vakolati</li>
+      <li>Asosiy manfaatdor tomonlar, farazlar va xavflar</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">SMART maqsad</h4>
+      <p style="margin:0 0 6px"><b>S</b>pecific — aniq, <b>M</b>easurable — o‘lchanadigan, <b>A</b>chievable — erishiladigan, <b>R</b>elevant — dolzarb, <b>T</b>ime-bound — muddatli.</p>
+      <p style="margin:0;color:var(--bad)">✕ «Universitet xavfsizligini oshirish»</p>
+      <p style="margin:4px 0 0;color:var(--ok)">✓ «2027-yil 1-martgacha 1 200 ta ish joyi va 40 ta serverni 24/7 monitoringga ulab, insidentni aniqlashning o‘rtacha vaqtini (MTTD) 72 soatdan 4 soatgacha qisqartirish»</p>
+    </div>
+  </div>
+
+  <h3>Simulyator: loyiha nizomi generatori</h3>
+  <p>Maydonlarni to‘ldiring va «Nizomni yaratish»ni bosing. Generator hujjatni rasmiy shaklga keltiradi va <b>sifat tekshiruvini</b> o‘tkazadi: maqsadda son va muddat bormi, doiradan tashqari qism yozilganmi, byudjet va muddat realmi. Avval «SOC namunasi»ni yuklab ko‘ring, keyin o‘z g‘oyangizni kiriting.</p>
+  <div class="card" id="m07-niz">
+    <style>
+      #m07-niz .m07n-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      @media (max-width:680px){#m07-niz .m07n-g{grid-template-columns:1fr}}
+      #m07-niz label{display:block;font-size:.84rem;font-weight:600;color:var(--text-2);margin-bottom:3px}
+      #m07-niz input,#m07-niz textarea{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid var(--line,rgba(127,127,127,.35));background:var(--surface-2);color:inherit;font:inherit;font-size:.92rem}
+      #m07-niz textarea{min-height:58px;resize:vertical}
+      #m07-niz .m07n-full{grid-column:1/-1}
+      #m07-niz .m07n-out{margin-top:14px;padding:16px 18px;border-radius:14px;border:1px dashed var(--accent);background:var(--surface-2);display:none;font-size:.93rem;line-height:1.55}
+      #m07-niz .m07n-out h4{margin:0 0 8px;font-family:var(--f-mono);letter-spacing:.04em}
+      #m07-niz .m07n-out table{width:100%;border-collapse:collapse}
+      #m07-niz .m07n-out td{padding:5px 8px;border-bottom:1px solid rgba(127,127,127,.25);vertical-align:top}
+      #m07-niz .m07n-out td:first-child{width:34%;font-weight:700}
+      #m07-niz .m07n-q{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(var(--accent-rgb),.08)}
+      #m07-niz .m07n-q li{margin:3px 0}
+      #m07-niz .m07n-bar{height:10px;border-radius:6px;background:rgba(127,127,127,.2);overflow:hidden;margin:6px 0}
+      #m07-niz .m07n-bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+    </style>
+    <h4 style="margin-top:0">:ik-hujjat: Loyiha nizomi generatori</h4>
+    <div class="m07n-g">
+      <div class="m07n-full"><label>Loyiha nomi</label><input class="m07n-f" data-k="nom" placeholder="Masalan: Universitet xavfsizlik monitoringi markazi (SOC)"></div>
+      <div class="m07n-full"><label>Muammo (asoslanish)</label><textarea class="m07n-f" data-k="muammo" placeholder="Qanday muammo bor va u qanchaga tushyapti?"></textarea></div>
+      <div class="m07n-full"><label>SMART maqsad</label><textarea class="m07n-f" data-k="maqsad" placeholder="Nima, qancha, qachongacha?"></textarea></div>
+      <div><label>Doiraga kiradi</label><textarea class="m07n-f" data-k="ichida"></textarea></div>
+      <div><label>Doiraga kirmaydi</label><textarea class="m07n-f" data-k="tashqari"></textarea></div>
+      <div><label>Muddat (oy)</label><input class="m07n-f" data-k="muddat" type="number" min="1" max="120"></div>
+      <div><label>Byudjet (mln so‘m)</label><input class="m07n-f" data-k="byudjet" type="number" min="0"></div>
+      <div><label>Homiy (sponsor)</label><input class="m07n-f" data-k="homiy"></div>
+      <div><label>Loyiha rahbari</label><input class="m07n-f" data-k="rahbar"></div>
+      <div class="m07n-full"><label>Asosiy xavf va farazlar</label><textarea class="m07n-f" data-k="xavf"></textarea></div>
+    </div>
+    <div class="row" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn sm primary m07n-go">Nizomni yaratish</button>
+      <button type="button" class="btn sm m07n-demo">SOC namunasi</button>
+      <button type="button" class="btn sm m07n-bad">Zaif namuna</button>
+      <button type="button" class="btn sm m07n-clr">Tozalash</button>
+    </div>
+    <div class="m07n-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-niz'); if(!w) return;
+    var F={}; Array.prototype.forEach.call(w.querySelectorAll('.m07n-f'),function(x){ F[x.getAttribute('data-k')]=x; });
+    var DEMO={nom:'Universitet xavfsizlik monitoringi markazi (SOC)',muammo:'Universitet tarmog‘ida 1 200 ta ish joyi va 40 ta server bor, hodisalar jurnallari markazlashmagan. O‘tgan o‘quv yilida 3 ta jiddiy insident bir necha kun kechikib aniqlangan.',maqsad:'2027-yil 1-martgacha 1 200 ta ish joyi va 40 ta serverni 24/7 monitoringga ulab, insidentni aniqlashning o‘rtacha vaqtini 72 soatdan 4 soatgacha qisqartirish.',ichida:'SIEM joriy etish, jurnallarni yig‘ish, 3 ta smenali tahlilchi jamoasi, insidentga javob reglamenti, xodimlarni o‘qitish.',tashqari:'Talabalar shaxsiy qurilmalarini monitoring qilish, tarmoq uskunalarini to‘liq almashtirish, filiallar.',muddat:'12',byudjet:'1200',homiy:'Universitet rektori',rahbar:'Raqamli texnologiyalar markazi direktori',xavf:'Faraz: moliyalashtirish o‘z vaqtida ajratiladi. Xavf: malakali tahlilchilarni topish qiyin; jurnallar hajmi kutilganidan katta bo‘lishi.'};
+    var BAD={nom:'Xavfsizlik',muammo:'Xavfsizlik past.',maqsad:'Xavfsizlikni oshirish va zamonaviy texnologiyalarni joriy etish.',ichida:'Hamma narsa',tashqari:'',muddat:'2',byudjet:'0',homiy:'',rahbar:'Hammamiz',xavf:''};
+    function put(o){ for(var k in F){ F[k].value=o[k]||''; } }
+    function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+    var out=w.querySelector('.m07n-out');
+    w.querySelector('.m07n-demo').addEventListener('click',function(){ put(DEMO); out.style.display='none'; });
+    w.querySelector('.m07n-bad').addEventListener('click',function(){ put(BAD); out.style.display='none'; });
+    w.querySelector('.m07n-clr').addEventListener('click',function(){ put({}); out.style.display='none'; });
+    w.querySelector('.m07n-go').addEventListener('click',function(){
+      var v={}; for(var k in F){ v[k]=F[k].value.trim(); }
+      var tips=[], score=0, max=8;
+      if(v.nom.length>=12){score++;} else tips.push('Nom juda umumiy: loyiha nomidan uning natijasi va obyekti ko‘rinsin.');
+      if(v.muammo.length>=60 && /\d/.test(v.muammo)){score++;} else tips.push('Muammoni raqamlar bilan asoslang (nechta insident, qancha zarar, qancha vaqt).');
+      var hasNum=/\d/.test(v.maqsad), hasT=/(20\d\d|oy|kun|yil|gacha|ichida)/i.test(v.maqsad);
+      if(hasNum){score++;} else tips.push('Maqsadda o‘lchanadigan ko‘rsatkich yo‘q (M — measurable): «qancha?» degan savolga javob bering.');
+      if(hasT){score++;} else tips.push('Maqsadda muddat yo‘q (T — time-bound): «qachongacha?»');
+      if(/oshirish|yaxshilash|zamonaviy/i.test(v.maqsad) && !hasNum) tips.push('«Oshirish», «yaxshilash» kabi so‘zlar o‘lchovsiz bo‘lsa — bu SMART emas, istak.');
+      if(v.tashqari.length>=10){score++;} else tips.push('«Doiraga kirmaydi» bo‘limi bo‘sh. Aynan shu bo‘lim keyinchalik «buni ham qilib bering» degan talablardan (scope creep) himoya qiladi.');
+      var m=parseFloat(v.muddat), b=parseFloat(v.byudjet);
+      if(m>=3 && m<=60){score++;} else tips.push('Muddat real emas: innovatsion IT-loyiha odatda 3 oydan bir necha yilgacha davom etadi.');
+      if(b>0){score++;} else tips.push('Byudjet ko‘rsatilmagan. Hech bo‘lmasa yiriklashtirilgan baho (±50%) bering.');
+      if(v.homiy && v.rahbar && !/hamma/i.test(v.rahbar)){score++;} else tips.push('Homiy va bitta aniq loyiha rahbari ko‘rsatilishi shart. «Hammamiz» — bu javobgar yo‘q degani.');
+      if(!v.xavf) tips.push('Kamida 2–3 ta asosiy xavf va farazni yozing: ekspert ularni ko‘rmasa, siz xavfni ko‘rmagan deb hisoblaydi.'); else score+=0;
+      var pct=Math.round(score/max*100);
+      var rows=[['Loyiha nomi',v.nom],['Asoslanish',v.muammo],['Maqsad',v.maqsad],['Doiraga kiradi',v.ichida],['Doiraga kirmaydi',v.tashqari||'—'],['Muddat / byudjet',(v.muddat||'—')+' oy / '+(v.byudjet||'—')+' mln so‘m'],['Homiy',v.homiy||'—'],['Loyiha rahbari (vakolat bilan)',v.rahbar||'—'],['Xavflar va farazlar',v.xavf||'—']];
+      var h='<h4>LOYIHA NIZOMI · v0.1 (qoralama)</h4><table>';
+      rows.forEach(function(r){ h+='<tr><td>'+r[0]+'</td><td>'+esc(r[1]||'—')+'</td></tr>'; });
+      h+='</table><div class="m07n-q"><b>Sifat bahosi: '+score+' / '+max+' ('+pct+'%)</b><div class="m07n-bar"><i style="width:'+pct+'%"></i></div>';
+      if(tips.length){ h+='<ul>'+tips.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>'; }
+      else h+='<p style="margin:4px 0 0">:ik-ok: Nizom ekspertizaga tayyor (v0.9). Keyingi qadam — homiy imzosi va v1.0. <span class="xp">+20 XP</span></p>';
+      h+='</div>';
+      out.innerHTML=h; out.style.display='block';
+    });
+  })();
+  </script>
+
+  <div class="w-order" data-title="Hujjat tayyorlash bosqichlarini tartiblang" data-desc="Grant arizasini tayyorlash bosqichlarini to‘g‘ri ketma-ketlikka keltiring (sudrang yoki ↑ ↓ bosing)."><script type="application/json">
+  ["Tanlov shartlari va baholash mezonlarini o‘rganish","Bo‘limlar tuzilmasi va hajmini belgilash","Qoralama (v0.x) yozish, raqamlarni smeta jadvalidan olish","Hamkasb va «qizil jamoa» ekspertizasi","Izohlar bo‘yicha tuzatish va hamkorlar bilan kelishish","Tasdiqlash va ERI bilan imzolash (v1.0)","Portalga yuklash va qabul qilinganini tasdiqlovchi xabarni saqlash"]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 7.1-mavzu"><script type="application/json">
+  [{"s":"Loyiha nizomi loyiha rahbariga tashkilot resurslaridan foydalanish vakolatini beradi.","a":true,"e":"PMBOK bo‘yicha nizomning ikki asosiy vazifasi: loyihani rasman tan olish va rahbarga vakolat berish."},
+   {"s":"Bazaviy reja tasdiqlangandan keyin uni loyiha rahbari xohlagan paytda o‘zgartirishi mumkin.","a":false,"e":"Bazaviy reja faqat o‘zgarishlarni boshqarish tartibi orqali (so‘rov, ta’sir tahlili, tasdiq) o‘zgartiriladi."},
+   {"s":"«Doiraga kirmaydi» bo‘limi ortiqcha — muhimi nima qilinishini yozish.","a":false,"e":"Aynan shu bo‘lim doiraning nazoratsiz kengayishidan (scope creep) himoya qiladi."},
+   {"s":"Xavflar reyestri va kalendar reja — rejalashtirish bosqichi hujjatlari.","a":true,"e":"Ular loyihani boshqarish rejasining tarkibiy qismlari."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Moliya va qiymat" data-sub="7.2-mavzu">
+  <h2>Moliyaviy jixatlar, loyixaning qiymatini belgilash</h2>
+  <p class="lead-p">Investor yoki rahbariyat ikki savol beradi: <b>«Qancha turadi?»</b> va <b>«Arziydimi?»</b>. Birinchisiga smeta javob beradi, ikkinchisiga — pulning vaqt qiymatini hisobga oluvchi ko‘rsatkichlar: NPV, IRR, PI va qoplash muddati.</p>
+
+  <h3>Xarajatlar tasnifi</h3>
+  <div class="table-wrap"><div class="cap">7.3-jadval. DLP (ma’lumot sizib chiqishining oldini olish) tizimini joriy etish loyihasi xarajatlari</div>
+  <table><thead><tr><th>Toifa</th><th>Ma’nosi</th><th>DLP loyihasidan misol</th></tr></thead><tbody>
+    <tr><td><b>CAPEX</b> (kapital xarajat)</td><td>Bir martalik, uzoq muddat foydalaniladigan aktivlar</td><td>Serverlar, doimiy litsenziya, o‘rnatish ishlari</td></tr>
+    <tr><td><b>OPEX</b> (operatsion xarajat)</td><td>Muntazam, davriy xarajatlar</td><td>Yillik obuna, texnik yordam, operator maoshi</td></tr>
+    <tr><td>To‘g‘ridan-to‘g‘ri</td><td>Aynan shu loyihaga tegishli</td><td>DLP agentlari, integrator xizmati</td></tr>
+    <tr><td>Bilvosita (overhead)</td><td>Bir nechta loyiha bilan bo‘lishiladi</td><td>Ofis ijarasi, buxgalteriya, kommunal xizmatlar ulushi</td></tr>
+    <tr><td>Favqulodda zaxira (contingency)</td><td>Ma’lum xavflar uchun («ma’lum noma’lumlar»)</td><td>Litsenziya narxi valyuta kursi bilan oshishi</td></tr>
+    <tr><td>Boshqaruv zaxirasi (management reserve)</td><td>Oldindan ko‘rib bo‘lmaydigan hodisalar uchun</td><td>Yangi qonun talabi bilan qo‘shimcha modul</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">PMBOK formulasi</span><p><b>Xarajatlar bazaviy rejasi</b> = ishlar paketlari xarajatlari + favqulodda zaxira. <b>Loyiha byudjeti</b> = xarajatlar bazaviy rejasi + boshqaruv zaxirasi. Favqulodda zaxirani loyiha rahbari boshqaradi, boshqaruv zaxirasidan foydalanish uchun esa homiy ruxsati kerak.</p></div>
+
+  <h3>Xarajatlarni baholash usullari</h3>
+  <div class="table-wrap"><div class="cap">7.4-jadval. Baholash usullari va aniqligi</div>
+  <table><thead><tr><th>Usul</th><th>Qanday?</th><th>Qachon?</th></tr></thead><tbody>
+    <tr><td><b>Analog</b> (top-down)</td><td>O‘xshash o‘tgan loyiha narxi asosida</td><td>Konsepsiya bosqichi, tez, lekin qo‘pol</td></tr>
+    <tr><td><b>Parametrik</b></td><td>Birlik narxi × miqdor (masalan, 1 ish joyiga agent narxi × 1 200)</td><td>Ishonchli statistik bog‘liqlik bo‘lsa</td></tr>
+    <tr><td><b>Pastdan-yuqoriga</b> (bottom-up)</td><td>WBS ning har bir ish paketi alohida baholanib, jamlanadi</td><td>Batafsil reja, eng aniq, lekin ko‘p mehnat</td></tr>
+    <tr><td><b>Uch nuqtali</b> (PERT)</td><td>E = (O + 4M + P) / 6 — optimistik, ehtimoliy, pessimistik baho</td><td>Noaniqlik yuqori bo‘lgan innovatsion ishlar</td></tr>
+  </tbody></table></div>
+  <p>Baholash aniqligi bosqich sayin oshadi. Amaliyotda keng tarqalgan yo‘l-yo‘riq: konsepsiyadagi yiriklashtirilgan baho (ROM) taxminan −25%…+75% oralig‘ida, batafsil reja asosidagi baho esa ancha torroq (±10% atrofida) bo‘ladi. Shuning uchun konsepsiyadagi raqam bilan «tilxat berib» qo‘ymang.</p>
+
+  <h3>Pulning vaqt qiymati: NPV, IRR, PI, qoplash muddati</h3>
+  <p>Bugungi 100 mln so‘m va 3 yildan keyingi 100 mln so‘m bir xil emas: bugungi pulni bankka qo‘yib foiz olish, inflyatsiyadan himoyalanish mumkin. Shu sabab kelajakdagi pul oqimlari (CF — cash flow) <b>diskontlanadi</b> — bugungi qiymatga keltiriladi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Formulalar</h4>
+      <p style="margin:0"><b>PV</b> = CF<sub>t</sub> / (1 + r)<sup>t</sup></p>
+      <p style="margin:6px 0 0"><b>NPV</b> = Σ CF<sub>t</sub> / (1 + r)<sup>t</sup> − I<sub>0</sub></p>
+      <p style="margin:6px 0 0"><b>IRR</b>: shunday r ki, NPV(r) = 0</p>
+      <p style="margin:6px 0 0"><b>PI</b> = Σ PV / I<sub>0</sub></p>
+      <p style="margin:6px 0 0"><b>Qoplash muddati</b> — yig‘ma CF investitsiyani qoplagan vaqt (diskontlangan variantda — yig‘ma PV)</p></div>
+    <div class="card"><h4 style="margin-top:0">Qaror qoidalari</h4><ul style="margin:0">
+      <li>NPV &gt; 0 → loyiha qiymat yaratadi</li>
+      <li>IRR &gt; r (kapital narxi) → jozibador</li>
+      <li>PI &gt; 1 → har 1 so‘m investitsiya 1 so‘mdan ko‘p qaytaradi</li>
+      <li>Qoplash muddati &lt; investor talab qilgan muddat</li>
+      <li>Bir-birini istisno qiluvchi loyihalarda <b>NPV</b> ustun turadi (IRR adashtirishi mumkin)</li>
+    </ul></div>
+  </div>
+
+  <h3>Hisoblangan misol: universitet SOC loyihasi (shartli raqamlar)</h3>
+  <p>Investitsiya I<sub>0</sub> = 1 200 mln so‘m. SOC tufayli insidentlardan ko‘riladigan zararning kamayishi va tashqi xizmatlarga to‘lovning tejalishi yiliga 450, 500, 550 va 600 mln so‘m deb baholandi. Diskont stavkasi r = 20%.</p>
+  <div class="table-wrap"><div class="cap">7.5-jadval. Diskontlangan pul oqimi</div>
+  <table><thead><tr><th>Yil</th><th>CF, mln</th><th>(1,2)<sup>t</sup></th><th>PV, mln</th><th>Yig‘ma CF</th><th>Yig‘ma PV</th></tr></thead><tbody>
+    <tr><td>0</td><td>−1 200</td><td>1</td><td>−1 200,00</td><td>−1 200</td><td>−1 200,00</td></tr>
+    <tr><td>1</td><td>450</td><td>1,2</td><td>375,00</td><td>−750</td><td>−825,00</td></tr>
+    <tr><td>2</td><td>500</td><td>1,44</td><td>347,22</td><td>−250</td><td>−477,78</td></tr>
+    <tr><td>3</td><td>550</td><td>1,728</td><td>318,29</td><td>+300</td><td>−159,49</td></tr>
+    <tr><td>4</td><td>600</td><td>2,0736</td><td>289,35</td><td>+900</td><td>+129,86</td></tr>
+  </tbody></table></div>
+  <p><b>Natija:</b> NPV ≈ +129,9 mln so‘m; PI = 1 329,86 / 1 200 ≈ 1,11; IRR ≈ 25,3% (&gt; 20%); oddiy qoplash muddati = 2 + 250/550 ≈ 2,45 yil; diskontlangan qoplash muddati = 3 + 159,49/289,35 ≈ 3,55 yil. Loyiha moliyaviy jihatdan qabul qilinadi, lekin «zaxira» unchalik katta emas — shuning uchun sezgirlik tahlili kerak (stavka 25% dan oshsa, NPV deyarli nolga tushadi).</p>
+
+  <h3>Simulyator: NPV / IRR / qoplash muddati kalkulyatori</h3>
+  <p>Investitsiya, stavka va 5 yillik pul oqimlarini o‘zgartiring. Diagrammada <b>yig‘ma diskontlangan pul oqimi</b> ko‘rsatiladi: u noldan yuqoriga chiqqan nuqta — diskontlangan qoplash muddati.</p>
+  <div class="card" id="m07-npv">
+    <style>
+      #m07-npv .m07v-in{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+      @media (max-width:680px){#m07-npv .m07v-in{grid-template-columns:repeat(2,1fr)}}
+      #m07-npv label{display:block;font-size:.8rem;color:var(--text-2);font-weight:600}
+      #m07-npv input{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:9px;border:1px solid rgba(127,127,127,.35);background:var(--surface-2);color:inherit;font:600 .95rem var(--f-mono)}
+      #m07-npv .m07v-k{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+      @media (max-width:680px){#m07-npv .m07v-k{grid-template-columns:repeat(2,1fr)}}
+      #m07-npv .m07v-k div{padding:10px;border-radius:12px;background:var(--surface-2);text-align:center}
+      #m07-npv .m07v-k b{display:block;font:700 1.15rem var(--f-mono)}
+      #m07-npv .m07v-k small{color:var(--text-2)}
+      #m07-npv .m07v-ch{width:100%;height:auto;margin-top:10px;display:block}
+      #m07-npv .m07v-vd{margin-top:8px;padding:10px 12px;border-radius:12px;font-size:.92rem}
+      #m07-npv .m07v-vd.ok{background:rgba(52,211,153,.12);border:1px solid var(--ok)}
+      #m07-npv .m07v-vd.no{background:rgba(251,113,133,.12);border:1px solid var(--bad)}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Investitsiya kalkulyatori (mln so‘m)</h4>
+    <div class="m07v-in">
+      <div><label>Investitsiya I₀</label><input data-k="i0" type="number" value="1200"></div>
+      <div><label>Stavka r, %</label><input data-k="r" type="number" value="20" step="0.5"></div>
+      <div><label>1-yil CF</label><input data-k="c1" type="number" value="450"></div>
+      <div><label>2-yil CF</label><input data-k="c2" type="number" value="500"></div>
+      <div><label>3-yil CF</label><input data-k="c3" type="number" value="550"></div>
+      <div><label>4-yil CF</label><input data-k="c4" type="number" value="600"></div>
+      <div><label>5-yil CF</label><input data-k="c5" type="number" value="0"></div>
+      <div style="display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap"><button type="button" class="btn sm m07v-s1">SOC</button><button type="button" class="btn sm m07v-s2">Startap</button></div>
+    </div>
+    <div class="m07v-k">
+      <div><small>NPV</small><b class="m07v-npv">—</b></div>
+      <div><small>IRR</small><b class="m07v-irr">—</b></div>
+      <div><small>PI</small><b class="m07v-pi">—</b></div>
+      <div><small>Qoplash</small><b class="m07v-pb">—</b></div>
+      <div><small>Diskont. qoplash</small><b class="m07v-dpb">—</b></div>
+    </div>
+    <svg class="m07v-ch" viewBox="0 0 640 220" role="img" aria-label="Yig‘ma diskontlangan pul oqimi"></svg>
+    <div class="m07v-vd"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-npv'); if(!w) return;
+    var I={}; Array.prototype.forEach.call(w.querySelectorAll('input'),function(x){ I[x.getAttribute('data-k')]=x; x.addEventListener('input',calc); });
+    function g(k){ var v=parseFloat(I[k].value); return isNaN(v)?0:v; }
+    function npv(r,cf,i0){ var s=-i0; for(var t=0;t<cf.length;t++) s+=cf[t]/Math.pow(1+r,t+1); return s; }
+    function irr(cf,i0){ var lo=-0.99,hi=10; if(npv(lo,cf,i0)*npv(hi,cf,i0)>0) return null; for(var k=0;k<200;k++){ var m=(lo+hi)/2; if(npv(m,cf,i0)>0) lo=m; else hi=m; } return (lo+hi)/2; }
+    function pb(vals,i0){ var c=-i0; for(var t=0;t<vals.length;t++){ var n=c+vals[t]; if(n>=0 && vals[t]>0) return t+(-c)/vals[t]; c=n; } return null; }
+    function f(x,d){ return x.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+    function calc(){
+      var i0=g('i0'), r=g('r')/100, cf=[g('c1'),g('c2'),g('c3'),g('c4'),g('c5')];
+      while(cf.length && cf[cf.length-1]===0) cf.pop();
+      var pv=cf.map(function(c,t){ return c/Math.pow(1+r,t+1); });
+      var N=npv(r,cf,i0), R=irr(cf,i0), sp=pv.reduce(function(a,b){return a+b;},0);
+      w.querySelector('.m07v-npv').textContent=f(N,1);
+      w.querySelector('.m07v-npv').style.color=N>=0?'var(--ok)':'var(--bad)';
+      w.querySelector('.m07v-irr').textContent=R===null?'yo‘q':f(R*100,1)+'%';
+      w.querySelector('.m07v-pi').textContent=i0>0?f(sp/i0,2):'—';
+      var p1=pb(cf,i0), p2=pb(pv,i0);
+      w.querySelector('.m07v-pb').textContent=p1===null?'> '+cf.length+' yil':f(p1,2)+' yil';
+      w.querySelector('.m07v-dpb').textContent=p2===null?'> '+cf.length+' yil':f(p2,2)+' yil';
+      var cum=[-i0], c=-i0; pv.forEach(function(v){ c+=v; cum.push(c); });
+      var mx=Math.max.apply(null,cum.map(Math.abs).concat([1])), W=640,H=220,y0=110,bw=Math.min(80,(W-80)/cum.length-14);
+      var s='<line x1="40" y1="'+y0+'" x2="630" y2="'+y0+'" stroke="currentColor" stroke-opacity=".4"/>';
+      cum.forEach(function(v,t){ var h=Math.abs(v)/mx*95, x=50+t*((W-70)/cum.length); var y=v>=0?y0-h:y0;
+        s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,1)+'" rx="5" fill="'+(v>=0?'#10B981':'#F43F5E')+'" fill-opacity=".75"/>';
+        s+='<text x="'+(x+bw/2)+'" y="'+(v>=0?y-5:y+h+13)+'" text-anchor="middle" font-size="11" fill="currentColor" font-family="IBM Plex Mono, monospace">'+Math.round(v)+'</text>';
+        s+='<text x="'+(x+bw/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">'+t+'-yil</text>'; });
+      w.querySelector('.m07v-ch').innerHTML=s;
+      var vd=w.querySelector('.m07v-vd');
+      if(N>=0){ vd.className='m07v-vd ok'; vd.innerHTML=':ik-ok: NPV musbat: loyiha '+(+(r*100).toFixed(2))+'% talab qilingan daromadlilikdan ortiq qiymat yaratadi.'+(R!==null?' Xavfsizlik chegarasi: stavka '+f(R*100,1)+'% gacha oshsa ham NPV ≥ 0.':''); }
+      else { vd.className='m07v-vd no'; vd.innerHTML=':ik-ogoh: NPV manfiy: shu stavkada loyiha qiymatni yo‘qotadi. Pul oqimlarini oshirish, investitsiyani kamaytirish yoki arzonroq moliyalashtirish manbasini (grant, imtiyozli kredit) izlang.'; }
+    }
+    w.querySelector('.m07v-s1').addEventListener('click',function(){ var d={i0:1200,r:20,c1:450,c2:500,c3:550,c4:600,c5:0}; for(var k in d) I[k].value=d[k]; calc(); });
+    w.querySelector('.m07v-s2').addEventListener('click',function(){ var d={i0:800,r:30,c1:-150,c2:100,c3:400,c4:700,c5:1000}; for(var k in d) I[k].value=d[k]; calc(); });
+    calc();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Magistr uchun</span><p>«Startap» tugmasini bosing: dastlabki yilda CF manfiy (hali zarar), keyin tez o‘sish. Bunday loyihalarda <b>diskont stavkasi yuqori</b> (venchur investorlar 30–50% va undan ham yuqori talab qilishi mumkin), chunki muvaffaqiyatsizlik ehtimoli katta. Bir xil pul oqimi 20% da jozibador, 40% da esa zarar ko‘rsatishi mumkin.</p></div>
+
+  <h3>Python’da tekshiramiz: NPV va sezgirlik tahlili</h3>
+  <p>Excel’dagi <code>NPV</code> va <code>IRR</code> funksiyalari qanday ishlashini Python’da ko‘ramiz. Oxirgi sikl turli stavkalarda NPV qanday o‘zgarishini ko‘rsatadi — bu <b>sezgirlik tahlili</b>.</p>
+  <div class="w-py" data-title="NPV, IRR va sezgirlik" data-desc="Pul oqimlarini o‘zgartirib ishga tushiring. Bisection (yarmiga bo‘lish) usuli IRR ni 0,0001 aniqlikda topadi.">
+  <script type="text/plain" class="kod">
+I0 = 1200                      # investitsiya, mln so‘m
+cf = [450, 500, 550, 600]      # yillik pul oqimlari
+
+def npv(r):
+    return sum(c / (1 + r) ** (t + 1) for t, c in enumerate(cf)) - I0
+
+def irr():
+    lo, hi = 0.0, 1.0
+    while hi - lo > 0.0001:
+        mid = (lo + hi) / 2
+        if npv(mid) > 0:
+            lo = mid
+        else:
+            hi = mid
+    return mid
+
+print(f"NPV(20%) = {npv(0.20):.2f} mln")
+print(f"IRR      = {irr() * 100:.2f}%")
+print("Sezgirlik:")
+for st in [0.10, 0.15, 0.20, 0.25, 0.30]:
+    belgi = "+" if npv(st) >= 0 else "-"
+    print(f"  r = {st:.0%}  NPV = {npv(st):8.2f}  {belgi}")
+  </script></div>
+
+  <h3>Axborot xavfsizligi loyihasining «foydasi»ni qanday hisoblaymiz?</h3>
+  <p>Xavfsizlik loyihasi odatda daromad keltirmaydi — u <b>zararni kamaytiradi</b>. Shuning uchun pul oqimi sifatida kutilayotgan zararning kamayishi olinadi.</p>
+  <div class="table-wrap"><div class="cap">7.6-jadval. Xavfning miqdoriy bahosi</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Misol (shartli)</th></tr></thead><tbody>
+    <tr><td>SLE — bitta hodisa zarari</td><td>AV (aktiv qiymati) × EF (zarar ulushi)</td><td>2 000 mln × 0,15 = 300 mln</td></tr>
+    <tr><td>ARO — yillik ehtimoliy soni</td><td>statistika, ekspert bahosi</td><td>0,6 marta/yil</td></tr>
+    <tr><td>ALE — yillik kutilgan zarar</td><td>SLE × ARO</td><td>300 × 0,6 = 180 mln</td></tr>
+    <tr><td>ALE (chora ko‘rilgandan keyin)</td><td>yangi ARO yoki EF bilan</td><td>300 × 0,1 = 30 mln</td></tr>
+    <tr><td>ROSI</td><td>(ALE<sub>oldin</sub> − ALE<sub>keyin</sub> − chora narxi) / chora narxi</td><td>(180 − 30 − 100) / 100 = 50%</td></tr>
+  </tbody></table></div>
+
+  <div class="w-quiz" data-title="Moliyaviy ko‘rsatkichlar"><script type="application/json">
+  [{"q":"Loyiha A: NPV = +80 mln, IRR = 24%. Loyiha B: NPV = +130 mln, IRR = 21%. Mablag‘ faqat bittasiga yetadi, kapital narxi 18%. Qaysi biri tanlanadi?","o":["B — NPV kattaroq","A — IRR kattaroq","Ikkalasi ham rad etiladi","Farqi yo‘q"],"a":0,"e":"Bir-birini istisno qiluvchi loyihalarda qiymat yaratish (NPV) mezoni ustun. IRR masshtab va pul oqimi shaklini hisobga olmaydi."},
+   {"q":"Diskont stavkasi oshsa, NPV odatda qanday o‘zgaradi?","o":["Kamayadi","Oshadi","O‘zgarmaydi","Har doim nolga teng bo‘ladi"],"a":0,"e":"Kelajakdagi pul kattaroq stavka bilan diskontlanadi — bugungi qiymati kamayadi."},
+   {"q":"PI = 0,92 nimani bildiradi?","o":["Har 1 so‘m investitsiya bugungi qiymatda 0,92 so‘m qaytaradi — NPV manfiy","Loyiha 92% foyda beradi","IRR 92%","Qoplash muddati 0,92 yil"],"a":0,"e":"PI &lt; 1 ⇔ NPV &lt; 0."},
+   {"q":"Ma’lum xavf (litsenziya narxining kursga bog‘liq oshishi) uchun ajratilgan mablag‘ qanday ataladi?","o":["Favqulodda zaxira (contingency)","Boshqaruv zaxirasi","Bilvosita xarajat","CAPEX"],"a":0,"e":"«Ma’lum noma’lumlar» uchun — contingency, u xarajatlar bazaviy rejasiga kiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Shakllarni to‘ldirish" data-sub="7.3-mavzu">
+  <h2>Talab etilgan “shakl”larni to‘ldirish amaliyoti</h2>
+  <p class="lead-p">Grant tanlovi, investitsiya dasturi yoki davlat buyurtmasi — har birining o‘z <b>shakllari</b> (formalari) bo‘ladi. Ular baholashni tezlashtirish uchun yaratilgan: ekspert hamma arizada bir xil ma’lumotni bir xil joydan qidiradi. Shaklga «sig‘magan» ariza — hatto texnik jihatdan rad etilishi mumkin.</p>
+
+  <div class="callout info"><span class="ct">Qayerda uchraydi?</span><p>O‘zbekistonda innovatsion va ilmiy loyihalar tanlovlari Oliy ta’lim, fan va innovatsiyalar vazirligi tizimidagi Innovatsion rivojlanish agentligi orqali e’lon qilinadi; IT Park rezidentlikka va o‘z dasturlariga onlayn ariza qabul qiladi; xalqaro dasturlar (Erasmus+, Horizon Europe) esa Yevropa Komissiyasining yagona elektron portali orqali ishlaydi. Shakllar va talablar har bir tanlovda o‘zgarishi mumkin — har doim <b>joriy e’lon matni</b> va unga ilova qilingan shablonlarga tayaning.</p></div>
+
+  <h3>Odatdagi shakllar to‘plami</h3>
+  <div class="table-wrap"><div class="cap">7.7-jadval. Innovatsion loyiha arizasining tipik shakllari</div>
+  <table><thead><tr><th>Shakl</th><th>Mazmuni</th><th>Ko‘p uchraydigan xato</th></tr></thead><tbody>
+    <tr><td>1. Ariza (umumiy ma’lumot)</td><td>Loyiha nomi, tashkilot, rahbar, muddat, so‘ralayotgan summa, yo‘nalish</td><td>Summa smetadagi jami bilan mos emas</td></tr>
+    <tr><td>2. Annotatsiya</td><td>Muammo, yechim, yangilik, natija — belgilangan hajmda</td><td>Hajmdan oshib ketish, «suv», raqamsiz da’volar</td></tr>
+    <tr><td>3. Loyiha tavsifi</td><td>Dolzarblik, maqsad va vazifalar, usullar, yangilik, kutilayotgan natijalar, TRL</td><td>Vazifalar maqsadga olib bormaydi</td></tr>
+    <tr><td>4. Kalendar reja</td><td>Bosqichlar, ishlar, muddatlar, natija (hujjat, prototip, hisobot)</td><td>Natijasiz bosqichlar, muddat loyihadan uzun</td></tr>
+    <tr><td>5. Smeta (byudjet shakli)</td><td>Moddalar: mehnatga haq, uskunalar, materiallar, xizmat safarlari, xizmatlar, bilvosita</td><td>Limitlardan oshish, asoslanmagan qatorlar</td></tr>
+    <tr><td>6. Ijrochilar</td><td>Jamoa tarkibi, rollar, CV, bandlik ulushi</td><td>Bitta odam 3 loyihada 100% band</td></tr>
+    <tr><td>7. Kafolat va qo‘llab-quvvatlash xatlari</td><td>Hamkor, buyurtmachi, sherik moliyalashtiruvchidan xat</td><td>Imzosiz, muddati o‘tgan, umumiy matn</td></tr>
+    <tr><td>8. Logframe / ko‘rsatkichlar</td><td>Maqsad – natija – tadbir ko‘rsatkichlari va tekshirish manbalari</td><td>Ko‘rsatkich o‘lchanmaydi</td></tr>
+  </tbody></table></div>
+
+  <h3>Logframe: xalqaro grantlarning «tili»</h3>
+  <div class="table-wrap"><div class="cap">7.8-jadval. Mantiqiy freym matritsasi (kiberxavfsizlik bo‘yicha o‘quv markazi loyihasi)</div>
+  <table><thead><tr><th></th><th>Aralashuv mantig‘i</th><th>Ko‘rsatkichlar</th><th>Tekshirish manbalari</th><th>Farazlar</th></tr></thead><tbody>
+    <tr><td><b>Umumiy maqsad</b></td><td>Mintaqada kiberxavfsizlik mutaxassislari tanqisligini kamaytirish</td><td>Ish beruvchilar so‘rovida tanqislik ulushining kamayishi</td><td>Mintaqaviy so‘rov</td><td>—</td></tr>
+    <tr><td><b>Aniq maqsad</b></td><td>Universitetda amaliy SOC-trening markazini yaratish</td><td>2 yilda 200 bitiruvchi, 60% ishga joylashuv</td><td>Markaz hisoboti, bitiruvchilar kuzatuvi</td><td>Ish beruvchilar talabi saqlanadi</td></tr>
+    <tr><td><b>Natijalar</b></td><td>Laboratoriya, 4 ta kurs, 10 ta tayyorlangan o‘qituvchi</td><td>Laboratoriya ishga tushgani, kurslar tasdiqlangani</td><td>Dalolatnoma, o‘quv rejasi</td><td>Uskuna o‘z vaqtida yetkaziladi</td></tr>
+    <tr><td><b>Tadbirlar</b></td><td>Uskuna xaridi, kurs ishlab chiqish, stajirovka</td><td>Resurslar: byudjet, xodimlar</td><td>Moliyaviy hisobot</td><td>Hamkor universitet stajirovkani qabul qiladi</td></tr>
+  </tbody></table></div>
+  <p>Matritsani <b>pastdan yuqoriga</b> «agar … va … bo‘lsa, unda …» mantig‘i bilan o‘qing: agar tadbirlar bajarilsa <i>va</i> farazlar o‘rinli bo‘lsa, natijalarga erishiladi; agar natijalar bo‘lsa <i>va</i> farazlar o‘rinli bo‘lsa — aniq maqsadga va h.k.</p>
+
+  <h3>Simulyator: ariza shaklining texnik ekspertizasi</h3>
+  <p>Quyidagi shakl ataylab <b>xatolar bilan</b> to‘ldirilgan. Tanlov shartlari (shartli): annotatsiya 60–200 so‘z; kalit so‘zlar 3–7 ta; muddat 12–24 oy; bilvosita xarajatlar to‘g‘ridan-to‘g‘ri xarajatlarning 10% idan oshmasin; uskunalar jami summaning 40% idan oshmasin; so‘ralayotgan summa smeta jamiga teng va 600 mln so‘mdan oshmasin. «Tekshirish»ni bosing, xatolarni tuzating va 0 xatoga erishing.</p>
+  <div class="card" id="m07-frm">
+    <style>
+      #m07-frm .m07f-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      @media (max-width:680px){#m07-frm .m07f-g{grid-template-columns:1fr}}
+      #m07-frm label{display:block;font-size:.82rem;font-weight:600;color:var(--text-2);margin-bottom:3px}
+      #m07-frm input,#m07-frm textarea{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:9px;border:1px solid rgba(127,127,127,.35);background:var(--surface-2);color:inherit;font:inherit;font-size:.9rem}
+      #m07-frm input.m07f-err,#m07-frm textarea.m07f-err{border-color:var(--bad);box-shadow:0 0 0 2px rgba(251,113,133,.25)}
+      #m07-frm .m07f-full{grid-column:1/-1}
+      #m07-frm table{width:100%;border-collapse:collapse;font-size:.9rem}
+      #m07-frm td{padding:4px 6px;border-bottom:1px solid rgba(127,127,127,.2)}
+      #m07-frm td input{font-family:var(--f-mono);text-align:right}
+      #m07-frm .m07f-res{margin-top:12px;padding:10px 14px;border-radius:12px;display:none;font-size:.92rem}
+      #m07-frm .m07f-res.ok{display:block;background:rgba(52,211,153,.12);border:1px solid var(--ok)}
+      #m07-frm .m07f-res.no{display:block;background:rgba(251,113,133,.1);border:1px solid var(--bad)}
+      #m07-frm .m07f-wc{font:600 .78rem var(--f-mono);color:var(--text-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-royxat: Ariza shakli · texnik ekspertiza</h4>
+    <div class="m07f-g">
+      <div class="m07f-full"><label>Loyiha nomi</label><input data-k="nom" value="SOC"></div>
+      <div class="m07f-full"><label>Annotatsiya <span class="m07f-wc"></span></label><textarea data-k="ann" rows="3">Loyiha juda dolzarb va zamonaviy. Xavfsizlik oshadi.</textarea></div>
+      <div><label>Kalit so‘zlar (vergul bilan)</label><input data-k="kw" value="SOC, SIEM"></div>
+      <div><label>Rahbar e-pochtasi</label><input data-k="em" value="rahbar.adu.uz"></div>
+      <div><label>Muddat (oy)</label><input data-k="mud" type="number" value="30"></div>
+      <div><label>So‘ralayotgan summa (mln so‘m)</label><input data-k="sum" type="number" value="600"></div>
+      <div class="m07f-full"><label>Smeta (mln so‘m)</label>
+        <table><tbody>
+          <tr><td>Mehnatga haq</td><td><input data-k="b1" type="number" value="180"></td></tr>
+          <tr><td>Uskunalar va litsenziyalar</td><td><input data-k="b2" type="number" value="290"></td></tr>
+          <tr><td>Materiallar</td><td><input data-k="b3" type="number" value="20"></td></tr>
+          <tr><td>Xizmat safarlari</td><td><input data-k="b4" type="number" value="25"></td></tr>
+          <tr><td>Tashqi xizmatlar (subpudrat)</td><td><input data-k="b5" type="number" value="35"></td></tr>
+          <tr><td>Bilvosita xarajatlar</td><td><input data-k="b6" type="number" value="70"></td></tr>
+          <tr><td><b>Jami</b></td><td class="m07f-tot" style="text-align:right;font:700 .95rem var(--f-mono)">—</td></tr>
+        </tbody></table></div>
+    </div>
+    <div style="margin-top:10px"><button type="button" class="btn sm primary m07f-chk">Tekshirish</button> <button type="button" class="btn sm m07f-sol">Namuna yechim</button></div>
+    <div class="m07f-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-frm'); if(!w) return;
+    var I={}; Array.prototype.forEach.call(w.querySelectorAll('[data-k]'),function(x){ I[x.getAttribute('data-k')]=x; x.addEventListener('input',upd); });
+    function n(k){ var v=parseFloat(I[k].value); return isNaN(v)?0:v; }
+    function words(s){ return s.trim().split(/\s+/).filter(function(x){return x.length>0;}).length; }
+    function upd(){ var t=0; for(var i=1;i<=6;i++) t+=n('b'+i); w.querySelector('.m07f-tot').textContent=t; w.querySelector('.m07f-wc').textContent='('+words(I.ann.value)+' so‘z)'; return t; }
+    w.querySelector('.m07f-chk').addEventListener('click',function(){
+      var tot=upd(), e=[], bad={};
+      function err(k,m){ e.push(m); bad[k]=1; }
+      if(I.nom.value.trim().length<15) err('nom','Loyiha nomi juda qisqa va umumiy — natija va obyekt ko‘rinsin (kamida 15 belgi).');
+      var wc=words(I.ann.value); if(wc<60||wc>200) err('ann','Annotatsiya '+wc+' so‘z — talab 60–200 so‘z. Muammo, yechim, yangilik va o‘lchanadigan natijani yozing.');
+      var kw=I.kw.value.split(',').filter(function(x){return x.trim();}).length; if(kw<3||kw>7) err('kw','Kalit so‘zlar '+kw+' ta — talab 3–7 ta.');
+      if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(I.em.value.trim())) err('em','E-pochta formati noto‘g‘ri (masalan: ism@adu.uz).');
+      var m=n('mud'); if(m<12||m>24) err('mud','Muddat '+m+' oy — tanlov shartiga ko‘ra 12–24 oy.');
+      var direct=n('b1')+n('b2')+n('b3')+n('b4')+n('b5');
+      if(n('b6')>direct*0.10+1e-9) err('b6','Bilvosita xarajatlar '+n('b6')+' mln — to‘g‘ridan-to‘g‘ri xarajatlar ('+direct+') ning 10% idan ('+(Math.round(direct*10)/100)+') oshmasligi kerak.');
+      if(n('b2')>tot*0.40+1e-9) err('b2','Uskunalar '+n('b2')+' mln — jami summaning 40% idan ('+(Math.round(tot*40)/100)+') ko‘p.');
+      if(n('sum')!==tot) err('sum','So‘ralayotgan summa ('+n('sum')+') smeta jamiga ('+tot+') teng emas.');
+      if(tot>600) err('sum','Smeta jami '+tot+' mln — limit 600 mln.');
+      Array.prototype.forEach.call(w.querySelectorAll('[data-k]'),function(x){ x.classList.toggle('m07f-err',!!bad[x.getAttribute('data-k')]); });
+      var r=w.querySelector('.m07f-res');
+      if(e.length){ r.className='m07f-res no'; r.innerHTML='<b>:ik-xato: Texnik ekspertizadan o‘tmadi: '+e.length+' ta xato</b><ol>'+e.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>'; }
+      else { r.className='m07f-res ok'; r.innerHTML=':ik-kubok: Ariza texnik ekspertizadan o‘tdi — endi uni mazmun bo‘yicha ekspertlar baholaydi. <span class="xp">+30 XP</span>'; }
+    });
+    w.querySelector('.m07f-sol').addEventListener('click',function(){
+      var S={nom:'Universitet kiberxavfsizlik monitoringi va o‘quv SOC markazi',ann:'Universitet tarmog‘ida hodisalar jurnallari markazlashmagan, o‘tgan yili uchta jiddiy insident bir necha kun kechikib aniqlangan. Loyiha ochiq kodli SIEM asosida o‘quv-amaliy SOC markazini yaratadi: 1 200 ta ish joyi va 40 ta server 24/7 monitoringga ulanadi, magistrantlar real hodisalar bilan ishlash ko‘nikmasini oladi. Yangiligi — monitoring xizmati va o‘quv jarayonining birlashtirilishi. Kutilayotgan natijalar: insidentni aniqlash vaqti 72 soatdan 4 soatgacha qisqaradi, ikki yilda 200 ta mutaxassis amaliy tayyorgarlikdan o‘tadi, markaz xizmatlari mintaqadagi kichik tashkilotlarga taklif etiladi.',kw:'SOC, SIEM, insidentlarni boshqarish, kiberxavfsizlik ta’limi, monitoring',em:'rahbar@adu.uz',mud:'18',b1:'210',b2:'220',b3:'20',b4:'25',b5:'35',b6:'45',sum:'555'};
+      for(var k in S) I[k].value=S[k]; upd();
+    });
+    upd();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Takomillashtirish sirlari</span><p>(1) Barcha raqamlar <b>bitta manba-jadvalda</b> hisoblanadi, shakllarga undan ko‘chiriladi. (2) Topshirishdan oldin baholash mezonlari bo‘yicha o‘zingizga ball qo‘ying. (3) Shaklni oxirgi kunga qoldirmang — portallar oxirgi soatlarda sekinlashadi. (4) Topshirilgan versiyaning PDF nusxasi va qabul haqidagi xabarni saqlab qo‘ying.</p></div>
+
+  <div class="w-match" data-title="Shakl va uning mazmuni"><script type="application/json">
+  [["Annotatsiya","Muammo, yechim, yangilik va natija qisqacha"],["Kalendar reja","Bosqichlar, muddatlar va har bosqich natijasi"],["Smeta shakli","Xarajat moddalari va ularning asoslangan summasi"],["Kafolat xati","Hamkor yoki buyurtmachining yozma majburiyati"],["Logframe","Maqsad–natija–tadbir ko‘rsatkichlari va farazlar"],["Ijrochilar ro‘yxati","Jamoa, rollar, bandlik ulushi, CV"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Maqsad o‘lchovsiz: «samaradorlikni oshirish»</td><td>Natijani tekshirib bo‘lmaydi, ekspert past ball qo‘yadi</td><td>SMART: ko‘rsatkich, boshlang‘ich va maqsadli qiymat, muddat</td></tr>
+    <tr><td>Smeta qatorlari jami bilan mos emas</td><td>Texnik rad etish</td><td>Raqamlarni bitta jadvalda hisoblash, shaklga ko‘chirishdan oldin qayta tekshirish</td></tr>
+    <tr><td>Pul oqimini diskontlamasdan «foyda» hisoblash</td><td>Loyiha haqiqatdagidan jozibador ko‘rinadi</td><td>NPV/IRR va diskontlangan qoplash muddati</td></tr>
+    <tr><td>Zaxirasiz smeta</td><td>Birinchi kutilmagan holatda byudjet yetmaydi</td><td>Xavflar reyestriga asoslangan favqulodda zaxira</td></tr>
+    <tr><td>Versiyalar aralashib ketishi</td><td>Eski fayl yuboriladi, maxfiy qoralama tarqaladi</td><td>Versiyalash qoidasi, o‘zgarishlar jurnali, kirish huquqlari</td></tr>
+    <tr><td>Tasdiqlangan rejani «jimgina» o‘zgartirish</td><td>Monitoringda bazaviy reja bilan solishtirib bo‘lmaydi</td><td>O‘zgarish so‘rovi → ta’sir tahlili → qaror → yangi versiya</td></tr>
+    <tr><td>Xavfsizlik loyihasi foydasini «yo‘q» deb ko‘rsatish</td><td>Rahbariyat loyihani xarajat deb biladi</td><td>ALE kamayishi va ROSI orqali foydani pulda ko‘rsatish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Har bosqichning o‘z hujjatlari: tashabbus (biznes-keys, nizom), reja (WBS, Gantt, smeta, xavflar, RACI), ijro, monitoring (hisobotlar, o‘zgarishlar), yakun (dalolatnoma, saboqlar).</li>
+    <li>Hujjat konveyeri: talablar → tuzilma → qoralama → ekspertiza → tuzatish → tasdiq → bazaviy versiya → o‘zgarishlar nazorati.</li>
+    <li>Nizom: maqsad (SMART), doira ichida/tashqarisida, muddat, byudjet, homiy, rahbar va vakolat, xavflar.</li>
+    <li>Byudjet = ishlar paketlari + favqulodda zaxira (bazaviy reja) + boshqaruv zaxirasi.</li>
+    <li>NPV &gt; 0, IRR &gt; r, PI &gt; 1 — jozibador; qoplash muddati — likvidlik va xavf o‘lchovi.</li>
+    <li>Xavfsizlik loyihasi foydasi: ALE = SLE × ARO kamayishi; ROSI.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-bino:</span><b>Universitet SOC</b>Rektor buyrug‘i bilan tasdiqlangan nizom va smeta bo‘lmasa, uskuna xaridi ham boshlanmaydi.</div>
+    <div><span class="e">:ik-raketa:</span><b>IT Park startapi</b>Investorga pitch-deck bilan birga 3–5 yillik moliyaviy model (pul oqimi, NPV) so‘raladi.</div>
+    <div><span class="e">:ik-globus:</span><b>Erasmus+ / Horizon Europe</b>Ariza shakllari, byudjet jadvali va ish paketlari qat’iy shablon bo‘yicha to‘ldiriladi.</div>
+  </div>
+  <div class="w-match" data-title="Ko‘rsatkich va ma’nosi"><script type="application/json">
+  [["NPV","Diskontlangan pul oqimlari yig‘indisi minus investitsiya"],["IRR","NPV = 0 bo‘ladigan stavka"],["PI","Diskontlangan tushumlar / investitsiya"],["Diskontlangan qoplash muddati","Yig‘ma PV nolga yetadigan vaqt"],["ALE","Yillik kutilgan zarar: SLE × ARO"],["ROSI","Xavfsizlik chorasining rentabelligi"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Oddiy qoplash muddati diskontlangan qoplash muddatidan har doim qisqa yoki unga teng (musbat stavkada).","a":true,"e":"Diskontlangan qiymatlar kichikroq, demak investitsiyani qoplash uchun ko‘proq vaqt kerak."},
+   {"s":"Boshqaruv zaxirasi xarajatlar bazaviy rejasiga kiradi.","a":false,"e":"U bazaviy rejadan tashqarida, lekin loyiha byudjeti tarkibida."},
+   {"s":"Logframe matritsasi pastdan yuqoriga «agar–unda» mantig‘i bilan o‘qiladi.","a":true,"e":"Tadbirlar + farazlar → natijalar → aniq maqsad → umumiy maqsad."},
+   {"s":"Konsepsiya bosqichidagi analog baho eng aniq usul hisoblanadi.","a":false,"e":"Eng aniq — pastdan-yuqoriga (bottom-up) baholash; analog — tez, lekin qo‘pol."},
+   {"s":"Arizadagi so‘ralayotgan summa smeta jamidan farq qilsa, ariza texnik ekspertizadan o‘tmasligi mumkin.","a":true,"e":"Bu eng ko‘p uchraydigan rasmiy rad etish sabablaridan biri."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="7-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Loyihani rasman boshlovchi va rahbarga vakolat beruvchi hujjat qaysi?","o":["Loyiha nizomi (project charter)","Yakuniy hisobot","Holat hisoboti","Qabul-topshirish dalolatnomasi"],"a":0,"e":"Nizom — tashabbus bosqichining asosiy hujjati."},
+   {"q":"Tasdiqlangan bazaviy rejaga o‘zgartirish kiritishning to‘g‘ri yo‘li qaysi?","o":["O‘zgarish so‘rovi → ta’sir tahlili → qaror → yangi versiya","Loyiha rahbari faylni o‘zi tahrirlaydi","Jamoa yig‘ilishida og‘zaki kelishish","Faqat yakuniy hisobotda eslatib o‘tish"],"a":0,"e":"Change control tartibi."},
+   {"q":"«2027-yil martgacha insidentni aniqlash vaqtini 72 soatdan 4 soatga qisqartirish» maqsadida SMART ning qaysi elementlari aniq ko‘rinadi?","o":["Measurable va Time-bound","Faqat Specific","Faqat Relevant","Hech qaysi"],"a":0,"e":"Ko‘rsatkich (72 → 4 soat) va muddat (2027-yil mart) bor."},
+   {"q":"WBS ning har bir ish paketini alohida baholab jamlash qaysi usul?","o":["Pastdan-yuqoriga (bottom-up)","Analog","Parametrik","Delfi"],"a":0,"e":"Eng aniq, lekin eng ko‘p mehnat talab qiladigan usul."},
+   {"q":"Uch nuqtali baholashda O = 10, M = 16, P = 28 kun. PERT bahosi necha kun?","o":["17","18","16","54"],"a":0,"e":"(10 + 4·16 + 28) / 6 = 102 / 6 = 17."},
+   {"q":"I₀ = 100, bitta yildan keyin CF = 121, r = 10%. NPV = ?","o":["10","21","0","−10"],"a":0,"e":"121 / 1,1 = 110; 110 − 100 = 10."},
+   {"q":"Loyiha IRR = 17%, kapital narxi 22%. Xulosa?","o":["NPV manfiy — loyiha talab qilingan daromadlilikni bermaydi","Loyiha albatta foydali","PI &gt; 1","Qoplash muddati 1 yildan kam"],"a":0,"e":"IRR &lt; r ⇔ NPV(r) &lt; 0 (oddiy pul oqimida)."},
+   {"q":"SLE = 400 mln, ARO = 0,5. ALE = ?","o":["200 mln","800 mln","400 mln","0,5 mln"],"a":0,"e":"ALE = SLE × ARO."},
+   {"q":"Xalqaro grant arizasida «tekshirish manbalari» ustuni qaysi hujjatga xos?","o":["Logframe matritsasi","Smeta","Kafolat xati","Annotatsiya"],"a":0,"e":"Logframe: mantiq, ko‘rsatkichlar, tekshirish manbalari, farazlar."},
+   {"q":"Grant arizasini topshirishdagi eng xavfsiz amaliyot qaysi?","o":["Muddatdan oldin yuklash va qabul tasdig‘ini saqlash","Oxirgi soatda yuklash — eng so‘nggi versiya bo‘ladi","Faylni «yakuniy_2.docx» deb nomlash","Smetani shaklga qo‘lda qayta hisoblab yozish"],"a":0,"e":"Portallar oxirgi soatlarda sekinlashadi; tasdiq — topshirilganining isboti."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Loyiha hayotiy siklining har bir bosqichiga xos hujjatlarni ayting.</summary><p>Tashabbus — konsepsiya, biznes-keys, TIA, nizom; rejalashtirish — boshqaruv rejasi, WBS, kalendar reja, smeta, xavflar reyestri, RACI, kommunikatsiya rejasi, texnik topshiriq; ijro — shartnomalar, bayonnomalar; monitoring — holat hisobotlari, o‘zgarish so‘rovlari, muammolar jurnali; yakun — dalolatnoma, yakuniy hisobot, olingan saboqlar.</p></details>
+    <details class="qa"><summary>Hujjat tayyorlashning bosqichlarini sanab bering.</summary><p>Talablarni o‘rganish, tuzilma, qoralama, ichki ekspertiza (hamkasb va «qizil jamoa»), tuzatish va kelishish, tasdiqlash, bazaviy versiya, o‘zgarishlar nazorati.</p></details>
+    <details class="qa"><summary>Loyiha nizomi tarkibiga nimalar kiradi va u nima uchun muhim?</summary><p>Nom va asoslanish, SMART maqsad va muvaffaqiyat mezonlari, doira (ichida/tashqarisida), natijalar va nazorat nuqtalari, muddat va byudjet, homiy, rahbar va vakolati, manfaatdor tomonlar, farazlar va xavflar. U loyihani rasman boshlaydi va rahbarga vakolat beradi.</p></details>
+    <details class="qa"><summary>Versiyalash va o‘zgarishlarni boshqarish nima uchun kerak?</summary><p>Qaysi hujjat amaldagi ekanini aniq bilish, bazaviy reja bilan solishtirish, tasdiqlanmagan o‘zgarishlarning oldini olish va maxfiy qoralamalar tarqalishini nazorat qilish uchun.</p></details>
+    <details class="qa"><summary>CAPEX va OPEX, favqulodda va boshqaruv zaxiralarini farqlang.</summary><p>CAPEX — bir martalik kapital xarajatlar (uskuna, doimiy litsenziya), OPEX — muntazam xarajatlar (obuna, maosh). Favqulodda zaxira ma’lum xavflar uchun, bazaviy rejaga kiradi va uni rahbar boshqaradi; boshqaruv zaxirasi noma’lum xavflar uchun, bazaviy rejadan tashqarida, homiy ruxsati bilan ishlatiladi.</p></details>
+    <details class="qa"><summary>Xarajatlarni baholashning to‘rt usulini ayting.</summary><p>Analog (o‘xshash loyiha asosida), parametrik (birlik narxi × miqdor), pastdan-yuqoriga (WBS ishlari bo‘yicha), uch nuqtali (PERT: (O + 4M + P)/6).</p></details>
+    <details class="qa"><summary>NPV, IRR, PI va qoplash muddati qanday hisoblanadi va qanday talqin qilinadi?</summary><p>NPV = Σ CF<sub>t</sub>/(1+r)<sup>t</sup> − I₀ (&gt;0 — qiymat yaratadi); IRR — NPV = 0 bo‘lgan stavka (&gt; r — jozibador); PI = Σ PV / I₀ (&gt;1); qoplash muddati — yig‘ma (diskontlangan) pul oqimi investitsiyani qoplaydigan vaqt.</p></details>
+    <details class="qa"><summary>Axborot xavfsizligi loyihasining iqtisodiy samarasini qanday ko‘rsatish mumkin?</summary><p>Kutilgan yillik zarar (ALE = SLE × ARO) chora ko‘rilgunga qadar va keyin baholanadi; farq pul oqimi sifatida NPV ga kiritiladi yoki ROSI = (ALE<sub>oldin</sub> − ALE<sub>keyin</sub> − narx)/narx hisoblanadi.</p></details>
+    <details class="qa"><summary>Grant arizasining tipik shakllari va ulardagi xatolarni ayting.</summary><p>Ariza, annotatsiya, loyiha tavsifi, kalendar reja, smeta, ijrochilar, kafolat xatlari, logframe. Xatolar: summa smetaga mos emas, hajmdan oshish, natijasiz bosqichlar, limitlardan oshish, imzosiz xatlar, o‘lchanmaydigan ko‘rsatkichlar.</p></details>
+    <details class="qa"><summary>Logframe matritsasining tuzilishini tushuntiring.</summary><p>Qatorlar: umumiy maqsad, aniq maqsad, natijalar, tadbirlar; ustunlar: aralashuv mantig‘i, ko‘rsatkichlar, tekshirish manbalari, farazlar. Pastdan yuqoriga «agar–unda» mantig‘i bilan o‘qiladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (9 soat): <b>«Investitsiyalarni jalb qilish va uning samaradorligi. Loyihalarning investitsion jozibadorligi tahlil qilish.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi loyiha uchun 1–2 sahifalik <b>loyiha nizomi</b> tayyorlang (SMART maqsad, doira ichida/tashqarisida, muddat, byudjet, homiy, rahbar, kamida 3 ta xavf). Darsdagi generator bilan sifatini tekshiring.</li>
+    <li>Xarajatlarni CAPEX/OPEX va moddalar bo‘yicha tasniflab, <b>smeta</b> tuzing; favqulodda zaxirani xavflar asosida asoslang.</li>
+    <li>Kamida 4 yillik pul oqimini prognoz qilib, NPV, IRR, PI, oddiy va diskontlangan qoplash muddatini hisoblang (Excel, Python yoki darsdagi kalkulyator). Stavka 3 xil qiymatida sezgirlik jadvalini tuzing.</li>
+    <li>Loyiha uchun mos <b>investitsiya manbasini</b> tanlang (o‘z mablag‘i, bank krediti, davlat granti, venchur investor, xalqaro grant) va investitsion jozibadorligi haqida 1 sahifalik xulosa yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: loyiha"><script type="application/json">
+  ["Universitet uchun SOC (xavfsizlik monitoringi markazi) qurish","Bank filiallarida DLP tizimini joriy etish","Kichik biznes uchun bulutli zaxira nusxa (backup) xizmati startapi","Klinikada elektron tibbiy kartalarni himoyalash loyihasi","Savdo tarmog‘ida videokuzatuv va kirish nazoratini yangilash","Hokimiyat uchun «aqlli shahar» kameralari tarmog‘ini xavfsizlashtirish","Maktablar uchun kiberxavfsizlik o‘quv platformasi","Logistika kompaniyasida ikki bosqichli autentifikatsiyani joriy etish","IT Park rezidenti uchun pentest-xizmatlar laboratoriyasi","To‘lov ilovasi uchun firibgarlikni aniqlovchi SI moduli","Energetika korxonasida SCADA tarmog‘ini segmentatsiyalash","Universitet uchun yagona identifikatsiya (SSO) tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Nizom to‘liq, maqsad SMART, doira chegaralangan</td><td>1</td></tr>
+    <tr><td>Smeta tasniflangan, zaxira asoslangan, arifmetik xatosiz</td><td>1</td></tr>
+    <tr><td>NPV, IRR, PI va ikki xil qoplash muddati to‘g‘ri hisoblangan, sezgirlik jadvali bor</td><td>1,5</td></tr>
+    <tr><td>Investitsiya manbasi va jozibadorlik xulosasi dalillar bilan asoslangan</td><td>1,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Hujjat — kelishuv</b>Loyiha hujjatlari maqsad, doira, resurs va mas’uliyat bo‘yicha kelishuvlarni qayd etadi.</div>
+    <div><b>Bosqichlar</b>Har bir hayotiy sikl bosqichining o‘z hujjatlari va o‘z tasdiqlovchisi bor.</div>
+    <div><b>Konveyer</b>Qoralama → ekspertiza → tasdiq → bazaviy versiya → o‘zgarishlar nazorati.</div>
+    <div><b>Nizom</b>Bitta sahifada: SMART maqsad, doira chegarasi, muddat, byudjet, homiy, rahbar, xavflar.</div>
+    <div><b>Smeta</b>CAPEX/OPEX, to‘g‘ridan-to‘g‘ri/bilvosita, favqulodda va boshqaruv zaxiralari.</div>
+    <div><b>Qiymat</b>NPV, IRR, PI va diskontlangan qoplash muddati — pulning vaqt qiymatini hisobga oladi.</div>
+    <div><b>Xavfsizlik iqtisodi</b>Foyda — kamaygan zarar: ALE va ROSI.</div>
+    <div><b>Shakllar</b>Tanlov shartlariga aynan mos, raqamlar yagona manbadan, oldindan topshirish.</div>
+  </div>
+</section>

@@ -1,0 +1,441 @@
+<!--meta
+{
+  "lead": "2-amaliyotda SWOT tuzib, bozor hajmini hisobladingiz. Ekspertning keyingi savollari qattiqroq: «SWOT’dan qanday <b>strategiya</b> chiqdi? Mahsulotlaringiz portfeli muvozanatdami? Bitta mijoz qancha foyda keltiradi va uni jalb qilish qanchaga tushadi? Yomon ssenariyda nima bo‘ladi?» Bugun TOWS, IFE/EFE va BCG matritsalari, birlik iqtisodiyoti (LTV, CAC) va daromad ssenariylari bilan aynan shu savollarga raqamli javob tayyorlaysiz.",
+  "goals": [
+    "SWOT’dan TOWS-matritsa yordamida SO, WO, ST, WT strategiyalarini chiqara olasiz",
+    "IFE va EFE matritsalarini hisoblab, ichki va tashqi holatni miqdoriy baholay olasiz",
+    "BCG matritsasi bo‘yicha mahsulotlar portfelini tahlil qilib, investitsiya qarorini asoslay olasiz",
+    "texnologik yo‘l xaritasini mantiqiy ketma-ketlikda tuza olasiz",
+    "LTV, CAC, LTV/CAC va qoplash muddatini hisoblab, birlik iqtisodiyotini baholay olasiz",
+    "zararsizlik nuqtasi va daromad ssenariylari bo‘yicha kutilgan foyda, standart og‘ish va zarar ehtimolini hisoblay olasiz"
+  ],
+  "z": "Tahlildan qarorgacha",
+  "pyto": "Bugungi barcha matritsalarning umumiy siri: ular <b>savolga javob beradi</b>. TOWS — «nima qilamiz?», IFE/EFE — «qanchalik kuchlimiz?», BCG — «qayerga pul tikamiz?», LTV/CAC — «o‘sish foydalimi?», ssenariylar — «qanchalik xavfli?». Har birining oxirida bitta gapli qaror yozing."
+}
+-->
+<div class="hook"><b class="q">Mijoz ko‘paygani sari kompaniya nega kambag‘allashishi mumkin?</b><p>Ko‘p startaplar mijozlar soni o‘sayotganidan quvonadi — va bir kuni pul tugab qoladi. Sabab oddiy: bitta mijozni jalb qilish (reklama, sotuvchi, sinov muddati) undan butun «hayoti» davomida olinadigan foydadan qimmatga tushgan. Bu — <b>birlik iqtisodiyoti</b> (unit economics) muammosi. Bugun strategik matritsalarni chuqurlashtiramiz va marketing tahlilini moliyaviy raqamlar bilan bog‘laymiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"TOWS-matritsa","d":"SWOT omillarini juftlab strategiya chiqarish: SO (kuch bilan imkoniyatni olish), WO (zaiflikni tuzatib imkoniyatni olish), ST (kuch bilan tahdidni qaytarish), WT (zarar va xavfni kamaytirish)."},
+   {"t":"IFE / EFE matritsa","d":"Ichki (Internal) va tashqi (External) omillarni baholash matritsalari: vaznlar yig‘indisi 1, reyting 1–4, jami ball 1–4 oralig‘ida, o‘rtacha 2,5."},
+   {"t":"BCG matritsa","d":"Boston Consulting Group modeli: bozor o‘sishi va nisbiy bozor ulushi bo‘yicha mahsulotlar — «yulduz», «sog‘in sigir», «so‘roq belgisi», «it»."},
+   {"t":"Nisbiy bozor ulushi","d":"O‘z ulushingizning eng yirik raqobatchi ulushiga nisbati. 1 dan katta bo‘lsa — siz bozor liderisiz."},
+   {"t":"LTV (Lifetime Value)","d":"Mijozning butun hamkorlik davrida keltiradigan yalpi foydasi: LTV ≈ ARPA × yalpi marja / ketish ulushi (churn)."},
+   {"t":"CAC (Customer Acquisition Cost)","d":"Bitta yangi mijozni jalb qilish xarajati: marketing va sotuv xarajatlari / yangi mijozlar soni."},
+   {"t":"Ketish ulushi (churn)","d":"Ma’lum davrda xizmatdan voz kechgan mijozlar ulushi. Yillik churn 10% bo‘lsa, mijoz o‘rtacha 10 yil qoladi (soddalashtirilgan hisob)."},
+   {"t":"Zararsizlik nuqtasi (break-even)","d":"Daromad barcha xarajatlarni qoplaydigan sotuv hajmi: Q = doimiy xarajatlar / (narx − o‘zgaruvchan xarajat)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">11.1-jadval. Bugungi formulalar va chegaralar</div>
+  <table><thead><tr><th>Vosita</th><th>Formula / qoida</th><th>Talqin</th></tr></thead><tbody>
+    <tr><td>IFE / EFE</td><td><code>Jami = Σ vazn × reyting</code>, Σ vazn = 1, reyting 1–4</td><td>≥ 2,5 — o‘rtachadan kuchli; &lt; 2,5 — zaif holat</td></tr>
+    <tr><td>BCG</td><td>X — nisbiy ulush (chegara 1,0); Y — bozor o‘sishi (ko‘pincha chegara ~10%)</td><td>Yulduz: ↑↑; sog‘in sigir: yuqori ulush, sekin o‘sish; so‘roq: past ulush, tez o‘sish; it: ↓↓</td></tr>
+    <tr><td>LTV</td><td><code>ARPA × marja / churn</code></td><td>24 mln × 0,75 / 0,10 = 180 mln</td></tr>
+    <tr><td>CAC</td><td><code>(marketing + sotuv) / yangi mijozlar</code></td><td>900 mln / 50 = 18 mln</td></tr>
+    <tr><td>LTV/CAC</td><td>Amaliyotda ko‘p qo‘llanadigan mo‘ljal: ≥ 3</td><td>&lt; 1 — har bir yangi mijoz zarar</td></tr>
+    <tr><td>Qoplash muddati</td><td><code>CAC / (oylik ARPA × marja)</code></td><td>Ko‘pincha 12 oydan kam bo‘lishi ma’qul ko‘riladi</td></tr>
+    <tr><td>Ssenariylar</td><td><code>E = Σ pᵢ·xᵢ</code>, <code>σ = √Σ pᵢ(xᵢ − E)²</code>, <code>CV = σ / |E|</code></td><td>σ va CV — natija tarqoqligi, ya’ni risk o‘lchovi</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Eslatma</span><p>LTV/CAC ≥ 3 va 12 oylik qoplash muddati — qonun emas, venchur amaliyotida keng tarqalgan <b>mo‘ljallar</b>. Ular sohaga, biznes-modelga va kapital narxiga qarab farq qiladi. Barcha raqamlar — shartli o‘quv qiymatlari.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"IFE matritsasida vaznlar yig‘indisi 1 ga teng bo‘lishi kerak.","a":true,"e":"Shunda jami ball 1–4 oralig‘ida bo‘ladi va o‘rtacha 2,5 bilan solishtiriladi."},
+   {"s":"Nisbiy bozor ulushi 0,5 — kompaniya bozor lideri degani.","a":false,"e":"0,5 — eng yirik raqobatchining yarmicha ulush; lider emas."},
+   {"s":"Yillik churn 20% bo‘lsa, mijoz o‘rtacha 5 yil qoladi (soddalashtirilgan hisob).","a":true,"e":"1 / 0,20 = 5 yil."},
+   {"s":"Kutilgan foyda ijobiy bo‘lsa, loyiha risksiz.","a":false,"e":"Kutilgan qiymat tarqoqlik va zarar ehtimoli haqida hech narsa demaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Strategik matritsalar" data-sub="11.1-mavzu">
+  <h2>Innovatsiyalar va strategik rejalashtirish</h2>
+  <p class="lead-p">2-amaliyotdagi «SafeDoc» (banklar uchun DLP, shartli keys) bir yil o‘tib kichik kiberxavfsizlik kompaniyasiga aylandi: endi uning bir nechta mahsuloti bor. Strategik savollar ham murakkablashdi.</p>
+
+  <h3>Namunaviy topshiriq 1. IFE va EFE: holatni raqamga aylantirish</h3>
+  <div class="grid c2">
+    <div class="table-wrap"><div class="cap">11.2-jadval. IFE (ichki omillar)</div>
+    <table><thead><tr><th>Omil</th><th>Vazn</th><th>Reyting</th><th>Ball</th></tr></thead><tbody>
+      <tr><td>S: mahalliy tilda tasniflash</td><td>0,20</td><td>4</td><td>0,80</td></tr>
+      <tr><td>S: arzon narx</td><td>0,15</td><td>3</td><td>0,45</td></tr>
+      <tr><td>S: bank tizimlari tajribasi</td><td>0,15</td><td>4</td><td>0,60</td></tr>
+      <tr><td>W: brend tanilmagan</td><td>0,20</td><td>1</td><td>0,20</td></tr>
+      <tr><td>W: sotuv bo‘limi kuchsiz</td><td>0,15</td><td>2</td><td>0,30</td></tr>
+      <tr><td>W: 24/7 qo‘llab-quvvatlash yo‘q</td><td>0,15</td><td>2</td><td>0,30</td></tr>
+      <tr><td colspan="3"><b>Jami</b></td><td><b>2,65</b></td></tr>
+    </tbody></table></div>
+    <div class="table-wrap"><div class="cap">11.3-jadval. EFE (tashqi omillar)</div>
+    <table><thead><tr><th>Omil</th><th>Vazn</th><th>Javob reytingi</th><th>Ball</th></tr></thead><tbody>
+      <tr><td>O: ma’lumotlar himoyasi talablari</td><td>0,25</td><td>3</td><td>0,75</td></tr>
+      <tr><td>O: banklar raqamlashuvi</td><td>0,20</td><td>3</td><td>0,60</td></tr>
+      <tr><td>O: IT Park imtiyozlari</td><td>0,10</td><td>4</td><td>0,40</td></tr>
+      <tr><td>T: global raqobatchilar</td><td>0,25</td><td>2</td><td>0,50</td></tr>
+      <tr><td>T: kadrlar oqib ketishi</td><td>0,20</td><td>1</td><td>0,20</td></tr>
+      <tr><td colspan="3"><b>Jami</b></td><td><b>2,45</b></td></tr>
+    </tbody></table></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st-title">Vaznlar</div><p>Omilning tarmoqdagi muvaffaqiyat uchun <b>ahamiyati</b> (0 — ahamiyatsiz, 1 — juda muhim), yig‘indisi 1.</p></li>
+    <li><div class="st-title">Reytinglar</div><p>IFE’da: 4 — katta kuch, 3 — kichik kuch, 2 — kichik zaiflik, 1 — katta zaiflik. EFE’da: kompaniya omilga qanchalik yaxshi <b>javob berayotgani</b> (4 — juda yaxshi … 1 — yomon).</p></li>
+    <li><div class="st-title">Talqin</div><p>IFE = 2,65 — ichki holat o‘rtachadan biroz kuchli. EFE = 2,45 — kompaniya tashqi muhitga o‘rtachadan sustroq javob beryapti: ayniqsa kadrlar tahdidiga (reyting 1). Xulosa: ustuvorlik — kadrlarni saqlash va raqobatchilarga javob strategiyasi.</p></li>
+  </ol>
+
+  <h3>TOWS: SWOT’dan strategiyaga</h3>
+  <div class="table-wrap"><div class="cap">11.4-jadval. TOWS-matritsa tuzilishi</div>
+  <table><thead><tr><th></th><th>S — kuchli tomonlar</th><th>W — zaif tomonlar</th></tr></thead><tbody>
+    <tr><td><b>O — imkoniyatlar</b></td><td><b>SO (maxi-maxi):</b> kuchdan foydalanib imkoniyatni egallash</td><td><b>WO (mini-maxi):</b> imkoniyat orqali zaiflikni bartaraf etish</td></tr>
+    <tr><td><b>T — tahdidlar</b></td><td><b>ST (maxi-mini):</b> kuch bilan tahdidni qaytarish</td><td><b>WT (mini-mini):</b> himoyaviy: zaiflik va tahdid ta’sirini kamaytirish</td></tr>
+  </tbody></table></div>
+
+  <h3>BCG-portfel tahlilchisi</h3>
+  <p>Kompaniyaning 6 ta mahsuloti (shartli raqamlar). Har biri uchun BCG toifasini tanlang va «Tekshirish»ni bosing — mahsulotlar matritsada pufakcha bo‘lib chiqadi. X o‘qi logarifmik, yuqori ulush — <b>chapda</b> (klassik BCG ko‘rinishi).</p>
+  <div class="card" id="a11-bcg">
+    <style>
+      #a11-bcg svg{width:100%;height:auto;background:var(--surface-2);border-radius:12px;display:block}
+      #a11-bcg table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:10px}
+      #a11-bcg td,#a11-bcg th{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left}
+      #a11-bcg td.n{font-family:var(--f-mono)}
+      #a11-bcg select{padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:600 .82rem var(--f-body)}
+      #a11-bcg tr.ok td{background:rgba(52,211,153,.1)} #a11-bcg tr.no td{background:rgba(251,113,133,.1)}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: BCG matritsasi</h4>
+    <svg viewBox="0 0 600 270" aria-label="BCG matritsasi"><g class="a11b-g"></g></svg>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>Mahsulot</th><th>Nisbiy ulush</th><th>Bozor o‘sishi</th><th>Toifa</th></tr></thead><tbody class="a11b-tb"></tbody></table></div>
+    <p style="margin:10px 0 0"><button type="button" class="btn sm primary a11b-chk">Tekshirish</button> <span class="a11b-r" style="font-weight:600;margin-left:8px"></span></p>
+    <p class="a11b-e" style="margin:6px 0 0;font-size:.9rem"></p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a11-bcg'); if(!w) return;
+    var K=['Yulduz','Sog‘in sigir','So‘roq belgisi','It'], COL=['#FBBF24','#34D399','#60A5FA','#FB7185'];
+    var P=[['Ommaviy antivirus',1.8,3],['Bulutli SOC xizmati',1.5,25],['Postkvant VPN',0.2,20],['Apparat xavfsizlik ekrani (eski model)',0.4,-2],['Fishing trening platformasi',0.6,18],['Pentest xizmati',2.2,6]];
+    function cat(s,g){ return s>=1?(g>=10?0:1):(g>=10?2:3); }
+    function X(s){ return 40+(Math.log(4)-Math.log(s))/(Math.log(4)-Math.log(0.1))*520; }
+    function Y(g){ return 240-(g+5)/35*210; }
+    function grid(dots){
+      var x1=X(1), y1=Y(10), s='<rect x="40" y="30" width="520" height="210" fill="none" stroke="currentColor" stroke-opacity=".3"/>';
+      s+='<line x1="'+x1+'" x2="'+x1+'" y1="30" y2="240" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 4"/><line x1="40" x2="560" y1="'+y1+'" y2="'+y1+'" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 4"/>';
+      s+='<g font-size="12" fill="currentColor" opacity=".7"><text x="50" y="46">Yulduz</text><text x="'+(x1+10)+'" y="46">So‘roq belgisi</text><text x="50" y="232">Sog‘in sigir</text><text x="'+(x1+10)+'" y="232">It</text></g>';
+      s+='<g font-size="10.5" fill="currentColor" opacity=".6"><text x="40" y="258">yuqori ulush ← nisbiy bozor ulushi (log) → past ulush</text><text x="'+(x1-6)+'" y="258" text-anchor="end"></text><text x="12" y="'+(y1+4)+'">10%</text><text x="'+(x1)+'" y="24" text-anchor="middle">1,0</text></g>';
+      g.innerHTML=s+(dots||'');
+    }
+    var g=w.querySelector('.a11b-g');
+    w.querySelector('.a11b-tb').innerHTML=P.map(function(p,i){ return '<tr data-i="'+i+'"><td>'+p[0]+'</td><td class="n">'+String(p[1]).replace('.',',')+'</td><td class="n">'+p[2]+'%</td><td><select aria-label="Toifa"><option value="-1">— tanlang —</option>'+K.map(function(k,j){ return '<option value="'+j+'">'+k+'</option>'; }).join('')+'</select></td></tr>'; }).join('');
+    grid();
+    w.querySelector('.a11b-chk').addEventListener('click',function(){
+      var ok=0, dots='';
+      Array.prototype.forEach.call(w.querySelectorAll('.a11b-tb tr'),function(tr){ var i=+tr.getAttribute('data-i'), p=P[i], c=cat(p[1],p[2]), v=+tr.querySelector('select').value; tr.className=v===c?'ok':'no'; if(v===c) ok++;
+        dots+='<circle cx="'+X(p[1]).toFixed(1)+'" cy="'+Y(p[2]).toFixed(1)+'" r="11" fill="'+COL[c]+'" fill-opacity=".75" stroke="#12101C"/><text x="'+X(p[1]).toFixed(1)+'" y="'+(Y(p[2])+4).toFixed(1)+'" font-size="10" text-anchor="middle" fill="#12101C">'+(i+1)+'</text>'; });
+      grid(dots);
+      w.querySelector('.a11b-r').innerHTML=ok+' / '+P.length+(ok===P.length?' — a’lo! <span class="xp">+30 XP</span>':'');
+      w.querySelector('.a11b-e').innerHTML='Odatiy qarorlar: <b>sog‘in sigir</b>lar (antivirus, pentest) pul oqimi beradi → uni <b>yulduz</b>ga (bulutli SOC) va tanlangan <b>so‘roq belgisi</b>ga (fishing trening yoki postkvant VPN) yo‘naltirish; <b>it</b>ni (eski apparat ekran) bosqichma-bosqich to‘xtatish yoki qo‘llab-quvvatlashni minimal saqlash.';
+    });
+  })();
+  </script>
+
+  <h3>Mustaqil topshiriqlar (strategik qism)</h3>
+  <div class="w-py" data-title="1. IFE / EFE kalkulyatori" data-desc="1-qator: omillar soni n. Keyingi n qator: «vazn reyting» (vazn — kasr, reyting — 1..4 butun). Agar |Σ vazn − 1| &gt; 0.001 bo‘lsa, faqat «Vaznlar yig‘indisi 1 emas» chiqaring. Aks holda «Jami: X.XX» va ikkinchi qatorda jami ≥ 2.5 bo‘lsa «Kuchli», aks holda «Zaif»." data-stdin="6\n0.2 4\n0.15 3\n0.15 4\n0.2 1\n0.15 2\n0.15 2">
+  <script type="text/plain" class="kod">
+n = int(input())
+omillar = []
+for _ in range(n):
+    v, r = input().split()
+    omillar.append((float(v), int(r)))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"6\n0.2 4\n0.15 3\n0.15 4\n0.2 1\n0.15 2\n0.15 2","out":"Jami: 2.65\nKuchli","nom":"SafeDoc IFE"},{"in":"3\n0.3 1\n0.3 2\n0.4 2","out":"Jami: 1.70\nZaif"},{"in":"2\n0.5 4\n0.6 1","out":"Vaznlar yig‘indisi 1 emas","nom":"vaznlar 1.1"},{"in":"4\n0.25 3\n0.25 2\n0.25 3\n0.25 2","out":"Jami: 2.50\nKuchli","nom":"chegara 2.50"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+omillar = []
+for _ in range(n):
+    v, r = input().split()
+    omillar.append((float(v), int(r)))
+if abs(sum(v for v, r in omillar) - 1) > 0.001:
+    print("Vaznlar yig‘indisi 1 emas")
+else:
+    jami = sum(v * r for v, r in omillar)
+    print(f"Jami: {jami:.2f}")
+    print("Kuchli" if round(jami, 2) >= 2.5 else "Zaif")
+  </script></div>
+
+  <div class="w-match" data-title="2. TOWS: strategiya qaysi kvadrantdan?"><script type="application/json">
+  [["Mahalliy tildagi tasniflash ustunligi bilan yangi qonun talablari bo‘yicha banklarga «muvofiqlik paketi» sotish","SO"],["IT Park akseleratori orqali tajribali sotuv menejerini jalb qilib, banklar raqamlashuvidan foydalanish","WO"],["Bank tizimlari tajribasini keyslar bilan ko‘rsatib, global raqobatchilardan mahalliy qo‘llab-quvvatlash bilan ajralib turish","ST"],["24/7 qo‘llab-quvvatlashni hamkor integratorga autsorsing qilib, kadrlar yetishmasligi xavfini kamaytirish","WT"]]
+  </script></div>
+
+  <div class="w-order" data-title="3. Texnologik yo‘l xaritasi" data-desc="«Avval qiymatni isbotla, keyin kengay» mantig‘i bo‘yicha SafeDoc yo‘l xaritasini tartiblang."><script type="application/json">
+  ["MVP: faqat elektron pochta kanalida DLP (asosiy faraz sinovi)","2 ta bankda pilot va sifat ko‘rsatkichlarini o‘lchash","Funksiyalarni kengaytirish: USB va bulut kanallari","Muvofiqlik hisobotlari moduli (regulyator talablari uchun)","Integrator-hamkorlar orqali sotuvni masshtablash","Qo‘shni davlatlar bozoriga chiqish (bozorni rivojlantirish)"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Birlik iqtisodiyoti" data-sub="11.2-mavzu">
+  <h2>Loyihalarning marketing tahlili</h2>
+  <p class="lead-p">2-amaliyotda «bozor qancha?» degan savolga javob berdik. Endi chuqurroq: <b>har bir mijoz</b> qancha foyda keltiradi va uni jalb qilish qanchaga tushadi (birlik iqtisodiyoti), qachon zararsizlikka chiqamiz va daromad ssenariylari qanchalik tarqoq.</p>
+
+  <h3>Namunaviy topshiriq 2. SafeDoc birlik iqtisodiyoti</h3>
+  <p><b>Shartli ma’lumotlar:</b> ARPA — 24 mln so‘m/yil (oyiga 2 mln), yalpi marja — 75% (server, qo‘llab-quvvatlash xarajatlaridan keyin), yillik churn — 10%, o‘tgan yili marketing va sotuvga 900 mln so‘m sarflanib, 50 ta yangi mijoz jalb qilingan.</p>
+  <ol class="steps">
+    <li><div class="st-title">LTV</div><p>24 × 0,75 / 0,10 = <b>180 mln so‘m</b>: bir mijoz o‘rtacha 10 yil davomida keltiradigan yalpi foyda.</p></li>
+    <li><div class="st-title">CAC</div><p>900 / 50 = <b>18 mln so‘m</b>.</p></li>
+    <li><div class="st-title">LTV/CAC</div><p>180 / 18 = <b>10</b> — juda yaxshi. Hatto «marketingga kam pul sarflayapmiz, tezroq o‘sish mumkin» degan signal.</p></li>
+    <li><div class="st-title">Qoplash muddati</div><p>18 / (2 × 0,75) = <b>12 oy</b>: mijozni jalb qilish xarajati bir yilda qaytadi.</p></li>
+    <li><div class="st-title">Tanqidiy savol</div><p>10% churn — bir yillik tajribadan olingan taxmin. Agar haqiqatda 25% bo‘lsa? LTV = 72 mln, nisbat = 4 — hali ham yaxshi, lekin prognozdagi «10 yil» endi «4 yil». Taxminlarga sezgirlikni doim tekshiring.</p></li>
+  </ol>
+
+  <h3>Birlik iqtisodiyoti kalkulyatori</h3>
+  <div class="card" id="a11-unit">
+    <style>
+      #a11-unit .a11u-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+      @media(max-width:720px){#a11-unit .a11u-w{grid-template-columns:1fr}}
+      #a11-unit label{display:block;font-size:.86rem;margin:8px 0;color:var(--text-2)}
+      #a11-unit label b{font-family:var(--f-mono);color:var(--text)}
+      #a11-unit input[type=range]{width:100%}
+      #a11-unit .a11u-k{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+      #a11-unit .a11u-k div{padding:10px;border-radius:12px;background:var(--surface-2);font-size:.8rem;color:var(--text-2)}
+      #a11-unit .a11u-k b{display:block;font:700 1.05rem var(--f-mono);color:var(--text)}
+      #a11-unit .a11u-bars{margin-top:10px}
+      #a11-unit .a11u-bars div{display:flex;align-items:center;gap:8px;font-size:.8rem;margin:4px 0}
+      #a11-unit .a11u-bars i{display:block;height:14px;border-radius:6px;transition:width .2s}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: LTV / CAC (shartli raqamlar)</h4>
+    <div class="a11u-w">
+      <div>
+        <label>ARPA, mln so‘m/yil: <b class="a11u-va"></b><input type="range" class="a11u-a" min="2" max="120" step="2" value="24"></label>
+        <label>Yalpi marja, %: <b class="a11u-vm"></b><input type="range" class="a11u-m" min="10" max="95" step="5" value="75"></label>
+        <label>Yillik churn, %: <b class="a11u-vc"></b><input type="range" class="a11u-c" min="2" max="60" step="1" value="10"></label>
+        <label>CAC, mln so‘m: <b class="a11u-vk"></b><input type="range" class="a11u-k2" min="1" max="120" step="1" value="18"></label>
+      </div>
+      <div>
+        <div class="a11u-k"><div>LTV<b class="a11u-L"></b></div><div>LTV / CAC<b class="a11u-R"></b></div><div>Qoplash muddati<b class="a11u-P"></b></div><div>Mijoz «umri»<b class="a11u-Y"></b></div></div>
+        <div class="a11u-bars"><div>LTV <i class="a11u-b1" style="background:var(--ok)"></i></div><div>CAC <i class="a11u-b2" style="background:var(--bad)"></i></div></div>
+      </div>
+    </div>
+    <p class="a11u-v" style="margin:10px 0 0;font-weight:600"></p>
+    <p class="a11u-mi" style="margin:6px 0 0;font-size:.9rem"></p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a11-unit'); if(!w) return;
+    function g(c){ return w.querySelector(c); }
+    function upd(){
+      var a=+g('.a11u-a').value, m=+g('.a11u-m').value, c=+g('.a11u-c').value, k=+g('.a11u-k2').value;
+      g('.a11u-va').textContent=a; g('.a11u-vm').textContent=m; g('.a11u-vc').textContent=c; g('.a11u-vk').textContent=k;
+      var L=a*m/100/(c/100), R=L/k, P=k/(a/12*m/100);
+      g('.a11u-L').textContent=L.toFixed(1)+' mln'; g('.a11u-R').textContent=R.toFixed(1); g('.a11u-P').textContent=P.toFixed(1)+' oy'; g('.a11u-Y').textContent=(100/c).toFixed(1)+' yil';
+      var mx=Math.max(L,k); g('.a11u-b1').style.width=(L/mx*80).toFixed(1)+'%'; g('.a11u-b2').style.width=(k/mx*80).toFixed(1)+'%';
+      var v=R>=3?(P<=12?':ik-ok: Sog‘lom birlik iqtisodiyoti: o‘sishga sarmoya kiritish mantiqli.':':ik-ogoh: Nisbat yaxshi, lekin CAC sekin qoplanadi — aylanma mablag‘ ko‘p kerak bo‘ladi.'):(R>=1?':ik-ogoh: Ehtiyot bo‘ling: mijoz foyda keltiradi, lekin o‘sish uchun marja juda kichik.':':ik-xato: Har bir yangi mijoz zarar: o‘sish kompaniyani kambag‘allashtiradi.');
+      g('.a11u-v').innerHTML=v;
+      g('.a11u-mi').innerHTML=(c>=25&&R>=3&&P<=12)?':ik-kubok: Missiya bajarildi: churn yuqori bo‘lsa ham iqtisodiyot sog‘lom. Qaysi richag eng samarali bo‘ldi? <span class="xp">+20 XP</span>':'<i>Missiya: churn’ni 25% yoki undan yuqori qo‘ying va boshqa parametrlarni realistik o‘zgartirib, LTV/CAC ≥ 3 va qoplash ≤ 12 oyga erishing.</i>';
+    }
+    Array.prototype.forEach.call(w.querySelectorAll('input'),function(i){ i.addEventListener('input',upd); }); upd();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Churn ikki baravar","task":"<p>Kalkulyatorda churn’ni 10% dan <b>20%</b> ga oshiring.</p>","predict":{"q":"LTV qanday o‘zgaradi?","o":["Ikki baravar kamayadi","Ikki baravar oshadi","O‘zgarmaydi","10% kamayadi"],"a":0},"result":"180 → 90 mln.","why":"LTV churn’ga teskari proporsional: mijozni saqlab qolish (retention) jalb qilish kabi muhim."},
+   {"t":"Zararsizlik","task":"<p>Doimiy xarajatlar yiliga 1 800 mln, narx 24 mln, bir mijozga o‘zgaruvchan xarajat 6 mln.</p>","predict":{"q":"Zararsizlik uchun nechta mijoz kerak?","o":["100","75","300","50"],"a":0},"result":"1 800 / (24 − 6) = 100 mijoz.","why":"Har bir mijoz doimiy xarajatlarni qoplashga 18 mln «hissa» qo‘shadi (marjinal daromad)."},
+   {"t":"Ssenariylar","task":"<p>Foyda: pessimistik −1 200 (25%), bazaviy 2 400 (50%), optimistik 6 000 (25%) mln.</p>","predict":{"q":"Kutilgan foyda?","o":["2 400 mln","2 400 dan ko‘p, chunki optimistik katta","1 200 mln","Hisoblab bo‘lmaydi"],"a":0},"result":"0,25·(−1 200) + 0,5·2 400 + 0,25·6 000 = 2 400 mln.","why":"Simmetrik ssenariylarda kutilgan qiymat bazaviyga teng; lekin zarar ehtimoli 25% — risk shu raqamda ko‘rinadi."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar (marketing qismi)</h3>
+  <p class="lead-p">Python topshiriqlarida <code>input()</code> ni taklif matnisiz yozing.</p>
+  <div class="w-py" data-title="4. Birlik iqtisodiyoti" data-desc="Besh qator: ARPA (mln so‘m/yil, kasr), yalpi marja % (butun), yillik churn % (butun), marketing va sotuv xarajati (mln, kasr), yangi mijozlar soni (butun). Chiqish (1 xona aniqlik): «LTV: X mln», «CAC: Y mln», «LTV/CAC: Z», «Qoplash muddati: M oy», «Xulosa: …» — round(nisbat, 2) ≥ 3 → «Sog‘lom», ≥ 1 → «Ehtiyot bo‘ling», aks holda «Zarar keltiradi»." data-stdin="24\n75\n10\n900\n50">
+  <script type="text/plain" class="kod">
+arpa = float(input())
+marja = int(input())
+churn = int(input())
+xarajat = float(input())
+yangi = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"24\n75\n10\n900\n50","out":"LTV: 180.0 mln\nCAC: 18.0 mln\nLTV/CAC: 10.0\nQoplash muddati: 12.0 oy\nXulosa: Sog‘lom"},{"in":"12\n70\n20\n500\n20","out":"LTV: 42.0 mln\nCAC: 25.0 mln\nLTV/CAC: 1.7\nQoplash muddati: 35.7 oy\nXulosa: Ehtiyot bo‘ling"},{"in":"12\n60\n30\n600\n20","out":"LTV: 24.0 mln\nCAC: 30.0 mln\nLTV/CAC: 0.8\nQoplash muddati: 50.0 oy\nXulosa: Zarar keltiradi"}]</script>
+  <script type="text/plain" class="yechim">
+arpa = float(input())
+marja = int(input())
+churn = int(input())
+xarajat = float(input())
+yangi = int(input())
+ltv = arpa * marja / 100 / (churn / 100)
+cac = xarajat / yangi
+nisbat = ltv / cac
+qoplash = cac / (arpa / 12 * marja / 100)
+print(f"LTV: {ltv:.1f} mln")
+print(f"CAC: {cac:.1f} mln")
+print(f"LTV/CAC: {nisbat:.1f}")
+print(f"Qoplash muddati: {qoplash:.1f} oy")
+if round(nisbat, 2) >= 3:
+    print("Xulosa: Sog‘lom")
+elif round(nisbat, 2) >= 1:
+    print("Xulosa: Ehtiyot bo‘ling")
+else:
+    print("Xulosa: Zarar keltiradi")
+  </script></div>
+
+  <div class="w-py" data-title="5. Zararsizlik nuqtasi" data-desc="Uch qator (butun sonlar, mln so‘m): yillik doimiy xarajatlar FC, bir mijoz yillik narxi P, bir mijozga o‘zgaruvchan xarajat VC. Agar P ≤ VC — «Zararsizlikka erishib bo‘lmaydi». Aks holda Q = FC / (P − VC) ni yuqoriga yaxlitlang va ikki qator chiqaring: «Zararsizlik nuqtasi: Q mijoz», «Daromad: Q·P mln so‘m»." data-stdin="1800\n24\n6">
+  <script type="text/plain" class="kod">
+import math
+FC = int(input())
+P = int(input())
+VC = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1800\n24\n6","out":"Zararsizlik nuqtasi: 100 mijoz\nDaromad: 2400 mln so‘m"},{"in":"1000\n24\n6","out":"Zararsizlik nuqtasi: 56 mijoz\nDaromad: 1344 mln so‘m","nom":"yuqoriga yaxlitlash"},{"in":"500\n10\n10","out":"Zararsizlikka erishib bo‘lmaydi","nom":"narx = o‘zgaruvchan xarajat"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+FC = int(input())
+P = int(input())
+VC = int(input())
+if P <= VC:
+    print("Zararsizlikka erishib bo‘lmaydi")
+else:
+    Q = math.ceil(FC / (P - VC))
+    print(f"Zararsizlik nuqtasi: {Q} mijoz")
+    print(f"Daromad: {Q * P} mln so‘m")
+  </script></div>
+
+  <div class="w-quiz" data-title="6. Narx strategiyasini tanlang"><script type="application/json">
+  [{"q":"Noyob, raqobatchisi yo‘q postkvant VPN yechimi birinchi bo‘lib banklarga yuqori narxda sotiladi, keyin narx bosqichma-bosqich tushiriladi.","o":["«Qaymoq yig‘ish» (skimming)","Bozorga kirib borish (penetration)","Freemium","Xarajat + ustama"],"a":0,"e":"Innovator va erta qabul qiluvchilar yuqori narx to‘lashga tayyor."},
+   {"q":"Fishing trening platformasi raqobat kuchli bozorga past narx bilan kirib, ulushni tez egallamoqchi.","o":["Bozorga kirib borish (penetration)","Qaymoq yig‘ish","Qiymatga asoslangan narx","Premium narx"],"a":0,"e":"Past narx — ulush evaziga marjadan voz kechish."},
+   {"q":"Shaxsiy ma’lumotlar sizib chiqqanini tekshirish asosiy funksiyasi bepul, oilaviy monitoring esa pullik.","o":["Freemium","Skimming","Penetration","Narx diskriminatsiyasi taqiqlangan"],"a":0,"e":"Bepul asosiy versiya → pullik kengaytma."},
+   {"q":"DLP narxi bankning ehtimoliy jarima va zararlardan tejaydigan summasiga qarab belgilanadi.","o":["Qiymatga asoslangan narx (value-based)","Xarajat + ustama","Penetration","Freemium"],"a":0,"e":"Narx mijoz uchun yaratilgan qiymatdan kelib chiqadi."}]
+  </script></div>
+
+  <div class="w-match" data-title="7. Ko‘rsatkich va uni yaxshilash richagi"><script type="application/json">
+  [["Churn","Mijozlarni o‘qitish va tezkor qo‘llab-quvvatlash"],["CAC","Integrator-hamkorlar va tavsiyalar (referral) dasturi"],["ARPA","Qo‘shimcha modullarni sotish (upsell)"],["Yalpi marja","Bulut xarajatlarini optimallashtirish va avtomatlashtirish"],["Qoplash muddati","Yillik to‘lovni oldindan olish"],["Konversiya","Bepul pilot va aniq muvaffaqiyat mezonlari"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>IFE’da vaznlarni reyting bilan aralashtirish</td><td>Muhim zaiflik «yuqori ball» bo‘lib chiqadi</td><td>Vazn — ahamiyat, reyting — kuch/zaiflik darajasi</td></tr>
+    <tr><td>TOWS strategiyalarini SWOT omillariga bog‘lamay yozish</td><td>Strategiya asossiz</td><td>Har bir strategiyada aniq S/W va O/T raqamini ko‘rsating</td></tr>
+    <tr><td>BCG’da nisbiy ulush o‘rniga mutlaq ulushni ishlatish</td><td>10% ulushli lider ham «past ulush» bo‘lib qoladi</td><td>Nisbiy ulush = o‘z ulushi / eng yirik raqobatchi ulushi</td></tr>
+    <tr><td>LTV ni daromaddan (marjasiz) hisoblash</td><td>LTV oshirib ko‘rsatiladi</td><td>ARPA × yalpi marja / churn</td></tr>
+    <tr><td>CAC’ga faqat reklamani kiritish</td><td>Sotuvchilar ish haqi, sinov va demo xarajatlari unutiladi</td><td>Barcha marketing va sotuv xarajatlari</td></tr>
+    <tr><td>Faqat bazaviy ssenariy bilan ishlash</td><td>Zarar ehtimoli ko‘rinmaydi</td><td>Kamida 3 ssenariy, ehtimollar, σ va zarar ehtimoli</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: daromad o‘zgarish shkalasi va risk</h3>
+    <p>Investor so‘radi: «Bazaviy ssenariy yaxshi, lekin daromad qanchalik tebranishi mumkin va zarar ehtimoli qancha?» Dastur kiritadi: 1-qator — yillik doimiy xarajatlar <b>FC</b> (mln, butun), 2-qator — o‘zgaruvchan xarajatlar daromadning <b>v</b> foizi (butun), 3-qator — ssenariylar soni <b>n</b>, keyingi n qator: <code>nom ehtimol% daromad</code> (nom bo‘sh joysiz, ehtimol va daromad butun). <span class="xp">+80 XP</span></p>
+    <ul>
+      <li>Ehtimollar yig‘indisi 100 bo‘lmasa — faqat <code>Ehtimollar yig‘indisi 100 emas</code>.</li>
+      <li>Har ssenariy foydasi: <code>daromad · (100 − v) / 100 − FC</code> → <code>nom: foyda X.X mln</code>.</li>
+      <li>Keyin: <code>Kutilgan foyda: E mln</code>, <code>Standart og‘ish: σ mln</code> (1 xona), <code>Zarar ehtimoli: Z%</code> (foydasi manfiy ssenariylar ehtimoli yig‘indisi), <code>Variatsiya koeffitsienti: CV</code> (σ/|E|, 2 xona; E = 0 bo‘lsa — <code>aniqlanmaydi</code>), <code>Zararsizlik daromadi: X mln</code> (FC / (1 − v/100), 1 xona).</li>
+    </ul>
+    <div class="w-py" data-title="Ssenariylar va risk" data-stdin="6000\n40\n3\nPessimistik 25 8000\nBazaviy 50 14000\nOptimistik 25 20000" data-rows="20">
+    <script type="text/plain" class="kod">
+import math
+FC = int(input())
+v = int(input())
+n = int(input())
+ssenariylar = []
+for _ in range(n):
+    nom, p, d = input().split()
+    ssenariylar.append((nom, int(p), int(d)))
+# hisoblang
+    </script>
+    <script type="application/json" class="testlar">[{"in":"6000\n40\n3\nPessimistik 25 8000\nBazaviy 50 14000\nOptimistik 25 20000","out":"Pessimistik: foyda -1200.0 mln\nBazaviy: foyda 2400.0 mln\nOptimistik: foyda 6000.0 mln\nKutilgan foyda: 2400.0 mln\nStandart og‘ish: 2545.6 mln\nZarar ehtimoli: 25%\nVariatsiya koeffitsienti: 1.06\nZararsizlik daromadi: 10000.0 mln","nom":"SafeDoc"},{"in":"1000\n50\n3\nPast 30 1500\nO‘rta 50 2500\nYuqori 20 4000","out":"Past: foyda -250.0 mln\nO‘rta: foyda 250.0 mln\nYuqori: foyda 1000.0 mln\nKutilgan foyda: 250.0 mln\nStandart og‘ish: 433.0 mln\nZarar ehtimoli: 30%\nVariatsiya koeffitsienti: 1.73\nZararsizlik daromadi: 2000.0 mln"},{"in":"500\n20\n2\nA 50 500\nB 50 750","out":"A: foyda -100.0 mln\nB: foyda 100.0 mln\nKutilgan foyda: 0.0 mln\nStandart og‘ish: 100.0 mln\nZarar ehtimoli: 50%\nVariatsiya koeffitsienti: aniqlanmaydi\nZararsizlik daromadi: 625.0 mln","nom":"E = 0"},{"in":"100\n10\n3\nA 60 100\nB 30 200\nC 20 300","out":"Ehtimollar yig‘indisi 100 emas","nom":"110%"}]</script>
+    <script type="text/plain" class="yechim">
+import math
+FC = int(input())
+v = int(input())
+n = int(input())
+ssenariylar = []
+for _ in range(n):
+    nom, p, d = input().split()
+    ssenariylar.append((nom, int(p), int(d)))
+if sum(p for _, p, _ in ssenariylar) != 100:
+    print("Ehtimollar yig‘indisi 100 emas")
+else:
+    foydalar = []
+    for nom, p, d in ssenariylar:
+        x = d * (100 - v) / 100 - FC
+        foydalar.append((p, x))
+        print(f"{nom}: foyda {x:.1f} mln")
+    E = sum(p * x for p, x in foydalar) / 100
+    S = math.sqrt(sum(p * (x - E) ** 2 for p, x in foydalar) / 100)
+    Z = sum(p for p, x in foydalar if x < 0)
+    print(f"Kutilgan foyda: {E:.1f} mln")
+    print(f"Standart og‘ish: {S:.1f} mln")
+    print(f"Zarar ehtimoli: {Z}%")
+    if abs(E) > 1e-9:
+        print(f"Variatsiya koeffitsienti: {S / abs(E):.2f}")
+    else:
+        print("Variatsiya koeffitsienti: aniqlanmaydi")
+    print(f"Zararsizlik daromadi: {FC / (1 - v / 100):.1f} mln")
+    </script></div>
+    <p><b>Muhokama:</b> CV = 1,06 va zarar ehtimoli 25% — bu yuqori riskmi? Riskni kamaytirishning ikki yo‘lini taklif qiling: doimiy xarajatlarni kamaytirish (zararsizlik daromadi pasayadi) yoki pessimistik ssenariy ehtimolini kamaytirish (masalan, yillik oldindan to‘lovli shartnomalar). Qaysi biri SafeDoc uchun realroq?</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Nisbiy ulush 1,6, bozor o‘sishi 4%. BCG toifasi?","o":["Sog‘in sigir","Yulduz","So‘roq belgisi","It"],"a":0,"e":"Yuqori ulush, sekin o‘suvchi bozor."},
+   {"q":"«Zaiflikni tuzatish uchun imkoniyatdan foydalanish» — TOWS’ning qaysi kvadranti?","o":["WO","SO","ST","WT"],"a":0,"e":"Mini-maxi strategiyasi."},
+   {"q":"ARPA 36 mln, marja 50%, churn 15%. LTV?","o":["120 mln","240 mln","54 mln","18 mln"],"a":0,"e":"36 × 0,5 / 0,15 = 120."},
+   {"q":"LTV 60 mln, CAC 40 mln. Xulosa?","o":["Ehtiyot bo‘ling: nisbat 1,5","Sog‘lom: nisbat 3 dan katta","Zarar: nisbat 1 dan kichik","Hisoblab bo‘lmaydi"],"a":0,"e":"60 / 40 = 1,5."},
+   {"q":"Ikki loyihaning kutilgan foydasi bir xil, lekin A ning σ si ikki baravar katta. Qaysi biri riskliroq?","o":["A","B","Bir xil","Aniqlab bo‘lmaydi"],"a":0,"e":"Tarqoqlik katta — natija noaniqroq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>TOWS-matritsa SWOT’dan nimasi bilan farq qiladi?</summary><p>SWOT — omillar ro‘yxati; TOWS ularni juftlab, to‘rt turdagi aniq strategiyani (SO, WO, ST, WT) shakllantiradi.</p></details>
+    <details class="qa"><summary>IFE va EFE matritsalari qanday hisoblanadi va talqin qilinadi?</summary><p>Har bir omilga vazn (yig‘indisi 1) va reyting (1–4) beriladi, ko‘paytmalar qo‘shiladi. Jami 2,5 dan yuqori — o‘rtachadan kuchli ichki holat (IFE) yoki tashqi omillarga yaxshi javob (EFE).</p></details>
+    <details class="qa"><summary>BCG matritsasining to‘rt toifasi va ularga mos investitsiya qarorlarini ayting.</summary><p>Yulduz — o‘sishga sarmoya; sog‘in sigir — pul oqimini saqlash va boshqa toifalarga yo‘naltirish; so‘roq belgisi — tanlab sarmoya yoki voz kechish; it — qisqartirish yoki to‘xtatish.</p></details>
+    <details class="qa"><summary>Texnologik yo‘l xaritasi qanday mantiq bilan tuziladi?</summary><p>Avval asosiy farazni MVP bilan sinash, pilotda qiymatni isbotlash, so‘ng funksiyalarni kengaytirish, sotuvni masshtablash va yangi bozorlarga chiqish.</p></details>
+    <details class="qa"><summary>LTV va CAC qanday hisoblanadi va ularning nisbati nimani ko‘rsatadi?</summary><p>LTV = ARPA × marja / churn; CAC = marketing va sotuv xarajatlari / yangi mijozlar. Nisbat o‘sishning foydaliligini ko‘rsatadi: 1 dan kichik bo‘lsa har bir mijoz zarar, amaliyotda ko‘pincha ≥ 3 mo‘ljal qilinadi.</p></details>
+    <details class="qa"><summary>Zararsizlik nuqtasi qanday topiladi?</summary><p>Q = doimiy xarajatlar / (narx − bir birlikka o‘zgaruvchan xarajat); narx o‘zgaruvchan xarajatdan katta bo‘lmasa, zararsizlikka erishib bo‘lmaydi.</p></details>
+    <details class="qa"><summary>Ssenariy tahlilida qaysi ko‘rsatkichlar riskni ifodalaydi?</summary><p>Standart og‘ish (tarqoqlik), variatsiya koeffitsienti (birlik foydaga to‘g‘ri keladigan risk), zarar ehtimoli va zararsizlik daromadi.</p></details>
+    <details class="qa"><summary>Narx strategiyalarining asosiy turlarini ayting.</summary><p>Qaymoq yig‘ish (skimming), bozorga kirib borish (penetration), qiymatga asoslangan narx, xarajat + ustama, freemium.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (9 soat): <b>«Daromadlarning o‘zgarish shkalasi va investitsiyalashda risk xavfi darajasini bartaraf etish.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi loyiha uchun IFE va EFE matritsalarini (har birida 6–8 omil) tuzing va TOWS-matritsada kamida 4 ta strategiya yozing.</li>
+    <li>Loyihaning birlik iqtisodiyotini hisoblang (ARPA, marja, churn, CAC — har bir taxmin asosi bilan) va churn hamda CAC bo‘yicha sezgirlik jadvalini tuzing (har biri uchun kamida 3 ta qiymat).</li>
+    <li>Daromadning kamida 3 ta ssenariysini tuzing (ehtimollar bilan), boss leveldagi dastur bilan kutilgan foyda, σ, CV va zarar ehtimolini hisoblang.</li>
+    <li>Riskni kamaytirishning kamida 3 ta chorasini taklif qiling (doimiy xarajatlar, shartnoma shartlari, diversifikatsiya, sug‘urta, bosqichli investitsiya) va ularning ssenariylarga ta’sirini qayta hisoblab ko‘rsating.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: loyiha"><script type="application/json">
+  ["Banklar uchun DLP tizimi","Kichik biznes uchun bulutli SOC","Onlayn do‘konlar uchun antifrod xizmati","Maktablar uchun DNS-filtr","Klinikalar uchun tibbiy ma’lumotlarni himoyalash","Fishingga qarshi trening platformasi","Sanoat korxonalari uchun OT-xavfsizlik auditi","Mobil ilovalarni avtomatik xavfsizlik testidan o‘tkazish","SIM-almashtirish firibgarligini aniqlash","Universitetlar uchun bug bounty platformasi","Kichik ofislar uchun xavfsiz tarmoq to‘plami","Shaxsiy ma’lumotlar sizib chiqqanini tekshiruvchi ilova"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>IFE/EFE to‘g‘ri hisoblangan, TOWS strategiyalari omillarga bog‘langan</td><td>1,5</td></tr>
+    <tr><td>Birlik iqtisodiyoti va sezgirlik jadvali, taxminlar asoslangan</td><td>1,5</td></tr>
+    <tr><td>Ssenariylar: E, σ, CV, zarar ehtimoli to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Risk kamaytirish choralari va ularning raqamli ta’siri</td><td>1</td></tr>
+  </tbody></table></div>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul: fan, amaliy mashg‘ulot raqami va mavzusi, F.I.Sh., guruh, variant</li>
+    <li data-pts="1">BCG tahlilchisi va LTV/CAC kalkulyatori missiyasi natijalari</li>
+    <li data-pts="2">Python topshiriqlari (1, 4, 5) va boss level — barcha testlar yashil</li>
+    <li data-pts="1">Boss level muhokama savoliga yozma javob</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>TOWS</b>SWOT omillarini juftlab, SO/WO/ST/WT strategiyalarini chiqaradi.</div>
+    <div><b>IFE / EFE</b>Vazn × reyting; 2,5 — o‘rtacha chegara.</div>
+    <div><b>BCG</b>Sog‘in sigir pulini yulduz va tanlangan so‘roq belgilariga yo‘naltiring.</div>
+    <div><b>Yo‘l xaritasi</b>MVP → pilot → kengaytirish → masshtab → yangi bozor.</div>
+    <div><b>Birlik iqtisodiyoti</b>LTV = ARPA × marja / churn; CAC; LTV/CAC va qoplash muddati.</div>
+    <div><b>Zararsizlik</b>Q = FC / (P − VC).</div>
+    <div><b>Risk</b>Ssenariylar: kutilgan qiymat, σ, CV, zarar ehtimoli — daromad o‘zgarish shkalasi.</div>
+  </div>
+</section>

@@ -1,0 +1,408 @@
+<!--meta
+{
+  "lead": "Siz IT Park rezidenti bo‘lgan integrator kompaniyada loyiha rahbarisiz: bank uchun SIEM joriy etyapsiz. Loyihaning yakuniy rejasi tasdiqlangan, endi esa uning hayoti boshlandi: buyurtmachi muddatni 4 haftaga qisqartirishni so‘raydi, har oy EVM hisobotini kutadi, moliya bo‘limi esa «tushum 10% kam bo‘lsa, loyiha o‘zini oqlaydimi?» deb so‘raydi. Bugun kalendar rejani siqamiz, monitoring hisobotlarini hisoblaymiz va moliyaviy sezgirlikni tekshiramiz.",
+  "goals": [
+    "tarmoq grafigida kritik yo‘lni hisoblovchi dastur yoza olasiz va natijasini qo‘lda tekshira olasiz",
+    "loyiha muddatini eng kam xarajat bilan qisqartirish (crashing) qoidalarini qo‘llay olasiz",
+    "oylik EVM ma’lumotlaridan CPI, SPI, EAC, VAC va RAG holatini hisoblab, tavsiya bera olasiz",
+    "PERT bo‘yicha muddatga ulgurish ehtimolini hisoblay olasiz",
+    "NPV ning tushumlar o‘zgarishiga sezgirligini va chegaraviy o‘zgarishni aniqlay olasiz",
+    "texnik topshiriq va elektron topshirish talablarini amaliy vaziyatlarda qo‘llay olasiz"
+  ],
+  "z": "Reja yashaydi — monitoring bilan",
+  "pyto": "Siqish (crashing) qoidasi bitta: faqat kritik yo‘ldagi ishni qisqartiring va eng arzonidan boshlang. Kritik bo‘lmagan ishga pul sarflash — pulni yoqish bilan barobar. Har qadamdan keyin kritik yo‘l o‘zgarganini tekshiring!"
+}
+-->
+<div class="hook"><b class="q">4 hafta tezroq — qanchaga tushadi?</b><p>Buyurtmachi bank SIEM ni 20 hafta emas, 16 haftada ishga tushirishni so‘radi: yangi tartibga ko‘ra monitoring markazi chorak boshidan ishlashi kerak. Jamoaning birinchi reaksiyasi — «hammasini tezlashtiramiz!». Lekin har bir ishni tezlashtirish pul turadi (qo‘shimcha muhandislar, tezkor yetkazib berish, ishdan tashqari soatlar), ko‘p ishlarni tezlashtirish esa muddatga umuman ta’sir qilmaydi. Qaysi ishlarni, qaysi tartibda va qanchaga qisqartirish kerak? Javobni kritik yo‘l beradi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Siqish (crashing)","d":"Kritik ishlarga qo‘shimcha resurs berib, loyiha muddatini xarajat evaziga qisqartirish."},
+   {"t":"Parallellashtirish (fast tracking)","d":"Ketma-ket ishlarni qisman parallel bajarish. Pul talab qilmasligi mumkin, lekin xavfni oshiradi."},
+   {"t":"Siqish narxi","d":"Ishni bir vaqt birligiga qisqartirish uchun qo‘shimcha xarajat (masalan, 20 mln so‘m/hafta)."},
+   {"t":"Holat hisoboti","d":"Davriy hisobot: bajarilgan ishlar, EVM ko‘rsatkichlari, RAG holati, xavflar, keyingi davr rejasi."},
+   {"t":"RAG holati","d":"Yashil / sariq / qizil — oldindan kelishilgan chegaralar asosida holat bahosi."},
+   {"t":"Sezgirlik tahlili","d":"Bitta parametr (tushum, xarajat, stavka) o‘zgarganda natija (NPV) qanchalik o‘zgarishini tekshirish."},
+   {"t":"Chegaraviy o‘zgarish","d":"Parametrning NPV ni nolga tushiradigan o‘zgarishi — loyihaning «xavfsizlik zaxirasi»."},
+   {"t":"Qabul testi","d":"Texnik topshiriqdagi talablar bajarilganini tasdiqlovchi, oldindan kelishilgan sinovlar majmui."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">8.1-jadval. Monitoring formulalari va qoidalari</div>
+  <table><thead><tr><th>Nima</th><th>Formula / qoida</th></tr></thead><tbody>
+    <tr><td>CPM</td><td>ES = max(oldingilar EF); EF = ES + d; LF = min(keyingilar LS); LS = LF − d; zaxira = LS − ES</td></tr>
+    <tr><td>Siqish</td><td>Faqat kritik ishlar; eng arzon siqish narxidan; har qadamdan keyin kritik yo‘lni qayta hisoblash; parallel kritik yo‘llarni birga qisqartirish</td></tr>
+    <tr><td>EVM</td><td>CV = EV − AC; SV = EV − PV; CPI = EV/AC; SPI = EV/PV; EAC = BAC/CPI; VAC = BAC − EAC; TCPI = (BAC − EV)/(BAC − AC)</td></tr>
+    <tr><td>RAG (shu darsda)</td><td>CPI va SPI ≥ 0,95 — YASHIL; ikkalasidan biri &lt; 0,90 — QIZIL; qolgan holat — SARIQ</td></tr>
+    <tr><td>PERT</td><td>t<sub>e</sub> = (O + 4M + P)/6; σ<sub>yo‘l</sub> = √Σσ²; P(T) = Φ((T − T<sub>e</sub>)/σ)</td></tr>
+    <tr><td>Sezgirlik</td><td>NPV(k) = (1 + k) · ΣPV − I<sub>0</sub>; chegara: k* = I<sub>0</sub>/ΣPV − 1</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Kritik bo‘lmagan ishni qisqartirish loyiha muddatini qisqartiradi.","a":false,"e":"Uning zaxirasi bor — qisqartirish faqat zaxirani oshiradi."},
+   {"s":"Siqish natijasida yangi kritik yo‘l paydo bo‘lishi mumkin.","a":true,"e":"Shuning uchun har qadamdan keyin qayta hisoblanadi."},
+   {"s":"CPI = 0,92 va SPI = 0,97 bo‘lsa, shu darsdagi qoida bo‘yicha holat SARIQ.","a":true,"e":"Ikkalasi ham 0,90 dan katta, lekin CPI 0,95 dan kichik."},
+   {"s":"Chegaraviy o‘zgarish −15% bo‘lsa, tushumlar 15% kamaysa ham NPV manfiy bo‘lmaydi.","a":true,"e":"Aynan −15% da NPV = 0 ga tushadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Monitoring amaliyoti" data-sub="8.1-mavzu">
+  <h2>Loyihalarni oxirgi shakllangan varianti va uni texnik-iqtisodiy hamda moliyaviy jihatdan monitoring qilish</h2>
+  <p class="lead-p">Uchta namunaviy topshiriq — monitoringning uch o‘lchovi bo‘yicha: kalendar reja (texnik), EVM (iqtisodiy) va NPV sezgirligi (moliyaviy).</p>
+
+  <h3>Namunaviy topshiriq 1. Muddatni 20 haftadan 16 haftaga qisqartirish</h3>
+  <p><b>Shart:</b> SIEM loyihasi tarmog‘i quyidagi jadvalda. Har bir ish uchun normal davomiylik, minimal (siqilgan) davomiylik va 1 haftaga qisqartirish narxi berilgan. Loyihani <b>16 haftada</b> tugatish kerak, qo‘shimcha xarajat iloji boricha kam bo‘lsin.</p>
+  <ol class="steps">
+    <li><div class="st-title">Kritik yo‘lni toping</div><p>A(3) → C(6) → D(5) → E(4) → H(2) = 20 hafta. B yo‘li: A → B → D — 2 hafta zaxira; G va F ning ham zaxirasi bor.</p></li>
+    <li><div class="st-title">Kritik yo‘ldagi eng arzonini qisqartiring</div><p>A — 10, C — 25, D — 20, E — 12, H — 30 mln/hafta. Eng arzoni A: 1 hafta, 10 mln → 19 hafta.</p></li>
+    <li><div class="st-title">Qayta hisoblang</div><p>Keyingi arzoni E (12): E = 3 → 18 hafta. Endi E va F parallel kritik (ikkalasi ham 3) — E ni boshqa qisqartirib bo‘lmaydi (minimum 3).</p></li>
+    <li><div class="st-title">Umumiy ishni qisqartiring</div><p>D (20) ikkala parallel yo‘lda ham bor: D = 4 → 17, D = 3 → 16 hafta. Jami: 10 + 12 + 20 + 20 = <b>62 mln</b>.</p></li>
+    <li><div class="st-title">Muqobilni tekshiring</div><p>C ni qisqartirish (25/hafta) yoki H ni (30/hafta) qimmatroq. Demak 62 mln — eng kam xarajat.</p></li>
+  </ol>
+  <div class="card" id="a08-crash">
+    <style>
+      #a08-crash .a08c-w{overflow-x:auto}
+      #a08-crash table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:600px}
+      #a08-crash th,#a08-crash td{padding:4px 6px;border-bottom:1px solid rgba(127,127,127,.2);text-align:center}
+      #a08-crash td:nth-child(2){text-align:left}
+      #a08-crash tr.cr td{color:#F43F5E;font-weight:700}
+      #a08-crash .a08c-b{display:inline-flex;align-items:center;gap:4px}
+      #a08-crash .a08c-b b{min-width:20px;font-family:var(--f-mono)}
+      #a08-crash .a08c-svg{width:100%;height:auto;display:block;margin-top:10px}
+      #a08-crash .a08c-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+      #a08-crash .a08c-k div{padding:9px;border-radius:12px;background:var(--surface-2);text-align:center}
+      #a08-crash .a08c-k b{display:block;font:700 1.15rem var(--f-mono)}
+      #a08-crash .a08c-k small{color:var(--text-2)}
+      #a08-crash .a08c-o{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(var(--accent-rgb),.08);font-size:.93rem}
+    </style>
+    <h4 style="margin-top:0">:ik-tez: Siqish o‘yini: 16 hafta, minimal xarajat</h4>
+    <div class="a08c-w"><table><thead><tr><th>ID</th><th>Ish</th><th>Oldingi</th><th>Normal</th><th>Min</th><th>mln/hafta</th><th>Davomiylik</th><th>Zaxira</th></tr></thead><tbody class="a08c-tb"></tbody></table></div>
+    <svg class="a08c-svg" viewBox="0 0 660 250" role="img" aria-label="Gantt diagrammasi"></svg>
+    <div class="a08c-k"><div><small>Davomiylik</small><b class="a08c-d">—</b></div><div><small>Qo‘shimcha xarajat</small><b class="a08c-c">—</b></div><div><small>Maqsad</small><b>≤ 16 hafta</b></div></div>
+    <div class="a08c-o"></div>
+    <div style="margin-top:8px"><button type="button" class="btn sm a08c-rs">Boshidan</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-crash'); if(!w) return;
+    var T0=[{id:'A',n:'Talablar va TZ',d:3,mn:2,c:10,p:[]},{id:'B',n:'Arxitektura',d:4,mn:3,c:15,p:['A']},{id:'C',n:'Uskuna yetkazish',d:6,mn:4,c:25,p:['A']},{id:'D',n:'SIEM o‘rnatish',d:5,mn:3,c:20,p:['B','C']},{id:'E',n:'Manbalarni ulash',d:4,mn:3,c:12,p:['D']},{id:'F',n:'Korrelyatsiya qoidalari',d:3,mn:2,c:8,p:['D']},{id:'G',n:'Tahlilchilarni o‘qitish',d:2,mn:2,c:0,p:['B']},{id:'H',n:'Qabul testi',d:2,mn:1,c:30,p:['E','F','G']}];
+    var T, log;
+    function cpm(){ var M={}; T.forEach(function(t){ M[t.id]=t; }); var dur=0;
+      T.forEach(function(t){ t.es=0; t.p.forEach(function(q){ t.es=Math.max(t.es,M[q].ef); }); t.ef=t.es+t.cur; dur=Math.max(dur,t.ef); });
+      T.slice().reverse().forEach(function(t){ t.lf=dur; T.forEach(function(s){ if(s.p.indexOf(t.id)>=0) t.lf=Math.min(t.lf,s.ls); }); t.ls=t.lf-t.cur; t.fl=t.ls-t.es; });
+      return dur; }
+    function cost(){ var s=0; T.forEach(function(t){ s+=(t.d-t.cur)*t.c; }); return s; }
+    function render(){
+      var dur=cpm(), c=cost(), tb=w.querySelector('.a08c-tb');
+      Array.prototype.forEach.call(tb.children,function(tr,i){ var t=T[i]; tr.className=t.fl===0?'cr':''; tr.querySelector('.a08c-cur').textContent=t.cur; tr.querySelector('.a08c-fl').textContent=t.fl; });
+      var L=150, sc=(640-L)/20, rh=26, s='';
+      for(var k=0;k<=20;k++){ var x=L+k*sc; s+='<line x1="'+x+'" y1="14" x2="'+x+'" y2="'+(20+T.length*rh)+'" stroke="currentColor" stroke-opacity="'+(k===16?'.9':(k%2?'.08':'.18'))+'"'+(k===16?' stroke-dasharray="4 3"':'')+'/>'; if(k%2===0) s+='<text x="'+x+'" y="10" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">'+k+'</text>'; }
+      T.forEach(function(t,i){ var y=20+i*rh; s+='<text x="6" y="'+(y+15)+'" font-size="11.5" fill="currentColor">'+t.id+'. '+t.n.slice(0,18)+'</text>';
+        if(t.fl>0) s+='<rect x="'+(L+t.ef*sc)+'" y="'+(y+8)+'" width="'+(t.fl*sc)+'" height="6" rx="3" fill="#94A3B8" fill-opacity=".5"/>';
+        s+='<rect x="'+(L+t.es*sc)+'" y="'+(y+3)+'" width="'+(t.cur*sc)+'" height="16" rx="5" fill="'+(t.fl===0?'#F43F5E':'#6366F1')+'" fill-opacity=".85"/>'; });
+      var sv=w.querySelector('.a08c-svg'); sv.setAttribute('viewBox','0 0 660 '+(30+T.length*rh)); sv.innerHTML=s;
+      w.querySelector('.a08c-d').textContent=dur+' hafta'; w.querySelector('.a08c-c').textContent=c+' mln';
+      var o=w.querySelector('.a08c-o');
+      if(dur<=16 && c<=62) o.innerHTML=':ik-kubok: Mukammal! '+dur+' hafta, '+c+' mln — bu minimal xarajat. Ketma-ketlik: '+log.join(', ')+'. <span class="xp">+40 XP</span>';
+      else if(dur<=16) o.innerHTML=':ik-ok: Maqsadga yetdingiz ('+dur+' hafta), lekin '+c+' mln sarfladingiz. 16 hafta uchun minimal xarajat — 62 mln (maqsaddan ortiq qisqartirish ham ortiqcha xarajat). Qaysi qisqartirish kritik bo‘lmagan ishga yoki qimmat ishga ketdi?';
+      else o.innerHTML='Hozir '+dur+' hafta. Kritik ishlar (qizil): '+T.filter(function(t){return t.fl===0;}).map(function(t){return t.id+' ('+t.c+')';}).join(', ')+'. Qavsda — 1 hafta narxi.';
+    }
+    function build(){ var tb=w.querySelector('.a08c-tb'); tb.innerHTML='';
+      T.forEach(function(t){ var tr=document.createElement('tr'); tr.innerHTML='<td>'+t.id+'</td><td>'+t.n+'</td><td>'+(t.p.join(',')||'—')+'</td><td>'+t.d+'</td><td>'+t.mn+'</td><td>'+(t.c||'—')+'</td><td><span class="a08c-b"><button type="button" class="btn sm">−</button><b class="a08c-cur"></b><button type="button" class="btn sm">+</button></span></td><td class="a08c-fl"></td>';
+        var b=tr.querySelectorAll('button'); b[0].addEventListener('click',function(){ if(t.cur>t.mn){ t.cur--; log.push(t.id); render(); } }); b[1].addEventListener('click',function(){ if(t.cur<t.d){ t.cur++; var k=log.lastIndexOf(t.id); if(k>=0) log.splice(k,1); render(); } }); tb.appendChild(tr); });
+      render(); }
+    function reset(){ T=JSON.parse(JSON.stringify(T0)); T.forEach(function(t){ t.cur=t.d; }); log=[]; build(); }
+    w.querySelector('.a08c-rs').addEventListener('click',reset); reset();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Oylik EVM hisoboti</h3>
+  <p><b>Shart:</b> SIEM loyihasi, BAC = 800 mln. Uch oy uchun yig‘ma (kumulyativ) PV, EV, AC ma’lumotlari berilgan. Har oy uchun indekslar va RAG holatini hisoblang, oxirgi oy bo‘yicha prognoz bering.</p>
+  <ol class="steps">
+    <li><div class="st-title">Ma’lumotlar yig‘ma bo‘lishi kerak</div><p>EVM da PV, EV, AC — boshidan shu sanagacha bo‘lgan jami. Oylik qiymatlarni qo‘shib boring.</p></li>
+    <li><div class="st-title">EV ni qoida bilan hisoblang</div><p>Ish paketi bajarilishini «his» bilan emas, qoida bilan baholang: 0/100 (tugagan bo‘lsa 100%), 50/50 (boshlangan — 50%) yoki nazorat nuqtalari bo‘yicha.</p></li>
+    <li><div class="st-title">Trendga qarang</div><p>Bitta oy emas, dinamika muhim: CPI 0,95 → 0,92 → 0,89 — barqaror yomonlashish, tuzatuvchi chora kerak.</p></li>
+    <li><div class="st-title">Prognoz va tavsiya</div><p>EAC = BAC / CPI; TCPI &gt; 1,1 bo‘lsa — byudjetni qayta ko‘rib chiqish; holat QIZIL bo‘lsa — tuzatuvchi choralar rejasi.</p></li>
+  </ol>
+  <div class="w-py" data-title="Namuna 2: uch oylik EVM jadvali" data-desc="Kodni ishga tushiring va natijani tahlil qiling. Ma’lumotlarni o‘zgartirib, RAG holati qanday o‘zgarishini kuzating.">
+  <script type="text/plain" class="kod">
+BAC = 800
+oylar = [(100, 95, 100), (250, 220, 240), (400, 340, 380)]   # (PV, EV, AC) yig‘ma
+
+def holat(cpi, spi):
+    if cpi >= 0.95 and spi >= 0.95:
+        return "YASHIL"
+    if cpi < 0.90 or spi < 0.90:
+        return "QIZIL"
+    return "SARIQ"
+
+print("Oy |  PV |  EV |  AC |  CPI |  SPI | Holat")
+for i, (pv, ev, ac) in enumerate(oylar, 1):
+    cpi, spi = ev / ac, ev / pv
+    print(f"{i:2} | {pv:3} | {ev:3} | {ac:3} | {cpi:.2f} | {spi:.2f} | {holat(cpi, spi)}")
+eac = BAC / cpi
+print(f"Prognoz: EAC = {eac:.1f}, VAC = {BAC - eac:.1f}")
+  </script></div>
+
+  <h3>Namunaviy topshiriq 3. NPV sezgirligi va «daromadlar o‘zgarish shkalasi»</h3>
+  <p><b>Shart:</b> SIEM xizmatining moliyaviy modeli: investitsiya 1 200 mln, stavka 20%, tushumlar 450, 500, 550, 600 mln. Moliya bo‘limi so‘raydi: tushumlar ±10% va ±20% o‘zgarsa, NPV qanday bo‘ladi va tushumlar necha foiz kamaysa loyiha zarar qiladi?</p>
+  <ol class="steps">
+    <li><div class="st-title">Bazaviy PV ni bir marta hisoblang</div><p>ΣPV = 1 329,86. Barcha tushumlar bir xil k foizga o‘zgarsa, ΣPV ham (1 + k) marta o‘zgaradi — qayta diskontlash shart emas.</p></li>
+    <li><div class="st-title">Shkala tuzing</div><p>k = −20%, −10%, 0, +10%, +20% uchun NPV = (1 + k)·1 329,86 − 1 200.</p></li>
+    <li><div class="st-title">Chegarani toping</div><p>NPV = 0 ⇔ k* = 1 200 / 1 329,86 − 1 ≈ −9,8%. Tushumlar 9,8% dan ko‘p kamaysa, loyiha qiymat yo‘qotadi — bu xavfni monitoring rejasida trigger qilib belgilang.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">8.2-jadval. Tushumlar o‘zgarish shkalasi</div>
+  <table><thead><tr><th>Tushum o‘zgarishi</th><th>−20%</th><th>−10%</th><th>0</th><th>+10%</th><th>+20%</th></tr></thead><tbody>
+    <tr><td>NPV, mln</td><td style="color:var(--bad)">−136,11</td><td style="color:var(--bad)">−3,12</td><td>129,86</td><td>262,85</td><td>395,83</td></tr>
+  </tbody></table></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Bashorat qiling, keyin tekshiring"><script type="application/json">
+  [{"t":"Kritik bo‘lmagan ishni siqish","task":"<p>Siqish o‘yinida «Boshidan» bosing va faqat F ishini 3 dan 2 ga qisqartiring.</p>","predict":{"q":"Loyiha davomiyligi qanday o‘zgaradi?","o":["O‘zgarmaydi (20), 8 mln behuda","19 hafta","18 hafta","21 hafta"],"a":0},"result":"20 hafta, xarajat 8 mln","why":"F ning zaxirasi bor (1 hafta). Uni qisqartirish faqat zaxirani oshiradi."},
+   {"t":"Parallel kritik yo‘llar","task":"<p>A ni 2, E ni 3 ga qisqartiring (18 hafta). Endi E ni yana qisqartirishga urinib ko‘ring.</p>","predict":{"q":"Nima bo‘ladi?","o":["E minimumga yetgan; F ham kritik — umumiy D ni qisqartirish kerak","Loyiha 17 hafta bo‘ladi","E 2 haftaga tushadi","Hech narsa o‘zgarmaydi, lekin pul ketadi"],"a":0},"result":"«−» tugmasi E uchun ishlamaydi (min 3); E va F parallel kritik","why":"E = 3 va F = 3 — ikkala yo‘l teng. Ularning umumiy oldingi ishi D ni qisqartirish ikkalasiga ham ta’sir qiladi."},
+   {"t":"Trend","task":"<p>Namuna 2 kodida 3-oy qiymatlarini <code>(400, 380, 390)</code> ga o‘zgartiring.</p>","predict":{"q":"3-oy holati qanday bo‘ladi?","o":["YASHIL","SARIQ","QIZIL","Hisoblab bo‘lmaydi"],"a":0},"result":"CPI ≈ 0,97, SPI = 0,95 → YASHIL","why":"380/390 ≈ 0,974 va 380/400 = 0,95 — ikkalasi ham ≥ 0,95. Ko‘pchilik «SARIQ» deb o‘ylaydi: chegaraviy qiymatlarga e’tibor bering — 0,95 «≥ 0,95» shartiga kiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Python topshiriqlarida <code>input()</code> ni taklif matnisiz yozing, chiqish namunadagidek bo‘lsin. Oson topshiriqlardan murakkabiga.</p>
+
+  <div class="w-py" data-title="1. EVM holat kartasi" data-desc="Kiritish (alohida qatorlarda): BAC, PV, EV, AC. Chiqish 6 qator: «CV: …», «SV: …» (1 xona), «CPI: …», «SPI: …» (2 xona), «EAC: …» (1 xona), «Holat: YASHIL/SARIQ/QIZIL» (nazariy eslatmadagi qoida)." data-stdin="800\n400\n340\n380">
+  <script type="text/plain" class="kod">
+bac = float(input())
+pv = float(input())
+ev = float(input())
+ac = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"800\n400\n340\n380","out":"CV: -40.0\nSV: -60.0\nCPI: 0.89\nSPI: 0.85\nEAC: 894.1\nHolat: QIZIL","nom":"DLP 6-oy"},{"in":"500\n200\n200\n190","out":"CV: 10.0\nSV: 0.0\nCPI: 1.05\nSPI: 1.00\nEAC: 475.0\nHolat: YASHIL","nom":"yaxshi"},{"in":"1000\n600\n560\n600","out":"CV: -40.0\nSV: -40.0\nCPI: 0.93\nSPI: 0.93\nEAC: 1071.4\nHolat: SARIQ","nom":"sariq"}]</script>
+  <script type="text/plain" class="yechim">
+bac = float(input())
+pv = float(input())
+ev = float(input())
+ac = float(input())
+cpi = ev / ac
+spi = ev / pv
+if cpi >= 0.95 and spi >= 0.95:
+    h = "YASHIL"
+elif cpi < 0.9 or spi < 0.9:
+    h = "QIZIL"
+else:
+    h = "SARIQ"
+print(f"CV: {ev - ac:.1f}")
+print(f"SV: {ev - pv:.1f}")
+print(f"CPI: {cpi:.2f}")
+print(f"SPI: {spi:.2f}")
+print(f"EAC: {bac / cpi:.1f}")
+print("Holat:", h)
+  </script></div>
+
+  <div class="w-py" data-title="2. Kritik yo‘l kalkulyatori" data-desc="1-qatorda ishlar soni n. Keyingi n qatorda: «ID davomiylik oldingilar», oldingilar vergul bilan yoki «-». Ishlar shunday tartibda beriladiki, oldingi ish har doim yuqorida turadi. Chiqish: «Davomiylik: X» va «Kritik ishlar: …» (zaxirasi 0 bo‘lgan ishlar, kiritilgan tartibda, bo‘sh joy bilan)." data-stdin="8\nA 3 -\nB 4 A\nC 3 A\nD 5 B,C\nE 4 D\nF 3 B\nG 2 A\nH 2 E,F,G">
+  <script type="text/plain" class="kod">
+n = int(input())
+ids, d, oldin = [], {}, {}
+for _ in range(n):
+    qism = input().split()
+    # qism[0] — ID, qism[1] — davomiylik, qism[2] — oldingilar
+  </script>
+  <script type="application/json" class="testlar">[{"in":"8\nA 3 -\nB 4 A\nC 3 A\nD 5 B,C\nE 4 D\nF 3 B\nG 2 A\nH 2 E,F,G","out":"Davomiylik: 18\nKritik ishlar: A B D E H","nom":"SOC"},{"in":"4\nA 2 -\nB 5 -\nC 1 A\nD 3 B,C","out":"Davomiylik: 8\nKritik ishlar: B D","nom":"ikki start"},{"in":"5\nP 4 -\nQ 2 P\nR 2 P\nS 1 Q\nT 3 R,S","out":"Davomiylik: 10\nKritik ishlar: P Q S T","nom":"5 ta ish"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+ids, d, oldin = [], {}, {}
+for _ in range(n):
+    qism = input().split()
+    k = qism[0]
+    ids.append(k)
+    d[k] = int(qism[1])
+    oldin[k] = [] if qism[2] == "-" else qism[2].split(",")
+es, ef = {}, {}
+for k in ids:
+    es[k] = max([ef[q] for q in oldin[k]], default=0)
+    ef[k] = es[k] + d[k]
+dur = max(ef.values())
+ls, lf = {}, {}
+for k in reversed(ids):
+    keyingi = [s for s in ids if k in oldin[s]]
+    lf[k] = min([ls[s] for s in keyingi], default=dur)
+    ls[k] = lf[k] - d[k]
+print("Davomiylik:", dur)
+print("Kritik ishlar:", " ".join(k for k in ids if ls[k] == es[k]))
+  </script></div>
+
+  <div class="w-py" data-title="3. PERT: muddatga ulgurish ehtimoli" data-desc="1-qatorda n, keyingi n qatorda «O M P», oxirgi qatorda va’da qilingan muddat T. Chiqish: «Te: X.XX», «Sigma: Y.YY», «Ehtimol: Z.Z%». Normal taqsimot: 0.5 * (1 + math.erf(z / math.sqrt(2)))." data-stdin="5\n2 3 5\n3 4 7\n3 5 10\n3 4 6\n1 2 4\n20">
+  <script type="text/plain" class="kod">
+import math
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\n2 3 5\n3 4 7\n3 5 10\n3 4 6\n1 2 4\n20","out":"Te: 19.33\nSigma: 1.60\nEhtimol: 66.2%","nom":"SIEM yo‘li"},{"in":"2\n4 6 8\n2 4 6\n10","out":"Te: 10.00\nSigma: 0.94\nEhtimol: 50.0%","nom":"aynan Te"},{"in":"3\n1 2 3\n2 2 2\n3 5 13\n9","out":"Te: 10.00\nSigma: 1.70\nEhtimol: 27.8%","nom":"qisqa va’da"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+n = int(input())
+te = 0
+dis = 0
+for _ in range(n):
+    o, m, p = map(float, input().split())
+    te += (o + 4 * m + p) / 6
+    dis += ((p - o) / 6) ** 2
+T = float(input())
+s = math.sqrt(dis)
+z = (T - te) / s
+ehtimol = 0.5 * (1 + math.erf(z / math.sqrt(2)))
+print(f"Te: {te:.2f}")
+print(f"Sigma: {s:.2f}")
+print(f"Ehtimol: {ehtimol * 100:.1f}%")
+  </script></div>
+
+  <div class="w-py" data-title="4. Tushumlar o‘zgarish shkalasi" data-desc="Kiritish: I0, stavka (%), pul oqimlari (bir qatorda). Barcha tushumlar −20, −10, 0, +10, +20% o‘zgarganda NPV ni chiqaring: «-20%: X.XX» … «+20%: X.XX» (ishora bilan, 0 uchun «+0%»), oxirida «Chegara: K.K%» — NPV nolga teng bo‘ladigan o‘zgarish. Maslahat: f'{k:+d}%'." data-stdin="1200\n20\n450 500 550 600">
+  <script type="text/plain" class="kod">
+I0 = float(input())
+r = float(input()) / 100
+cf = list(map(float, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"-20%: -136.11\n-10%: -3.12\n+0%: 129.86\n+10%: 262.85\n+20%: 395.83\nChegara: -9.8%","nom":"SIEM"},{"in":"1000\n15\n400 400 400","out":"-20%: -269.37\n-10%: -178.04\n+0%: -86.71\n+10%: 4.62\n+20%: 95.95\nChegara: 9.5%","nom":"zararli baza"},{"in":"500\n10\n200 200 200","out":"-20%: -102.10\n-10%: -52.37\n+0%: -2.63\n+10%: 47.11\n+20%: 96.84\nChegara: 0.5%","nom":"chegarada"}]</script>
+  <script type="text/plain" class="yechim">
+I0 = float(input())
+r = float(input()) / 100
+cf = list(map(float, input().split()))
+spv = sum(c / (1 + r) ** (t + 1) for t, c in enumerate(cf))
+for k in (-20, -10, 0, 10, 20):
+    print(f"{k:+d}%: {spv * (1 + k / 100) - I0:.2f}")
+print(f"Chegara: {(I0 / spv - 1) * 100:.1f}%")
+  </script></div>
+
+  <div class="w-order" data-title="5. Oylik monitoring sikli" data-desc="Loyiha rahbarining har oylik monitoring ishlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Ish paketlari bo‘yicha haqiqiy bajarilish va xarajat ma’lumotlarini yig‘ish","PV, EV, AC va indekslarni hisoblash","Og‘ishlar sababini tahlil qilish (kritik yo‘l, xavflar reyestri)","EAC va muddat prognozini yangilash","Tuzatuvchi choralar va kerak bo‘lsa o‘zgarish so‘rovini tayyorlash","Holat hisobotini (RAG) qo‘mitaga taqdim etish"]
+  </script></div>
+
+  <div class="w-match" data-title="6. Texnik topshiriq bo‘limi va mazmuni"><script type="application/json">
+  [["Obyekt tavsifi","Hozirgi tarmoq: 600 ta ish joyi, 25 ta server, kuniga ~40 GB jurnal"],["Funksional talab","Tizim korrelyatsiya qoidasi ishlaganda insident kartasini yaratadi"],["Nofunksional talab","Qidiruv 95% so‘rovda 3 soniyadan tez"],["Nazorat va qabul tartibi","Sinov dasturi va metodikasi, qabul dalolatnomasi"],["Hujjatlashtirish","Administrator qo‘llanmasi va insidentga javob reglamenti"],["Kafolat","12 oy, kritik nosozlikka 4 soat ichida javob"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="7. Monitoring va elektron topshirish vaziyatlari"><script type="application/json">
+  [{"q":"3-oyda CPI = 1,08, SPI = 0,82. Eng ehtimoliy izoh?","o":["Ish sekin ketyapti va pul ham kam sarflanyapti — resurs yetishmasligi yoki xaridlar kechikishi","Loyiha ham tejamkor, ham ilgarilab ketgan","Byudjet tugab qolgan","Hisob-kitob xatosi bo‘lishi shart"],"a":0,"e":"Kam ish — kam xarajat: kechikish sababini kritik yo‘lda qidiring."},
+   {"q":"Grant oraliq hisobotini portalga yuklashda «fayl 25 MB, limit 10 MB» xatosi chiqdi. To‘g‘ri harakat?","o":["PDF ni siqish yoki ilovalarni talab bo‘yicha alohida fayllarga ajratish","Faylni ZIP qilib, kengaytmasini .pdf ga o‘zgartirish","Hisobotni e-pochtaga yuborish","Rasmlarni olib tashlab, matnni qisqartirish shart"],"a":0,"e":"Format va talablarga rioya qilgan holda hajmni kamaytirish."},
+   {"q":"Buyurtmachi «qidiruv tez bo‘lsin» deb e’tiroz bildirdi. TZ da «≤ 3 s 95% so‘rovda» yozilgan va sinovda 2,1 s chiqqan. Xulosa?","o":["Talab bajarilgan; yangi talab — o‘zgarish so‘rovi orqali","Pudratchi aybdor, bepul tezlashtirishi kerak","TZ ni jimgina o‘zgartirish","Qabulni rad etish"],"a":0,"e":"O‘lchanadigan talab bahsni hal qiladi."},
+   {"q":"Loyiha landing sahifasiga qaysi ma’lumotni joylash mumkin?","o":["Loyiha maqsadi, hamkorlar (roziligi bilan) va ommaviy natijalar","Bankning ichki IP-manzillari sxemasi","Aniqlangan zaifliklar ro‘yxati","Administrator hisoblari"],"a":0,"e":"Maxfiy texnik ma’lumot — faqat himoyalangan kanallarda."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nima uchun yomon</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Kritik bo‘lmagan ishni siqish</td><td>Pul ketadi, muddat o‘zgarmaydi</td><td>Faqat kritik yo‘l, eng arzonidan</td></tr>
+    <tr><td>Siqishdan keyin qayta hisoblamaslik</td><td>Yangi kritik yo‘lni ko‘rmay qolasiz</td><td>Har qadamdan keyin CPM</td></tr>
+    <tr><td>PV, EV, AC ni oylik (yig‘ma emas) olish</td><td>Indekslar «sakraydi», trend noto‘g‘ri</td><td>Yig‘ma qiymatlar</td></tr>
+    <tr><td>CPI ni AC/EV deb hisoblash</td><td>Talqin teskari bo‘lib qoladi</td><td>CPI = EV / AC</td></tr>
+    <tr><td>Sezgirlikni faqat «yaxshi» tomonga tekshirish</td><td>Xavf ko‘rinmaydi</td><td>Ikkala yo‘nalish va chegaraviy o‘zgarish</td></tr>
+    <tr><td>Python’da <code>max([])</code> — boshlang‘ich ishda xato</td><td>ValueError</td><td><code>max(..., default=0)</code></td></tr>
+    <tr><td>RAG chegaralarini hisobot paytida «tanlash»</td><td>Hisobot manipulyatsiyaga aylanadi</td><td>Chegaralar monitoring rejasida oldindan kelishiladi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: avtomatik monitoring hisoboti</h3>
+    <p>Loyiha ofisi uchun dastur yozing. <span class="xp">+60 XP</span> Kiritish: 1-qatorda BAC, 2-qatorda oylar soni n, keyingi n qatorda yig‘ma <code>PV EV AC</code>. Chiqish:</p>
+    <ul>
+      <li>har bir oy uchun: <code>k-oy: CPI=0.95 SPI=0.95 YASHIL</code> (2 xona, RAG — nazariy eslatmadagi qoida);</li>
+      <li>oxirgi oy bo‘yicha: <code>EAC: …</code> va <code>VAC: …</code> (1 xona);</li>
+      <li><code>Tavsiya: …</code> — TCPI &gt; 1,1 bo‘lsa «byudjetni qayta ko‘rib chiqish», aks holda oxirgi oy QIZIL bo‘lsa «tuzatuvchi choralar rejasi», qolgan holatda «reja bo‘yicha davom etish».</li>
+    </ul>
+    <div class="w-py" data-title="Monitoring hisoboti" data-stdin="800\n3\n100 95 100\n250 220 240\n400 340 380" data-rows="18">
+    <script type="text/plain" class="kod">
+bac = float(input())
+n = int(input())
+# har oy uchun PV, EV, AC ni o‘qing va hisoblang
+    </script>
+    <script type="application/json" class="testlar">[{"in":"800\n3\n100 95 100\n250 220 240\n400 340 380","out":"1-oy: CPI=0.95 SPI=0.95 YASHIL\n2-oy: CPI=0.92 SPI=0.88 QIZIL\n3-oy: CPI=0.89 SPI=0.85 QIZIL\nEAC: 894.1\nVAC: -94.1\nTavsiya: tuzatuvchi choralar rejasi","nom":"SIEM, 3 oy"},{"in":"600\n2\n100 100 95\n220 215 210","out":"1-oy: CPI=1.05 SPI=1.00 YASHIL\n2-oy: CPI=1.02 SPI=0.98 YASHIL\nEAC: 586.0\nVAC: 14.0\nTavsiya: reja bo‘yicha davom etish","nom":"yaxshi loyiha"},{"in":"1000\n1\n300 250 320","out":"1-oy: CPI=0.78 SPI=0.83 QIZIL\nEAC: 1280.0\nVAC: -280.0\nTavsiya: byudjetni qayta ko‘rib chiqish","nom":"inqiroz"}]</script>
+    <script type="text/plain" class="yechim">
+bac = float(input())
+n = int(input())
+for i in range(1, n + 1):
+    pv, ev, ac = map(float, input().split())
+    cpi = ev / ac
+    spi = ev / pv
+    if cpi >= 0.95 and spi >= 0.95:
+        h = "YASHIL"
+    elif cpi < 0.9 or spi < 0.9:
+        h = "QIZIL"
+    else:
+        h = "SARIQ"
+    print(f"{i}-oy: CPI={cpi:.2f} SPI={spi:.2f} {h}")
+eac = bac / cpi
+print(f"EAC: {eac:.1f}")
+print(f"VAC: {bac - eac:.1f}")
+tcpi = (bac - ev) / (bac - ac)
+if tcpi > 1.1:
+    print("Tavsiya: byudjetni qayta ko‘rib chiqish")
+elif h == "QIZIL":
+    print("Tavsiya: tuzatuvchi choralar rejasi")
+else:
+    print("Tavsiya: reja bo‘yicha davom etish")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Kritik ishlar: A (10 mln/hafta), C (25), E (12). Birinchi navbatda qaysi biri siqiladi?","o":["A","C","E","Hammasi bir vaqtda"],"a":0,"e":"Eng arzon kritik ish."},
+   {"q":"PV = 300, EV = 270, AC = 300. RAG (darsdagi qoida)?","o":["SARIQ","YASHIL","QIZIL","Aniqlab bo‘lmaydi"],"a":0,"e":"CPI = SPI = 0,90 — 0,90 dan kichik emas, lekin 0,95 dan kichik."},
+   {"q":"ΣPV = 1 100, I₀ = 1 000. Tushumlar necha foiz kamaysa NPV = 0?","o":["≈ 9,1%","10%","11%","1%"],"a":0,"e":"1 000/1 100 − 1 ≈ −0,091."},
+   {"q":"T<sub>e</sub> = 20, σ = 2, va’da qilingan muddat 22. Ehtimol taxminan?","o":["84%","50%","97,7%","16%"],"a":0,"e":"z = 1 → Φ(1) ≈ 0,84."},
+   {"q":"Siqishdan keyin ikki parallel kritik yo‘l paydo bo‘ldi. Eng samarali qadam?","o":["Ikkala yo‘lga umumiy ishni yoki ikkalasidan bittadan ishni birga qisqartirish","Faqat bitta yo‘ldagi ishni qisqartirish","Kritik bo‘lmagan ishni qisqartirish","Siqishni to‘xtatish shart"],"a":0,"e":"Bitta yo‘lni qisqartirish muddatni o‘zgartirmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Siqish (crashing) va parallellashtirish (fast tracking) farqi nimada?</summary><p>Siqish — kritik ishlarga qo‘shimcha resurs berib, xarajat evaziga davomiylikni qisqartirish; parallellashtirish — ketma-ket ishlarni qisman bir vaqtda bajarish, odatda qo‘shimcha pulsiz, lekin qayta ishlash xavfi yuqori.</p></details>
+    <details class="qa"><summary>Siqishning asosiy qoidalarini ayting.</summary><p>Faqat kritik ishlar; eng arzon siqish narxidan boshlash; har qadamdan keyin CPM ni qayta hisoblash; parallel kritik yo‘llarni birga qisqartirish; minimal davomiylikdan pastga tushmaslik.</p></details>
+    <details class="qa"><summary>EVM hisobotida nima uchun yig‘ma qiymatlar ishlatiladi?</summary><p>Indekslar loyiha boshidan buyon umumiy samaradorlikni ko‘rsatadi, trend barqaror bo‘ladi va EAC prognozi ishonchli hisoblanadi.</p></details>
+    <details class="qa"><summary>CPI = 1,08 va SPI = 0,82 holatini talqin qiling.</summary><p>Bajarilgan ish rejadagidan kam, xarajat ham kam: odatda resurs yetishmasligi, xaridlar yoki kelishuvlar kechikishi. Kritik yo‘ldagi ishlarni va resurslarni tekshirish kerak.</p></details>
+    <details class="qa"><summary>RAG chegaralari qachon va kim tomonidan belgilanadi?</summary><p>Monitoring rejasida, loyiha boshida, homiy va loyiha qo‘mitasi bilan kelishilgan holda — hisobot paytida emas.</p></details>
+    <details class="qa"><summary>Sezgirlik tahlili va chegaraviy o‘zgarish nima uchun kerak?</summary><p>Loyiha natijasi qaysi parametrga qanchalik bog‘liqligini va qaysi o‘zgarishda NPV nolga tushishini ko‘rsatadi; bu monitoringda xavf triggeri sifatida ishlatiladi.</p></details>
+    <details class="qa"><summary>PERT bo‘yicha muddatga ulgurish ehtimoli qanday hisoblanadi?</summary><p>Kritik yo‘l ishlari uchun t<sub>e</sub> va σ² hisoblanib qo‘shiladi, z = (T − T<sub>e</sub>)/σ, ehtimol — standart normal taqsimot funksiyasi Φ(z).</p></details>
+    <details class="qa"><summary>Texnik topshiriqdagi o‘lchanadigan talab qabul paytida qanday yordam beradi?</summary><p>Talab bajarilgan-bajarilmagani sinov natijasi bilan bir ma’noli aniqlanadi; yangi istaklar esa o‘zgarish so‘rovi sifatida rasmiylashtiriladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (9 soat): <b>«Daromadlarning o‘zgarish shkalasi va investitsiyalashda risk xavfi darajasini bartaraf etish.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi loyiha uchun 4–5 yillik pul oqimi modelini tuzing va tushumlar uchun <b>o‘zgarish shkalasi</b>ni (−30% dan +30% gacha, 10% qadam bilan) hisoblang; chegaraviy o‘zgarishni toping.</li>
+    <li>Xuddi shunday sezgirlikni investitsiya summasi (+10%, +20%) va diskont stavkasi (±5 punkt) uchun bajaring; qaysi parametr eng xavfli ekanini «tornado» diagrammasi bilan ko‘rsating.</li>
+    <li>Loyiha kalendar rejasini 15–20% ga qisqartirish rejasini tuzing (siqish jadvali: qaysi ish, necha haftaga, qanchaga) va bu qo‘shimcha xarajat NPV ga qanday ta’sir qilishini hisoblang.</li>
+    <li>Investitsion xavfni kamaytirish bo‘yicha kamida 4 ta chora taklif qiling (bosqichli moliyalashtirish, shartnomada narxni qat’iylashtirish, sug‘urta, pilot) va har birining ta’sirini baholang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: loyiha"><script type="application/json">
+  ["Bank uchun SIEM joriy etish (integrator tomonida)","Universitet uchun SOC-xizmat obunasi startapi","Klinikalar tarmog‘i uchun shifrlangan zaxira nusxa xizmati","Onlayn do‘kon uchun firibgarlikka qarshi SI moduli","Kichik biznes uchun bulutli xavfsizlik ekrani","Maktablar uchun kontent-filtr va xavfsiz Wi-Fi","Logistika kompaniyasi uchun PAM tizimi","Mobil operator uchun SMS-firibgarlikni aniqlash","Hokimiyat uchun kameralar tarmog‘ini segmentatsiyalash","IT Park startapi: pentest-platforma (SaaS)","Energetika korxonasi uchun SCADA monitoringi","To‘lov ilovasi uchun biometrik autentifikatsiya"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Pul oqimi modeli va tushumlar o‘zgarish shkalasi to‘g‘ri, chegaraviy o‘zgarish topilgan</td><td>1,5</td></tr>
+    <tr><td>Ko‘p parametrli sezgirlik va tornado diagrammasi</td><td>1</td></tr>
+    <tr><td>Siqish rejasi CPM qoidalariga mos, xarajat va NPV ta’siri hisoblangan</td><td>1,5</td></tr>
+    <tr><td>Xavfni kamaytirish choralari asoslangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Kritik yo‘l</b>Dastur bilan hisoblang, qo‘lda tekshiring: zaxira = LS − ES.</div>
+    <div><b>Siqish</b>Faqat kritik ishlar, eng arzonidan, har qadamdan keyin qayta hisob.</div>
+    <div><b>EVM hisobot</b>Yig‘ma PV, EV, AC; CPI, SPI, EAC, VAC; trend muhim.</div>
+    <div><b>RAG</b>Chegaralar oldindan kelishiladi; QIZIL — tuzatuvchi choralar.</div>
+    <div><b>PERT</b>Va’da — ehtimol bilan: T<sub>e</sub>, σ va Φ(z).</div>
+    <div><b>Sezgirlik</b>Tushumlar o‘zgarish shkalasi va chegaraviy o‘zgarish — moliyaviy monitoring triggeri.</div>
+    <div><b>TZ va topshirish</b>O‘lchanadigan talablar va portal qoidalari bahslarning oldini oladi.</div>
+  </div>
+</section>

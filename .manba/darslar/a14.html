@@ -1,0 +1,333 @@
+<!--meta
+{
+  "lead": "5-amaliy mashg‘ulotda loyiha ustavini yozdingiz. Endi — professional daraja. Kiberxavfsizlik startapi investor bilan uchrashuvga tayyorlanmoqda, hokimlik esa DLP loyihasini boshlamoqda. Ikkalasiga ham ustavning o‘zi yetmaydi: kerak — <b>to‘liq initsiatsiya paketi</b>. Bugun PRINCE2 bo‘yicha «Loyihani boshlash» jarayonini, manfaatdor tomonlarning ahamiyatlilik (salience) modeli va jalb etish matritsasini, rahbar tanlash, jamoa yuklamasi va jamoa nizomini amalda bajarasiz.",
+  "goals": [
+    "PRINCE2 ning «Loyihani boshlash» faoliyatlarini tartib bilan bajarib, loyiha brifi va PID tarkibini tuza olasiz",
+    "manfaatdor tomonlarni Mitchell–Agl–Vud ahamiyatlilik modeli bo‘yicha 7 turga ajrata olasiz",
+    "jalb etish darajasini baholash matritsasini (joriy C va kerakli D) tuzib, har bir farq uchun chora tanlay olasiz",
+    "loyiha rahbari nomzodlarini kompetensiya sohalari bo‘yicha vaznli baholab, minimal talablarni qo‘llay olasiz",
+    "jamoa yuklamasini hisoblab, ortiqcha yuklanishni aniqlay olasiz va katta jamoani guruhlarga bo‘lish samarasini baholay olasiz",
+    "jamoa nizomi va boshqaruv chegaralari (tolerances) ni loyiha hujjatiga kirita olasiz"
+  ],
+  "z": "Ustavdan PID gacha",
+  "pyto": "Bugungi mashg‘ulot — «hujjatlar fabrikasi». Har bir topshiriq natijasini bitta faylga yig‘ib boring: dars oxirida u sizning loyihangizning initsiatsiya paketiga aylanadi."
+}
+-->
+<div class="hook"><b class="q">Investor ikkita savol berdi — va uchrashuv tugadi</b><p>«XavfsizBiz» startapi kichik bizneslarga boshqariladigan xavfsizlik xizmatini (MSSP) taklif qiladi. Uch asoschi taqdimotni a’lo darajada o‘tkazdi. Investor so‘radi: «Agar texnik direktoringiz ertaga ketsa, serverlarga kim kira oladi?» va «Kim qaysi qarorni qabul qiladi va qayerda to‘xtaysiz — byudjet, muddat bo‘yicha chegaralaringiz qanday?» Javob yo‘q edi. Yaxshi mahsulot bor, lekin <b>boshqaruv tuzilmasi, mas’uliyat va chegaralar</b> yozilmagan. Bugun aynan shularni hujjatlashtiramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Loyiha brifi (project brief)","d":"PRINCE2 da «Loyihani boshlash» jarayoni natijasi: loyiha ta’rifi, dastlabki biznes-asos, yondashuv va boshqaruv jamoasi. Initsiatsiyaga ruxsat olish uchun asos."},
+   {"t":"PID (Project Initiation Documentation)","d":"Loyihani initsiatsiya qilish hujjatlari to‘plami: biznes-asos, loyiha rejasi, boshqaruv yondashuvlari (xavf, sifat, o‘zgarish, muloqot), rollar, chegaralar. Loyihaning «konstitutsiyasi»."},
+   {"t":"Chegaralar (tolerances)","d":"Rahbar yuqoriga murojaat qilmasdan og‘ishi mumkin bo‘lgan doiralar: vaqt, xarajat, sifat, tarkib, foyda, xavf. Oshib ketish xavfi tug‘ilsa — eskalatsiya."},
+   {"t":"Manfaatdor tomonlar reyestri","d":"Har bir tomon bo‘yicha: identifikatsiya, roli, kutishlari, ta’siri, qiziqishi, tasnifi va jalb etish strategiyasi."},
+   {"t":"Ahamiyatlilik modeli (salience model)","d":"Mitchell, Agl va Vud (1997): manfaatdor tomonni kuch, legitimlik va shoshilinchlik atributlari bo‘yicha 7 turga ajratadi."},
+   {"t":"Jalb etish matritsasi","d":"PMBOK vositasi: har bir tomonning joriy (C) va kerakli (D) jalb etilish darajasi — bexabar, qarshi, betaraf, qo‘llab-quvvatlovchi, yetakchi."},
+   {"t":"Jamoa nizomi (team charter)","d":"Jamoaning ichki kelishuvi: qadriyatlar, ish qoidalari, qaror qabul qilish, nizolarni hal qilish, muloqot me’yorlari."},
+   {"t":"Yuklama (utilization)","d":"Xodimga biriktirilgan ish soatining uning mavjud sig‘imiga nisbati, foizda. 100% dan yuqori — ortiqcha yuklanish, sifat va muddat xavfi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <h3>PRINCE2: loyihadan oldin va initsiatsiya</h3>
+  <p>PRINCE2 da loyiha <b>topshiriq</b> (mandate) bilan boshlanadi. «Loyihani boshlash» (Starting up a project) jarayonida: ijrochi (Executive) va loyiha menejeri tayinlanadi; oldingi loyihalar saboqlari yig‘iladi; boshqaruv jamoasi loyihalanadi va tayinlanadi; dastlabki biznes-asos tayyorlanadi; loyiha yondashuvi tanlanib, <b>loyiha brifi</b> yig‘iladi; initsiatsiya bosqichi rejalashtiriladi. So‘ng loyiha kengashi initsiatsiyaga ruxsat beradi va «Loyihani initsiatsiya qilish» jarayonida <b>PID</b> tuziladi.</p>
+  <div class="table-wrap"><div class="cap">14.1-jadval. PRINCE2 loyiha kengashi rollari</div>
+  <table><thead><tr><th>Rol</th><th>Kimning manfaatini ifodalaydi</th><th>«XavfsizBiz» da</th><th>Hokimlik DLP da</th></tr></thead><tbody>
+    <tr><td>Ijrochi (Executive)</td><td>Biznes: loyiha pulga arziydimi</td><td>Bosh direktor (asoschi)</td><td>Hokim o‘rinbosari</td></tr>
+    <tr><td>Katta foydalanuvchi (Senior User)</td><td>Natijadan foydalanuvchilar</td><td>Pilot mijoz vakili</td><td>Bo‘limlar boshliqlaridan vakil</td></tr>
+    <tr><td>Katta yetkazib beruvchi (Senior Supplier)</td><td>Natijani yaratuvchilar</td><td>Texnik direktor (CTO)</td><td>DLP integratori kompaniya rahbari</td></tr>
+  </tbody></table></div>
+
+  <h3>Manfaatdor tomonlar: ikki chuqurroq vosita</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Ahamiyatlilik modeli</h4><p>Uch atribut: <b>Kuch</b> (P — o‘z xohishini o‘tkaza oladi), <b>Legitimlik</b> (L — da’vosi qonuniy yoki shartnomaviy asosga ega), <b>Shoshilinchlik</b> (U — talabi zudlik bilan e’tibor talab qiladi). Kombinatsiyalar: faqat P — <i>uyquda</i>; faqat L — <i>ixtiyoriy</i>; faqat U — <i>talabchan</i>; P+L — <i>hukmron</i>; P+U — <i>xavfli</i>; L+U — <i>qaram</i>; P+L+U — <i>hal qiluvchi</i>.</p></div>
+    <div class="card"><h4 style="margin-top:0">Jalb etish matritsasi</h4><p>Beshta daraja: <b>bexabar</b> (unaware), <b>qarshi</b> (resistant), <b>betaraf</b> (neutral), <b>qo‘llab-quvvatlovchi</b> (supportive), <b>yetakchi</b> (leading). Har bir tomon uchun joriy holat — <b>C</b>, kerakli holat — <b>D</b>. C va D orasidagi farq — muloqot va jalb etish rejasining kun tartibi.</p></div>
+  </div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"PRINCE2 da loyiha brifi PID dan oldin tayyorlanadi.","a":true,"e":"Brif — «Loyihani boshlash» natijasi; PID — initsiatsiya jarayonida."},
+   {"s":"Ahamiyatlilik modelida faqat shoshilinchlikka ega tomon «xavfli» deyiladi.","a":false,"e":"Faqat U — «talabchan»; «xavfli» — kuch va shoshilinchlik bor, legitimlik yo‘q."},
+   {"s":"Jalb etish matritsasida C va D bir xil bo‘lsa, bu tomon bilan hech qanday ish qilinmaydi.","a":false,"e":"Holatni saqlab turish kerak: muntazam axborot va e’tibor."},
+   {"s":"Chegaralar (tolerances) rahbarga ma’lum doirada mustaqil qaror qilish huquqini beradi.","a":true,"e":"Chegaradan chiqish xavfi tug‘ilsa, rahbar loyiha kengashiga eskalatsiya qiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Initsiatsiya paketi" data-sub="14-amaliy">
+  <h2>Loyihalarning shakllanish bosqichlari</h2>
+  <p class="lead-p">Ikki keys: <b>«XavfsizBiz» MSSP startapi</b> (investor oldidan) va <b>tuman hokimligida DLP joriy etish</b>. Namunaviy topshiriqda startap uchun initsiatsiya paketini qadamma-qadam yig‘amiz.</p>
+
+  <h3>Namunaviy topshiriq. Startapning initsiatsiya paketi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Topshiriq (mandate)</div><p>Akselerator va investor talabi: «3 oy ichida 10 ta pilot mijoz bilan xizmatni sinab, keyingi moliyalashtirish raundi uchun natija ko‘rsatish».</p></li>
+    <li><div class="st-title">Rollar va saboqlar</div><p>Ijrochi — bosh direktor, katta foydalanuvchi — pilot mijozlar kengashidan vakil, katta yetkazib beruvchi — CTO, loyiha menejeri — operatsion direktor. Oldingi tajribadan saboq: «demo’dan keyin mijoz ma’lumotlarini qaytarish tartibi yozilmagani sababli nizo bo‘lgan».</p></li>
+    <li><div class="st-title">Dastlabki biznes-asos va yondashuv</div><p>Muammo: kichik bizneslarda xavfsizlik mutaxassisi yo‘q. Yechim: oylik obuna asosidagi monitoring. Yondashuv — gibrid: infratuzilma va shartnomalar rejaga ko‘ra, xizmat funksiyalari ikki haftalik sprintlarda.</p></li>
+    <li><div class="st-title">Manfaatdor tomonlar tahlili</div><p>Reyestr + ahamiyatlilik modeli (pastdagi trenajyor) + jalb etish matritsasi. Muhim topilma: <b>serverga kirishi hali o‘chirilmagan sobiq xodim</b> — «xavfli» tur; birinchi navbatdagi chora — kirishni darhol bekor qilish.</p></li>
+    <li><div class="st-title">Jamoa va yuklama</div><p>6 kishi, 15 ta muloqot kanali. Yuklama tahlili CTO ning 130% yuklanganini ko‘rsatdi — vazifalarning bir qismi SOC tahlilchisiga o‘tkazildi, yagona kirish nuqtasi xavfi uchun ikkinchi administrator tayinlandi.</p></li>
+    <li><div class="st-title">Chegaralar va eskalatsiya</div><p>Vaqt: ±2 hafta; xarajat: ±10%; tarkib: «tahlil hisobotlari» funksiyasini keyingi bosqichga qoldirish mumkin; xavf: mijoz ma’lumotlari bilan bog‘liq har qanday insident — darhol kengashga.</p></li>
+    <li><div class="st-title">Jamoa nizomi va PID</div><p>Qadriyatlar, kod va kirishlar uchun «to‘rt ko‘z» qoidasi, qarorlar: texnik — CTO, mijoz bilan bog‘liq — bosh direktor; nizolar — 48 soatda muhokama. Hammasi PID ga kiritiladi va kengash tasdiqlaydi.</p></li>
+  </ol>
+
+  <h3>Trenajyor 1. Ahamiyatlilik modeli</h3>
+  <p>Har bir manfaatdor tomon uchun atributlarni belgilang (P — kuch, L — legitimlik, U — shoshilinchlik). Vidjet turini darhol ko‘rsatadi; «Tekshirish» bilan javoblaringizni solishtiring.</p>
+  <div class="card" id="a14-sal">
+    <style>
+      #a14-sal .a14s-r{display:grid;grid-template-columns:1fr auto 130px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+      @media (max-width:700px){#a14-sal .a14s-r{grid-template-columns:1fr}}
+      #a14-sal .a14s-t{font-size:.9rem;line-height:1.4}
+      #a14-sal .a14s-b{display:flex;gap:4px}
+      #a14-sal .a14s-b button{min-width:38px;font-family:var(--f-mono)}
+      #a14-sal .a14s-b button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.22)}
+      #a14-sal .a14s-ty{font:600 .86rem var(--f-mono);padding:4px 8px;border-radius:8px;text-align:center;background:var(--surface-2)}
+      #a14-sal .a14s-ty.ok{background:rgba(52,211,153,.18)} #a14-sal .a14s-ty.no{background:rgba(251,113,133,.18)}
+      #a14-sal .a14s-e{grid-column:1/-1;font-size:.85rem;color:var(--text-2);display:none}
+    </style>
+    <h4 style="margin-top:0">:ik-odamlar: «XavfsizBiz»: kim qanchalik muhim?</h4>
+    <div class="a14s-l"></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary a14s-chk">Tekshirish</button> <b class="a14s-s"></b></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a14-sal'); if(!w) return;
+    var TY={'':'—','P':'Uyquda','L':'Ixtiyoriy','U':'Talabchan','PL':'Hukmron','PU':'Xavfli','LU':'Qaram','PLU':'Hal qiluvchi'};
+    var S=[
+      {t:'Urug‘ (seed) investor: ulushi bor, keyingi to‘lovni oylik hisobotga bog‘lagan va hisobotni shu hafta kutmoqda.',a:'PLU',e:'Pul (P), ulushdor sifatida qonuniy da’vo (L), muddatli talab (U) — hal qiluvchi.'},
+      {t:'Pilot mijoz — oilaviy dorixonalar tarmog‘i: shartnoma bor, kecha ularning kassasida shubhali faollik aniqlandi va zudlik bilan yordam so‘ramoqda.',a:'LU',e:'Shartnoma (L) va shoshilinch talab (U), lekin startapga ta’sir o‘tkazish kuchi yo‘q — qaram.'},
+      {t:'Shaxsga doir ma’lumotlar sohasidagi vakolatli davlat organi: talablarni belgilaydi va tekshiradi, hozircha startapga hech qanday so‘rov yubormagan.',a:'PL',e:'Kuch va qonuniy asos bor, shoshilinchlik yo‘q — hukmron.'},
+      {t:'Mashhur texno-bloger: xizmatni tanqid qilib, ertaga video chiqarishini aytmoqda; startap bilan hech qanday munosabati yo‘q.',a:'U',e:'Faqat shoshilinchlik — talabchan. Lekin video tarqalsa, kuchga ega bo‘lishi mumkin: kuzatib boring.'},
+      {t:'Yirik IT kompaniya: kelajakda startapni sotib olishi mumkin, hozircha aloqa yo‘q.',a:'P',e:'Faqat kuch — uyquda. Bir kun «uyg‘onishi» mumkin.'},
+      {t:'Kichik biznes assotsiatsiyasi a’zolari: potensial mijozlar, xizmat ularga foydali, lekin hech qanday talab va bosim yo‘q.',a:'L',e:'Legitim manfaat bor, kuch va shoshilinchlik yo‘q — ixtiyoriy.'},
+      {t:'Ishdan bo‘shatilgan sobiq xodim: serverga kirish huquqi hali o‘chirilmagan, «ma’lumotlarni e’lon qilaman» deb tahdid qilmoqda.',a:'PU',e:'Texnik kirish (P) va shoshilinch tahdid (U), legitim da’vo yo‘q — xavfli. Birinchi chora: kirishni darhol bekor qilish!'}
+    ];
+    var L=w.querySelector('.a14s-l'), sel=S.map(function(){return {P:0,L:0,U:0};});
+    function key(i){ return ['P','L','U'].filter(function(x){return sel[i][x];}).join(''); }
+    S.forEach(function(s,i){ var r=document.createElement('div'); r.className='a14s-r'; r.innerHTML='<div class="a14s-t">'+(i+1)+'. '+s.t+'</div><div class="a14s-b"></div><div class="a14s-ty">—</div><div class="a14s-e"></div>';
+      ['P','L','U'].forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=x; b.addEventListener('click',function(){ sel[i][x]=sel[i][x]?0:1; b.classList.toggle('on',!!sel[i][x]); var ty=r.querySelector('.a14s-ty'); ty.textContent=TY[key(i)]; ty.className='a14s-ty'; r.querySelector('.a14s-e').style.display='none'; }); r.querySelector('.a14s-b').appendChild(b); });
+      L.appendChild(r); });
+    w.querySelector('.a14s-chk').addEventListener('click',function(){ var n=0; Array.prototype.forEach.call(L.children,function(r,i){ var ok=key(i)===S[i].a; if(ok) n++; r.querySelector('.a14s-ty').className='a14s-ty '+(ok?'ok':'no'); var e=r.querySelector('.a14s-e'); e.style.display='block'; e.innerHTML=(ok?'✓ ':'✗ To‘g‘ri javob: <b>'+TY[S[i].a]+'</b> ('+S[i].a.split('').join('+')+'). ')+S[i].e; }); w.querySelector('.a14s-s').innerHTML='To‘g‘ri: '+n+' / '+S.length+(n===S.length?' <span class="xp">+30 XP</span>':''); });
+  })();
+  </script>
+
+  <h3>Trenajyor 2. Jalb etish matritsasi: hokimlik DLP loyihasi</h3>
+  <p>Tavsifga qarab har bir tomonning <b>joriy holatini (C)</b> tanlang. Kerakli holat (D) loyiha rahbari tomonidan belgilangan. Tekshiruvdan so‘ng vidjet C → D farqi uchun tavsiya etiladigan chorani ko‘rsatadi.</p>
+  <div class="card" id="a14-eng">
+    <style>
+      #a14-eng table{width:100%;border-collapse:collapse;font-size:.88rem}
+      #a14-eng th,#a14-eng td{border:1px solid var(--line);padding:6px;vertical-align:top}
+      #a14-eng select{width:100%;padding:5px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:inherit;font:inherit;font-size:.85rem}
+      #a14-eng td.ok{background:rgba(52,211,153,.12)} #a14-eng td.no{background:rgba(251,113,133,.12)}
+      #a14-eng .a14e-ch{font-size:.84rem}
+    </style>
+    <h4 style="margin-top:0">:ik-tarmoq: Jalb etish darajasini baholash matritsasi</h4>
+    <div class="table-wrap"><table><thead><tr><th>Manfaatdor tomon va kuzatuv</th><th>Joriy (C)</th><th>Kerakli (D)</th><th>Chora</th></tr></thead><tbody class="a14e-b"></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary a14e-chk">Tekshirish</button> <b class="a14e-s"></b></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a14-eng'); if(!w) return;
+    var LV=['Bexabar','Qarshi','Betaraf','Qo‘llab-quvvatlovchi','Yetakchi'];
+    var S=[
+      {t:'Hokim o‘rinbosari (homiy): loyihani ma’qullagan, lekin majlislarda tashabbus ko‘rsatmaydi, boshqalarni ishontirishga urinmaydi.',c:3,d:4},
+      {t:'Bo‘lim boshliqlari: «DLP xatlarimizni o‘qiydi» deb xodimlar oldida loyihaga qarshi gapirmoqda.',c:1,d:3},
+      {t:'Yuridik bo‘lim: loyiha haqida hali umuman eshitmagan, lekin monitoring siyosatini aynan ular tasdiqlashi kerak.',c:0,d:3},
+      {t:'Oddiy xodimlar: loyihadan xabardor, lekin befarq — «bizga baribir».',c:2,d:3},
+      {t:'IT bo‘limi: o‘zi tashabbus bilan sozlash rejasini taklif qilmoqda va hamkasblarini ishontirmoqda.',c:4,d:4},
+      {t:'Kasaba uyushmasi: loyiha haqida bilmaydi; xodimlar monitoringi ularning vakolatiga taalluqli.',c:0,d:2}
+    ];
+    function chora(c,d){ if(c===d) return 'Holatni saqlab turish: muntazam axborot, minnatdorchilik.'; if(c>d) return 'Kerakdan yuqori — ortiqcha jalb etmang, lekin ishtirokini qadrlang.'; if(c===0) return 'Xabardor qilish: rasmiy xat, qisqa taqdimot, savol-javob.'+(d>=3?' So‘ng foydasini ko‘rsatib, jalb etish.':''); if(c===1) return 'Qarshilik sababini aniqlash: individual uchrashuv; monitoring siyosatining shaffofligini ko‘rsatish (nima kuzatiladi, nima kuzatilmaydi).'; if(c===2) return 'Foydani ko‘rsatish va ishtirokka taklif: pilot, demo, fikr so‘rash.'; return 'Yetakchi rol berish: «chempion» sifatida majlislarda gapirish, qarorlarni birga e’lon qilish.'; }
+    var tb=w.querySelector('.a14e-b');
+    tb.innerHTML=S.map(function(s,i){ return '<tr><td>'+s.t+'</td><td class="c"><select data-i="'+i+'"><option value="-1">tanlang…</option>'+LV.map(function(l,k){return '<option value="'+k+'">'+l+'</option>';}).join('')+'</select></td><td><b>'+LV[s.d]+'</b></td><td class="a14e-ch">—</td></tr>'; }).join('');
+    w.querySelector('.a14e-chk').addEventListener('click',function(){ var n=0; Array.prototype.forEach.call(tb.querySelectorAll('select'),function(sl){ var i=+sl.dataset.i, v=+sl.value, s=S[i], td=sl.parentNode, ok=v===s.c; if(ok) n++; td.className='c '+(ok?'ok':'no'); td.parentNode.querySelector('.a14e-ch').innerHTML=(ok?'':'To‘g‘ri C: <b>'+LV[s.c]+'</b>. ')+chora(s.c,s.d); }); w.querySelector('.a14e-s').innerHTML='To‘g‘ri: '+n+' / '+S.length+(n===S.length?' <span class="xp">+30 XP</span>':''); });
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Bashorat qiling"><script type="application/json">
+  [{"t":"Sobiq xodim","task":"<p>Ahamiyatlilik trenajyorida 7-tomonni (sobiq xodim) ko‘rib chiqing.</p>","predict":{"q":"Uning turi va birinchi navbatdagi chora qaysi?","o":["Uyquda — kuzatish","Xavfli — kirish huquqini darhol bekor qilish","Hal qiluvchi — kengashga kiritish","Ixtiyoriy — axborot berish"],"a":1},"result":"Xavfli (P+U)","why":"Legitim da’vosi yo‘q, lekin texnik kuchi va shoshilinch tahdidi bor. Axborot xavfsizligida bu klassik «insayder» xavfi.","more":"Xodim ishdan bo‘shaganda kirishlarni bekor qilish (offboarding) — har bir initsiatsiya paketidagi xavflar ro‘yxatida bo‘lishi kerak bo‘lgan band."},
+   {"t":"Jamoani bo‘lish","task":"<p>Pastdagi 5-topshiriqda <code>20</code> va <code>7</code> ni kiritib tekshiring.</p>","predict":{"q":"20 kishini 7 kishilik guruhlarga bo‘lish kanallarni taxminan qancha kamaytiradi?","o":["Deyarli o‘zgartirmaydi","Taxminan 3 baravar (190 → 60)","Ikki baravar oshiradi","Aniq 7 baravar"],"a":1},"result":"190 → 60 kanal","why":"Guruh ichidagi kanallar (21 + 21 + 15) va guruh sardorlari orasidagi 3 kanal — jami 60.","more":"Scrum of Scrums va SAFe kabi masshtablash usullari aynan shu g‘oyaga tayanadi."},
+   {"t":"Chegaradan chiqish","task":"<p>Rahbarning xarajat chegarasi ±10%. Prognoz bo‘yicha xarajat 12% ga oshmoqda.</p>","predict":{"q":"Rahbar nima qilishi kerak?","o":["Hech kimga aytmay, boshqa moddadan qisqartirish","Istisno hisoboti (exception report) bilan kengashga eskalatsiya","Loyihani to‘xtatish","Chegarani o‘zi 15% ga o‘zgartirish"],"a":1},"result":"Eskalatsiya","why":"Chegaradan chiqish prognozi — loyiha kengashi qaror qiladigan holat. PRINCE2 da bu «istisno bo‘yicha boshqarish» tamoyili.","more":"Kengash yangi chegarani tasdiqlashi, tarkibni qisqartirishi yoki loyihani to‘xtatishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Murakkablik oshib boradi. Python topshiriqlarida <code>input()</code> taklifsiz, chiqish namunadagidek.</p>
+
+  <div class="w-order" data-title="1. PRINCE2: loyihani boshlashdan PID gacha" data-desc="Faoliyatlarni PRINCE2 dagi mantiqiy tartibda joylashtiring."><script type="application/json">
+  ["Loyiha topshirig‘ini (mandate) olish","Ijrochi va loyiha menejerini tayinlash","Oldingi loyihalar saboqlarini yig‘ish","Boshqaruv jamoasini loyihalash va tayinlash","Dastlabki biznes-asosni tayyorlash","Yondashuvni tanlash va loyiha brifini yig‘ish","Initsiatsiya bosqichini rejalashtirish","Loyiha kengashining initsiatsiyaga ruxsati","PID ni tayyorlash va tasdiqlash"]
+  </script></div>
+
+  <div class="w-match" data-title="2. PID tarkibi" data-desc="PID bo‘limini u javob beradigan savolga moslang."><script type="application/json">
+  [["Biznes-asos","Nima uchun loyiha kerak va foydasi xarajatdan katta bo‘ladimi?"],["Loyiha rejasi","Nima, qachon va qancha resurs bilan bajariladi?"],["Xavflarni boshqarish yondashuvi","Noaniqliklar qanday aniqlanadi, baholanadi va kuzatiladi?"],["O‘zgarishlarni boshqarish yondashuvi","Talab o‘zgarsa, kim va qanday tartibda qaror qiladi?"],["Muloqot yondashuvi","Kim, qachon, qaysi kanal orqali axborot oladi?"],["Loyiha boshqaruv jamoasi tuzilmasi","Kim qaysi rolni bajaradi va kimga hisobot beradi?"]]
+  </script></div>
+
+  <div class="w-py" data-title="3. Loyiha rahbarini tanlash" data-desc="1-qator: uch soha vaznlari (Perspective, People, Practice), masalan «20 40 40». 2-qator: nomzodlar soni n. Keyingi n qator: «Ism;p1;p2;p3» (baholar 1–5). Agar biror baho 2 dan kichik bo‘lsa — nomzod «chetlatildi». Aks holda «Ism: X.XX» (Σ baho·vazn / Σ vazn). Oxirida «Tanlandi: Ism» (eng yuqori ball, teng bo‘lsa birinchisi) yoki hech kim qolmasa «Tanlandi: hech kim»." data-stdin="20 40 40\n3\nAziz;4;3;5\nMalika;5;5;1\nSardor;3;4;4">
+  <script type="text/plain" class="kod">
+vazn = [int(x) for x in input().split()]
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"20 40 40\n3\nAziz;4;3;5\nMalika;5;5;1\nSardor;3;4;4","out":"Aziz: 4.00\nMalika: chetlatildi\nSardor: 3.80\nTanlandi: Aziz"},{"in":"1 1 1\n2\nA;1;5;5\nB;2;2;2","out":"A: chetlatildi\nB: 2.00\nTanlandi: B","nom":"minimal talab"},{"in":"10 10 10\n1\nX;1;1;1","out":"X: chetlatildi\nTanlandi: hech kim","nom":"hech kim"}]</script>
+  <script type="text/plain" class="yechim">
+vazn = [int(x) for x in input().split()]
+n = int(input())
+jami = sum(vazn)
+eng_ism, eng = None, -1
+for _ in range(n):
+    q = input().split(";")
+    ism, b = q[0], [int(x) for x in q[1:]]
+    if min(b) < 2:
+        print(f"{ism}: chetlatildi")
+        continue
+    ball = sum(x * v for x, v in zip(b, vazn)) / jami
+    print(f"{ism}: {ball:.2f}")
+    if ball > eng:
+        eng_ism, eng = ism, ball
+print("Tanlandi:", eng_ism if eng_ism else "hech kim")
+  </script></div>
+
+  <div class="w-py" data-title="4. Jamoa yuklamasi" data-desc="1-qator: a’zolar soni n; keyin n qator «Ism;sig‘im_soat». So‘ng vazifalar soni m; keyin m qator «Vazifa;Ism;soat». Har bir a’zo uchun (kiritilgan tartibda) «Ism: X%» chiqaring (yuklama = vazifalar soatlari yig‘indisi / sig‘im × 100, round bilan butun); 100% dan oshsa oxiriga « ORTIQCHA» qo‘shing. Oxirida «Ortiqcha yuklanganlar: k»." data-stdin="3\nSardor;40\nDilnoza;40\nJavohir;20\n4\nSIEM;Sardor;30\nQoidalar;Sardor;18\nReglament;Dilnoza;20\nTarmoq;Javohir;20">
+  <script type="text/plain" class="kod">
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nSardor;40\nDilnoza;40\nJavohir;20\n4\nSIEM;Sardor;30\nQoidalar;Sardor;18\nReglament;Dilnoza;20\nTarmoq;Javohir;20","out":"Sardor: 120% ORTIQCHA\nDilnoza: 50%\nJavohir: 100%\nOrtiqcha yuklanganlar: 1"},{"in":"2\nA;10\nB;10\n1\nX;B;5","out":"A: 0%\nB: 50%\nOrtiqcha yuklanganlar: 0","nom":"vazifasiz a’zo"},{"in":"1\nSolo;30\n2\na;Solo;20\nb;Solo;25","out":"Solo: 150% ORTIQCHA\nOrtiqcha yuklanganlar: 1","nom":"yakka asoschi"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+sigim, yuk, tartib = {}, {}, []
+for _ in range(n):
+    ism, s = input().split(";")
+    sigim[ism] = int(s)
+    yuk[ism] = 0
+    tartib.append(ism)
+m = int(input())
+for _ in range(m):
+    vazifa, ism, soat = input().split(";")
+    yuk[ism] += int(soat)
+ortiqcha = 0
+for ism in tartib:
+    foiz = round(yuk[ism] / sigim[ism] * 100)
+    if foiz > 100:
+        ortiqcha += 1
+        print(f"{ism}: {foiz}% ORTIQCHA")
+    else:
+        print(f"{ism}: {foiz}%")
+print("Ortiqcha yuklanganlar:", ortiqcha)
+  </script></div>
+
+  <div class="w-py" data-title="5. Katta jamoani guruhlarga bo‘lish" data-desc="Ikki qator: a’zolar soni N va guruhning maksimal hajmi k. Guruhlar soni g = N / k (yuqoriga yaxlitlangan); a’zolar guruhlarga iloji boricha teng taqsimlanadi (N % g ta guruhda bittadan ko‘p). Kanallar: guruhlar ichidagi s(s−1)/2 lar yig‘indisi + guruh sardorlari orasidagi g(g−1)/2. Chiqaring: «Bitta jamoa: …», «Guruhlar: …», «Bo‘lingan: …», «Tejash: …»." data-stdin="20\n7">
+  <script type="text/plain" class="kod">
+N = int(input())
+k = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"20\n7","out":"Bitta jamoa: 190\nGuruhlar: 3\nBo‘lingan: 60\nTejash: 130"},{"in":"10\n10","out":"Bitta jamoa: 45\nGuruhlar: 1\nBo‘lingan: 45\nTejash: 0","nom":"bo‘lish shart emas"},{"in":"12\n5","out":"Bitta jamoa: 66\nGuruhlar: 3\nBo‘lingan: 21\nTejash: 45","nom":"4 + 4 + 4"}]</script>
+  <script type="text/plain" class="yechim">
+N = int(input())
+k = int(input())
+bitta = N * (N - 1) // 2
+g = -(-N // k)
+asos, qoldiq = N // g, N % g
+hajmlar = [asos + 1] * qoldiq + [asos] * (g - qoldiq)
+ichki = sum(s * (s - 1) // 2 for s in hajmlar)
+bolingan = ichki + g * (g - 1) // 2
+print("Bitta jamoa:", bitta)
+print("Guruhlar:", g)
+print("Bo‘lingan:", bolingan)
+print("Tejash:", bitta - bolingan)
+  </script></div>
+
+  <div class="w-match" data-title="6. Jamoa nizomi bo‘limlari" data-desc="«XavfsizBiz» jamoa nizomidagi qoidalarni bo‘limlarga moslang."><script type="application/json">
+  [["Qadriyatlar","Mijoz ma’lumotlari — eng yuqori qadriyat; xatoni yashirmaymiz"],["Ish qoidalari","Ishlab chiqarish serverlariga har qanday o‘zgarish ikki kishi tasdig‘idan keyin"],["Qaror qabul qilish","Texnik masalalar — CTO, mijoz bilan bog‘liq — bosh direktor, ulushlar — barcha asoschilar"],["Nizolarni hal qilish","Kelishmovchilik 48 soat ichida yuzma-yuz muhokama qilinadi, kerak bo‘lsa mentor ishtirokida"],["Muloqot me’yorlari","Shoshilinch insident — telefon; qolgan masalalar — ish chatida, tungi xabarlarsiz"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="7. Chegaralar va eskalatsiya"><script type="application/json">
+  [{"q":"Rahbarning vaqt chegarasi ±2 hafta. Ta’minotchi kechikkani uchun 1 haftalik siljish bo‘ldi. To‘g‘ri harakat?","o":["Chegara doirasida o‘zi hal qiladi va keyingi hisobotda qayd etadi","Darhol kengashni favqulodda yig‘adi","Loyihani to‘xtatadi","Hech narsa qilmaydi va yozmaydi"],"a":0,"e":"Chegara ichida — rahbar vakolati; shaffoflik uchun hisobotda qayd etiladi."},
+   {"q":"Pilot mijozning ma’lumotlari bilan bog‘liq insident yuz berdi. Startap nizomida «xavf chegarasi: mijoz ma’lumotlari bo‘yicha nol tolerantlik» deb yozilgan. Nima qilinadi?","o":["Darhol ijrochi va kengashga eskalatsiya","Avval o‘zlari hal qilib, keyin aytish","Faqat CTO ga aytish","Mijozga aytmaslik"],"a":0,"e":"Nol tolerantlik — har qanday holat darhol yuqoriga; qonunchilik bo‘yicha mijozni xabardor qilish majburiyati ham bo‘lishi mumkin."},
+   {"q":"Qaysi biri PRINCE2 dagi chegara (tolerance) turi emas?","o":["Jamoa kayfiyati","Xarajat","Tarkib (scope)","Foyda"],"a":0,"e":"PRINCE2 chegaralari: vaqt, xarajat, sifat, tarkib, foyda, xavf."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Reyestrda faqat ism va lavozim</td><td>Hech qanday strategiya chiqmaydi</td><td>Kutishlar, ta’sir, qiziqish, tasnif, C/D va chora</td></tr>
+    <tr><td>«Xavfli» va «talabchan» tomonlar e’tiborsiz</td><td>Kutilmagan inqiroz: tahdid, ommaviy tanqid</td><td>Ahamiyatlilik modeli bilan aniqlash va oldindan chora</td></tr>
+    <tr><td>Yagona kirish nuqtasi (bitta odamda barcha parollar)</td><td>Odam ketsa — loyiha to‘xtaydi</td><td>Ikkinchi administrator, maxfiy kalitlar ombori, «to‘rt ko‘z»</td></tr>
+    <tr><td>Yuklama hisoblanmagan</td><td>Asosiy mutaxassis 130% yuklangan — xato va kechikish</td><td>Yuklama jadvali, vazifalarni qayta taqsimlash</td></tr>
+    <tr><td>Chegaralar yozilmagan</td><td>Har bir kichik og‘ish kengashgacha yetadi yoki aksincha, katta muammo yashiriladi</td><td>Vaqt, xarajat, tarkib, sifat, foyda, xavf bo‘yicha chegaralar</td></tr>
+    <tr><td>Jamoa nizomi «chiroyli shior»dan iborat</td><td>Nizoda tayanadigan qoida yo‘q</td><td>Aniq, tekshiriladigan qoidalar: kim, qachon, qanday</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: to‘liq initsiatsiya paketi (PID)</h3>
+    <p>Variantingiz bo‘yicha (pastda) bitta hujjat ko‘rinishida <b>PID</b> tayyorlang. Tuzilma: 1) loyiha ta’rifi va maqsad (SMART); 2) dastlabki biznes-asos; 3) loyiha kengashi va boshqaruv jamoasi (PRINCE2 rollari); 4) manfaatdor tomonlar reyestri + ahamiyatlilik modeli + jalb etish matritsasi (C/D va choralar); 5) jamoa tarkibi, RACI va yuklama jadvali; 6) chegaralar (kamida 4 tur) va eskalatsiya tartibi; 7) jamoa nizomi (5 bo‘lim); 8) asosiy xavflar (kamida 5, jumladan axborot xavfsizligi xavflari); 9) muloqot rejasi; 10) tasdiqlash varag‘i. Quyidagi ro‘yxat bo‘yicha o‘zingizni baholang. <span class="xp">+60 XP</span></p>
+    <ul class="checklist">
+      <li data-pts="1">SMART maqsad baseline va muddat bilan</li>
+      <li data-pts="1">PRINCE2 kengashi: ijrochi, katta foydalanuvchi, katta yetkazib beruvchi aniq shaxslar bilan</li>
+      <li data-pts="2">Reyestrda kamida 8 tomon, har biri ahamiyatlilik turi va C/D bilan</li>
+      <li data-pts="1">Yuklama jadvali: hech kim 100% dan oshmaydi yoki ortiqcha yuklanish uchun chora yozilgan</li>
+      <li data-pts="1">Chegaralar va eskalatsiya tartibi raqamlar bilan</li>
+      <li data-pts="1">Jamoa nizomi tekshiriladigan qoidalardan iborat</li>
+      <li data-pts="1">Xavflar ro‘yxatida offboarding va yagona kirish nuqtasi xavflari bor</li>
+      <li data-pts="1">Muloqot rejasi jalb etish matritsasidagi farqlarga bog‘langan</li>
+      <li data-pts="1">Tasdiqlash varag‘i va versiya raqami</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Kuch va legitimlikka ega, lekin shoshilinch talabi yo‘q tomon qaysi tur?","o":["Hukmron","Xavfli","Qaram","Talabchan"],"a":0,"e":"P+L — hukmron (dominant)."},
+   {"q":"PRINCE2 da Senior Supplier kimning manfaatini ifodalaydi?","o":["Natijani yaratuvchilar (yetkazib beruvchilar)","Natijadan foydalanuvchilar","Investorlar","Regulyator"],"a":0,"e":"Senior User — foydalanuvchilar, Executive — biznes."},
+   {"q":"Xodimning sig‘imi 30 soat, unga 36 soat ish biriktirilgan. Yuklama?","o":["120%","83%","36%","106%"],"a":0,"e":"36 / 30 = 1,2."},
+   {"q":"Jalb etish matritsasida C = Qarshi, D = Qo‘llab-quvvatlovchi. Birinchi chora?","o":["Qarshilik sababini aniqlash va xavotirni hal qilish","Uni loyihadan chetlatish","Hech narsa qilmaslik","Darhol yetakchi rol berish"],"a":0,"e":"Avval sababni tushunish — masalan, monitoringdan qo‘rqish; so‘ng shaffoflik va kelishuv."},
+   {"q":"Loyiha kengashi initsiatsiyaga ruxsat berishi uchun asosiy hujjat qaysi?","o":["Loyiha brifi","Yakuniy hisobot","PID","Saboqlar hisoboti"],"a":0,"e":"Brif asosida initsiatsiyaga ruxsat beriladi; PID esa initsiatsiya natijasi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>PRINCE2 dagi «Loyihani boshlash» jarayonining faoliyatlarini sanang.</summary><p>Ijrochi va loyiha menejerini tayinlash; saboqlarni yig‘ish; boshqaruv jamoasini loyihalash va tayinlash; dastlabki biznes-asos; yondashuvni tanlash va brifni yig‘ish; initsiatsiya bosqichini rejalashtirish.</p></details>
+    <details class="qa"><summary>Loyiha brifi va PID ning farqi nimada?</summary><p>Brif — initsiatsiyaga ruxsat olish uchun qisqa asos; PID — batafsil boshqaruv hujjatlari to‘plami (biznes-asos, reja, boshqaruv yondashuvlari, rollar, chegaralar).</p></details>
+    <details class="qa"><summary>Ahamiyatlilik modelining uch atributi va yetti turini ayting.</summary><p>Kuch, legitimlik, shoshilinchlik. Uyquda (P), ixtiyoriy (L), talabchan (U), hukmron (P+L), xavfli (P+U), qaram (L+U), hal qiluvchi (P+L+U).</p></details>
+    <details class="qa"><summary>Jalb etish matritsasida C va D nimani bildiradi?</summary><p>C — joriy jalb etilish darajasi, D — loyiha muvaffaqiyati uchun kerakli daraja; farq muloqot va jalb etish choralarini belgilaydi.</p></details>
+    <details class="qa"><summary>Loyiha rahbarini tanlashda minimal talab nima uchun kerak?</summary><p>Vaznli ball bitta sohadagi jiddiy zaiflikni boshqa sohadagi yuqori ball bilan «yashirishi» mumkin; minimal chegara bunga yo‘l qo‘ymaydi.</p></details>
+    <details class="qa"><summary>Yuklama tahlili qanday xavflarni ochib beradi?</summary><p>Ortiqcha yuklanish (sifat va muddat xavfi), yagona kalit shaxsga bog‘liqlik, resurslardan noteng foydalanish.</p></details>
+    <details class="qa"><summary>Chegaralar (tolerances) va eskalatsiya qanday bog‘liq?</summary><p>Chegara ichida rahbar mustaqil qaror qiladi; chegaradan chiqish prognozi bo‘lsa — istisno hisoboti bilan kengashga eskalatsiya qilinadi.</p></details>
+    <details class="qa"><summary>Jamoa nizomida qaysi bo‘limlar bo‘ladi?</summary><p>Qadriyatlar, ish qoidalari, qaror qabul qilish, nizolarni hal qilish, muloqot me’yorlari.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Korxona va tashkilotlar tomonidan e’lon qilinadigan loyihalar. Fundamental loyihalarga tegishli xujjatlar. Amaliy loyihalarga tegishli xujjatlar tayyorlash»</b> (9 soat). Variantingizdagi tashkilot «e’lon qilgan» loyiha uchun Boss level talablari asosida to‘liq PID tayyorlang. Qo‘shimcha ravishda: loyiha amaliy loyiha sifatida qanday hujjatlarni talab qilishini va agar uning ilmiy-tadqiqot qismi alohida fundamental loyiha sifatida e’lon qilinsa, qaysi hujjatlar qo‘shilishini (ilmiy asoslash, metodologiya, kutilgan ilmiy natijalar) jadvalda solishtiring.</p>
+  <div class="w-variant" data-title="Individual topshiriq: tashkilot va loyiha"><script type="application/json">
+  ["IT Park rezidenti: kichik bizneslar uchun MSSP startapini ishga tushirish","Tuman hokimligi: xodimlar yozishmalarida DLP joriy etish","Viloyat shifoxonasi: tibbiy axborot tizimiga rolga asoslangan kirishni joriy etish","Tijorat banki: mobil ilova uchun qurilma bo‘yicha firibgarlik tahlili","Universitet: kampus tarmog‘ida SOC va talabalar uchun SOC-laboratoriya","Elektr tarmoqlari korxonasi: sanoat boshqaruv tizimlarida segmentatsiya","Savdo tarmog‘i: kassa tizimlarini markazlashgan yangilash va himoyalash","Telekom operatori: SIM-almashtirish firibgarligiga qarshi xizmat","Maktablar uchun davlat dasturi: o‘quvchilar ma’lumotlarini himoyalash platformasi","Logistika kompaniyasi: haydovchilar planshetlarini MDM orqali boshqarish","Ilmiy-tadqiqot instituti: kvant-chidamli kriptografiya bo‘yicha tadqiqot va pilot","Davlat xizmatlari markazi: navbat va murojaatlar tizimining xavfsizlik auditi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>PID ning 10 bo‘limi to‘liq va o‘zaro izchil</td><td>2</td></tr>
+    <tr><td>Manfaatdor tomonlar tahlili (reyestr, ahamiyatlilik, C/D) chuqur va asoslangan</td><td>1</td></tr>
+    <tr><td>Yuklama, chegaralar va eskalatsiya raqamlar bilan</td><td>1</td></tr>
+    <tr><td>Amaliy va fundamental loyiha hujjatlari solishtirmasi to‘g‘ri</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Brif → PID</b>Brif ruxsat oladi, PID loyihani boshqaradi.</div>
+    <div><b>Kengash</b>Ijrochi — biznes, katta foydalanuvchi — foydalanuvchilar, katta yetkazib beruvchi — yaratuvchilar.</div>
+    <div><b>Ahamiyatlilik</b>Kuch, legitimlik, shoshilinchlik — 7 tur; «xavfli» tomonlarni unutmang.</div>
+    <div><b>C → D</b>Jalb etish matritsasi muloqot rejasining kun tartibini beradi.</div>
+    <div><b>Rahbar tanlash</b>Vaznli ball + minimal talab.</div>
+    <div><b>Yuklama</b>100% dan yuqori — xavf; yagona kirish nuqtasi — xavf.</div>
+    <div><b>Chegaralar</b>Vaqt, xarajat, sifat, tarkib, foyda, xavf; chiqish — eskalatsiya.</div>
+    <div><b>Jamoa nizomi</b>Qadriyatlar, qoidalar, qarorlar, nizolar, muloqot — tekshiriladigan qilib.</div>
+  </div>
+</section>

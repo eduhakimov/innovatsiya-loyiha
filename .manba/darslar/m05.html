@@ -1,0 +1,527 @@
+<!--meta
+{
+  "lead": "Ajoyib g‘oya bor, investor ham qiziqyapti, lekin loyiha bir oy o‘tmay to‘xtab qoladi: mavzu noaniq, rahbar kimligi ma’lum emas, jamoa esa «kim bo‘sh bo‘lsa». Ko‘pchilik loyihalar aynan <b>shakllanish bosqichida</b> yutqazadi. Bu darsda loyiha mavzusini SMART tarzda shakllantirishni, ishchi guruh va jamoani yig‘ishni, loyiha rahbarini tanlash talablarini hamda boshlang‘ich hujjatlar to‘plamini (loyiha ustavi, manfaatdor tomonlar reyestri, RACI) o‘rganasiz.",
+  "goals": [
+    "loyiha hayotiy siklida shakllanish (initsiatsiya) bosqichining o‘rnini PMBOK va PRINCE2 bo‘yicha tushuntira olasiz",
+    "muammo daraxti va SMART mezonlari yordamida loyiha mavzusi va maqsadini aniq shakllantira olasiz",
+    "ishchi guruh, boshqaruv qo‘mitasi va loyiha jamoasini farqlab, tashkiliy tuzilma turini (funksional, matritsali, loyihaviy) tanlay olasiz",
+    "manfaatdor tomonlarni Mendelou matritsasi bo‘yicha tasniflay olasiz",
+    "loyiha rahbariga qo‘yiladigan talablarni (PMI kompetensiyalar uchburchagi, IPMA ICB4) asoslab bera olasiz",
+    "Takman bosqichlari, Belbin rollari va RACI matritsasi yordamida jamoani shakllantira olasiz",
+    "shakllanish bosqichida tayyorlanadigan hujjatlar tarkibini va ularni kim tayyorlab, kim tasdiqlashini bila olasiz"
+  ],
+  "z": "G‘oyadan jamoagacha",
+  "pyto": "Bu darsni o‘z «startap»ingiz bilan bog‘lab o‘qing. 1-ma’ruzada tanlagan axborot xavfsizligi g‘oyangiz uchun dars oxirigacha uchta narsa tayyor bo‘lsin: SMART maqsad, manfaatdor tomonlar ro‘yxati va jamoa rollari."
+}
+-->
+<div class="hook"><b class="q">Nega yaxshi g‘oyali loyihalar boshlanmasdan o‘ladi?</b><p>Universitetda «kiberxavfsizlikni kuchaytirish» loyihasi e’lon qilindi. Uch oy o‘tdi: hech kim nimani «kuchaytirish» kerakligini aniq bilmaydi, IT bo‘limi buni o‘quv bo‘limining ishi deb hisoblaydi, budjetni kim tasdiqlashi noma’lum, jamoada to‘rt kishi bor, lekin to‘rttasi ham «yordamchi». Loyiha boshqaruvi bo‘yicha xalqaro tadqiqotlarda muvaffaqiyatsizlik sabablari qatorida <b>noaniq maqsadlar</b>, <b>homiy (rahbariyat) qo‘llovining yo‘qligi</b> va <b>manfaatdor tomonlarning kam ishtiroki</b> qayta-qayta tilga olinadi. Bularning hammasi loyihaning birinchi haftalarida — shakllanish bosqichida yo hal qilinadi, yo «mina» bo‘lib qoladi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Loyiha hayotiy sikli (project life cycle)","d":"Loyihaning boshlanishidan yopilishigacha bo‘lgan fazalar ketma-ketligi. Umumiy ko‘rinishi: boshlash → tashkil etish va tayyorlash → ishni bajarish → yakunlash."},
+   {"t":"Initsiatsiya (initiating, инициация)","d":"Loyiha rasman tug‘iladigan jarayonlar guruhi: maqsad aniqlanadi, homiy loyihani tasdiqlaydi, rahbar tayinlanadi, manfaatdor tomonlar aniqlanadi."},
+   {"t":"Loyiha ustavi (project charter, устав проекта)","d":"Loyihaning mavjudligini rasman tasdiqlovchi va loyiha rahbariga resurslardan foydalanish vakolatini beruvchi hujjat. Homiy tomonidan imzolanadi."},
+   {"t":"Homiy (sponsor, спонсор)","d":"Loyihani moliyalashtiradigan yoki resurs ajratadigan, uning biznes-maqsadiga javob beradigan rahbar. Ustavni u tasdiqlaydi."},
+   {"t":"Muammo daraxti (problem tree)","d":"Markaziy muammo, uning sabablari (ildizlar) va oqibatlari (shoxlar) sxemasi. Teskari aylantirilsa — maqsadlar daraxti hosil bo‘ladi."},
+   {"t":"SMART","d":"Maqsadning sifat mezonlari: Specific (aniq), Measurable (o‘lchanadigan), Achievable (erishiladigan), Relevant (dolzarb, mos), Time-bound (muddatli)."},
+   {"t":"Manfaatdor tomon (stakeholder, заинтересованная сторона)","d":"Loyihaga ta’sir qiladigan yoki loyiha natijasi ta’sir qiladigan shaxs, guruh yoki tashkilot: homiy, foydalanuvchi, regulyator, yetkazib beruvchi va h.k."},
+   {"t":"Matritsali tuzilma (matrix organization)","d":"Xodim bir vaqtda o‘z bo‘limi rahbariga va loyiha rahbariga bo‘ysunadigan tashkiliy tuzilma. Kuchsiz, muvozanatli va kuchli turlari bor."},
+   {"t":"RACI matritsasi","d":"Har bir ish uchun kim Bajaradi (Responsible), kim Javob beradi (Accountable), kim bilan Maslahatlashiladi (Consulted) va kim Xabardor qilinadi (Informed) — jadvali."},
+   {"t":"Takman bosqichlari (Tuckman)","d":"Jamoa rivojlanishining bosqichlari: shakllanish (forming), to‘qnashuv (storming), me’yorlashuv (norming), samarali ishlash (performing), tarqalish (adjourning)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mavzuni shakllantirish" data-sub="5.1-mavzu">
+  <h2>Loyiha mavzularini shakllantirish</h2>
+  <p class="lead-p">Har qanday loyiha bitta jumladan boshlanadi — mavzudan. Agar bu jumla noaniq bo‘lsa, keyingi barcha hujjatlar (reja, budjet, jamoa) ham noaniq bo‘ladi. Shuning uchun mavzu «chiroyli nom» emas, balki <b>muammo, yechim va natijaning qisqa formulasi</b>dir.</p>
+
+  <h3>Shakllanish bosqichi loyiha hayotiy siklining qayerida?</h3>
+  <p>PMBOK qo‘llanmasining 6-nashri (PMI) loyiha ishini 5 ta jarayonlar guruhiga ajratadi: <b>initsiatsiya, rejalashtirish, bajarish, monitoring va nazorat, yakunlash</b>. 2021-yilgi 7-nashr esa jarayonlar o‘rniga 12 tamoyil va 8 ta samaradorlik sohasi (performance domains) haqida gapiradi, lekin «loyihani boshlash» mantig‘i o‘zgarmagan. PRINCE2 metodologiyasida esa loyihadan oldin <b>«Loyihani boshlash» (Starting up a project)</b> va <b>«Loyihani initsiatsiya qilish» (Initiating a project)</b> jarayonlari bor: birinchisida <i>loyiha topshirig‘i</i> (mandate) asosida <i>loyiha brifi</i> (project brief), ikkinchisida <i>loyihani initsiatsiya qilish hujjatlari</i> (PID) tayyorlanadi. Bu darsdagi «shakllanish bosqichlari» aynan shu qismni qamraydi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 700 190" role="img" aria-label="Loyiha hayotiy sikli va shakllanish bosqichi">
+      <g font-family="Manrope, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="8" y="20" width="250" height="150" rx="16" fill="#F59E0B" fill-opacity=".10" stroke="#F59E0B" stroke-dasharray="6 4"/>
+        <text x="133" y="40" fill="#F59E0B" font-weight="700">Shakllanish bosqichi (bu dars)</text>
+        <g stroke="#A78BFA" stroke-width="2" fill="#A78BFA" fill-opacity=".12">
+          <rect x="20" y="60" width="105" height="90" rx="12"/><rect x="140" y="60" width="105" height="90" rx="12"/>
+          <rect x="275" y="60" width="130" height="90" rx="12"/><rect x="420" y="60" width="130" height="90" rx="12"/><rect x="565" y="60" width="125" height="90" rx="12"/>
+        </g>
+        <g fill="currentColor">
+          <text x="72" y="92">G‘oya va</text><text x="72" y="108">mavzu</text><text x="72" y="130" font-size="11" opacity=".7">muammo, SMART</text>
+          <text x="192" y="92">Initsiatsiya</text><text x="192" y="108">(ustav)</text><text x="192" y="130" font-size="11" opacity=".7">homiy, rahbar, jamoa</text>
+          <text x="340" y="96">Rejalashtirish</text><text x="340" y="122" font-size="11" opacity=".7">WBS, kalendar, budjet</text>
+          <text x="485" y="96">Bajarish va</text><text x="485" y="112">monitoring</text><text x="485" y="132" font-size="11" opacity=".7">ish, nazorat, o‘zgarish</text>
+          <text x="627" y="96">Yakunlash</text><text x="627" y="122" font-size="11" opacity=".7">topshirish, saboq</text>
+        </g>
+        <g stroke="#FBBF24" stroke-width="2"><path d="M126,105 L138,105"/><path d="M246,105 L272,105"/><path d="M406,105 L418,105"/><path d="M551,105 L563,105"/></g>
+      </g>
+    </svg>
+    <figcaption><b>5.1-rasm.</b> Loyiha hayotiy sikli: shakllanish bosqichi loyiha rasman tasdiqlangunga qadar va undan keyingi dastlabki haftalarni qamraydi</figcaption>
+  </figure>
+
+  <h3>Loyiha mavzulari qayerdan keladi?</h3>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Loyiha mavzusining manbalari</div>
+  <table><thead><tr><th>Manba</th><th>Misol (axborot xavfsizligi)</th><th>Mavzuning xususiyati</th></tr></thead><tbody>
+    <tr><td>Muammo yoki ehtiyoj</td><td>Bankda fishing orqali hisoblarni egallash holatlari ko‘paydi</td><td>Muammodan kelib chiqadi, natija aniq o‘lchanadi</td></tr>
+    <tr><td>Tashkilot strategiyasi</td><td>Raqamli transformatsiya strategiyasida «ma’lumotlar xavfsizligini ta’minlash» bandi</td><td>Homiy topish oson, strategik maqsadga bog‘langan</td></tr>
+    <tr><td>Normativ talab</td><td>Shaxsga doir ma’lumotlarni himoya qilish bo‘yicha qonunchilik talablariga moslashish</td><td>Majburiy, muddati qat’iy</td></tr>
+    <tr><td>Grant yoki tanlov chaqiruvi</td><td>Davlat yoki xalqaro dastur doirasidagi innovatsion loyihalar tanlovi</td><td>Mavzu chaqiruv shartlariga moslanadi</td></tr>
+    <tr><td>Buyurtmachi topshirig‘i</td><td>Hokimlik o‘z axborot tizimi uchun xavfsizlik auditini buyurtma qildi</td><td>Talablar texnik topshiriqda (TZ) beriladi</td></tr>
+    <tr><td>Texnologik imkoniyat</td><td>Ochiq kodli SIEM/SOAR vositalari kichik tashkilotlar uchun ham arzonlashdi</td><td>Innovatsion, lekin bozorni tekshirish shart</td></tr>
+  </tbody></table></div>
+
+  <h3>Muammo daraxtidan maqsadlar daraxtiga</h3>
+  <p>Mavzuni shakllantirishning klassik vositasi — <b>muammo daraxti</b> (problem tree). U xalqaro donorlar qo‘llaydigan <b>mantiqiy asos yondashuvi</b> (Logical Framework Approach) ning birinchi qadami. Markazga bitta asosiy muammo yoziladi, pastga — uning sabablari, yuqoriga — oqibatlari. Keyin har bir salbiy jumla ijobiyga aylantiriladi: sabablar → <b>vazifalar</b>, markaziy muammo → <b>loyiha maqsadi</b>, oqibatlar → <b>umumiy maqsad</b> (ta’sir).</p>
+  <figure class="fig">
+    <svg viewBox="0 0 700 250" role="img" aria-label="Muammo daraxti misoli">
+      <g font-family="Manrope, sans-serif" font-size="12" text-anchor="middle">
+        <g fill="#FB7185" fill-opacity=".12" stroke="#FB7185"><rect x="60" y="10" width="270" height="40" rx="10"/><rect x="370" y="10" width="270" height="40" rx="10"/></g>
+        <g fill="currentColor"><text x="195" y="35">Ma’lumotlar sizishi, obro‘ yo‘qotilishi</text><text x="505" y="35">Tizimlarning uzoq to‘xtab qolishi</text></g>
+        <rect x="150" y="95" width="400" height="48" rx="12" fill="#F59E0B" fill-opacity=".18" stroke="#F59E0B" stroke-width="2"/>
+        <text x="350" y="117" fill="currentColor" font-weight="700">Universitet tarmog‘idagi hujumlar kech aniqlanadi</text>
+        <text x="350" y="133" fill="currentColor" font-size="11" opacity=".75">(markaziy muammo)</text>
+        <g fill="#60A5FA" fill-opacity=".12" stroke="#60A5FA"><rect x="10" y="190" width="215" height="48" rx="10"/><rect x="243" y="190" width="215" height="48" rx="10"/><rect x="476" y="190" width="215" height="48" rx="10"/></g>
+        <g fill="currentColor"><text x="117" y="210">Jurnallar (loglar)</text><text x="117" y="226">markazlashmagan</text><text x="350" y="210">Monitoring bilan</text><text x="350" y="226">shug‘ullanuvchi xodim yo‘q</text><text x="583" y="210">Hodisaga javob berish</text><text x="583" y="226">tartibi yozilmagan</text></g>
+        <g stroke="currentColor" stroke-opacity=".4" stroke-width="1.5"><path d="M195,50 L300,95"/><path d="M505,50 L400,95"/><path d="M117,190 L280,143"/><path d="M350,190 L350,143"/><path d="M583,190 L420,143"/></g>
+        <text x="680" y="118" fill="#F59E0B" font-size="11" text-anchor="end">↑ oqibatlar</text><text x="20" y="175" fill="#60A5FA" font-size="11" text-anchor="start">↓ sabablar</text>
+      </g>
+    </svg>
+    <figcaption><b>5.2-rasm.</b> Muammo daraxti. Teskari aylantirilganda: «Hujumlar 4 soat ichida aniqlanadi» — loyiha maqsadi; «loglarni markazlashtirish», «monitoring xodimini tayyorlash», «javob berish reglamentini yozish» — vazifalar</figcaption>
+  </figure>
+
+  <h3>Mavzu formulasi va SMART maqsad</h3>
+  <p>Yaxshi mavzu to‘rt savolga javob beradi: <b>nima</b> (obyekt), <b>qanday</b> (yechim usuli), <b>kim uchun / qayerda</b> (qamrov) va <b>qanday natija</b>. Maqsad esa bunga o‘lchov va muddat qo‘shadi. Maqsad sifatini tekshirishning eng ommabop vositasi — <b>SMART</b> mezonlari (1981-yilda Jorj Doran taklif qilgan, keyinchalik turlicha talqin qilingan).</p>
+  <div class="table-wrap"><div class="cap">5.2-jadval. SMART mezonlari</div>
+  <table><thead><tr><th>Harf</th><th>Mezon</th><th>Tekshiruv savoli</th><th>Yomon → yaxshi</th></tr></thead><tbody>
+    <tr><td><b>S</b></td><td>Specific — aniq</td><td>Aynan nima va qayerda o‘zgaradi?</td><td>«xavfsizlikni yaxshilash» → «korporativ pochtada fishing xatlarini filtrlash»</td></tr>
+    <tr><td><b>M</b></td><td>Measurable — o‘lchanadigan</td><td>Qaysi ko‘rsatkich bilan bilamiz?</td><td>«samaradorlikni oshirish» → «hujumni aniqlash o‘rtacha vaqti (MTTD) 72 soatdan 4 soatgacha»</td></tr>
+    <tr><td><b>A</b></td><td>Achievable — erishiladigan</td><td>Resurs, vaqt va jamoa yetadimi?</td><td>«hujumlarning 100% ini oldini olish» → «yuqori xavfli hodisalarning 90% ini aniqlash»</td></tr>
+    <tr><td><b>R</b></td><td>Relevant — dolzarb</td><td>Tashkilot strategiyasiga, muammoga bog‘liqmi?</td><td>«blokcheyn qo‘shish» → «strategiyadagi ma’lumotlar himoyasi bandini bajarish»</td></tr>
+    <tr><td><b>T</b></td><td>Time-bound — muddatli</td><td>Qachongacha?</td><td>«yaqin kelajakda» → «6 oy ichida»</td></tr>
+  </tbody></table></div>
+
+  <p>Quyidagi konstruktorda mavzu va maqsadni bo‘laklardan yig‘ing. Har bir bo‘lak SMART mezonlariga turlicha ta’sir qiladi — vidjet qaysi harf «yonmayotganini» va nima uchunligini ko‘rsatadi.</p>
+  <div class="card" id="m05-smart">
+    <style>
+      #m05-smart .m05s-row{display:grid;grid-template-columns:170px 1fr;gap:8px;align-items:center;margin:6px 0}
+      @media (max-width:640px){#m05-smart .m05s-row{grid-template-columns:1fr}}
+      #m05-smart select{width:100%;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:inherit;font:inherit}
+      #m05-smart .m05s-out{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--surface-2);border-left:4px solid var(--accent);line-height:1.5}
+      #m05-smart .m05s-let{display:flex;gap:8px;margin:12px 0 6px;flex-wrap:wrap}
+      #m05-smart .m05s-let span{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 1.3rem var(--f-mono);border:2px solid var(--line);opacity:.45}
+      #m05-smart .m05s-let span.on{opacity:1;border-color:var(--ok);background:rgba(52,211,153,.15)}
+      #m05-smart .m05s-let span.off{opacity:1;border-color:var(--bad);background:rgba(251,113,133,.12)}
+      #m05-smart ul{margin:6px 0 0;padding-left:20px;font-size:.93rem}
+    </style>
+    <h4 style="margin-top:0">:ik-maqsad: SMART mavzu konstruktori</h4>
+    <div class="m05s-rows"></div>
+    <div class="m05s-out"></div>
+    <div class="m05s-let"></div>
+    <ul class="m05s-why"></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-smart'); if(!w) return;
+    var P=[
+      {n:'Qamrov (qayerda)',o:[
+        {t:'Hamma joyda',f:{S:0},e:'«Hamma joyda» — qamrov yo‘q, demak mavzu aniq emas (S).'},
+        {t:'Butun respublika tashkilotlarida',f:{A:0},e:'Butun respublika — talabalar jamoasi uchun real emas (A).'},
+        {t:'Universitet korporativ tarmog‘ida',f:{}}]},
+      {n:'Yechim (qanday)',o:[
+        {t:'kiberxavfsizlikni har tomonlama yaxshilash',f:{S:0},e:'«Har tomonlama yaxshilash» — usul ko‘rsatilmagan (S).'},
+        {t:'sun’iy intellekt va blokcheynni qo‘llash',f:{S:0,R:0},e:'Moda so‘zlar muammoga bog‘lanmagan: nima uchun aynan bular? (S, R)'},
+        {t:'ochiq kodli SIEM asosida xavfsizlik hodisalari monitoringini joriy etish',f:{}}]},
+      {n:'Natija ko‘rsatkichi',o:[
+        {t:'samaradorlikni oshirish',f:{M:0},e:'«Samaradorlik» o‘lchov birligi va boshlang‘ich qiymatsiz — o‘lchab bo‘lmaydi (M).'},
+        {t:'hujumlarning 100 foizini oldini olish',f:{A:0},e:'100% himoya mavjud emas — erishib bo‘lmaydigan maqsad (A).'},
+        {t:'hujumni aniqlash o‘rtacha vaqtini (MTTD) 72 soatdan 4 soatgacha qisqartirish',f:{}}]},
+      {n:'Muddat',o:[
+        {t:'yaqin kelajakda',f:{T:0},e:'«Yaqin kelajak» — muddat emas (T).'},
+        {t:'bir hafta ichida',f:{A:0},e:'Bir haftada SIEM joriy etilmaydi: tanlash, sozlash, sinov kerak (A).'},
+        {t:'6 oy ichida',f:{}}]},
+      {n:'Asos (nima uchun)',o:[
+        {t:'jamoa a’zolarining qiziqishi uchun',f:{R:0},e:'Shaxsiy qiziqish — homiy uchun asos emas (R).'},
+        {t:'universitetning raqamli transformatsiya strategiyasi doirasida',f:{}}]}
+    ];
+    var rows=w.querySelector('.m05s-rows');
+    P.forEach(function(p,i){ var d=document.createElement('div'); d.className='m05s-row'; var b=document.createElement('b'); b.textContent=p.n; var s=document.createElement('select'); s.setAttribute('aria-label',p.n); p.o.forEach(function(o,k){ var op=document.createElement('option'); op.value=k; op.textContent=o.t; s.appendChild(op); }); s.addEventListener('change',upd); d.appendChild(b); d.appendChild(s); rows.appendChild(d); });
+    var L=['S','M','A','R','T'], N={S:'Aniq',M:'O‘lchanadigan',A:'Erishiladigan',R:'Dolzarb',T:'Muddatli'};
+    function upd(){
+      var sel=Array.prototype.map.call(rows.querySelectorAll('select'),function(s,i){ return P[i].o[+s.value]; });
+      var ok={S:1,M:1,A:1,R:1,T:1}, why=[];
+      sel.forEach(function(o){ for(var k in o.f){ ok[k]=0; } if(o.e) why.push(o.e); });
+      w.querySelector('.m05s-out').innerHTML='<b>Mavzu:</b> '+sel[0].t+' '+sel[1].t+'.<br><b>Maqsad:</b> '+sel[4].t+' '+sel[3].t+' '+sel[2].t+'.';
+      w.querySelector('.m05s-let').innerHTML=L.map(function(x){ return '<span class="'+(ok[x]?'on':'off')+'" title="'+N[x]+'">'+x+'</span>'; }).join('');
+      var n=L.filter(function(x){return ok[x];}).length;
+      w.querySelector('.m05s-why').innerHTML=(why.length?why.map(function(e){return '<li>'+e+'</li>';}).join(''):'<li>:ik-ok: Barcha 5 mezon bajarildi. Bu maqsadni loyiha ustaviga yozsa bo‘ladi. <span class="xp">+20 XP</span></li>')+'<li style="list-style:none;margin-left:-20px;font-weight:600">SMART bali: '+n+' / 5</li>';
+    }
+    upd();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Mavzu nomida «takomillashtirish», «yaxshilash», «samaradorligini oshirish» so‘zlari bo‘lsa, darhol so‘rang: <b>nimani, qancha va qanday o‘lchaymiz?</b> Magistrlik loyihasida bu savolga javob topilmagan mavzu odatda himoyada eng ko‘p tanqid qilinadi.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 5.1-mavzu"><script type="application/json">
+  [{"s":"Muammo daraxtida sabablar teskari aylantirilganda loyiha vazifalariga aylanadi.","a":true,"e":"Sabablar → vazifalar, markaziy muammo → loyiha maqsadi, oqibatlar → umumiy maqsad (ta’sir)."},
+   {"s":"«Axborot xavfsizligini yaxshilash» — SMART maqsad.","a":false,"e":"Unda aniqlik, o‘lchov va muddat yo‘q."},
+   {"s":"PRINCE2 da loyiha brifi «Loyihani boshlash» jarayonida tayyorlanadi.","a":true,"e":"Starting up a project jarayoni natijasi — project brief; PID esa initsiatsiya jarayonida tuziladi."},
+   {"s":"Normativ talabdan kelib chiqqan loyihalarning muddati odatda moslashuvchan bo‘ladi.","a":false,"e":"Aksincha, qonun yoki regulyator talabi qat’iy muddat qo‘yadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ishchi guruh" data-sub="5.2-mavzu">
+  <h2>Ishchi guruxni tashkil qilish</h2>
+  <p class="lead-p">Mavzu tayyor. Endi uni kim «ko‘tarib chiqadi»? Loyiha hali tasdiqlanmagan paytda konsepsiya, dastlabki hisob-kitob va ustav loyihasini tayyorlash uchun <b>ishchi guruh</b> tuziladi. U keyinchalik loyiha jamoasining yadrosiga aylanishi mumkin, lekin ular bir xil narsa emas.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Ishchi guruh</h4><p>Vaqtinchalik, odatda buyruq bilan tuziladi. Vazifasi — g‘oyani loyihaga aylantirish: konsepsiya, biznes-asos, ustav loyihasi. Bo‘limlar vakillaridan iborat.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Boshqaruv qo‘mitasi</h4><p>Steering committee (PRINCE2 da — loyiha kengashi, Project Board). Strategik qarorlar, budjet va bosqichdan bosqichga o‘tishni tasdiqlaydi. Homiy shu yerda.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Loyiha jamoasi</h4><p>Loyiha tasdiqlangach shakllanadi. Rejalashtirilgan ishlarni bajaradi, loyiha rahbariga hisobot beradi.</p></div>
+  </div>
+
+  <h3>Tashkiliy tuzilma: loyiha rahbarining qo‘li qanchalik «uzun»?</h3>
+  <p>Ishchi guruhni tuzishda birinchi savol: <b>xodimlar kimga bo‘ysunadi?</b> PMBOK tashkiliy tuzilmalarni loyiha rahbarining vakolati bo‘yicha taqqoslaydi.</p>
+  <div class="table-wrap"><div class="cap">5.3-jadval. Tashkiliy tuzilmalar va loyiha rahbarining vakolati</div>
+  <table><thead><tr><th>Tuzilma</th><th>Rahbar vakolati</th><th>Resurslar kimda?</th><th>Budjetni kim boshqaradi?</th><th>Qachon mos?</th></tr></thead><tbody>
+    <tr><td>Funksional</td><td>Juda kam yoki yo‘q</td><td>Bo‘lim boshlig‘ida</td><td>Bo‘lim boshlig‘i</td><td>Bitta bo‘lim ichidagi kichik loyiha</td></tr>
+    <tr><td>Kuchsiz matritsa</td><td>Past</td><td>Asosan bo‘limda</td><td>Bo‘lim boshlig‘i</td><td>Rahbar ko‘proq muvofiqlashtiruvchi</td></tr>
+    <tr><td>Muvozanatli matritsa</td><td>Past–o‘rtacha</td><td>Aralash</td><td>Aralash</td><td>Bir necha bo‘lim teng ishtirok etadi</td></tr>
+    <tr><td>Kuchli matritsa</td><td>O‘rtacha–yuqori</td><td>Asosan loyihada</td><td>Loyiha rahbari</td><td>Muhim, ko‘p bo‘limli loyiha (masalan, SOC qurish)</td></tr>
+    <tr><td>Loyihaviy</td><td>Yuqori, deyarli to‘liq</td><td>Loyihada</td><td>Loyiha rahbari</td><td>Yirik loyiha yoki startap</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Startapda tuzilma deyarli har doim loyihaviy: hamma bitta mahsulot ustida ishlaydi. Bankdagi DLP (ma’lumotlar sizishining oldini olish) loyihasi esa ko‘pincha <b>matritsali</b>: axborot xavfsizligi, IT, yuridik bo‘lim va HR xodimlari o‘z bo‘limida qolgan holda loyihaga vaqt ajratadi.</p></div>
+
+  <h3>Manfaatdor tomonlarni aniqlash: Mendelou matritsasi</h3>
+  <p>Ishchi guruhning birinchi ishlaridan biri — <b>manfaatdor tomonlarni aniqlash</b> (PMBOK: Identify Stakeholders). Ularni ro‘yxatga olish yetarli emas: har biri bilan qanday ishlashni ham hal qilish kerak. Buning uchun Obri Mendelou taklif qilgan <b>«kuch — qiziqish» matritsasi</b> (power/interest grid) ishlatiladi.</p>
+  <div class="table-wrap"><div class="cap">5.4-jadval. Mendelou matritsasi strategiyalari</div>
+  <table><thead><tr><th></th><th>Qiziqishi past</th><th>Qiziqishi yuqori</th></tr></thead><tbody>
+    <tr><td><b>Ta’siri (kuchi) yuqori</b></td><td><b>Qoniqtirib turish</b> (keep satisfied): kerakli paytda jalb etish, ortiqcha yuklamaslik</td><td><b>Yaqindan boshqarish</b> (manage closely): asosiy o‘yinchilar, muntazam muloqot, qarorlarga jalb etish</td></tr>
+    <tr><td><b>Ta’siri past</b></td><td><b>Kuzatib borish</b> (monitor): minimal kuch, vaqti-vaqti bilan tekshirish</td><td><b>Xabardor qilish</b> (keep informed): yangiliklar, demo, so‘rovnomalar</td></tr>
+  </tbody></table></div>
+  <p>Endi o‘zingiz sinab ko‘ring. Vaziyat: <b>tijorat banki DLP tizimini joriy etmoqda</b>. Manfaatdor tomonni bosing, keyin uni to‘g‘ri kvadrantga joylang.</p>
+  <div class="card" id="m05-grid">
+    <style>
+      #m05-grid .m05g-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:42px;padding:8px;border-radius:12px;border:1px dashed var(--line);margin-bottom:10px}
+      #m05-grid .m05g-chip{padding:6px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);cursor:pointer;font-size:.88rem;user-select:none}
+      #m05-grid .m05g-chip.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.35)}
+      #m05-grid .m05g-chip.ok{border-color:var(--ok);background:rgba(52,211,153,.14)}
+      #m05-grid .m05g-chip.no{border-color:var(--bad);background:rgba(251,113,133,.14)}
+      #m05-grid .m05g-q{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      #m05-grid .m05g-box{min-height:110px;border-radius:12px;padding:8px;border:1px solid var(--line);background:rgba(var(--accent-rgb),.05);cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+      #m05-grid .m05g-box h5{width:100%;margin:0 0 4px;font-size:.8rem;color:var(--text-2)}
+      #m05-grid .m05g-ax{font:600 .78rem var(--f-mono);color:var(--text-2);margin:4px 0}
+      #m05-grid .m05g-fb{margin-top:10px;font-size:.92rem}
+      #m05-grid .m05g-fb li{margin:3px 0}
+    </style>
+    <h4 style="margin-top:0">:ik-odamlar: Manfaatdor tomonlar xaritasi: DLP loyihasi</h4>
+    <div class="m05g-pool"></div>
+    <div class="m05g-ax">↑ ta’sir (kuch) yuqori</div>
+    <div class="m05g-q">
+      <div class="m05g-box" data-q="1"><h5>Qoniqtirib turish</h5></div>
+      <div class="m05g-box" data-q="0"><h5>Yaqindan boshqarish</h5></div>
+      <div class="m05g-box" data-q="3"><h5>Kuzatib borish</h5></div>
+      <div class="m05g-box" data-q="2"><h5>Xabardor qilish</h5></div>
+    </div>
+    <div class="m05g-ax" style="text-align:right">qiziqish yuqori →</div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn sm primary m05g-chk">Tekshirish</button> <button type="button" class="btn sm m05g-rs">Qaytadan</button> <span class="m05g-s" style="font-weight:600"></span></div>
+    <ul class="m05g-fb"></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-grid'); if(!w) return;
+    var Q=['Yaqindan boshqarish','Qoniqtirib turish','Xabardor qilish','Kuzatib borish'];
+    var S=[
+      {t:'Bank boshqaruvi raisi (homiy)',q:0,e:'Budjetni tasdiqlaydi va natijadan manfaatdor — asosiy o‘yinchi.'},
+      {t:'Axborot xavfsizligi departamenti',q:0,e:'Tizim egasi va asosiy foydalanuvchi: kuchi ham, qiziqishi ham yuqori.'},
+      {t:'Markaziy bank (regulyator)',q:1,e:'Ta’siri juda katta, lekin aynan sizning DLP loyihangiz bilan kundalik qiziqmaydi — talablarga muvofiqlikni ko‘rsatib, qoniqtirib turiladi.'},
+      {t:'Ichki audit xizmati',q:1,e:'Loyihani to‘xtatishi mumkin (kuch), lekin jarayonda faol emas.'},
+      {t:'Filial xodimlari (pochta va USB cheklanadi)',q:2,e:'Ularning ish odati o‘zgaradi — qiziqish yuqori, qarorlarga ta’siri esa kam. Tushuntirish va o‘qitish kerak.'},
+      {t:'Kasaba uyushmasi',q:2,e:'Xodimlar monitoringi ularni qiziqtiradi; ta’siri cheklangan, lekin ochiq xabardor qilish nizolarning oldini oladi.'},
+      {t:'Ofis jihozlarini yetkazib beruvchi',q:3,e:'Loyihaga deyarli aloqasi yo‘q — faqat kuzatib boriladi.'},
+      {t:'Bankning oddiy mijozlari',q:3,e:'Bevosita ishtirok etmaydi; DLP ular uchun ko‘rinmas. Vaqti-vaqti bilan kuzatiladi.'}
+    ];
+    var pool=w.querySelector('.m05g-pool'), sel=null, pos={};
+    function chip(i){ var c=document.createElement('span'); c.className='m05g-chip'; c.textContent=S[i].t; c.dataset.i=i; c.addEventListener('click',function(ev){ ev.stopPropagation(); Array.prototype.forEach.call(w.querySelectorAll('.m05g-chip'),function(x){x.classList.remove('sel');}); sel=c; c.classList.add('sel'); }); return c; }
+    function reset(){ pool.innerHTML=''; Array.prototype.forEach.call(w.querySelectorAll('.m05g-box .m05g-chip'),function(x){x.remove();}); pos={}; sel=null; var ord=S.map(function(_,i){return i;}).sort(function(){return Math.random()-.5;}); ord.forEach(function(i){ pool.appendChild(chip(i)); }); w.querySelector('.m05g-fb').innerHTML=''; w.querySelector('.m05g-s').textContent='Joylangan: 0 / '+S.length; }
+    Array.prototype.forEach.call(w.querySelectorAll('.m05g-box'),function(b){ b.addEventListener('click',function(){ if(!sel) return; sel.classList.remove('sel','ok','no'); b.appendChild(sel); pos[sel.dataset.i]=+b.dataset.q; sel=null; w.querySelector('.m05g-s').textContent='Joylangan: '+Object.keys(pos).length+' / '+S.length; }); });
+    w.querySelector('.m05g-chk').addEventListener('click',function(){
+      var fb=w.querySelector('.m05g-fb'), n=0, h='';
+      if(Object.keys(pos).length<S.length){ fb.innerHTML='<li>Avval barcha '+S.length+' ta manfaatdor tomonni joylang.</li>'; return; }
+      Array.prototype.forEach.call(w.querySelectorAll('.m05g-box .m05g-chip'),function(c){ var i=+c.dataset.i, ok=pos[i]===S[i].q; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(ok) n++; else h+='<li><b>'+S[i].t+'</b> → '+Q[S[i].q]+'. '+S[i].e+'</li>'; });
+      fb.innerHTML=(n===S.length?'<li>:ik-kubok: Barchasi to‘g‘ri! Endi har bir kvadrant uchun muloqot rejasini tuzish mumkin. <span class="xp">+25 XP</span></li>':'<li><b>To‘g‘ri: '+n+' / '+S.length+'.</b> Xatolar izohi:</li>'+h);
+    });
+    w.querySelector('.m05g-rs').addEventListener('click',reset);
+    reset();
+  })();
+  </script>
+  <div class="callout note"><span class="ct">Eslatma</span><p>Matritsa — statik surat emas. Loyiha davomida tomonlarning o‘rni o‘zgaradi: masalan, kasaba uyushmasi xodimlar shikoyati ko‘paysa, ta’siri ortib «yaqindan boshqarish» kvadrantiga o‘tishi mumkin. Shuning uchun reyestr muntazam yangilanadi.</p></div>
+</section>
+
+<section class="sec" data-toc="Loyiha rahbari" data-sub="5.3-mavzu">
+  <h2>Loyihani raxbarini berish va inga qo‘yiladigan talablar</h2>
+  <p class="lead-p">Loyiha rahbari (project manager, PM) — loyiha maqsadiga erishish uchun jamoani boshqarishga tayinlangan shaxs. Uni odatda <b>homiy</b> tayinlaydi va bu tayinlov hamda rahbarning vakolatlari <b>loyiha ustavida</b> yoziladi. PMBOK ham rahbarni iloji boricha erta, ustav ishlab chiqilayotgan paytda tayinlashni tavsiya qiladi.</p>
+
+  <h3>Kim kim? Homiy, rahbar, mahsulot egasi</h3>
+  <div class="table-wrap"><div class="cap">5.5-jadval. Loyihadagi asosiy rahbarlik rollari</div>
+  <table><thead><tr><th>Rol</th><th>Asosiy savoli</th><th>Mas’uliyati</th><th>DLP loyihasida kim?</th></tr></thead><tbody>
+    <tr><td>Homiy (sponsor)</td><td>«Nega bu loyiha kerak va pul arziydimi?»</td><td>Biznes-asos, budjet, ustavni tasdiqlash, to‘siqlarni olib tashlash</td><td>Bank boshqaruvi a’zosi</td></tr>
+    <tr><td>Loyiha rahbari (PM)</td><td>«Qanday qilib vaqtida, budjetda va sifatli bajaramiz?»</td><td>Reja, jamoa, xavflar, muloqot, hisobot</td><td>AX departamentidan tayinlangan menejer</td></tr>
+    <tr><td>Mahsulot egasi (product owner, Scrum)</td><td>«Avval nima qilinsa, ko‘proq qiymat beradi?»</td><td>Talablar ro‘yxati (backlog) va ustuvorliklar</td><td>Agile qo‘llanilsa — biznes tomondan vakil</td></tr>
+    <tr><td>Funksional rahbar</td><td>«Mening xodimimning vaqti qayerga ketyapti?»</td><td>Xodimlarni ajratish, kasbiy sifat</td><td>IT bo‘limi boshlig‘i</td></tr>
+  </tbody></table></div>
+
+  <h3>Loyiha rahbariga qo‘yiladigan talablar</h3>
+  <p>Xalqaro standartlar rahbardan uch xil qobiliyat kutadi. PMI 2022-yilda yangilagan <b>kompetensiyalar uchburchagi</b> (PMI Talent Triangle) va IPMA ning <b>ICB4</b> standarti mazmunan bir-biriga yaqin:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Ish usullari</h4><p><b>Ways of Working</b> (PMI) / <b>Practice</b> (IPMA): reja, WBS, kalendar, xavf, budjet, sifat; prediktiv, Agile va gibrid yondashuvlarni bilish.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Insoniy ko‘nikmalar</h4><p><b>Power Skills</b> / <b>People</b>: yetakchilik, muloqot, muzokara, nizolarni hal qilish, motivatsiya, emotsional intellekt.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Biznesni tushunish</h4><p><b>Business Acumen</b> / <b>Perspective</b>: strategiya, qonunchilik, tashkilot madaniyati, loyihaning biznesga ta’siri.</p></div>
+  </div>
+  <p>IPMA ICB4 loyiha menejerlari uchun jami <b>28 ta kompetensiya elementini</b> belgilaydi: «Perspective» sohasida 5 ta, «People» sohasida 10 ta va «Practice» sohasida 13 ta. Axborot xavfsizligi loyihasida bularga <b>soha bilimi</b> qo‘shiladi: rahbar mutaxassis bo‘lishi shart emas, lekin ISO/IEC 27001, xavflarni baholash va hodisalarga javob berish mantiqini tushunmasa, jamoa bilan «bir tilda» gaplasha olmaydi.</p>
+
+  <div class="table-wrap"><div class="cap">5.6-jadval. Loyiha boshqaruvi bo‘yicha xalqaro sertifikatlar (umumiy ma’lumot)</div>
+  <table><thead><tr><th>Sertifikat</th><th>Kim beradi</th><th>Kimlar uchun</th></tr></thead><tbody>
+    <tr><td>CAPM, PMP</td><td>PMI (AQSH)</td><td>CAPM — boshlovchilar uchun; PMP — loyiha boshqaruvi tajribasi bor mutaxassislar uchun</td></tr>
+    <tr><td>PRINCE2 Foundation / Practitioner</td><td>PeopleCert (AXELOS portfeli)</td><td>PRINCE2 metodologiyasi bo‘yicha ishlovchilar, ayniqsa Yevropa va davlat sektori</td></tr>
+    <tr><td>IPMA A, B, C, D darajalari</td><td>IPMA va milliy assotsiatsiyalar</td><td>D — bilim darajasi, C–A — tajriba va mas’uliyat oshib boradi</td></tr>
+    <tr><td>PSM, CSM</td><td>Scrum.org, Scrum Alliance</td><td>Scrum master roli uchun</td></tr>
+  </tbody></table></div>
+
+  <h3>Vakolat: rahbar nimani o‘zi hal qila oladi?</h3>
+  <p>Rahbarga talab qo‘yish bilan birga unga <b>vakolat</b> ham berilishi kerak — aks holda mas’uliyat bor, imkoniyat yo‘q. Ustavda odatda quyidagilar yoziladi: jamoa a’zolarini tanlash yoki taklif qilish huquqi, belgilangan chegaragacha budjetni sarflash, muddat va tarkibdagi kichik o‘zgarishlarni o‘zi tasdiqlash, katta o‘zgarishlarni boshqaruv qo‘mitasiga olib chiqish tartibi.</p>
+  <div class="w-match" data-title="Rol va uning ishi"><script type="application/json">
+  [["Homiy","Loyiha ustavini imzolaydi va budjet ajratadi"],["Loyiha rahbari","Kundalik rejani boshqaradi va xavflarni kuzatadi"],["Boshqaruv qo‘mitasi","Bosqichdan bosqichga o‘tishga ruxsat beradi"],["Mahsulot egasi","Talablar ro‘yxatini ustuvorlik bo‘yicha tartiblaydi"],["Funksional rahbar","O‘z bo‘limidan xodim ajratadi"]]
+  </script></div>
+  <div class="w-quiz" data-title="Rahbar tanlash: 3 ta vaziyat"><script type="application/json">
+  [{"q":"SOC qurish loyihasi uchun ikki nomzod bor: A — kuchli SIEM muhandisi, lekin hech qachon jamoa boshqarmagan; B — ikki IT loyihani muvaffaqiyatli boshqargan, xavfsizlikni umumiy darajada biladi. Ustavga kim mosroq?","o":["B, A esa jamoaga texnik yetakchi sifatida olinadi","A, chunki texnik bilim eng muhim","Ikkalasi navbat bilan","Hech biri, faqat tashqi konsultant"],"a":0,"e":"Loyiha rahbarining asosiy ishi — boshqaruv. Kuchli muhandis texnik yetakchi (tech lead) sifatida ko‘proq foyda beradi."},
+   {"q":"Rahbar tayinlandi, lekin har bir xarid uchun 4 ta bo‘lim boshlig‘ining imzosi kerak. Bu qaysi tuzilmaga xos va qanday muammo?","o":["Funksional yoki kuchsiz matritsa — mas’uliyat bor, vakolat yo‘q","Loyihaviy — rahbar juda kuchli","Kuchli matritsa — muammo yo‘q","Agile — imzolar kerak emas"],"a":0,"e":"Vakolatni ustavda aniq belgilash kerak, aks holda rahbar «muvofiqlashtiruvchi»ga aylanadi."},
+   {"q":"PMI kompetensiyalar uchburchagining 2022-yilgi tarkibi qaysi?","o":["Ways of Working, Power Skills, Business Acumen","Time, Cost, Scope","Plan, Do, Check","People, Process, Technology"],"a":0,"e":"Time–Cost–Scope — bu «temir uchburchak», kompetensiyalar emas."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Jamoani shakllantirish" data-sub="5.4-mavzu">
+  <h2>Jamoani shakllantirish</h2>
+  <p class="lead-p">Odamlarni bir xonaga yig‘ish — hali jamoa emas. <b>Jamoa</b> — umumiy maqsad, o‘zaro bog‘liq vazifalar va birgalikdagi mas’uliyatga ega guruh. Uni shakllantirish uch savoldan iborat: <b>kimlar kerak</b> (rollar va kompetensiyalar), <b>kim nimaga javob beradi</b> (RACI) va <b>jamoa qanday rivojlanadi</b> (Takman bosqichlari).</p>
+
+  <h3>Jamoa hajmi va tarkibi</h3>
+  <p>Jamoa a’zolari soni ortishi bilan muloqot kanallari soni tez o‘sadi: n kishi uchun <code>n(n−1)/2</code>. 5 kishilik jamoada 10 ta kanal bo‘lsa, 12 kishilikda 66 ta. Shuning uchun Scrum qo‘llanmasi (2020) jamoani odatda <b>10 kishi va undan kam</b> bo‘lishini tavsiya qiladi; katta loyihalar bir necha kichik jamoaga bo‘linadi. SOC qurish loyihasi uchun tipik tarkib: loyiha rahbari, xavfsizlik arxitektori, SIEM muhandisi, tarmoq muhandisi, tahlilchi (L1/L2), hujjat va reglament mutaxassisi, homiy tomondan biznes vakili.</p>
+
+  <h3>Belbin rollari: kim qanday «o‘ynaydi»?</h3>
+  <p>Britaniyalik tadqiqotchi Meredit Belbin jamoalarni kuzatib, muvaffaqiyatli jamoada odamlar kasbiy rolidan tashqari <b>xulq-atvor rollari</b>ni ham bajarishini aniqladi. Mashhur modelda 9 ta rol bor, ular uch guruhga bo‘linadi.</p>
+  <div class="table-wrap"><div class="cap">5.7-jadval. Belbin bo‘yicha jamoa rollari</div>
+  <table><thead><tr><th>Guruh</th><th>Rol</th><th>Kuchli tomoni</th><th>Loyihadagi o‘rni</th></tr></thead><tbody>
+    <tr><td rowspan="3">Fikrlash</td><td>Ijodkor (Plant)</td><td>Yangi g‘oyalar</td><td>Muammoga nostandart yechim</td></tr>
+    <tr><td>Baholovchi (Monitor Evaluator)</td><td>Tanqidiy tahlil</td><td>Variantlarni xolis solishtiradi</td></tr>
+    <tr><td>Mutaxassis (Specialist)</td><td>Chuqur bilim</td><td>Masalan, kriptografiya yoki SIEM eksperti</td></tr>
+    <tr><td rowspan="3">Harakat</td><td>Shaylovchi (Shaper)</td><td>Bosim, energiya</td><td>Jamoani oldinga suradi</td></tr>
+    <tr><td>Ijrochi (Implementer)</td><td>Rejani amalga aylantirish</td><td>Tartibli bajaradi</td></tr>
+    <tr><td>Yakunlovchi (Completer Finisher)</td><td>Detallarga e’tibor</td><td>Xatolarni topadi, muddatni ushlaydi</td></tr>
+    <tr><td rowspan="3">Odamlar</td><td>Muvofiqlashtiruvchi (Co-ordinator)</td><td>Maqsadga yo‘naltirish</td><td>Vazifalarni taqsimlaydi</td></tr>
+    <tr><td>Jamoa a’zosi (Teamworker)</td><td>Hamjihatlik</td><td>Nizolarni yumshatadi</td></tr>
+    <tr><td>Resurs izlovchi (Resource Investigator)</td><td>Aloqalar</td><td>Tashqi hamkor, investor topadi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Google’ning «Aristotel» loyihasi (Project Aristotle) yuzlab ichki jamoalarni o‘rganib, samarali jamoaning eng muhim omili <b>psixologik xavfsizlik</b> ekanini ko‘rsatdi: a’zolar xato qilish yoki «ahmoqona» savol berishdan qo‘rqmaydi. Bu tushunchani Garvard professori Emi Edmondson ilmiy asoslagan. Xavfsizlik jamoasida bu ayniqsa muhim: hodisani yashirgan xodimdan ko‘ra xavfliroq narsa yo‘q.</p></div>
+
+  <h3>Takman bosqichlari: jamoa qanday «pishadi»?</h3>
+  <p>Bryus Takman 1965-yilda jamoa rivojlanishining to‘rt bosqichini ta’riflagan, 1977-yilda Jensen bilan birga beshinchisini qo‘shgan. Har bosqichda rahbar uslubi o‘zgaradi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 700 200" role="img" aria-label="Takman bosqichlari va samaradorlik">
+      <g font-family="Manrope, sans-serif" font-size="12" text-anchor="middle">
+        <path d="M30,170 L680,170" stroke="currentColor" stroke-opacity=".4"/><path d="M30,170 L30,20" stroke="currentColor" stroke-opacity=".4"/>
+        <text x="40" y="18" fill="currentColor" font-size="11" text-anchor="start" opacity=".7">samaradorlik</text>
+        <path d="M40,120 C100,110 130,150 200,150 C260,150 290,110 350,90 C420,65 470,45 560,42 C600,42 620,90 660,140" fill="none" stroke="#A78BFA" stroke-width="3"/>
+        <g fill="currentColor"><text x="95" y="190">Forming</text><text x="215" y="190">Storming</text><text x="345" y="190">Norming</text><text x="495" y="190">Performing</text><text x="640" y="190">Adjourning</text></g>
+        <g fill="#F59E0B" font-size="11"><text x="95" y="100">Yo‘naltirish</text><text x="215" y="132">Murabbiylik</text><text x="345" y="76">Qo‘llab-quvvatlash</text><text x="495" y="30">Vakolat berish</text><text x="640" y="120">Yakun, saboq</text></g>
+      </g>
+    </svg>
+    <figcaption><b>5.3-rasm.</b> Takman bosqichlari. To‘qnashuv (storming) bosqichida samaradorlik vaqtincha tushadi — bu normal holat. Sariq — rahbarning tavsiya etiladigan uslubi</figcaption>
+  </figure>
+  <p>Quyidagi o‘yinda loyiha jamoasining Telegram guruhidan olingan xabarlar bor. Har bir xabar jamoaning qaysi bosqichda ekanini ko‘rsatadi — toping.</p>
+  <div class="card" id="m05-tuck">
+    <style>
+      #m05-tuck .m05t-msg{padding:12px 14px;border-radius:14px 14px 14px 4px;background:var(--surface-2);border:1px solid var(--line);max-width:560px;line-height:1.45;min-height:56px}
+      #m05-tuck .m05t-who{font:600 .8rem var(--f-mono);color:var(--accent);margin-bottom:4px}
+      #m05-tuck .m05t-bt{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+      #m05-tuck .m05t-fb{padding:10px 12px;border-radius:12px;font-size:.92rem;display:none}
+      #m05-tuck .m05t-fb.ok{display:block;background:rgba(52,211,153,.12);border:1px solid var(--ok)}
+      #m05-tuck .m05t-fb.no{display:block;background:rgba(251,113,133,.12);border:1px solid var(--bad)}
+    </style>
+    <h4 style="margin-top:0">:ik-chat: «SOC_loyiha» guruhi: jamoa qaysi bosqichda? <span class="m05t-n" style="font:600 .85rem var(--f-mono);color:var(--text-2)"></span></h4>
+    <div class="m05t-msg"><div class="m05t-who"></div><div class="m05t-tx"></div></div>
+    <div class="m05t-bt"></div>
+    <div class="m05t-fb"></div>
+    <div class="row" style="margin-top:8px"><span class="m05t-s" style="font-weight:600"></span> <button type="button" class="btn sm m05t-nx">Keyingi →</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-tuck'); if(!w) return;
+    var B=['Forming','Storming','Norming','Performing','Adjourning'];
+    var M=[
+      {w:'Dilnoza (tahlilchi)',t:'Salom hammaga! Men SOC loyihasiga qo‘shildim. Kim nima bilan shug‘ullanishini hali tushunmadim, birinchi uchrashuv qachon bo‘ladi?',a:0,e:'Odamlar endi tanishmoqda, rollar noaniq — shakllanish. Rahbar aniq yo‘nalish berishi kerak.'},
+      {w:'Sardor (SIEM muhandisi)',t:'Nega yana Wazuh? Men ELK bilan ishlashni taklif qilgandim, mening fikrimni umuman eshitishmadi!',a:1,e:'Texnik va shaxsiy nizolar, rollar uchun kurash — to‘qnashuv. Rahbar nizoni ochiq muhokamaga aylantiradi.'},
+      {w:'Rahbar',t:'Kelishib oldik: har dushanba 15 daqiqalik stend-ap, kod faqat ikki kishi ko‘rib chiqqandan keyin birlashtiriladi. Qoidalarni pin qildim.',a:2,e:'Jamoa me’yorlarini kelishib oldi — me’yorlashuv.'},
+      {w:'Javohir (tarmoq)',t:'Kecha tunda firewall loglari kelmay qoldi, Sardor bilan o‘zimiz hal qildik, ertalabgacha hammasi tiklandi. Rahbarni bezovta qilmadik.',a:3,e:'Jamoa mustaqil, o‘zini o‘zi boshqaradi — samarali ishlash. Rahbar vakolat beradi.'},
+      {w:'Rahbar',t:'SOC ishga tushdi va operatsion bo‘limga topshirildi. Juma kuni «saboqlar» uchrashuvi, keyin hammaga rahmat ziyofati!',a:4,e:'Loyiha yakunlanib, jamoa tarqalmoqda — tarqalish. Saboqlarni hujjatlash muhim.'},
+      {w:'Malika (hujjatlar)',t:'Kechirasiz, men reglament yozaymi yoki Dilnozaga hodisalar ro‘yxatida yordam beraymi? Vazifam qayerda yozilgan?',a:0,e:'Vazifalar hali aniq taqsimlanmagan — shakllanish. RACI matritsasi aynan shu yerda kerak.'},
+      {w:'Sardor (SIEM muhandisi)',t:'Agar muddat yana surilsa, men bu loyihada ishlamayman. Hamma ish menga qolyapti.',a:1,e:'Yuklama noteng, norozilik ochiq aytilmoqda — to‘qnashuv bosqichi.'},
+      {w:'Dilnoza (tahlilchi)',t:'Yangi qo‘shilgan stajyor uchun «L1 tahlilchi qo‘llanmasi»ni men yozdim, Javohir tekshirib berdi — endi har kim shunga tayanadi.',a:2,e:'Jamoa umumiy standart va o‘zaro yordamni o‘rnatmoqda — me’yorlashuv.'}
+    ];
+    var i=0, ball=0, done=false, bt=w.querySelector('.m05t-bt'), fb=w.querySelector('.m05t-fb');
+    B.forEach(function(n,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=n; b.addEventListener('click',function(){ if(done) return; done=true; var m=M[i], ok=k===m.a; if(ok) ball++; fb.className='m05t-fb '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: To‘g‘ri! ':':ik-xato: Javob: <b>'+B[m.a]+'</b>. ')+m.e; w.querySelector('.m05t-s').textContent='Ball: '+ball+' / '+M.length; }); bt.appendChild(b); });
+    function show(){ var m=M[i]; done=false; w.querySelector('.m05t-who').textContent=m.w; w.querySelector('.m05t-tx').textContent=m.t; w.querySelector('.m05t-n').textContent=(i+1)+' / '+M.length; fb.className='m05t-fb'; w.querySelector('.m05t-s').textContent='Ball: '+ball+' / '+M.length; }
+    w.querySelector('.m05t-nx').addEventListener('click',function(){ if(i<M.length-1){ i++; show(); } else { fb.className='m05t-fb ok'; fb.innerHTML=':ik-kubok: Yakuniy ball: <b>'+ball+' / '+M.length+'</b>. '+(ball>=7?'Siz jamoa «iqlimini» yaxshi sezasiz! <span class="xp">+20 XP</span>':'Takman bosqichlari jadvalini yana bir bor ko‘rib chiqing.'); } });
+    show();
+  })();
+  </script>
+
+  <h3>RACI: «buni kim qilishi kerak edi?» degan savolga chek qo‘yish</h3>
+  <p>Jamoa yig‘ilgach, har bir asosiy ish uchun rollar <b>RACI matritsasi</b>da belgilanadi. Asosiy qoida: <b>har bir ishda aynan bitta A</b> (yakuniy javobgar) va <b>kamida bitta R</b> (bajaruvchi) bo‘ladi. C va I ixtiyoriy, lekin ularni unutish — loyihadagi «menga hech kim aytmadi» nizolarining manbai.</p>
+  <div class="table-wrap"><div class="cap">5.8-jadval. SOC loyihasi uchun RACI namunasi</div>
+  <table><thead><tr><th>Ish</th><th>Homiy</th><th>Loyiha rahbari</th><th>Xavfsizlik arxitektori</th><th>SIEM muhandisi</th><th>IT bo‘limi</th></tr></thead><tbody>
+    <tr><td>Loyiha ustavini tasdiqlash</td><td>A</td><td>R</td><td>C</td><td>—</td><td>I</td></tr>
+    <tr><td>SOC arxitekturasini loyihalash</td><td>I</td><td>A</td><td>R</td><td>C</td><td>C</td></tr>
+    <tr><td>SIEM o‘rnatish va sozlash</td><td>—</td><td>A</td><td>C</td><td>R</td><td>R</td></tr>
+    <tr><td>Hodisalarga javob reglamenti</td><td>I</td><td>A</td><td>R</td><td>C</td><td>I</td></tr>
+  </tbody></table></div>
+  <p>RACI ni o‘zingiz tuzish va avtomatik tekshirishni 5-amaliy mashg‘ulotda bajarasiz.</p>
+</section>
+
+<section class="sec" data-toc="Hujjatlarni tayyorlash" data-sub="5.5-mavzu">
+  <h2>Kerakli hujjatlarni tayyorlash</h2>
+  <p class="lead-p">Shakllanish bosqichi bir nechta hujjat bilan yakunlanadi. Ularning vazifasi — og‘zaki kelishuvlarni <b>yozma va tasdiqlangan</b> holatga keltirish. «Biz gaplashgan edik» degan gap auditda ham, nizoda ham ishlamaydi.</p>
+  <div class="table-wrap"><div class="cap">5.9-jadval. Shakllanish bosqichi hujjatlari</div>
+  <table><thead><tr><th>Hujjat</th><th>Mazmuni</th><th>Kim tayyorlaydi</th><th>Kim tasdiqlaydi</th></tr></thead><tbody>
+    <tr><td>Loyiha konsepsiyasi (concept note)</td><td>Muammo, g‘oya, kutilgan natija, taxminiy budjet — 2–5 sahifa</td><td>Tashabbuskor / ishchi guruh</td><td>Rahbariyat (dastlabki ma’qullash)</td></tr>
+    <tr><td>Biznes-asos (business case)</td><td>Nima uchun loyiha kerak: muqobillar, foyda, xarajat, xavflar</td><td>Ishchi guruh, homiy nomidan</td><td>Homiy / boshqaruv qo‘mitasi</td></tr>
+    <tr><td>Loyiha ustavi (charter)</td><td>Maqsad, chegaralar, asosiy natijalar, muddatlar, budjet chegarasi, rahbar va vakolatlari</td><td>Loyiha rahbari yoki ishchi guruh</td><td>Homiy</td></tr>
+    <tr><td>Manfaatdor tomonlar reyestri</td><td>Ro‘yxat, roli, kuch/qiziqish, kutishlari, jalb etish strategiyasi</td><td>Loyiha rahbari</td><td>Ichki hujjat</td></tr>
+    <tr><td>Ishchi guruh / jamoa to‘g‘risida buyruq</td><td>Tarkib, rollar, ish vaqti ulushi</td><td>Kadrlar bo‘limi</td><td>Tashkilot rahbari</td></tr>
+    <tr><td>RACI matritsasi</td><td>Ishlar × rollar bo‘yicha mas’uliyat</td><td>Loyiha rahbari</td><td>Jamoa bilan kelishiladi</td></tr>
+    <tr><td>Maxfiylik to‘g‘risidagi kelishuv (NDA)</td><td>Loyihada ochiladigan ma’lumotlarni himoya qilish</td><td>Yuridik bo‘lim</td><td>Tomonlar imzolaydi</td></tr>
+    <tr><td>Kick-off uchrashuvi bayonnomasi</td><td>Loyihaning rasmiy boshlanishi, kelishilgan qoidalar</td><td>Loyiha rahbari</td><td>Ishtirokchilar</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Axborot xavfsizligi loyihalarida</span><p>Shakllanish bosqichidayoq loyiha hujjatlarining o‘zi <b>maxfiy</b> bo‘lishi mumkin: tarmoq sxemasi, zaifliklar ro‘yxati, xavflar reyestri. Shuning uchun hujjatlarni saqlash joyi, kirish huquqlari va NDA birinchi haftada hal qilinadi — tarmoq sxemasini ochiq Telegram guruhiga tashlash «loyihaning birinchi insidenti» bo‘lib qolmasin.</p></div>
+
+  <h3>Loyiha ustavining tarkibi</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Majburiy bo‘limlar</h4><ul class="clean">
+      <li>Loyiha nomi va maqsadi (SMART)</li><li>Biznes-asos va muammo qisqacha</li><li>Asosiy natijalar (deliverables) va chegaralar: nima <b>kirmaydi</b></li><li>Muhim sanalar (vehalar, milestones)</li><li>Budjet chegarasi</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">Boshqaruv bo‘limlari</h4><ul class="clean">
+      <li>Homiy va loyiha rahbari, rahbar vakolatlari</li><li>Asosiy manfaatdor tomonlar</li><li>Yuqori darajadagi xavflar va farazlar</li><li>Muvaffaqiyat mezonlari (qabul qilish shartlari)</li><li>Tasdiqlash imzolari</li></ul></div>
+  </div>
+  <div class="w-order" data-title="Shakllanish bosqichi qadamlarini tartiblang" data-desc="Universitet SOC loyihasining shakllanishi. Qadamlarni to‘g‘ri ketma-ketlikka keltiring."><script type="application/json">
+  ["Muammoni aniqlash va muammo daraxtini tuzish","Loyiha mavzusi va SMART maqsadni shakllantirish","Ishchi guruhni tuzish va manfaatdor tomonlarni aniqlash","Konsepsiya va biznes-asosni tayyorlash","Homiy tomonidan loyiha rahbarini tayinlash va ustavni tasdiqlash","Jamoani yig‘ish va RACI matritsasini kelishish","Kick-off uchrashuvini o‘tkazish"]
+  </script></div>
+  <div class="callout info"><span class="ct">O‘zbekiston kontekstida</span><p>Davlat va xalqaro grant tanlovlarida hujjatlar odatda tanlov tashkilotchisi belgilagan <b>shakllar</b> bo‘yicha, ko‘pincha elektron tizim orqali topshiriladi; tarkibi konsepsiya, biznes-asos va ustav mantiqiga juda o‘xshaydi. IT Park rezidentligiga ariza berayotgan startaplar ham loyihaning mohiyati, jamoasi va biznes-rejasini tavsiflaydi. Aniq shakl va talablarni har doim tanlovning amaldagi nizomidan tekshiring — ular yildan-yilga o‘zgarishi mumkin.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Mavzu — texnologiya nomi («Blokcheyn joriy etish»)</td><td>Muammo yo‘q, natijani o‘lchab bo‘lmaydi</td><td>Muammodan boshlash: «… muammosini … yordamida hal qilish»</td></tr>
+    <tr><td>Homiysiz loyiha</td><td>Budjet, resurs va qarorlar to‘xtab qoladi</td><td>Ustavni imzolaydigan aniq homiy</td></tr>
+    <tr><td>Rahbar «eng yaxshi mutaxassis» bo‘lgani uchun tayinlandi</td><td>Texnik ish ham, boshqaruv ham sustlashadi</td><td>Boshqaruv kompetensiyasiga qarab tanlash, ekspertni tech lead qilish</td></tr>
+    <tr><td>Mas’uliyat yozilmagan, «hamma javobgar»</td><td>Aslida hech kim javobgar emas</td><td>RACI: har bir ishda bitta A</td></tr>
+    <tr><td>Faqat «yoqimli» manfaatdor tomonlar ro‘yxatga olingan</td><td>Regulyator yoki kasaba uyushmasi oxirida loyihani to‘xtatadi</td><td>Mendelou matritsasi, muxoliflarni ham ro‘yxatga olish</td></tr>
+    <tr><td>To‘qnashuv bosqichini «jamoa yomon» deb tushunish</td><td>Keraksiz almashtirishlar, ishonch yo‘qoladi</td><td>Storming — normal bosqich; nizoni boshqarish</td></tr>
+    <tr><td>Chegaralar (nima kirmaydi) yozilmagan</td><td>«Scope creep» — tarkib nazoratsiz kengayadi</td><td>Ustavda «loyihaga kirmaydi» bo‘limi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Shakllanish = g‘oya → mavzu → ishchi guruh → rahbar → jamoa → hujjatlar (ustav).</li>
+    <li>Mavzu muammodan boshlanadi; maqsad SMART bo‘ladi.</li>
+    <li>Tuzilma rahbar vakolatini belgilaydi: funksional → matritsa → loyihaviy.</li>
+    <li>Manfaatdor tomonlar: kuch × qiziqish → 4 strategiya.</li>
+    <li>Rahbar = ish usullari + insoniy ko‘nikmalar + biznesni tushunish; vakolat ustavda.</li>
+    <li>Jamoa: Belbin rollari, Takman bosqichlari, RACI (bitta A).</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-raketa:</span><b>Startap</b>Uch asoschi — loyihaviy tuzilma. Birinchi «hujjat» — kelishuv: ulushlar, rollar va kim qaysi qarorni qabul qiladi.</div>
+    <div><span class="e">:ik-bino:</span><b>Hokimlik loyihasi</b>Ishchi guruh buyruq bilan tuziladi, boshqaruv qo‘mitasiga o‘rinbosar rahbarlik qiladi — klassik matritsa.</div>
+    <div><span class="e">:ik-qalqon:</span><b>SOC</b>Rahbar — menejer, texnik yetakchi — SIEM eksperti, homiy — rahbariyat. Rollar aralashsa, loyiha sekinlashadi.</div>
+  </div>
+  <div class="w-match" data-title="Tushuncha va mazmuni"><script type="application/json">
+  [["Mendelou matritsasi","Manfaatdor tomonlarni kuch va qiziqish bo‘yicha tasniflash"],["Muammo daraxti","Sabab va oqibatlarni ko‘rsatib, maqsadga aylantirish"],["Loyiha ustavi","Loyihani rasman tasdiqlab, rahbarga vakolat beradi"],["Takman modeli","Jamoa rivojlanish bosqichlari"],["Belbin modeli","Jamoadagi xulq-atvor rollari"],["RACI","Ish × rol bo‘yicha mas’uliyat jadvali"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Kuchli matritsali tuzilmada loyiha rahbari funksional tuzilmadagiga nisbatan ko‘proq vakolatga ega.","a":true,"e":"Vakolat funksional → kuchsiz → muvozanatli → kuchli matritsa → loyihaviy tartibida oshib boradi."},
+   {"s":"RACI matritsasida bitta ish uchun ikki kishi A bo‘lishi yaxshi — ishonchliroq.","a":false,"e":"Ikki A — mas’uliyatning bo‘linishi; oxirida hech kim javob bermaydi."},
+   {"s":"Storming bosqichida samaradorlik vaqtincha tushishi mumkin.","a":true,"e":"Nizolar va rollar uchun kurash normal holat; rahbar murabbiylik qiladi."},
+   {"s":"Loyiha ustavini odatda loyiha jamoasining oddiy a’zosi tasdiqlaydi.","a":false,"e":"Ustavni homiy (yoki boshqaruv qo‘mitasi) tasdiqlaydi."},
+   {"s":"Muammo daraxtida oqibatlar loyihaning umumiy maqsadiga (ta’siriga) aylanadi.","a":true,"e":"Oqibatlar teskari aylantirilganda uzoq muddatli ta’sir hosil bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="5-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"PMBOK 6-nashridagi jarayonlar guruhlaridan qaysi biri loyihani rasman boshlaydi?","o":["Initsiatsiya","Rejalashtirish","Bajarish","Yakunlash"],"a":0,"e":"Initsiatsiyada ustav ishlab chiqiladi va manfaatdor tomonlar aniqlanadi."},
+   {"q":"Loyiha rahbariga resurslardan foydalanish vakolatini beruvchi hujjat qaysi?","o":["Loyiha ustavi","Manfaatdor tomonlar reyestri","Kick-off bayonnomasi","NDA"],"a":0,"e":"Ustav loyihani rasman tasdiqlaydi va rahbar vakolatini belgilaydi."},
+   {"q":"Qaysi maqsad SMART ga eng yaqin?","o":["6 oy ichida korporativ pochtadagi fishing xatlarining foydalanuvchiga yetib borishini 80% ga kamaytirish","Pochtani xavfsizroq qilish","Fishingni butunlay yo‘q qilish","Eng zamonaviy filtrni o‘rnatish"],"a":0,"e":"Aniq obyekt, o‘lchov, real daraja va muddat bor."},
+   {"q":"Muammo daraxtida sabablar teskari aylantirilganda nimaga aylanadi?","o":["Loyiha vazifalariga","Umumiy maqsadga","Xavflarga","Budjet moddalariga"],"a":0,"e":"Sabablar → vazifalar; markaziy muammo → loyiha maqsadi."},
+   {"q":"Ta’siri yuqori, lekin loyihaga qiziqishi past manfaatdor tomon bilan qanday ishlanadi?","o":["Qoniqtirib turish","Yaqindan boshqarish","Xabardor qilish","E’tiborsiz qoldirish"],"a":0,"e":"Mendelou matritsasi: keep satisfied."},
+   {"q":"PRINCE2 da «Loyihani boshlash» jarayonining asosiy natijasi qaysi?","o":["Loyiha brifi (project brief)","Yakuniy hisobot","Bosqich rejasi","Saboqlar jurnali"],"a":0,"e":"Mandat asosida brif tayyorlanadi; PID — keyingi, initsiatsiya jarayonida."},
+   {"q":"IPMA ICB4 da loyiha menejeri uchun kompetensiyalar qaysi uch sohaga bo‘lingan?","o":["Perspective, People, Practice","Plan, Do, Check","Time, Cost, Quality","Strategy, Tactics, Operations"],"a":0,"e":"Jami 28 element: 5 + 10 + 13."},
+   {"q":"12 kishilik jamoada nechta muloqot kanali bor?","o":["66","24","132","144"],"a":0,"e":"n(n−1)/2 = 12·11/2 = 66."},
+   {"q":"Jamoa a’zolari o‘zaro ish qoidalarini kelishib olgan bosqich qaysi?","o":["Norming","Forming","Storming","Adjourning"],"a":0,"e":"Me’yorlashuv — qoidalar va standartlar o‘rnatiladi."},
+   {"q":"RACI ning asosiy qoidasi qaysi?","o":["Har bir ishda aynan bitta A va kamida bitta R","Har bir ishda hamma I bo‘ladi","A va R har doim boshqa-boshqa odam bo‘lishi shart","C bo‘lmasa, jadval noto‘g‘ri"],"a":0,"e":"Bitta yakuniy javobgar va kamida bitta bajaruvchi; A va R bir odam bo‘lishi ham mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Loyihaning shakllanish bosqichi hayotiy siklning qaysi qismini qamraydi?</summary><p>G‘oya va mavzudan loyiha ustavi tasdiqlanib, jamoa yig‘ilib, kick-off o‘tkazilgunga qadar bo‘lgan qismni: PMBOK dagi initsiatsiya, PRINCE2 dagi «Starting up» va «Initiating» jarayonlari.</p></details>
+    <details class="qa"><summary>Loyiha mavzusi qanday manbalardan kelib chiqadi?</summary><p>Muammo yoki ehtiyoj, tashkilot strategiyasi, normativ talab, grant chaqiruvi, buyurtmachi topshirig‘i, texnologik imkoniyat.</p></details>
+    <details class="qa"><summary>Muammo daraxti qanday tuziladi va maqsadlar daraxtiga qanday aylanadi?</summary><p>Markazda asosiy muammo, pastda sabablari, yuqorida oqibatlari. Salbiy jumlalar ijobiyga aylantiriladi: sabablar → vazifalar, muammo → loyiha maqsadi, oqibatlar → umumiy maqsad.</p></details>
+    <details class="qa"><summary>SMART mezonlarini misol bilan tushuntiring.</summary><p>Aniq, o‘lchanadigan, erishiladigan, dolzarb, muddatli. Misol: «6 oy ichida universitet tarmog‘ida hujumni aniqlash o‘rtacha vaqtini 72 soatdan 4 soatgacha qisqartirish».</p></details>
+    <details class="qa"><summary>Ishchi guruh, boshqaruv qo‘mitasi va loyiha jamoasining farqi nimada?</summary><p>Ishchi guruh g‘oyani loyihaga aylantiradi (konsepsiya, ustav loyihasi); qo‘mita strategik qarorlar va bosqichlarni tasdiqlaydi; jamoa tasdiqlangan loyiha ishlarini bajaradi.</p></details>
+    <details class="qa"><summary>Tashkiliy tuzilmalar loyiha rahbari vakolatiga qanday ta’sir qiladi?</summary><p>Funksional tuzilmada vakolat deyarli yo‘q, matritsalarda bosqichma-bosqich oshadi, loyihaviy tuzilmada rahbar resurs va budjetni to‘liq boshqaradi.</p></details>
+    <details class="qa"><summary>Mendelou matritsasining to‘rt strategiyasini ayting.</summary><p>Yaqindan boshqarish (kuch va qiziqish yuqori), qoniqtirib turish (kuch yuqori, qiziqish past), xabardor qilish (kuch past, qiziqish yuqori), kuzatib borish (ikkalasi past).</p></details>
+    <details class="qa"><summary>Loyiha rahbariga qanday talablar qo‘yiladi?</summary><p>PMI uchburchagi: ish usullari, insoniy ko‘nikmalar, biznesni tushunish (IPMA: Practice, People, Perspective); soha bilimi; sertifikatlar (PMP, PRINCE2, IPMA) afzallik; vakolatlar ustavda belgilanadi.</p></details>
+    <details class="qa"><summary>Takman bosqichlarida rahbar uslubi qanday o‘zgaradi?</summary><p>Forming — yo‘naltirish, Storming — murabbiylik, Norming — qo‘llab-quvvatlash, Performing — vakolat berish, Adjourning — yakunlash va saboqlarni yig‘ish.</p></details>
+    <details class="qa"><summary>Shakllanish bosqichida qaysi hujjatlar tayyorlanadi?</summary><p>Konsepsiya, biznes-asos, loyiha ustavi, manfaatdor tomonlar reyestri, jamoa to‘g‘risida buyruq, RACI matritsasi, NDA, kick-off bayonnomasi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Loyihalarning shakllantirish bosqichlari Loyihalarni davlat tomonidan qo‘llab-quvvatlash va boshqarish.»</b> (9 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi loyiha uchun muammo daraxtini chizing (kamida 3 sabab, 2 oqibat) va uni maqsadlar daraxtiga aylantiring.</li>
+    <li>Loyiha mavzusi va SMART maqsadini yozing; har bir SMART harfi qanday bajarilganini izohlang.</li>
+    <li>Kamida 8 ta manfaatdor tomonni Mendelou matritsasiga joylang va har biri uchun bitta muloqot chorasini yozing.</li>
+    <li>Tashkiliy tuzilmani tanlang va loyiha rahbari vakolatlarini (3–5 band) yozing; jamoa tarkibi va RACI (kamida 5 ish × 5 rol) tuzing.</li>
+    <li>O‘zbekistonda innovatsion loyihalarni davlat tomonidan qo‘llab-quvvatlash shakllarini (Innovatsion rivojlanish agentligi tanlovlari, IT Park rezidentligi, universitet inkubatorlari va h.k.) rasmiy manbalardan (gov.uz, lex.uz) o‘rganib, loyihangizga mos bittasini asoslang. Raqam va sanalarni faqat rasmiy manbadan, havolasi bilan keltiring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: loyiha"><script type="application/json">
+  ["Universitet uchun xavfsizlik monitoringi markazi (SOC) qurish","Tijorat bankida DLP (ma’lumotlar sizishining oldini olish) tizimini joriy etish","Viloyat hokimligi axborot tizimlarini xavfsizlik auditidan o‘tkazish","Kichik bizneslar uchun bulutli fishing-filtr startapi","Maktablar uchun kibergigiyena o‘quv platformasi","Klinika uchun bemorlar ma’lumotlarini shifrlash va kirishni boshqarish tizimi","Onlayn do‘kon uchun to‘lov firibgarligini aniqlash (antifrod) moduli","Universitet talabalar portalida ikki faktorli autentifikatsiyani joriy etish","Logistika kompaniyasi uchun zaxira nusxalash va falokatdan tiklash (DR) loyihasi","Telekom operatori uchun SIM-almashtirish firibgarligiga qarshi xizmat","IT Park rezidenti uchun xavfsiz dasturiy ta’minot ishlab chiqish jarayonini (DevSecOps) joriy etish","Shahar videokuzatuv tizimi kameralarini zaifliklardan himoyalash loyihasi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Muammo daraxti mantiqan to‘g‘ri, maqsadlar daraxtiga to‘g‘ri aylantirilgan</td><td>1</td></tr>
+    <tr><td>Mavzu va maqsad SMART mezonlariga to‘liq javob beradi</td><td>1</td></tr>
+    <tr><td>Manfaatdor tomonlar to‘liq va to‘g‘ri tasniflangan, muloqot choralari aniq</td><td>1</td></tr>
+    <tr><td>Tuzilma, rahbar vakolatlari va RACI (bitta A qoidasi) to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Davlat qo‘llab-quvvatlash shakli rasmiy manba bilan asoslangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Shakllanish bosqichi</b>Loyiha taqdiri birinchi haftalarda hal bo‘ladi: maqsad, homiy, rahbar, jamoa, hujjatlar.</div>
+    <div><b>Mavzu</b>Muammodan boshlanadi; muammo daraxti → maqsadlar daraxti.</div>
+    <div><b>SMART</b>Aniq, o‘lchanadigan, erishiladigan, dolzarb, muddatli maqsad.</div>
+    <div><b>Ishchi guruh</b>G‘oyani loyihaga aylantiradi; tuzilma turi rahbar vakolatini belgilaydi.</div>
+    <div><b>Manfaatdor tomonlar</b>Kuch × qiziqish: boshqarish, qoniqtirish, xabardor qilish, kuzatish.</div>
+    <div><b>Loyiha rahbari</b>Boshqaruv kompetensiyalari + soha bilimi; vakolati ustavda yoziladi.</div>
+    <div><b>Jamoa</b>Belbin rollari, Takman bosqichlari, RACI va psixologik xavfsizlik.</div>
+    <div><b>Hujjatlar</b>Konsepsiya → biznes-asos → ustav → reyestr → RACI → kick-off.</div>
+  </div>
+</section>

@@ -1,0 +1,398 @@
+<!--meta
+{
+  "lead": "Bank fishingga qarshi sun’iy intellektli pochta filtrini ikki filialda sinab ko‘rdi. Endi boshqaruv kengashi so‘rayapti: «Natija bormi? Butun bankka yoyamizmi, yondashuvni o‘zgartiramizmi yoki to‘xtatamizmi?» Bugun shu savolga <b>raqamlar bilan</b> javob berishni o‘rganasiz: loyiha turini va yondashuvni aniqlaysiz, muqobillarni vaznli baholaysiz, pilot natijasini samara foizi, ROI, oqlanish muddati va A/B taqqoslash orqali tahlil qilasiz.",
+  "goals": [
+    "innovatsion loyihaning turini va Steysi zonasini aniqlab, yondashuvni asoslay olasiz",
+    "muqobil yechimlarni vaznli baholash usuli bilan solishtirib, g‘olibni hisoblay olasiz",
+    "pilot uchun baseline, muvaffaqiyat mezoni va «himoya» (guard) ko‘rsatkichini belgilay olasiz",
+    "samara foizi, ROI, oddiy oqlanish muddati va A/B lift ko‘rsatkichlarini hisoblay olasiz",
+    "pilot natijalariga ko‘ra masshtablash, burilish (pivot) yoki to‘xtatish qarorini asoslay olasiz",
+    "hisob-kitoblarni Python dasturi sifatida avtomatlashtira olasiz"
+  ],
+  "z": "Raqam bilan qaror qabul qil",
+  "pyto": "Bugungi asosiy qoida: <b>mezon — pilotdan oldin, raqam — pilotdan keyin</b>. Agar mezonni natijani ko‘rib yozsangiz, bu tahlil emas, reklama bo‘ladi."
+}
+-->
+<div class="hook"><b class="q">«Pilot muvaffaqiyatli o‘tdi» — buni qanday isbotlaysiz?</b><p>Prezentatsiyada chiroyli grafiklar: «Filtr 1,2 million xatni tekshirdi!», «Tizim 99,9% vaqt ishladi!». Kengash a’zosi esa jim turib so‘raydi: «Xodimlar fishing havolalarini kamroq bosyaptimi? Qancha pul tejadik? Muhim mijozlarning xatlari bloklanmayaptimi?» Bu savollarga javob beradigan ko‘rsatkichlar — <b>innovatsiya natijasining haqiqiy tahlili</b>. Bugungi amaliy mashg‘ulot aynan shu haqida.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Baseline (boshlang‘ich qiymat)","d":"Innovatsiya joriy etilishidan oldingi ko‘rsatkich qiymati. Busiz o‘zgarishni o‘lchab bo‘lmaydi."},
+   {"t":"Muvaffaqiyat mezoni","d":"Pilotdan oldin yoziladigan raqamli shart: masalan, «fishing bosishlar kamida 60% ga kamaysin»."},
+   {"t":"Himoya ko‘rsatkichi (guard metric)","d":"Yomonlashmasligi kerak bo‘lgan ko‘rsatkich: masalan, muhim xatlarning noto‘g‘ri bloklanishi 2% dan oshmasin."},
+   {"t":"Samara foizi","d":"(Baseline − Yangi) / Baseline × 100% — «kam yaxshi» ko‘rsatkich uchun; «ko‘p yaxshi» bo‘lsa — (Yangi − Baseline) / Baseline."},
+   {"t":"ROI","d":"Investitsiya qaytimi: (Foyda − Xarajat) / Xarajat × 100%."},
+   {"t":"Oddiy oqlanish muddati","d":"Investitsiya / davriy sof foyda (tejash). Pulning vaqt qiymatini hisobga olmaydi — buni diskontlangan usullar (7-ma’ruza) qiladi."},
+   {"t":"A/B test va lift","d":"Ikki variantni parallel solishtirish. Lift = (pB − pA) / pA × 100% — B variant A ga nisbatan necha foiz yaxshi."},
+   {"t":"Pivot (burilish)","d":"Asosiy g‘oyani saqlagan holda strategiyani o‘zgartirish: boshqa segment, boshqa texnologiya, boshqa model."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">6.1-jadval. Natijalar tahlilining asosiy formulalari</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Samara foizi (kam yaxshi)</td><td><code>(B − Y) / B × 100%</code></td><td>Bosishlar 20 → 5: 75%</td></tr>
+    <tr><td>Samara foizi (ko‘p yaxshi)</td><td><code>(Y − B) / B × 100%</code></td><td>Aniqlangan hujumlar 40 → 50: 25%</td></tr>
+    <tr><td>ROI</td><td><code>(Foyda − Xarajat) / Xarajat × 100%</code></td><td>(260 − 200) / 200 = 30%</td></tr>
+    <tr><td>Oddiy oqlanish muddati</td><td><code>Investitsiya / oylik tejash</code> (yuqoriga yaxlitlanadi)</td><td>200 / 20 = 10 oy</td></tr>
+    <tr><td>Vaznli ball</td><td><code>Σ (baho × vazn) / Σ vazn</code></td><td>4·0,3 + 5·0,7 = 4,7</td></tr>
+    <tr><td>A/B lift</td><td><code>(pB − pA) / pA × 100%</code></td><td>2% → 3%: lift 50%</td></tr>
+  </tbody></table></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Qaror qoidasi (namuna)</h4><ul class="clean"><li><b>Masshtablash:</b> samara ≥ mezon va himoya ko‘rsatkichi chegarada</li><li><b>Pivot:</b> samara mezonning kamida yarmi yoki himoya ko‘rsatkichi buzilgan</li><li><b>To‘xtatish:</b> samara mezonning yarmidan kam</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">Steysi bo‘yicha eslatma</h4><ul class="clean"><li>Talab va texnologiya aniq → reja bo‘yicha</li><li>Noaniqlik yuqori → pilot, iteratsiya, o‘lchash</li><li>Bitta loyihada ikkalasi bo‘lsa → gibrid</li></ul></div>
+  </div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Ko‘rsatkich 50 dan 15 ga tushdi va u «kam yaxshi» turida. Samara 70%.","a":true,"e":"(50 − 15) / 50 = 0,7."},
+   {"s":"Oddiy oqlanish muddati pulning vaqt qiymatini hisobga oladi.","a":false,"e":"Yo‘q — buning uchun diskontlangan oqlanish muddati va NPV kerak (7-ma’ruza)."},
+   {"s":"Himoya ko‘rsatkichi buzilgan bo‘lsa, asosiy samara yuqori bo‘lsa ham to‘g‘ridan-to‘g‘ri masshtablash xavfli.","a":true,"e":"Masalan, fishing kamaydi, lekin mijozlar xatlari bloklanmoqda — avval sozlash (pivot) kerak."},
+   {"s":"Vanity metrika — qaror qabul qilishga bevosita yordam beradigan ko‘rsatkich.","a":false,"e":"Aksincha: vanity — chiroyli, lekin harakatga undamaydigan ko‘rsatkich (masalan, «1 mln xat tekshirildi»)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Innovatsion yondashuv amaliyoti" data-sub="6-amaliy">
+  <h2>Loyihalarga innovatsion yondashuv va uning natijalari taxlili</h2>
+  <p class="lead-p">Namunaviy keys: <b>tijorat bankida fishingga qarshi SI asosidagi pochta filtri pilotini o‘tkazish va natijasini baholash</b>. Avval to‘liq yechimni ko‘ramiz, keyin simulyatorda o‘zingiz tahlil qilasiz.</p>
+
+  <h3>Namunaviy topshiriq. Fishing-filtr pilotini tahlil qilish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Loyiha turi</div><p>Yangilik darajasi — <b>innovatsion</b> (bank uchun yangi texnologiya); soha — texnik va tashkiliy (xodimlar xulqi); moliyalashtirish — bankning o‘z mablag‘i; noaniqlik — yuqori.</p></li>
+    <li><div class="st-title">Steysi zonasi va yondashuv</div><p>Talablar nisbatan aniq (fishing kamaysin, muhim xatlar bloklanmasin) — 4/10; texnologiya bank uchun yangi — 7/10 → <b>kompleks zona</b>. Yondashuv — gibrid: xarid va integratsiya reja bo‘yicha, model sozlash — 2 haftalik iteratsiyalar.</p></li>
+    <li><div class="st-title">Muqobillarni vaznli baholash</div><p>Mezonlar va vaznlar: samaradorlik 40, narx 25, joriy etish tezligi 15, ma’lumot bank ichida qolishi 20. Muqobillar: tijorat filtr (4, 2, 4, 3), ochiq kod + o‘z ML modeli (3, 5, 2, 5), mahalliy startap bilan pilot (4, 4, 4, 4). Vaznli ballar: 3,30; 3,75; <b>4,00</b> → startap bilan pilot tanlanadi (ochiq innovatsiya).</p></li>
+    <li><div class="st-title">Pilot dizayni (pilotdan oldin!)</div><p>2 filial, 3 oy. <b>Baseline:</b> oyiga o‘rtacha 18 ta fishing havolasiga bosish. <b>Mezon:</b> bosishlar kamida 60% ga kamaysin. <b>Himoya ko‘rsatkichi:</b> muhim xatlarning noto‘g‘ri bloklanishi 2% dan oshmasin.</p></li>
+    <li><div class="st-title">Natija va hisob-kitob</div><p>Pilotda oyiga o‘rtacha 5 ta bosish: samara (18 − 5) / 18 ≈ <b>72,2%</b> ≥ 60%. Noto‘g‘ri bloklash 1,2% ≤ 2%. Investitsiya 200 mln so‘m, insidentlarni bartaraf etishdagi oylik tejash taxminan 25 mln so‘m: oqlanish 8 oy, 12 oylik ROI = (300 − 200) / 200 = 50%.</p></li>
+    <li><div class="st-title">Qaror va keyingi qadam</div><p><b>Masshtablash</b>: barcha filiallarga bosqichma-bosqich yoyish; yangi loyiha ustavi, xavflar reyestriga «ta’minotchiga bog‘liqlik» xavfini qo‘shish.</p></li>
+  </ol>
+
+  <h3>Simulyator: pilot natijalari tahlilchisi</h3>
+  <p>Raqamlarni o‘zgartiring yoki tayyor ssenariyni tanlang. Simulyator samara, mezon bajarilishi, ROI va oqlanish muddatini hisoblab, qaror qoidasi bo‘yicha tavsiya beradi.</p>
+  <div class="card" id="a06-pilot">
+    <style>
+      #a06-pilot .a06p-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+      @media (max-width:700px){#a06-pilot .a06p-g{grid-template-columns:1fr 1fr}}
+      #a06-pilot label{display:block;font-size:.8rem;color:var(--text-2);margin-bottom:3px}
+      #a06-pilot input,#a06-pilot select{width:100%;box-sizing:border-box;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:inherit;font:inherit}
+      #a06-pilot .a06p-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+      @media (max-width:700px){#a06-pilot .a06p-k{grid-template-columns:1fr 1fr}}
+      #a06-pilot .a06p-k div{padding:10px;border-radius:12px;background:var(--surface-2);text-align:center}
+      #a06-pilot .a06p-k b{display:block;font:700 1.25rem var(--f-mono)}
+      #a06-pilot .a06p-k span{font-size:.78rem;color:var(--text-2)}
+      #a06-pilot .a06p-q{margin-top:12px;padding:12px 14px;border-radius:12px;border-left:4px solid var(--accent);background:rgba(var(--accent-rgb),.08);font-size:.94rem}
+      #a06-pilot .a06p-bar{height:14px;border-radius:7px;background:var(--surface-2);position:relative;margin-top:12px;overflow:hidden}
+      #a06-pilot .a06p-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--accent);transition:width .3s}
+      #a06-pilot .a06p-bar s{position:absolute;top:0;bottom:0;width:3px;background:#F59E0B}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: Pilot natijalari tahlilchisi</h4>
+    <div class="row a06p-pr" style="margin-bottom:10px"></div>
+    <div class="a06p-g">
+      <div><label>Baseline</label><input type="number" data-k="b" value="18"></div>
+      <div><label>Pilot natijasi</label><input type="number" data-k="y" value="5"></div>
+      <div><label>Ko‘rsatkich turi</label><select data-k="d"><option value="kam">kam yaxshi</option><option value="kop">ko‘p yaxshi</option></select></div>
+      <div><label>Mezon: samara kamida (%)</label><input type="number" data-k="m" value="60"></div>
+      <div><label>Himoya ko‘rsatkichi (%)</label><input type="number" data-k="g" value="1.2" step="0.1"></div>
+      <div><label>Himoya chegarasi (%)</label><input type="number" data-k="gl" value="2" step="0.1"></div>
+      <div><label>Investitsiya (mln so‘m)</label><input type="number" data-k="i" value="200"></div>
+      <div><label>Oylik tejash (mln so‘m)</label><input type="number" data-k="s" value="25"></div>
+      <div><label>Tahlil davri (oy)</label><input type="number" data-k="n" value="12"></div>
+    </div>
+    <div class="a06p-bar"><i></i><s></s></div>
+    <div class="a06p-k">
+      <div><b class="a06p-e">—</b><span>samara</span></div>
+      <div><b class="a06p-r">—</b><span>ROI (davr uchun)</span></div>
+      <div><b class="a06p-pb">—</b><span>oqlanish muddati</span></div>
+      <div><b class="a06p-gg">—</b><span>himoya ko‘rsatkichi</span></div>
+    </div>
+    <div class="a06p-q"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a06-pilot'); if(!w) return;
+    var F={}; Array.prototype.forEach.call(w.querySelectorAll('[data-k]'),function(e){ F[e.dataset.k]=e; e.addEventListener('input',upd); e.addEventListener('change',upd); });
+    var P=[
+      {n:'Namunaviy keys',v:{b:18,y:5,d:'kam',m:60,g:1.2,gl:2,i:200,s:25,n:12}},
+      {n:'Ko‘p soxta bloklash',v:{b:18,y:6,d:'kam',m:60,g:5.5,gl:2,i:200,s:22,n:12}},
+      {n:'Zaif natija',v:{b:18,y:15,d:'kam',m:60,g:0.8,gl:2,i:200,s:5,n:12}},
+      {n:'Aniqlash darajasi (ko‘p yaxshi)',v:{b:40,y:68,d:'kop',m:50,g:1,gl:3,i:150,s:20,n:12}}
+    ];
+    P.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=p.n; b.addEventListener('click',function(){ for(var k in p.v) F[k].value=p.v[k]; upd(); }); w.querySelector('.a06p-pr').appendChild(b); });
+    function num(k){ var x=parseFloat(F[k].value); return isNaN(x)?0:x; }
+    function upd(){
+      var b=num('b'), y=num('y'), m=num('m'), g=num('g'), gl=num('gl'), inv=num('i'), s=num('s'), n=num('n');
+      var q=w.querySelector('.a06p-q');
+      if(b<=0){ q.innerHTML='Baseline musbat bo‘lishi kerak.'; return; }
+      var e=F.d.value==='kam'?(b-y)/b*100:(y-b)/b*100;
+      var roi=inv>0?((s*n-inv)/inv*100):0, pb=s>0?Math.ceil(inv/s):null, gok=g<=gl;
+      w.querySelector('.a06p-e').textContent=e.toFixed(1)+'%';
+      w.querySelector('.a06p-r').textContent=roi.toFixed(1)+'%';
+      w.querySelector('.a06p-pb').textContent=pb===null?'yo‘q':pb+' oy';
+      var gg=w.querySelector('.a06p-gg'); gg.textContent=g+'% '+(gok?'✓':'✗'); gg.style.color=gok?'var(--ok)':'var(--bad)';
+      w.querySelector('.a06p-bar i').style.width=Math.max(0,Math.min(100,e))+'%'; w.querySelector('.a06p-bar s').style.left=Math.max(0,Math.min(99,m))+'%';
+      var qr, iz;
+      if(e>=m && gok){ qr='Masshtablash'; iz='Samara mezondan yuqori va himoya ko‘rsatkichi chegarada. Bosqichma-bosqich yoyish rejasini tuzing.'; }
+      else if(e>=m/2 || (e>=m && !gok)){ qr='Pivot (yondashuvni o‘zgartirish)'; iz=!gok?'Asosiy samara bor, lekin himoya ko‘rsatkichi buzilgan: avval sozlash yoki boshqa segmentda sinash.':'Samara mezonga yetmadi, lekin yarmidan oshdi: gipotezani o‘zgartirib, yangi iteratsiya o‘tkazing.'; }
+      else { qr='To‘xtatish'; iz='Samara mezonning yarmidan kam. Saboqlarni hujjatlashtirib, resursni boshqa g‘oyaga yo‘naltiring.'; }
+      q.innerHTML='<b>Tavsiya: '+qr+'.</b> '+iz+(pb!==null && pb>n?' <br>Diqqat: tahlil davrida investitsiya oqlanmaydi.':'');
+    }
+    upd();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Bashorat qiling"><script type="application/json">
+  [{"t":"Ko‘p soxta bloklash","task":"<p>Simulyatorda «Ko‘p soxta bloklash» ssenariyini tanlang.</p>","predict":{"q":"Samara 67% (mezon 60%). Tavsiya qanday bo‘ladi?","o":["Masshtablash","Pivot","To‘xtatish","Hech qanday tavsiya yo‘q"],"a":1},"result":"Pivot","why":"Himoya ko‘rsatkichi (5,5% > 2%) buzilgan: mijozlar xatlari bloklanmoqda. Bu holatda yoyish bankka zarar keltiradi — avval sozlash kerak.","more":"Ko‘pincha bitta asosiy ko‘rsatkich va 1–3 ta himoya ko‘rsatkichi tanlanadi."},
+   {"t":"Zaif natija","task":"<p>«Zaif natija» ssenariyini tanlang.</p>","predict":{"q":"Samara qancha va qaror qanday?","o":["16,7% — to‘xtatish","83% — masshtablash","16,7% — masshtablash","50% — pivot"],"a":0},"result":"16,7% — To‘xtatish; ROI −70%","why":"(18 − 15) / 18 ≈ 16,7% — mezonning (60%) yarmidan ham kam; oylik tejash kichik, investitsiya 12 oyda oqlanmaydi.","more":"To‘xtatish — muvaffaqiyatsizlik emas, agar u erta va saboqlar bilan qilinsa. Bu resursni tejaydi."},
+   {"t":"Ko‘p yaxshi ko‘rsatkich","task":"<p>«Aniqlash darajasi (ko‘p yaxshi)» ssenariyini tanlang, keyin ko‘rsatkich turini «kam yaxshi» ga almashtiring.</p>","predict":{"q":"Tur noto‘g‘ri tanlansa nima bo‘ladi?","o":["Natija o‘zgarmaydi","Samara manfiy chiqib, qaror «to‘xtatish»ga aylanadi","ROI o‘zgaradi","Simulyator xato beradi"],"a":1},"result":"Samara −70%, tavsiya — To‘xtatish","why":"Aniqlangan hujumlar ko‘payishi yaxshi; formula yo‘nalishi noto‘g‘ri tanlansa, muvaffaqiyat «muvaffaqiyatsizlik»ka aylanadi.","more":"Har bir ko‘rsatkich uchun yo‘nalishni (kam/ko‘p yaxshi) hujjatda aniq yozing."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">8 ta topshiriq: tahlil va hisob-kitob. Python topshiriqlarida <code>input()</code> ni taklif matnisiz yozing; chiqish namunadagidek bo‘lsin.</p>
+
+  <div class="w-quiz" data-title="1. Loyiha turi va yondashuv"><script type="application/json">
+  [{"q":"Telekom operatori DDoS hujumlarini mashinali o‘qitish bilan aniqlash g‘oyasini sinamoqda; qaysi belgilar ishlashi hali noma’lum. Steysi zonasi?","o":["Kompleks","Oddiy","Xaotik","Murakkab emas, oddiy"],"a":0,"e":"Texnologiya noaniq, talablar nisbatan aniq — kompleks; pilot va iteratsiya kerak."},
+   {"q":"Bank barcha filiallarda antivirusni yangi versiyaga yangilamoqda. Yangilik darajasi bo‘yicha bu qanday loyiha?","o":["An’anaviy (takroriy) / modernizatsiya","Radikal innovatsion","Fundamental","Startap"],"a":0,"e":"Tanish texnologiya, takroriy ish."},
+   {"q":"Startap bilan qo‘shma pilot qaysi innovatsiya kanaliga kiradi?","o":["Inbound ochiq innovatsiya","Outbound ochiq innovatsiya","Yopiq innovatsiya","Ichki R&D"],"a":0,"e":"Tashqi texnologiya tashkilotga olib kirilmoqda."}]
+  </script></div>
+
+  <div class="w-match" data-title="2. Ko‘rsatkich va uning darajasi" data-desc="SOC innovatsiyasi bo‘yicha ko‘rsatkichlarni natija darajalariga moslang."><script type="application/json">
+  [["SIEM ga 35 ta log manbai ulandi","Bevosita natija (output)"],["Hujumni aniqlash o‘rtacha vaqti 72 soatdan 6 soatga qisqardi","Samara (outcome)"],["Yil davomida insidentlardan ko‘rilgan zarar sezilarli kamaydi","Ta’sir (impact)"],["«Tizim 1 milliard hodisani qayta ishladi» degan slayd","Vanity metrika"],["Muhim xatlarning noto‘g‘ri bloklanishi 2% dan oshmasin","Himoya ko‘rsatkichi"]]
+  </script></div>
+
+  <div class="w-py" data-title="3. Samara foizi" data-desc="Uch qator: baseline B, yangi qiymat Y va ko‘rsatkich turi («kam» — kam yaxshi, «ko‘p» — ko‘p yaxshi). «Samara: X.X%» ko‘rinishida bitta kasr xonasi bilan chiqaring. B nolga teng bo‘lsa — «Baseline 0 bo‘lishi mumkin emas»." data-stdin="72\n6\nkam">
+  <script type="text/plain" class="kod">
+b = float(input())
+y = float(input())
+tur = input()
+# samarani hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"72\n6\nkam","out":"Samara: 91.7%","nom":"MTTD 72 → 6"},{"in":"50\n15\nkam","out":"Samara: 70.0%"},{"in":"20\n30\nko‘p","out":"Samara: 50.0%","nom":"ko‘p yaxshi"},{"in":"40\n50\nkam","out":"Samara: -25.0%","nom":"yomonlashuv"},{"in":"0\n5\nkam","out":"Baseline 0 bo‘lishi mumkin emas","nom":"B = 0"}]</script>
+  <script type="text/plain" class="yechim">
+b = float(input())
+y = float(input())
+tur = input()
+if b == 0:
+    print("Baseline 0 bo‘lishi mumkin emas")
+else:
+    if tur == "kam":
+        s = (b - y) / b * 100
+    else:
+        s = (y - b) / b * 100
+    print(f"Samara: {s:.1f}%")
+  </script></div>
+
+  <div class="w-py" data-title="4. ROI va oqlanish muddati" data-desc="Uch qator: investitsiya (mln so‘m), oylik tejash (mln so‘m), tahlil davri (oy). Chiqaring: «ROI: X.X%» (davr uchun) va «Oqlanish: N oy» (investitsiya / oylik tejash, yuqoriga yaxlitlang; math.ceil). Oylik tejash 0 bo‘lsa — «Oqlanish: yo‘q»." data-stdin="200\n20\n13">
+  <script type="text/plain" class="kod">
+import math
+inv = float(input())
+oylik = float(input())
+oy = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"200\n20\n13","out":"ROI: 30.0%\nOqlanish: 10 oy"},{"in":"100\n30\n12","out":"ROI: 260.0%\nOqlanish: 4 oy"},{"in":"150\n0\n12","out":"ROI: -100.0%\nOqlanish: yo‘q","nom":"tejash yo‘q"},{"in":"90\n10\n6","out":"ROI: -33.3%\nOqlanish: 9 oy","nom":"davrda oqlanmaydi"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+inv = float(input())
+oylik = float(input())
+oy = int(input())
+foyda = oylik * oy
+roi = (foyda - inv) / inv * 100
+print(f"ROI: {roi:.1f}%")
+if oylik > 0:
+    print("Oqlanish:", math.ceil(inv / oylik), "oy")
+else:
+    print("Oqlanish: yo‘q")
+  </script></div>
+
+  <div class="w-py" data-title="5. Vaznli baholash" data-desc="1-qator: vaznlar bo‘sh joy bilan (masalan «30 20 50»). 2-qator: muqobillar soni k. Keyingi k qator: «Nomi;baho1;baho2;…». Har bir muqobil uchun «Nomi: X.XX» (Σ baho·vazn / Σ vazn, ikki kasr xonasi), oxirida «G‘olib: Nomi» (teng bo‘lsa — birinchisi)." data-stdin="30 20 50\n3\nTijorat;1;4;5\nOchiq;5;2;5\nMSSP;3;5;1">
+  <script type="text/plain" class="kod">
+vaznlar = [int(x) for x in input().split()]
+k = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"30 20 50\n3\nTijorat;1;4;5\nOchiq;5;2;5\nMSSP;3;5;1","out":"Tijorat: 3.60\nOchiq: 4.40\nMSSP: 2.40\nG‘olib: Ochiq"},{"in":"1 1\n2\nA;3;5\nB;5;2","out":"A: 4.00\nB: 3.50\nG‘olib: A"},{"in":"1 1\n2\nX;4;4\nY;5;3","out":"X: 4.00\nY: 4.00\nG‘olib: X","nom":"tenglik"}]</script>
+  <script type="text/plain" class="yechim">
+vaznlar = [int(x) for x in input().split()]
+k = int(input())
+jami = sum(vaznlar)
+golib, eng = None, -1
+for _ in range(k):
+    qism = input().split(";")
+    nom = qism[0]
+    baholar = [int(x) for x in qism[1:]]
+    ball = sum(b * v for b, v in zip(baholar, vaznlar)) / jami
+    print(f"{nom}: {ball:.2f}")
+    if ball > eng:
+        golib, eng = nom, ball
+print("G‘olib:", golib)
+  </script></div>
+
+  <div class="w-py" data-title="6. A/B test: lift" data-desc="To‘rt qator: A guruhdagi xodimlar soni, A da fishing havolasini bosganlar soni, B guruhdagi xodimlar soni, B da bosganlar. Har guruh uchun ulushni foizda (bir kasr) va liftni chiqaring: «A: x.x%», «B: y.y%», «Lift: z.z%». A ulushi 0 bo‘lsa — «Lift: aniqlab bo‘lmaydi»." data-stdin="1000\n20\n1000\n30">
+  <script type="text/plain" class="kod">
+na = int(input())
+ka = int(input())
+nb = int(input())
+kb = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n30","out":"A: 2.0%\nB: 3.0%\nLift: 50.0%"},{"in":"500\n50\n400\n30","out":"A: 10.0%\nB: 7.5%\nLift: -25.0%","nom":"B yaxshiroq (kam bosish)"},{"in":"200\n0\n200\n5","out":"A: 0.0%\nB: 2.5%\nLift: aniqlab bo‘lmaydi","nom":"pA = 0"}]</script>
+  <script type="text/plain" class="yechim">
+na = int(input())
+ka = int(input())
+nb = int(input())
+kb = int(input())
+pa = ka / na * 100
+pb = kb / nb * 100
+print(f"A: {pa:.1f}%")
+print(f"B: {pb:.1f}%")
+if pa == 0:
+    print("Lift: aniqlab bo‘lmaydi")
+else:
+    print(f"Lift: {(pb - pa) / pa * 100:.1f}%")
+  </script></div>
+  <div class="callout info"><span class="ct">Diqqat</span><p>Fishing bosishlari uchun «kam yaxshi»: B da lift −25% — bu B varianti (masalan, yangi ogohlantirish banneri) <b>yaxshiroq</b> degani. Lift ishorasini doim ko‘rsatkich yo‘nalishi bilan birga talqin qiling. Kichik guruhlarda farq tasodifiy bo‘lishi ham mumkin — statistik ahamiyatlilikni 15-amaliy mashg‘ulotda tekshiramiz.</p></div>
+
+  <div class="card" id="a06-qaror">
+    <style>
+      #a06-qaror .a06q-c{padding:14px 16px;border-radius:14px;background:var(--surface-2);border-left:4px solid var(--accent);min-height:64px;line-height:1.5}
+      #a06-qaror .a06q-b{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+      #a06-qaror .a06q-f{padding:10px 12px;border-radius:12px;font-size:.92rem;display:none}
+      #a06-qaror .a06q-f.ok{display:block;background:rgba(52,211,153,.12);border:1px solid var(--ok)}
+      #a06-qaror .a06q-f.no{display:block;background:rgba(251,113,133,.12);border:1px solid var(--bad)}
+    </style>
+    <h4 style="margin-top:0">7. :ik-tarozi: Kengash majlisi: qaror qabul qiling <span class="a06q-n" style="font:600 .85rem var(--f-mono);color:var(--text-2)"></span></h4>
+    <div class="a06q-c"></div>
+    <div class="a06q-b"></div>
+    <div class="a06q-f"></div>
+    <div class="row"><span class="a06q-s" style="font-weight:600"></span> <button type="button" class="btn sm a06q-nx">Keyingi →</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a06-qaror'); if(!w) return;
+    var B=['Masshtablash','Pivot','To‘xtatish'];
+    var C=[
+      {t:'Fishing bosishlar 70% kamaydi (mezon 60%), muhim xatlarning noto‘g‘ri bloklanishi 1% (chegara 2%).',a:0,e:'Mezon bajarildi, himoya ko‘rsatkichi joyida — yoyish mumkin.'},
+      {t:'Bosishlar 65% kamaydi, lekin muhim mijozlar xatlarining 6% i bloklanmoqda.',a:1,e:'Himoya ko‘rsatkichi buzilgan: modelni sozlash yoki istisnolar ro‘yxati bilan yangi iteratsiya.'},
+      {t:'3 oyda bosishlar atigi 5% kamaydi, xarajatlar rejadan ikki baravar oshdi.',a:2,e:'Samara mezonning yarmidan ancha kam, xarajat oshgan — saboqlarni yozib, to‘xtatish.'},
+      {t:'Umumiy samara 25%, lekin filiallarda 70%, bosh ofisda deyarli 0% (u yerda boshqa pochta tizimi).',a:1,e:'Segment bo‘yicha burilish: yechimni filiallarga yo‘naltirish, bosh ofis uchun alohida yondashuv.'},
+      {t:'Samara 75% (mezon 60%), xodimlar so‘rovida 80% i yangi ogohlantirishlarni qulay deb baholadi, ROI 12 oyda 50%.',a:0,e:'Barcha ko‘rsatkichlar ijobiy — masshtablash.'},
+      {t:'Texnologiya yaxshi ishladi (samara 68%), lekin regulyator talabiga ko‘ra ma’lumotlar xorijiy bulutda saqlanishi mumkin emas; startap yechimni mahalliy serverda o‘rnatishga tayyor.',a:1,e:'Natija bor, lekin joylashtirish modelini o‘zgartirish kerak — bu pivot.'}
+    ];
+    var i=0, ball=0, done=false, bx=w.querySelector('.a06q-b'), f=w.querySelector('.a06q-f');
+    B.forEach(function(n,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=n; b.addEventListener('click',function(){ if(done) return; done=true; var c=C[i], ok=k===c.a; if(ok) ball++; f.className='a06q-f '+(ok?'ok':'no'); f.innerHTML=(ok?':ik-ok: To‘g‘ri! ':':ik-xato: Javob: <b>'+B[c.a]+'</b>. ')+c.e; w.querySelector('.a06q-s').textContent='Ball: '+ball+' / '+C.length; }); bx.appendChild(b); });
+    function show(){ done=false; w.querySelector('.a06q-c').textContent=C[i].t; w.querySelector('.a06q-n').textContent=(i+1)+' / '+C.length; f.className='a06q-f'; w.querySelector('.a06q-s').textContent='Ball: '+ball+' / '+C.length; }
+    w.querySelector('.a06q-nx').addEventListener('click',function(){ if(i<C.length-1){ i++; show(); } else { f.className='a06q-f ok'; f.innerHTML=':ik-kubok: Yakuniy ball: <b>'+ball+' / '+C.length+'</b>. '+(ball>=5?'Siz kengashga ishonchli maslahatchisiz! <span class="xp">+25 XP</span>':'Qaror qoidasini nazariy eslatmadan qayta o‘qing.'); } });
+    show();
+  })();
+  </script>
+
+  <div class="w-order" data-title="8. Innovatsiyani jalb etish bosqichlari" data-desc="Fishing-filtr loyihasi bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Ehtiyoj va baseline: oyiga o‘rtacha 18 ta fishing bosish","Texnologiya skautingi: tijorat, ochiq kod, startaplar","Vaznli baholash va muqobilni tanlash","Pilot dizayni: mezon va himoya ko‘rsatkichi yoziladi","2 filialda 3 oylik pilot","Natijalar tahlili: samara, ROI, oqlanish","Qaror: masshtablash, pivot yoki to‘xtatish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Misol</th><th>Tuzatish</th></tr></thead><tbody>
+    <tr><td>Ko‘rsatkich yo‘nalishi aralashgan</td><td>Aniqlangan hujumlar ko‘payishini «kam yaxshi» formulasi bilan hisoblash</td><td>Har bir ko‘rsatkich uchun yo‘nalishni yozib qo‘ying</td></tr>
+    <tr><td>Foiz punkti va foiz chalkashligi</td><td>Ulush 2% dan 3% ga o‘sdi — «1% o‘sish» deyish</td><td>1 foiz punkti, nisbiy o‘sish esa 50%</td></tr>
+    <tr><td>Himoya ko‘rsatkichi yo‘q</td><td>Fishing kamaydi, lekin mijozlar xatlari yo‘qolmoqda</td><td>1–3 ta guard metrika belgilang</td></tr>
+    <tr><td>Oddiy oqlanishni yagona mezon qilish</td><td>Uzoq muddatli loyiha faqat «necha oyda qaytadi» bilan baholandi</td><td>Diskontlangan usullar (NPV, IRR) bilan to‘ldirish</td></tr>
+    <tr><td>Kichik namunadan katta xulosa</td><td>10 kishilik guruhda 1 kishi farq — «lift 100%»</td><td>Namuna hajmi va statistik ahamiyatlilikni tekshirish</td></tr>
+    <tr><td>Mezon pilotdan keyin yozildi</td><td>Natija 40% chiqqach, mezon ham «40%» bo‘ldi</td><td>Mezonni pilot ustavida oldindan tasdiqlash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: pilot hisoboti avtomati</h3>
+    <p>Kengash har oy yangi pilot natijalarini yuboradi — hisobni qo‘lda qilish vaqt oladi. Dastur yozing. Kirish (5 qator): 1) baseline davridagi haftalik bosishlar soni (bo‘sh joy bilan); 2) pilot davridagi haftalik bosishlar; 3) mezon — talab qilinadigan samara (%); 4) himoya ko‘rsatkichi — noto‘g‘ri bloklash (%); 5) himoya chegarasi (%). Ko‘rsatkich «kam yaxshi».</p>
+    <p>Chiqish (4 qator, bitta kasr xonasi): <code>Baseline: …</code>, <code>Pilot: …</code> (o‘rtachalar), <code>Samara: …%</code>, <code>Qaror: …</code>. Qaror qoidasi: samara ≥ mezon va himoya ≤ chegara → <code>masshtablash</code>; aks holda samara ≥ mezon/2 → <code>pivot</code>; aks holda → <code>to‘xtatish</code>. <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="Pilot hisoboti" data-stdin="18 20 17 19\n6 5 4 5\n60\n1.5\n2" data-rows="14">
+    <script type="text/plain" class="kod">
+baseline = [int(x) for x in input().split()]
+pilot = [int(x) for x in input().split()]
+mezon = float(input())
+himoya = float(input())
+chegara = float(input())
+# hisob-kitob va qaror
+    </script>
+    <script type="application/json" class="testlar">[{"in":"18 20 17 19\n6 5 4 5\n60\n1.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: masshtablash","nom":"muvaffaqiyat"},{"in":"18 20 17 19\n6 5 4 5\n60\n3.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: pivot","nom":"himoya buzilgan"},{"in":"10 10 10 10\n8 9 8 9\n60\n1\n2","out":"Baseline: 10.0\nPilot: 8.5\nSamara: 15.0%\nQaror: to‘xtatish","nom":"zaif natija"},{"in":"12 12 12 12\n7 8 7 8\n60\n1\n2","out":"Baseline: 12.0\nPilot: 7.5\nSamara: 37.5%\nQaror: pivot","nom":"yarim natija"}]</script>
+    <script type="text/plain" class="yechim">
+baseline = [int(x) for x in input().split()]
+pilot = [int(x) for x in input().split()]
+mezon = float(input())
+himoya = float(input())
+chegara = float(input())
+b = sum(baseline) / len(baseline)
+p = sum(pilot) / len(pilot)
+samara = (b - p) / b * 100
+print(f"Baseline: {b:.1f}")
+print(f"Pilot: {p:.1f}")
+print(f"Samara: {samara:.1f}%")
+if samara >= mezon and himoya <= chegara:
+    qaror = "masshtablash"
+elif samara >= mezon / 2:
+    qaror = "pivot"
+else:
+    qaror = "to‘xtatish"
+print("Qaror:", qaror)
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Hujumni aniqlash vaqti 40 soatdan 10 soatga qisqardi. Samara?","o":["75%","30%","400%","25%"],"a":0,"e":"(40 − 10) / 40 = 0,75."},
+   {"q":"Investitsiya 120 mln, oylik tejash 15 mln. Oddiy oqlanish muddati?","o":["8 oy","15 oy","12 oy","1,8 oy"],"a":0,"e":"120 / 15 = 8."},
+   {"q":"Ulush 4% dan 5% ga oshdi. Lift qancha?","o":["25%","1%","20%","5%"],"a":0,"e":"(5 − 4) / 4 = 0,25; mutlaq o‘sish esa 1 foiz punkti."},
+   {"q":"Samara mezondan yuqori, lekin himoya ko‘rsatkichi buzilgan. Qaror qoidasi bo‘yicha?","o":["Pivot","Masshtablash","To‘xtatish","Mezonni o‘zgartirish"],"a":0,"e":"Avval yechimni sozlash yoki boshqacha joriy etish kerak."},
+   {"q":"Qaysi biri pilotdan OLDIN yozilishi shart?","o":["Muvaffaqiyat mezoni va himoya ko‘rsatkichi","Yakuniy ROI","Kengash qarori","Natijalar grafigi"],"a":0,"e":"Oldindan yozilmagan mezon xolis tahlilga imkon bermaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Innovatsion loyiha uchun yondashuv qanday tanlanadi?</summary><p>Loyiha turini va Steysi zonasini aniqlab: kompleks qismlar — pilot va iteratsiyalar, aniq qismlar — reja bo‘yicha; ko‘pincha gibrid.</p></details>
+    <details class="qa"><summary>Vaznli baholash qanday bajariladi?</summary><p>Mezonlar va ularning vaznlari oldindan kelishiladi, har bir muqobil baholanadi, Σ baho·vazn / Σ vazn hisoblanadi, sezgirlik tekshiriladi.</p></details>
+    <details class="qa"><summary>Baseline, muvaffaqiyat mezoni va himoya ko‘rsatkichi nima uchun kerak?</summary><p>Baseline — o‘zgarishni o‘lchash uchun; mezon — «muvaffaqiyat»ni oldindan aniqlash uchun; himoya ko‘rsatkichi — boshqa muhim narsa yomonlashmaganini nazorat qilish uchun.</p></details>
+    <details class="qa"><summary>Samara foizi «kam yaxshi» va «ko‘p yaxshi» ko‘rsatkichlarda qanday hisoblanadi?</summary><p>(B − Y) / B va (Y − B) / B, ikkalasi ham ×100%.</p></details>
+    <details class="qa"><summary>ROI va oddiy oqlanish muddatining cheklovi nimada?</summary><p>Ikkalasi ham pulning vaqt qiymatini hisobga olmaydi; uzoq muddatli loyihalarda NPV, IRR va diskontlangan oqlanish kerak.</p></details>
+    <details class="qa"><summary>A/B testdagi lift va foiz punkti farqini tushuntiring.</summary><p>Foiz punkti — ulushlar ayirmasi (3% − 2% = 1 p.p.); lift — nisbiy o‘zgarish ((3 − 2) / 2 = 50%).</p></details>
+    <details class="qa"><summary>Qachon pivot, qachon to‘xtatish qaroriga kelinadi?</summary><p>Pivot — samara qisman bor yoki himoya ko‘rsatkichi buzilgan, g‘oya istiqbolli; to‘xtatish — samara juda kichik yoki xarajat haddan tashqari.</p></details>
+    <details class="qa"><summary>Vanity metrikaga misol keltiring va uning o‘rniga nimani o‘lchash kerak?</summary><p>«1 mln xat tekshirildi» — o‘rniga «fishing bosishlar soni», «noto‘g‘ri bloklash ulushi», «insidentdan zarar».</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Loyihalarda risk xavfining innovatsiyalarni joriy qilish va investitsiyalarda risk xavfini aniqlash.»</b> (9 soat). Variantingizdagi innovatsiya uchun <b>pilot rejasi va natijalar tahlili</b>ni tayyorlang: loyiha turi va Steysi zonasi; kamida 3 muqobilning vaznli baholanishi; baseline, mezon va 2 ta himoya ko‘rsatkichi; taxminiy (o‘ylab topilgan, lekin real ko‘rinishdagi) pilot natijalari bo‘yicha samara, ROI, oqlanish muddati; qaror. Shuningdek innovatsiyani joriy etish va investitsiya xavflaridan kamida 5 tasini (texnologik, moliyaviy, tashkiliy, normativ, ta’minotchiga bog‘liqlik) ehtimollik va ta’sir bo‘yicha baholab, har biriga javob chorasini yozing.</p>
+  <div class="w-variant" data-title="Individual topshiriq: pilot"><script type="application/json">
+  ["Marketplace sotuvchilari uchun akkaunt egallashga qarshi xulq-atvor tahlili","Universitet portali uchun parolsiz kirish (passkey) pilotini o‘tkazish","Klinikalar tarmog‘ida tibbiy kartalarga g‘ayritabiiy kirishni SI bilan aniqlash","Taksi servisida soxta haydovchi hujjatlarini avtomatik aniqlash","Bank call-markazida ovozli firibgarlikni aniqlash moduli","Hokimlik xodimlari uchun gamifikatsiyalashgan kibergigiyena o‘quvi","Onlayn do‘konda to‘lov firibgarligini aniqlash qoidalari va ML modeli","Telekom tarmog‘ida DDoS hujumlarini erta aniqlash","Savdo tarmog‘i kassalarida zararli dasturlarga qarshi EDR pilotini o‘tkazish","Maktab elektron jurnalida ota-onalar akkauntlarini SMS o‘rniga ilova orqali tasdiqlash","Logistika kompaniyasida zaxira nusxalarni avtomatik tekshirish (restore test) tizimi","Davlat xizmatlari portalida botlarga qarshi himoya (CAPTCHA o‘rniga xulq-atvor tahlili)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Tur, Steysi zonasi va yondashuv asoslangan</td><td>1</td></tr>
+    <tr><td>Vaznli baholash va sezgirlik tahlili to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Baseline, mezon va himoya ko‘rsatkichlari o‘lchanadigan</td><td>1</td></tr>
+    <tr><td>Samara, ROI va oqlanish to‘g‘ri hisoblangan, qaror asoslangan</td><td>1</td></tr>
+    <tr><td>Xavflar ehtimollik va ta’sir bo‘yicha baholangan, javob choralari aniq</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tur va zona</b>Innovatsion yondashuv loyiha turini va noaniqligini aniqlashdan boshlanadi.</div>
+    <div><b>Vaznli baholash</b>Vaznlar oldindan, ballar Σ baho·vazn / Σ vazn.</div>
+    <div><b>Pilot dizayni</b>Baseline + mezon + himoya ko‘rsatkichi — pilotdan oldin.</div>
+    <div><b>Samara</b>Yo‘nalishga e’tibor: kam yaxshi yoki ko‘p yaxshi.</div>
+    <div><b>ROI va oqlanish</b>Tez baho uchun; uzoq muddatda — NPV va IRR.</div>
+    <div><b>A/B</b>Lift nisbiy, foiz punkti mutlaq; kichik namunadan ehtiyot bo‘ling.</div>
+    <div><b>Qaror</b>Masshtablash, pivot yoki to‘xtatish — raqamlar va oldindan kelishilgan qoida asosida.</div>
+  </div>
+</section>
