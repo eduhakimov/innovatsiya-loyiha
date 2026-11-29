@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>讲座 5. 项目形成的阶段 — 创新与项目管理</title>
+<meta name="description" content="想法很棒，投资人也有兴趣，可项目不到一个月就停滞了：主题模糊，没人知道负责人是谁，团队则是“谁有空谁上”。大多数项目恰恰输在形成阶段。在本课中，你将学习用SMART方式确定项目主题，组建工作组和团队">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/innovatsiya-loyiha/zh/1_Maruza_darslari/05_Loyihalarning_shakllanish_bosqichlari.html">
+<meta name="theme-color" content="#FBF9F4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('il26:theme')||'light')}catch(e){}</script>
+<script src="../../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
+
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
+/* «Startap inkubatori — pitch-deck va yo‘l xaritasi» mavzusi */
+:root{--accent:#A78BFA;--accent-2:#FBBF24;--accent-rgb:167,139,250;--bg:#12101C;--bg-2:#1A1728;--text:#F2F0FA;--text-2:#BDB7D6;--muted:#847E9F;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Unbounded","Segoe UI",system-ui,sans-serif;--f-body:"Manrope","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"IBM Plex Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#6D28D9;--accent-2:#D97706;--accent-rgb:109,40,217;--bg:#FBF9F4;--bg-2:#F1EDE3;--text:#1C1730;--text-2:#4A4466;--muted:#7E7894;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:radial-gradient(900px 420px at 95% -10%,rgba(109,40,217,.12),transparent 60%),radial-gradient(800px 400px at -10% 25%,rgba(217,119,6,.10),transparent 60%);background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+
+.pyto:before{content:""!important;flex:0 0 30px;width:30px;height:30px;margin-top:2px;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15l-3-3a14 14 0 0 1 9-9 14 14 0 0 1-6 9zM9 12H5l2-4h4M12 15v4l4-2v-4M6 16c-1.5 1.5-2 4-2 4s2.5-.5 4-2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15l-3-3a14 14 0 0 1 9-9 14 14 0 0 1-6 9zM9 12H5l2-4h4M12 15v4l4-2v-4M6 16c-1.5 1.5-2 4-2 4s2.5-.5 4-2'/%3E%3C/svg%3E") center/contain no-repeat}
+
+</style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/innovatsiya-loyiha/1_Maruza_darslari/05_Loyihalarning_shakllanish_bosqichlari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/innovatsiya-loyiha/en/1_Maruza_darslari/05_Loyihalarning_shakllanish_bosqichlari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/innovatsiya-loyiha/ru/1_Maruza_darslari/05_Loyihalarning_shakllanish_bosqichlari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/innovatsiya-loyiha/zh/1_Maruza_darslari/05_Loyihalarning_shakllanish_bosqichlari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/innovatsiya-loyiha/1_Maruza_darslari/05_Loyihalarning_shakllanish_bosqichlari.html">
+</head>
+<body data-prog="ilb">
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "ilb", "title": "项目形成的阶段", "lead": "想法很棒，投资人也有兴趣，可项目不到一个月就停滞了：主题模糊，没人知道负责人是谁，团队则是“谁有空谁上”。大多数项目恰恰输在<b>形成阶段</b>。在本课中，你将学习用SMART方式确定项目主题，组建工作组和团队，掌握选择项目经理的要求，以及初始文件集（项目章程、干系人登记册、RACI）。", "duration": "2 个学时（80 分钟）", "goals": ["你将能够依据PMBOK和PRINCE2说明形成（启动）阶段在项目生命周期中的位置", "你将能够借助问题树和SMART标准清晰地确定项目主题和目标", "你将能够区分工作组、指导委员会和项目团队，并选择组织结构类型（职能型、矩阵型、项目型）", "你将能够用Mendelow矩阵对干系人分类", "你将能够论证对项目经理的要求（PMI人才三角、IPMA ICB4）", "你将能够借助Tuckman阶段、Belbin角色和RACI矩阵组建团队", "你将了解形成阶段要准备哪些文件，由谁编制、由谁批准"], "plan": ["拟定项目主题", "组织工作组", "任命项目负责人及对其的要求", "组建团队", "准备必要的文件"], "file": "05_Loyihalarning_shakllanish_bosqichlari.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>创新与项目管理</span></a>
+  <span class="crumb">/ 讲座 / 第5讲</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="目录">
+  <div class="toc-title">目录</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">掌握程度：<span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">讲座 · 创新 · 项目管理</span>
+  <h1>项目形成的阶段</h1>
+  <p class="lead">想法很棒，投资人也有兴趣，可项目不到一个月就停滞了：主题模糊，没人知道负责人是谁，团队则是“谁有空谁上”。大多数项目恰恰输在<b>形成阶段</b>。在本课中，你将学习用SMART方式确定项目主题，组建工作组和团队，掌握选择项目经理的要求，以及初始文件集（项目章程、干系人登记册、RACI）。</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>第5讲</b></span>
+    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
+    <span class="chip">:ik-raketa: <b>创业案例</b> · 项目模拟器</span>
+    <span class="chip">⚡ 从想法到团队</span>
+  </div>
+  <div class="num">05</div>
+</header>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你将能够依据PMBOK和PRINCE2说明形成（启动）阶段在项目生命周期中的位置</li><li>你将能够借助问题树和SMART标准清晰地确定项目主题和目标</li><li>你将能够区分工作组、指导委员会和项目团队，并选择组织结构类型（职能型、矩阵型、项目型）</li><li>你将能够用Mendelow矩阵对干系人分类</li><li>你将能够论证对项目经理的要求（PMI人才三角、IPMA ICB4）</li><li>你将能够借助Tuckman阶段、Belbin角色和RACI矩阵组建团队</li><li>你将了解形成阶段要准备哪些文件，由谁编制、由谁批准</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>拟定项目主题</li><li>组织工作组</li><li>任命项目负责人及对其的要求</li><li>组建团队</li><li>准备必要的文件</li></ol></div></div><div class="pyto"><p>请把本课与你自己的“创业项目”联系起来学习。针对你在第1讲中选定的信息安全想法，课程结束时要准备好三样东西：SMART目标、干系人清单和团队角色。</p></div></section>
+<div class="hook"><b class="q">为什么有好想法的项目还没开始就夭折了？</b><p>某大学宣布了一个“加强网络安全”项目。三个月过去了：没人确切知道要“加强”什么，IT部门认为这是教务部门的事，预算由谁批准不清楚，团队有四个人，却全是“帮手”。在项目管理的国际研究中，失败原因里反复被提到的有：<b>目标不明确</b>、<b>缺乏发起人（管理层）支持</b>和<b>干系人参与度低</b>。这一切要么在项目最初几周——形成阶段——解决，要么就成为一颗“地雷”。</p></div>
+
+<section class="sec" data-toc="关键术语" data-sub="术语表">
+  <h2>关键术语</h2>
+  <p class="lead-p">请先自己回忆一下术语的含义，然后点击卡片核对。</p>
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
+  [
+   {"t":"项目生命周期（project life cycle）","d":"从项目开始到收尾的阶段序列。总体形式：启动 → 组织与准备 → 执行工作 → 收尾。"},
+   {"t":"启动（initiating，инициация）","d":"项目正式诞生的过程组：确定目标，发起人批准项目，任命项目经理，识别干系人。"},
+   {"t":"项目章程（project charter，устав проекта）","d":"正式确认项目存在，并授予项目经理使用资源的权限的文件。由发起人签署。"},
+   {"t":"发起人（sponsor，спонсор）","d":"为项目提供资金或分配资源，并对其业务目标负责的领导。章程由他批准。"},
+   {"t":"问题树（problem tree）","d":"核心问题、其原因（根）和后果（枝）的图示。把它倒过来，就得到目标树。"},
+   {"t":"SMART","d":"目标的质量标准：Specific（具体）、Measurable（可衡量）、Achievable（可实现）、Relevant（相关、契合）、Time-bound（有时限）。"},
+   {"t":"干系人（stakeholder，заинтересованная сторона）","d":"影响项目或受项目成果影响的个人、群体或组织：发起人、用户、监管机构、供应商等。"},
+   {"t":"矩阵型组织（matrix organization）","d":"员工同时隶属于本部门负责人和项目经理的组织结构。有弱矩阵、平衡矩阵和强矩阵三种类型。"},
+   {"t":"RACI matritsasi","d":"一张表，列明每项工作由谁负责执行（Responsible）、谁负最终责任（Accountable）、咨询谁（Consulted）、通知谁（Informed）。"},
+   {"t":"Tuckman阶段（Tuckman）","d":"团队发展的阶段：形成期（forming）、震荡期（storming）、规范期（norming）、执行期（performing）、解散期（adjourning）。"}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="确定主题" data-sub="主题5.1">
+  <h2>拟定项目主题</h2>
+  <p class="lead-p">任何项目都始于一句话——主题。如果这句话含糊不清，之后所有文件（计划、预算、团队）也会含糊不清。因此主题不是“好听的名字”，而是<b>问题、解决方案和成果的简短公式</b>。</p>
+
+  <h3>形成阶段在项目生命周期的哪个位置？</h3>
+  <p>《PMBOK指南》第6版（PMI）把项目工作分为5个过程组：<b>启动、规划、执行、监控、收尾</b>。2021年的第7版不再谈过程，而是谈12项原则和8个绩效域（performance domains），但“启动项目”的逻辑没有改变。PRINCE2方法在项目本体之前有<b>“项目准备”（Starting up a project）</b>和<b>“项目启动”（Initiating a project）</b>两个过程：前者依据<i>项目委托书</i>（mandate）编制<i>项目简报</i>（project brief），后者编制<i>项目启动文件</i>（PID）。本课的“形成阶段”涵盖的正是这一部分。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 700 190" role="img" aria-label="项目生命周期与形成阶段">
+      <g font-family="Manrope, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="8" y="20" width="250" height="150" rx="16" fill="#F59E0B" fill-opacity=".10" stroke="#F59E0B" stroke-dasharray="6 4"/>
+        <text x="133" y="40" fill="#F59E0B" font-weight="700">形成阶段（本课）</text>
+        <g stroke="#A78BFA" stroke-width="2" fill="#A78BFA" fill-opacity=".12">
+          <rect x="20" y="60" width="105" height="90" rx="12"/><rect x="140" y="60" width="105" height="90" rx="12"/>
+          <rect x="275" y="60" width="130" height="90" rx="12"/><rect x="420" y="60" width="130" height="90" rx="12"/><rect x="565" y="60" width="125" height="90" rx="12"/>
+        </g>
+        <g fill="currentColor">
+          <text x="72" y="92">想法与</text><text x="72" y="108">主题</text><text x="72" y="130" font-size="11" opacity=".7">问题，SMART</text>
+          <text x="192" y="92">启动</text><text x="192" y="108">（章程）</text><text x="192" y="130" font-size="11" opacity=".7">发起人、经理、团队</text>
+          <text x="340" y="96">规划</text><text x="340" y="122" font-size="11" opacity=".7">WBS、进度、预算</text>
+          <text x="485" y="96">执行与</text><text x="485" y="112">监控</text><text x="485" y="132" font-size="11" opacity=".7">工作、控制、变更</text>
+          <text x="627" y="96">收尾</text><text x="627" y="122" font-size="11" opacity=".7">移交、经验教训</text>
+        </g>
+        <g stroke="#FBBF24" stroke-width="2"><path d="M126,105 L138,105"/><path d="M246,105 L272,105"/><path d="M406,105 L418,105"/><path d="M551,105 L563,105"/></g>
+      </g>
+    </svg>
+    <figcaption><b>图5.1。</b> 项目生命周期：形成阶段涵盖项目正式批准之前以及批准后最初几周的时间</figcaption>
+  </figure>
+
+  <h3>项目主题从哪里来？</h3>
+  <div class="table-wrap"><div class="cap">表5.1 项目主题的来源</div>
+  <table><thead><tr><th>来源</th><th>示例（信息安全）</th><th>主题特点</th></tr></thead><tbody>
+    <tr><td>问题或需求</td><td>银行中通过网络钓鱼盗取账户的情况增多</td><td>源于问题，成果可明确衡量</td></tr>
+    <tr><td>组织战略</td><td>数字化转型战略中的“保障数据安全”条款</td><td>容易找到发起人，与战略目标挂钩</td></tr>
+    <tr><td>法规要求</td><td>适应个人数据保护方面的法律要求</td><td>强制性，期限严格</td></tr>
+    <tr><td>资助或竞赛征集</td><td>国家或国际计划框架下的创新项目竞赛</td><td>主题要适应征集条件</td></tr>
+    <tr><td>客户委托</td><td>州政府（hokimlik）为其信息系统订购了安全审计</td><td>要求在技术任务书（TZ）中给出</td></tr>
+    <tr><td>技术机遇</td><td>开源SIEM/SOAR工具连小型组织也用得起了</td><td>有创新性，但必须检验市场</td></tr>
+  </tbody></table></div>
+
+  <h3>从问题树到目标树</h3>
+  <p>确定主题的经典工具是<b>问题树</b>（problem tree）。它是国际捐助方使用的<b>逻辑框架法</b>（Logical Framework Approach）的第一步。中间写一个核心问题，下方写其原因，上方写其后果。然后把每个负面句子转成正面：原因 → <b>任务</b>，核心问题 → <b>项目目的</b>，后果 → <b>总体目标</b>（影响）。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 700 250" role="img" aria-label="问题树示例">
+      <g font-family="Manrope, sans-serif" font-size="12" text-anchor="middle">
+        <g fill="#FB7185" fill-opacity=".12" stroke="#FB7185"><rect x="60" y="10" width="270" height="40" rx="10"/><rect x="370" y="10" width="270" height="40" rx="10"/></g>
+        <g fill="currentColor"><text x="195" y="35">数据泄露，声誉受损</text><text x="505" y="35">系统长时间停摆</text></g>
+        <rect x="150" y="95" width="400" height="48" rx="12" fill="#F59E0B" fill-opacity=".18" stroke="#F59E0B" stroke-width="2"/>
+        <text x="350" y="117" fill="currentColor" font-weight="700">对大学网络的攻击发现得太晚</text>
+        <text x="350" y="133" fill="currentColor" font-size="11" opacity=".75">（核心问题）</text>
+        <g fill="#60A5FA" fill-opacity=".12" stroke="#60A5FA"><rect x="10" y="190" width="215" height="48" rx="10"/><rect x="243" y="190" width="215" height="48" rx="10"/><rect x="476" y="190" width="215" height="48" rx="10"/></g>
+        <g fill="currentColor"><text x="117" y="210">日志（logs）</text><text x="117" y="226">未集中管理</text><text x="350" y="210">没有专人</text><text x="350" y="226">负责监控</text><text x="583" y="210">事件响应</text><text x="583" y="226">流程没有书面规定</text></g>
+        <g stroke="currentColor" stroke-opacity=".4" stroke-width="1.5"><path d="M195,50 L300,95"/><path d="M505,50 L400,95"/><path d="M117,190 L280,143"/><path d="M350,190 L350,143"/><path d="M583,190 L420,143"/></g>
+        <text x="680" y="118" fill="#F59E0B" font-size="11" text-anchor="end">↑ 后果</text><text x="20" y="175" fill="#60A5FA" font-size="11" text-anchor="start">↓ 原因</text>
+      </g>
+    </svg>
+    <figcaption><b>图5.2。</b> 问题树。倒过来就是：“攻击在4小时内被发现”——项目目的；“集中管理日志”“培训监控人员”“编写响应规程”——任务</figcaption>
+  </figure>
+
+  <h3>主题公式与SMART目标</h3>
+  <p>好的主题回答四个问题：<b>做什么</b>（对象）、<b>怎么做</b>（解决方法）、<b>为谁 / 在哪里</b>（范围）和<b>什么成果</b>。目标则在此基础上增加衡量标准和期限。检验目标质量最常用的工具是<b>SMART</b>标准（1981年由乔治·多兰提出，后来出现了不同的解读）。</p>
+  <div class="table-wrap"><div class="cap">表5.2 SMART标准</div>
+  <table><thead><tr><th>字母</th><th>标准</th><th>检验问题</th><th>差 → 好</th></tr></thead><tbody>
+    <tr><td><b>S</b></td><td>Specific——具体</td><td>究竟改变什么，在哪里改变？</td><td>“改善安全” → “过滤企业邮箱中的钓鱼邮件”</td></tr>
+    <tr><td><b>M</b></td><td>Measurable——可衡量</td><td>我们用什么指标来判断？</td><td>“提高效率” → “攻击平均发现时间（MTTD）从72小时降到4小时”</td></tr>
+    <tr><td><b>A</b></td><td>Achievable——可实现</td><td>资源、时间和团队够吗？</td><td>“防止100%的攻击” → “发现90%的高危事件”</td></tr>
+    <tr><td><b>R</b></td><td>Relevant——相关</td><td>与组织战略和问题相关吗？</td><td>“加入区块链” → “落实战略中的数据保护条款”</td></tr>
+    <tr><td><b>T</b></td><td>Time-bound——有时限</td><td>到什么时候？</td><td>“在不久的将来” → “6个月内”</td></tr>
+  </tbody></table></div>
+
+  <p>在下面的构造器中，用各个片段拼出主题和目标。每个片段对SMART标准的影响各不相同——小部件会显示哪个字母“没亮”以及原因。</p>
+  <div class="card" id="m05-smart">
+    <style>
+      #m05-smart .m05s-row{display:grid;grid-template-columns:170px 1fr;gap:8px;align-items:center;margin:6px 0}
+      @media (max-width:640px){#m05-smart .m05s-row{grid-template-columns:1fr}}
+      #m05-smart select{width:100%;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:inherit;font:inherit}
+      #m05-smart .m05s-out{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--surface-2);border-left:4px solid var(--accent);line-height:1.5}
+      #m05-smart .m05s-let{display:flex;gap:8px;margin:12px 0 6px;flex-wrap:wrap}
+      #m05-smart .m05s-let span{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 1.3rem var(--f-mono);border:2px solid var(--line);opacity:.45}
+      #m05-smart .m05s-let span.on{opacity:1;border-color:var(--ok);background:rgba(52,211,153,.15)}
+      #m05-smart .m05s-let span.off{opacity:1;border-color:var(--bad);background:rgba(251,113,133,.12)}
+      #m05-smart ul{margin:6px 0 0;padding-left:20px;font-size:.93rem}
+    </style>
+    <h4 style="margin-top:0">:ik-maqsad: SMART主题构造器</h4>
+    <div class="m05s-rows"></div>
+    <div class="m05s-out"></div>
+    <div class="m05s-let"></div>
+    <ul class="m05s-why"></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-smart'); if(!w) return;
+    var P=[
+      {n:'范围（在哪里）',o:[
+        {t:'到处',f:{S:0},e:'“到处”不是范围，所以主题不具体（S）。'},
+        {t:'在全国各组织中',f:{A:0},e:'全国范围对学生团队来说不现实（A）。'},
+        {t:'在大学校园网中',f:{}}]},
+      {n:'方案（怎么做）',o:[
+        {t:'全面改善网络安全',f:{S:0},e:'“全面改善”——没有说明方法（S）。'},
+        {t:'应用人工智能和区块链',f:{S:0,R:0},e:'流行词与问题无关：为什么偏偏是这些？（S、R）'},
+        {t:'基于开源SIEM引入安全事件监控',f:{}}]},
+      {n:'成果指标',o:[
+        {t:'提高效率',f:{M:0},e:'“效率”没有计量单位和初始值，无法衡量（M）。'},
+        {t:'防止100%的攻击',f:{A:0},e:'不存在100%的防护——不可实现的目标（A）。'},
+        {t:'把攻击平均发现时间（MTTD）从72小时缩短到4小时',f:{}}]},
+      {n:'期限',o:[
+        {t:'在不久的将来',f:{T:0},e:'“不久的将来”不是期限（T）。'},
+        {t:'一周内',f:{A:0},e:'一周内无法引入SIEM：需要选型、配置和测试（A）。'},
+        {t:'6个月内',f:{}}]},
+      {n:'依据（为什么）',o:[
+        {t:'出于团队成员的兴趣',f:{R:0},e:'个人兴趣不是发起人认可的依据（R）。'},
+        {t:'在大学数字化转型战略框架内',f:{}}]}
+    ];
+    var rows=w.querySelector('.m05s-rows');
+    P.forEach(function(p,i){ var d=document.createElement('div'); d.className='m05s-row'; var b=document.createElement('b'); b.textContent=p.n; var s=document.createElement('select'); s.setAttribute('aria-label',p.n); p.o.forEach(function(o,k){ var op=document.createElement('option'); op.value=k; op.textContent=o.t; s.appendChild(op); }); s.addEventListener('change',upd); d.appendChild(b); d.appendChild(s); rows.appendChild(d); });
+    var L=['S','M','A','R','T'], N={S:'具体',M:'可衡量',A:'Erishiladigan',R:'Dolzarb',T:'Muddatli'};
+    function upd(){
+      var sel=Array.prototype.map.call(rows.querySelectorAll('select'),function(s,i){ return P[i].o[+s.value]; });
+      var ok={S:1,M:1,A:1,R:1,T:1}, why=[];
+      sel.forEach(function(o){ for(var k in o.f){ ok[k]=0; } if(o.e) why.push(o.e); });
+      w.querySelector('.m05s-out').innerHTML='<b>主题：</b> '+sel[0].t+' '+sel[1].t+'.<br><b>Maqsad:</b> '+sel[4].t+' '+sel[3].t+' '+sel[2].t+'.';
+      w.querySelector('.m05s-let').innerHTML=L.map(function(x){ return '<span class="'+(ok[x]?'on':'off')+'" title="'+N[x]+'">'+x+'</span>'; }).join('');
+      var n=L.filter(function(x){return ok[x];}).length;
+      w.querySelector('.m05s-why').innerHTML=(why.length?why.map(function(e){return '<li>'+e+'</li>';}).join(''):'<li>:ik-ok: 5项标准全部满足。这个目标可以写进项目章程。<span class="xp">+20 XP</span></li>')+'<li style="list-style:none;margin-left:-20px;font-weight:600">SMART得分： '+n+' / 5</li>';
+    }
+    upd();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">提示</span><p>如果主题名称里有“完善”“改善”“提高效率”等字眼，要立刻追问：<b>衡量什么、衡量多少、怎么衡量？</b>在硕士项目中，回答不了这个问题的主题通常在答辩时被批评得最多。</p></div>
+
+  <div class="w-tf" data-title="快速检测：主题5.1"><script type="application/json">
+  [{"s":"在问题树中，把原因倒过来就成为项目任务。","a":true,"e":"原因 → 任务，核心问题 → 项目目的，后果 → 总体目标（影响）。"},
+   {"s":"“改善信息安全”是SMART目标。","a":false,"e":"它缺少具体性、衡量标准和期限。"},
+   {"s":"在PRINCE2中，项目简报在“项目准备”过程中编制。","a":true,"e":"Starting up a project过程的成果是project brief；PID则在启动过程中编制。"},
+   {"s":"由法规要求引出的项目，期限通常是灵活的。","a":false,"e":"恰恰相反，法律或监管机构的要求会设定严格的期限。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="工作组" data-sub="主题5.2">
+  <h2>组织工作组</h2>
+  <p class="lead-p">主题已经有了。接下来谁来“扛起它”？在项目尚未批准时，要成立<b>工作组</b>来编制构想、初步测算和章程草案。它以后可能成为项目团队的核心，但二者并不是一回事。</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>工作组</h4><p>临时性的，通常以命令成立。任务是把想法变成项目：构想、商业论证、章程草案。由各部门代表组成。</p></div>
+    <div class="feature"><div class="ic">2</div><h4>指导委员会</h4><p>Steering committee（在PRINCE2中为项目委员会，Project Board）。批准战略决策、预算以及从一个阶段进入下一个阶段。发起人在这里。</p></div>
+    <div class="feature"><div class="ic">3</div><h4>项目团队</h4><p>项目批准后组建。执行计划内的工作，向项目经理汇报。</p></div>
+  </div>
+
+  <h3>组织结构：项目经理的“手”有多长？</h3>
+  <p>组建工作组时，首先要问：<b>员工向谁汇报？</b>PMBOK按项目经理的权限来比较各种组织结构。</p>
+  <div class="table-wrap"><div class="cap">表5.3 组织结构与项目经理的权限</div>
+  <table><thead><tr><th>结构</th><th>经理权限</th><th>资源在谁手里？</th><th>谁管理预算？</th><th>何时适用？</th></tr></thead><tbody>
+    <tr><td>职能型</td><td>很小或没有</td><td>在部门负责人手里</td><td>部门负责人</td><td>单个部门内的小项目</td></tr>
+    <tr><td>弱矩阵</td><td>低</td><td>主要在部门</td><td>部门负责人</td><td>经理更像协调人</td></tr>
+    <tr><td>平衡矩阵</td><td>低到中等</td><td>混合</td><td>混合</td><td>多个部门平等参与</td></tr>
+    <tr><td>强矩阵</td><td>中等到高</td><td>主要在项目</td><td>项目经理</td><td>重要的多部门项目（例如建设SOC）</td></tr>
+    <tr><td>项目型</td><td>高，几乎完全</td><td>在项目</td><td>项目经理</td><td>大型项目或创业公司</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">你知道吗？</span><p>创业公司的结构几乎总是项目型：大家都在做同一个产品。而银行的DLP（防数据泄露）项目往往是<b>矩阵型</b>：信息安全、IT、法务和HR的员工留在各自部门，同时抽出时间投入项目。</p></div>
+
+  <h3>识别干系人：Mendelow矩阵</h3>
+  <p>工作组最先要做的事之一是<b>识别干系人</b>（PMBOK：Identify Stakeholders）。仅仅列个名单还不够：还要决定如何与每一方打交道。为此使用奥布里·门德洛（Aubrey Mendelow）提出的<b>“权力—利益”矩阵</b>（power/interest grid）。</p>
+  <div class="table-wrap"><div class="cap">表5.4 Mendelow矩阵的策略</div>
+  <table><thead><tr><th></th><th>利益低</th><th>利益高</th></tr></thead><tbody>
+    <tr><td><b>影响（权力）高</b></td><td><b>令其满意</b>（keep satisfied）：需要时再让其参与，不要过度打扰</td><td><b>重点管理</b>（manage closely）：关键角色，定期沟通，参与决策</td></tr>
+    <tr><td><b>影响低</b></td><td><b>监控</b>（monitor）：投入最少精力，偶尔检查</td><td><b>随时告知</b>（keep informed）：新闻、演示、问卷</td></tr>
+  </tbody></table></div>
+  <p>现在请你自己试试。情景：<b>一家商业银行正在引入DLP系统</b>。点击一个干系人，然后把他放到正确的象限。</p>
+  <div class="card" id="m05-grid">
+    <style>
+      #m05-grid .m05g-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:42px;padding:8px;border-radius:12px;border:1px dashed var(--line);margin-bottom:10px}
+      #m05-grid .m05g-chip{padding:6px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);cursor:pointer;font-size:.88rem;user-select:none}
+      #m05-grid .m05g-chip.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.35)}
+      #m05-grid .m05g-chip.ok{border-color:var(--ok);background:rgba(52,211,153,.14)}
+      #m05-grid .m05g-chip.no{border-color:var(--bad);background:rgba(251,113,133,.14)}
+      #m05-grid .m05g-q{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      #m05-grid .m05g-box{min-height:110px;border-radius:12px;padding:8px;border:1px solid var(--line);background:rgba(var(--accent-rgb),.05);cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+      #m05-grid .m05g-box h5{width:100%;margin:0 0 4px;font-size:.8rem;color:var(--text-2)}
+      #m05-grid .m05g-ax{font:600 .78rem var(--f-mono);color:var(--text-2);margin:4px 0}
+      #m05-grid .m05g-fb{margin-top:10px;font-size:.92rem}
+      #m05-grid .m05g-fb li{margin:3px 0}
+    </style>
+    <h4 style="margin-top:0">:ik-odamlar: 干系人地图：DLP项目</h4>
+    <div class="m05g-pool"></div>
+    <div class="m05g-ax">↑ 影响（权力）高</div>
+    <div class="m05g-q">
+      <div class="m05g-box" data-q="1"><h5>令其满意</h5></div>
+      <div class="m05g-box" data-q="0"><h5>重点管理</h5></div>
+      <div class="m05g-box" data-q="3"><h5>监控</h5></div>
+      <div class="m05g-box" data-q="2"><h5>随时告知</h5></div>
+    </div>
+    <div class="m05g-ax" style="text-align:right">利益高 →</div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn sm primary m05g-chk">检查</button> <button type="button" class="btn sm m05g-rs">重来</button> <span class="m05g-s" style="font-weight:600"></span></div>
+    <ul class="m05g-fb"></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-grid'); if(!w) return;
+    var Q=['重点管理','令其满意','随时告知','监控'];
+    var S=[
+      {t:'银行董事会主席（发起人）',q:0,e:'批准预算，并关心成果——关键角色。'},
+      {t:'信息安全部',q:0,e:'系统所有者和主要用户：权力和利益都高。'},
+      {t:'中央银行（监管机构）',q:1,e:'影响力极大，但对你们的DLP项目并不日常关注——通过展示合规来令其满意。'},
+      {t:'内部审计部门',q:1,e:'可以叫停项目（权力），但在过程中不活跃。'},
+      {t:'分行员工（邮件和USB将受限）',q:2,e:'他们的工作习惯会改变——利益高，但对决策的影响小。需要解释和培训。'},
+      {t:'工会',q:2,e:'员工监控与其相关；影响有限，但公开告知可以预防纠纷。'},
+      {t:'办公设备供应商',q:3,e:'与项目几乎没有关系——只需关注。'},
+      {t:'银行的普通客户',q:3,e:'不直接参与；DLP对他们不可见。偶尔关注即可。'}
+    ];
+    var pool=w.querySelector('.m05g-pool'), sel=null, pos={};
+    function chip(i){ var c=document.createElement('span'); c.className='m05g-chip'; c.textContent=S[i].t; c.dataset.i=i; c.addEventListener('click',function(ev){ ev.stopPropagation(); Array.prototype.forEach.call(w.querySelectorAll('.m05g-chip'),function(x){x.classList.remove('sel');}); sel=c; c.classList.add('sel'); }); return c; }
+    function reset(){ pool.innerHTML=''; Array.prototype.forEach.call(w.querySelectorAll('.m05g-box .m05g-chip'),function(x){x.remove();}); pos={}; sel=null; var ord=S.map(function(_,i){return i;}).sort(function(){return Math.random()-.5;}); ord.forEach(function(i){ pool.appendChild(chip(i)); }); w.querySelector('.m05g-fb').innerHTML=''; w.querySelector('.m05g-s').textContent='已放置：0 / '+S.length; }
+    Array.prototype.forEach.call(w.querySelectorAll('.m05g-box'),function(b){ b.addEventListener('click',function(){ if(!sel) return; sel.classList.remove('sel','ok','no'); b.appendChild(sel); pos[sel.dataset.i]=+b.dataset.q; sel=null; w.querySelector('.m05g-s').textContent='已放置：'+Object.keys(pos).length+' / '+S.length; }); });
+    w.querySelector('.m05g-chk').addEventListener('click',function(){
+      var fb=w.querySelector('.m05g-fb'), n=0, h='';
+      if(Object.keys(pos).length<S.length){ fb.innerHTML='<li>请先放置全部 '+S.length+' 个干系人。</li>'; return; }
+      Array.prototype.forEach.call(w.querySelectorAll('.m05g-box .m05g-chip'),function(c){ var i=+c.dataset.i, ok=pos[i]===S[i].q; c.classList.toggle('ok',ok); c.classList.toggle('no',!ok); if(ok) n++; else h+='<li><b>'+S[i].t+'</b> → '+Q[S[i].q]+'. '+S[i].e+'</li>'; });
+      fb.innerHTML=(n===S.length?'<li>:ik-kubok: 全部正确！现在可以为每个象限制定沟通计划了。<span class="xp">+25 XP</span></li>':'<li><b>正确： '+n+' / '+S.length+'.</b> Xatolar izohi:</li>'+h);
+    });
+    w.querySelector('.m05g-rs').addEventListener('click',reset);
+    reset();
+  })();
+  </script>
+  <div class="callout note"><span class="ct">提醒</span><p>矩阵不是静态快照。在项目过程中各方的位置会变化：例如，如果员工投诉增多，工会的影响力可能上升，进入“重点管理”象限。因此登记册要定期更新。</p></div>
+</section>
+
+<section class="sec" data-toc="项目经理" data-sub="主题5.3">
+  <h2>任命项目负责人及对其的要求</h2>
+  <p class="lead-p">项目经理（project manager，PM）是被任命带领团队实现项目目标的人。通常由<b>发起人</b>任命，这项任命以及经理的权限写在<b>项目章程</b>中。PMBOK也建议尽早任命经理，最好在编制章程期间。</p>
+
+  <h3>谁是谁？发起人、经理、产品负责人</h3>
+  <div class="table-wrap"><div class="cap">表5.5 项目中的主要领导角色</div>
+  <table><thead><tr><th>角色</th><th>核心问题</th><th>职责</th><th>DLP项目中是谁？</th></tr></thead><tbody>
+    <tr><td>发起人（sponsor）</td><td>“为什么需要这个项目，值得花这笔钱吗？”</td><td>商业论证、预算、批准章程、排除障碍</td><td>银行董事会成员</td></tr>
+    <tr><td>项目经理（PM）</td><td>“怎样按时、按预算、保质量地完成？”</td><td>计划、团队、风险、沟通、汇报</td><td>从信息安全部任命的经理</td></tr>
+    <tr><td>产品负责人（product owner，Scrum）</td><td>“先做什么能带来更多价值？”</td><td>需求清单（backlog）和优先级</td><td>如采用Agile——业务方的代表</td></tr>
+    <tr><td>职能经理</td><td>“我的员工的时间都花到哪儿去了？”</td><td>分配员工、专业质量</td><td>IT部门负责人</td></tr>
+  </tbody></table></div>
+
+  <h3>对项目经理的要求</h3>
+  <p>国际标准期望经理具备三类能力。PMI在2022年更新的<b>人才三角</b>（PMI Talent Triangle）与IPMA的<b>ICB4</b>标准在内容上相近：</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>工作方法</h4><p><b>Ways of Working</b>（PMI）/ <b>Practice</b>（IPMA）：计划、WBS、进度、风险、预算、质量；了解预测型、Agile和混合方法。</p></div>
+    <div class="feature"><div class="ic">2</div><h4>人际技能</h4><p><b>Power Skills</b> / <b>People</b>：领导力、沟通、谈判、化解冲突、激励、情商。</p></div>
+    <div class="feature"><div class="ic">3</div><h4>理解业务</h4><p><b>Business Acumen</b> / <b>Perspective</b>：战略、法规、组织文化、项目对业务的影响。</p></div>
+  </div>
+  <p>IPMA ICB4为项目经理共规定了<b>28个能力要素</b>：“Perspective”领域5个，“People”领域10个，“Practice”领域13个。在信息安全项目中，还要加上<b>领域知识</b>：经理不必是专家，但如果不懂ISO/IEC 27001、风险评估和事件响应的逻辑，就无法与团队“说同一种语言”。</p>
+
+  <div class="table-wrap"><div class="cap">表5.6 项目管理的国际认证（概览）</div>
+  <table><thead><tr><th>认证</th><th>颁发机构</th><th>面向人群</th></tr></thead><tbody>
+    <tr><td>CAPM、PMP</td><td>PMI（美国）</td><td>CAPM面向初学者；PMP面向有项目管理经验的专业人员</td></tr>
+    <tr><td>PRINCE2 Foundation / Practitioner</td><td>PeopleCert（AXELOS体系）</td><td>采用PRINCE2方法的人员，尤其是欧洲和公共部门</td></tr>
+    <tr><td>IPMA A、B、C、D级</td><td>IPMA及各国协会</td><td>D——知识水平；从C到A，经验和责任递增</td></tr>
+    <tr><td>PSM、CSM</td><td>Scrum.org、Scrum Alliance</td><td>面向Scrum Master角色</td></tr>
+  </tbody></table></div>
+
+  <h3>权限：经理自己能决定什么？</h3>
+  <p>在提出要求的同时，还必须授予经理<b>权限</b>——否则有责任而无能力。章程中通常写明：选择或提名团队成员的权利，在规定限额内使用预算，自行批准工期和范围的小变更，以及把重大变更提交指导委员会的程序。</p>
+  <div class="w-match" data-title="角色及其工作"><script type="application/json">
+  [["Homiy","签署项目章程并拨付预算"],["项目经理","管理日常计划并跟踪风险"],["指导委员会","批准从一个阶段进入下一个阶段"],["产品负责人","按优先级排列需求清单"],["职能经理","从自己部门抽调员工"]]
+  </script></div>
+  <div class="w-quiz" data-title="选择经理：3种情形"><script type="application/json">
+  [{"q":"建设SOC的项目有两位候选人：A——强大的SIEM工程师，但从未带过团队；B——成功管理过两个IT项目，对安全有一般性了解。谁更适合章程？","o":["B，而A作为技术负责人加入团队","A，因为技术知识最重要","两人轮流","都不行，只能请外部顾问"],"a":0,"e":"项目经理的主要工作是管理。强大的工程师作为技术负责人（tech lead）更有用。"},
+   {"q":"经理已任命，但每次采购都需要4位部门负责人签字。这属于哪种结构，问题在哪里？","o":["职能型或弱矩阵——有责任，没有权限","项目型——经理非常强势","强矩阵——没有问题","Agile——不需要签字"],"a":0,"e":"必须在章程中明确规定权限，否则经理会变成“协调人”。"},
+   {"q":"PMI人才三角2022年的构成是什么？","o":["Ways of Working、Power Skills、Business Acumen","Time、Cost、Scope","Plan、Do、Check","People、Process、Technology"],"a":0,"e":"Time–Cost–Scope是“铁三角”，不是能力。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="组建团队" data-sub="主题5.4">
+  <h2>组建团队</h2>
+  <p class="lead-p">把人聚到一个房间里，还不是团队。<b>团队</b>是拥有共同目标、相互依存的任务和共同责任的群体。组建团队包括三个问题：<b>需要哪些人</b>（角色和能力）、<b>谁负责什么</b>（RACI）以及<b>团队如何发展</b>（Tuckman阶段）。</p>
+
+  <h3>团队规模与构成</h3>
+  <p>随着团队成员增多，沟通渠道数量增长很快：n个人有<code>n(n−1)/2</code>条。5人团队有10条渠道，12人团队则有66条。因此《Scrum指南》（2020）建议团队通常保持在<b>10人及以下</b>；大型项目要拆成几个小团队。建设SOC项目的典型构成：项目经理、安全架构师、SIEM工程师、网络工程师、分析员（L1/L2）、文档与规程专家、发起人一方的业务代表。</p>
+
+  <h3>Belbin角色：谁“扮演”什么？</h3>
+  <p>英国研究者梅雷迪思·贝尔宾（Meredith Belbin）通过观察团队发现，在成功的团队里，人们除了职业角色之外，还承担着<b>行为角色</b>。著名的模型有9种角色，分为三组。</p>
+  <div class="table-wrap"><div class="cap">表5.7 Belbin团队角色</div>
+  <table><thead><tr><th>组</th><th>角色</th><th>优势</th><th>在项目中的作用</th></tr></thead><tbody>
+    <tr><td rowspan="3">思考型</td><td>创新者（Plant）</td><td>新想法</td><td>对问题提出非常规的解决办法</td></tr>
+    <tr><td>监督评估者（Monitor Evaluator）</td><td>批判性分析</td><td>客观比较各种方案</td></tr>
+    <tr><td>专家（Specialist）</td><td>深厚的知识</td><td>例如密码学或SIEM专家</td></tr>
+    <tr><td rowspan="3">行动型</td><td>推进者（Shaper）</td><td>压力、干劲</td><td>推动团队前进</td></tr>
+    <tr><td>实干者（Implementer）</td><td>把计划付诸实施</td><td>有条不紊地执行</td></tr>
+    <tr><td>完美主义者（Completer Finisher）</td><td>注重细节</td><td>发现错误，守住期限</td></tr>
+    <tr><td rowspan="3">社交型</td><td>协调者（Co-ordinator）</td><td>聚焦目标</td><td>分配任务</td></tr>
+    <tr><td>团队合作者（Teamworker）</td><td>凝聚力</td><td>缓和冲突</td></tr>
+    <tr><td>资源调查者（Resource Investigator）</td><td>人脉</td><td>寻找外部伙伴、投资人</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">你知道吗？</span><p>Google的“亚里士多德项目”（Project Aristotle）研究了数百个内部团队，表明高效团队最重要的因素是<b>心理安全</b>：成员不怕犯错，也不怕问“傻”问题。这一概念由哈佛大学教授艾米·埃德蒙森（Amy Edmondson）作了学术论证。这在安全团队中尤其重要：没有什么比隐瞒事件的员工更危险了。</p></div>
+
+  <h3>Tuckman阶段：团队如何“成熟”？</h3>
+  <p>布鲁斯·塔克曼（Bruce Tuckman）在1965年描述了团队发展的四个阶段，1977年与詹森（Jensen）一起补充了第五个。每个阶段，经理的风格都会改变。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 700 200" role="img" aria-label="Tuckman阶段与绩效">
+      <g font-family="Manrope, sans-serif" font-size="12" text-anchor="middle">
+        <path d="M30,170 L680,170" stroke="currentColor" stroke-opacity=".4"/><path d="M30,170 L30,20" stroke="currentColor" stroke-opacity=".4"/>
+        <text x="40" y="18" fill="currentColor" font-size="11" text-anchor="start" opacity=".7">绩效</text>
+        <path d="M40,120 C100,110 130,150 200,150 C260,150 290,110 350,90 C420,65 470,45 560,42 C600,42 620,90 660,140" fill="none" stroke="#A78BFA" stroke-width="3"/>
+        <g fill="currentColor"><text x="95" y="190">Forming</text><text x="215" y="190">Storming</text><text x="345" y="190">Norming</text><text x="495" y="190">Performing</text><text x="640" y="190">Adjourning</text></g>
+        <g fill="#F59E0B" font-size="11"><text x="95" y="100">指导</text><text x="215" y="132">教练</text><text x="345" y="76">支持</text><text x="495" y="30">授权</text><text x="640" y="120">收尾、总结经验</text></g>
+      </g>
+    </svg>
+    <figcaption><b>图5.3。</b> Tuckman阶段。在震荡期（storming），绩效会暂时下降——这是正常现象。黄色——建议的经理风格</figcaption>
+  </figure>
+  <p>下面的游戏中有取自项目团队Telegram群的消息。每条消息都显示团队处于哪个阶段——请找出来。</p>
+  <div class="card" id="m05-tuck">
+    <style>
+      #m05-tuck .m05t-msg{padding:12px 14px;border-radius:14px 14px 14px 4px;background:var(--surface-2);border:1px solid var(--line);max-width:560px;line-height:1.45;min-height:56px}
+      #m05-tuck .m05t-who{font:600 .8rem var(--f-mono);color:var(--accent);margin-bottom:4px}
+      #m05-tuck .m05t-bt{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+      #m05-tuck .m05t-fb{padding:10px 12px;border-radius:12px;font-size:.92rem;display:none}
+      #m05-tuck .m05t-fb.ok{display:block;background:rgba(52,211,153,.12);border:1px solid var(--ok)}
+      #m05-tuck .m05t-fb.no{display:block;background:rgba(251,113,133,.12);border:1px solid var(--bad)}
+    </style>
+    <h4 style="margin-top:0">:ik-chat: “SOC_loyiha”群：团队处于哪个阶段？<span class="m05t-n" style="font:600 .85rem var(--f-mono);color:var(--text-2)"></span></h4>
+    <div class="m05t-msg"><div class="m05t-who"></div><div class="m05t-tx"></div></div>
+    <div class="m05t-bt"></div>
+    <div class="m05t-fb"></div>
+    <div class="row" style="margin-top:8px"><span class="m05t-s" style="font-weight:600"></span> <button type="button" class="btn sm m05t-nx">下一页 →</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-tuck'); if(!w) return;
+    var B=['Forming','Storming','Norming','Performing','Adjourning'];
+    var M=[
+      {w:'Dilnoza（分析员）',t:'大家好！我加入了SOC项目。我还没弄清楚谁负责什么，第一次会议什么时候开？',a:0,e:'大家刚刚认识，角色不清——形成期。经理必须给出明确的方向。'},
+      {w:'Sardor（SIEM工程师）',t:'怎么又是Wazuh？我建议用ELK，我的意见根本没人听！',a:1,e:'技术上和个人之间的冲突，争夺角色——震荡期。经理把冲突转为公开讨论。'},
+      {w:'Rahbar',t:'我们说定了：每周一开15分钟站会，代码必须经两个人审查后才合并。规则我已置顶。',a:2,e:'团队就规范达成了一致——规范期。'},
+      {w:'Javohir（网络）',t:'昨晚防火墙日志突然收不到了，我和Sardor自己搞定了，早上之前全部恢复。没打扰经理。',a:3,e:'团队独立、自我管理——执行期。经理授权。'},
+      {w:'Rahbar',t:'SOC已上线并移交运营部门。周五开“经验教训”会，然后大家一起聚餐致谢！',a:4,e:'项目结束，团队解散——解散期。记录经验教训很重要。'},
+      {w:'Malika（文档）',t:'不好意思，我是该写规程，还是帮Dilnoza整理事件清单？我的任务写在哪里？',a:0,e:'任务还没有明确分配——形成期。RACI矩阵正是在这里派上用场。'},
+      {w:'Sardor（SIEM工程师）',t:'如果期限再推迟，我就不干这个项目了。所有的活都落到我头上。',a:1,e:'工作量不均，不满被公开说出——震荡期。'},
+      {w:'Dilnoza（分析员）',t:'我为新来的实习生写了“L1分析员手册”，Javohir审核过——现在大家都以它为准。',a:2,e:'团队正在建立共同的标准和互助——规范期。'}
+    ];
+    var i=0, ball=0, done=false, bt=w.querySelector('.m05t-bt'), fb=w.querySelector('.m05t-fb');
+    B.forEach(function(n,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=n; b.addEventListener('click',function(){ if(done) return; done=true; var m=M[i], ok=k===m.a; if(ok) ball++; fb.className='m05t-fb '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: 正确！ ':':ik-xato: 答案：<b>'+B[m.a]+'</b>. ')+m.e; w.querySelector('.m05t-s').textContent='得分： '+ball+' / '+M.length; }); bt.appendChild(b); });
+    function show(){ var m=M[i]; done=false; w.querySelector('.m05t-who').textContent=m.w; w.querySelector('.m05t-tx').textContent=m.t; w.querySelector('.m05t-n').textContent=(i+1)+' / '+M.length; fb.className='m05t-fb'; w.querySelector('.m05t-s').textContent='得分： '+ball+' / '+M.length; }
+    w.querySelector('.m05t-nx').addEventListener('click',function(){ if(i<M.length-1){ i++; show(); } else { fb.className='m05t-fb ok'; fb.innerHTML=':ik-kubok: 最终得分：<b>'+ball+' / '+M.length+'</b>. '+(ball>=7?'你对团队的“气氛”把握得很好！<span class="xp">+20 XP</span>':'请再看一下Tuckman阶段表。'); } });
+    show();
+  })();
+  </script>
+
+  <h3>RACI：终结“这事本该谁来做？”的争论</h3>
+  <p>团队组建后，每项主要工作的角色在<b>RACI矩阵</b>中确定。基本规则：<b>每项工作恰好有一个A</b>（最终负责人）并且<b>至少有一个R</b>（执行人）。C和I是可选的，但忘记它们会引发项目中“没人告诉我”的冲突。</p>
+  <div class="table-wrap"><div class="cap">表5.8 SOC项目的RACI示例</div>
+  <table><thead><tr><th>工作</th><th>发起人</th><th>项目经理</th><th>安全架构师</th><th>SIEM工程师</th><th>IT部门</th></tr></thead><tbody>
+    <tr><td>批准项目章程</td><td>A</td><td>R</td><td>C</td><td>—</td><td>I</td></tr>
+    <tr><td>设计SOC架构</td><td>I</td><td>A</td><td>R</td><td>C</td><td>C</td></tr>
+    <tr><td>安装并配置SIEM</td><td>—</td><td>A</td><td>C</td><td>R</td><td>R</td></tr>
+    <tr><td>事件响应规程</td><td>I</td><td>A</td><td>R</td><td>C</td><td>I</td></tr>
+  </tbody></table></div>
+  <p>你将在第5次实践课上亲自编制RACI并进行自动检查。</p>
+</section>
+
+<section class="sec" data-toc="准备文件" data-sub="主题5.5">
+  <h2>准备必要的文件</h2>
+  <p class="lead-p">形成阶段以若干文件收尾。它们的作用是把口头约定变成<b>书面且经批准的</b>状态。“我们谈过的”这句话，在审计中和纠纷中都不管用。</p>
+  <div class="table-wrap"><div class="cap">表5.9 形成阶段的文件</div>
+  <table><thead><tr><th>文件</th><th>内容</th><th>编制人</th><th>批准人</th></tr></thead><tbody>
+    <tr><td>项目构想（concept note）</td><td>问题、想法、预期成果、大致预算——2–5页</td><td>发起人 / 工作组</td><td>管理层（初步认可）</td></tr>
+    <tr><td>商业论证（business case）</td><td>为什么需要项目：备选方案、收益、成本、风险</td><td>工作组，代表发起人</td><td>发起人 / 指导委员会</td></tr>
+    <tr><td>项目章程（charter）</td><td>目标、边界、主要成果、期限、预算上限、经理及其权限</td><td>项目经理或工作组</td><td>发起人</td></tr>
+    <tr><td>干系人登记册</td><td>名单、角色、权力/利益、期望、参与策略</td><td>项目经理</td><td>内部文件</td></tr>
+    <tr><td>关于工作组 / 团队的命令</td><td>构成、角色、工作时间占比</td><td>人事部门</td><td>组织负责人</td></tr>
+    <tr><td>RACI矩阵</td><td>按工作 × 角色划分的责任</td><td>项目经理</td><td>与团队商定</td></tr>
+    <tr><td>保密协议（NDA）</td><td>保护项目中披露的信息</td><td>法务部门</td><td>各方签署</td></tr>
+    <tr><td>Kick-off会议纪要</td><td>项目正式启动，商定的规则</td><td>项目经理</td><td>参与者</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">在信息安全项目中</span><p>在形成阶段，项目文件本身就可能是<b>机密</b>的：网络拓扑图、漏洞清单、风险登记册。因此文件的存放位置、访问权限和NDA要在第一周内解决——别让把网络拓扑图丢进公开Telegram群成为“项目的第一起事件”。</p></div>
+
+  <h3>项目章程的内容</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">必备部分</h4><ul class="clean">
+      <li>项目名称和目标（SMART）</li><li>商业论证和问题简述</li><li>主要成果（deliverables）和边界：什么<b>不包括</b></li><li>关键日期（里程碑，milestones）</li><li>预算上限</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">管理部分</h4><ul class="clean">
+      <li>发起人和项目经理，经理的权限</li><li>主要干系人</li><li>高层风险和假设</li><li>成功标准（验收条件）</li><li>批准签字</li></ul></div>
+  </div>
+  <div class="w-order" data-title="请把形成阶段的步骤排序" data-desc="大学SOC项目的形成。请把步骤排成正确顺序。"><script type="application/json">
+  ["识别问题并绘制问题树","确定项目主题和SMART目标","组建工作组并识别干系人","编制构想和商业论证","发起人任命项目经理并批准章程","组建团队并商定RACI矩阵","召开kick-off会议"]
+  </script></div>
+  <div class="callout info"><span class="ct">在乌兹别克斯坦的背景下</span><p>在国家和国际资助竞赛中，文件通常按竞赛主办方规定的<b>表格</b>提交，往往通过电子系统；其内容与构想、商业论证和章程的逻辑十分相似。申请IT Park入驻资格的创业公司，同样要说明项目实质、团队和商业计划。具体的表格和要求务必以竞赛现行规定为准——它们每年都可能变化。</p></div>
+</section>
+
+<section class="sec" data-toc="常见错误" data-sub="注意">
+  <h2>常见错误</h2>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
+    <tr><td>主题是技术名称（“引入区块链”）</td><td>没有问题，成果无法衡量</td><td>从问题出发：“借助……解决……问题”</td></tr>
+    <tr><td>没有发起人的项目</td><td>预算、资源和决策都停滞</td><td>有明确的发起人签署章程</td></tr>
+    <tr><td>因为是“最好的专家”而被任命为经理</td><td>技术工作和管理都变慢</td><td>按管理能力选人，让专家担任tech lead</td></tr>
+    <tr><td>责任没有写明，“人人有责”</td><td>实际上没人负责</td><td>RACI：每项工作一个A</td></tr>
+    <tr><td>只登记了“讨喜的”干系人</td><td>监管机构或工会最后叫停项目</td><td>Mendelow矩阵，也要登记反对者</td></tr>
+    <tr><td>把震荡期理解为“团队不行”</td><td>无谓的人员更换，信任丧失</td><td>Storming是正常阶段；管理好冲突</td></tr>
+    <tr><td>边界（不包括什么）没有写明</td><td>“Scope creep”——范围失控地扩大</td><td>章程中设“不属于项目”部分</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="巩固" data-sub="练习">
+  <h2>巩固</h2>
+  <div class="minut"><h4>// 1分钟记住要点</h4><ol>
+    <li>形成 = 想法 → 主题 → 工作组 → 经理 → 团队 → 文件（章程）。</li>
+    <li>主题从问题开始；目标要SMART。</li>
+    <li>结构决定经理的权限：职能型 → 矩阵型 → 项目型。</li>
+    <li>干系人：权力 × 利益 → 4种策略。</li>
+    <li>经理 = 工作方法 + 人际技能 + 理解业务；权限写在章程里。</li>
+    <li>团队：Belbin角色、Tuckman阶段、RACI（一个A）。</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-raketa:</span><b>创业公司</b>三位创始人——项目型结构。第一份“文件”是协议：股份、角色，以及谁做哪些决定。</div>
+    <div><span class="e">:ik-bino:</span><b>州政府项目</b>工作组以命令方式成立，指导委员会由副职领导主持——典型的矩阵型。</div>
+    <div><span class="e">:ik-qalqon:</span><b>SOC</b>经理——管理者，技术负责人——SIEM专家，发起人——高层。角色一旦混淆，项目就会变慢。</div>
+  </div>
+  <div class="w-match" data-title="概念与内容"><script type="application/json">
+  [["Mendelow矩阵","按权力和利益对干系人分类"],["问题树","展示原因和后果，并转化为目标"],["项目章程","正式批准项目，并授予经理权限"],["Tuckman模型","团队发展阶段"],["Belbin模型","团队中的行为角色"],["RACI","按工作 × 角色划分责任的表格"]]
+  </script></div>
+  <div class="w-tf" data-title="对还是错？"><script type="application/json">
+  [{"s":"在强矩阵结构中，项目经理的权限比在职能型结构中更大。","a":true,"e":"权限按职能型 → 弱矩阵 → 平衡矩阵 → 强矩阵 → 项目型的顺序递增。"},
+   {"s":"在RACI矩阵中，一项工作有两个A更好——更可靠。","a":false,"e":"两个A就是责任分摊；最后没人负责。"},
+   {"s":"在storming阶段，绩效可能暂时下降。","a":true,"e":"冲突和争夺角色是正常现象；经理要当教练。"},
+   {"s":"项目章程通常由项目团队的普通成员批准。","a":false,"e":"章程由发起人（或指导委员会）批准。"},
+   {"s":"在问题树中，后果会变成项目的总体目标（影响）。","a":true,"e":"把后果倒过来，就形成长期影响。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="结业测试" data-sub="检测">
+  <h2>结业测试</h2>
+  <div class="w-quiz" data-title="第5讲结业测试"><script type="application/json">
+  [{"q":"PMBOK第6版的过程组中，哪一个正式启动项目？","o":["Initsiatsiya","Rejalashtirish","执行","收尾"],"a":0,"e":"启动时编制章程并识别干系人。"},
+   {"q":"哪份文件授予项目经理使用资源的权限？","o":["项目章程","干系人登记册","Kick-off纪要","NDA"],"a":0,"e":"章程正式批准项目，并确定经理的权限。"},
+   {"q":"哪个目标最接近SMART？","o":["6个月内，把到达用户的企业邮箱钓鱼邮件比例降低80%","让邮箱更安全","彻底消灭网络钓鱼","安装最先进的过滤器"],"a":0,"e":"有明确的对象、衡量标准、现实的水平和期限。"},
+   {"q":"在问题树中，把原因倒过来会变成什么？","o":["项目任务","总体目标","Xavflarga","预算科目"],"a":0,"e":"原因 → 任务；核心问题 → 项目目的。"},
+   {"q":"对影响力高但对项目兴趣低的干系人，应如何应对？","o":["令其满意","重点管理","随时告知","忽略"],"a":0,"e":"Mendelow矩阵：keep satisfied。"},
+   {"q":"在PRINCE2中，“项目准备”过程的主要成果是什么？","o":["项目简报（project brief）","结项报告","阶段计划","经验教训日志"],"a":0,"e":"Brief依据mandate编制；PID在其后的启动过程中编制。"},
+   {"q":"在IPMA ICB4中，项目经理的能力分为哪三个领域？","o":["Perspective、People、Practice","Plan、Do、Check","Time、Cost、Quality","Strategy、Tactics、Operations"],"a":0,"e":"共28个要素：5 + 10 + 13。"},
+   {"q":"12人团队有多少条沟通渠道？","o":["66","24","132","144"],"a":0,"e":"n(n−1)/2 = 12·11/2 = 66。"},
+   {"q":"团队成员就相互之间的工作规则达成一致，是哪个阶段？","o":["Norming","Forming","Storming","Adjourning"],"a":0,"e":"规范期（Norming）——建立规则和标准。"},
+   {"q":"RACI的基本规则是什么？","o":["每项工作恰好有一个A，至少有一个R","每项工作中所有人都是I","A和R必须始终是不同的人","没有C，表就是错的"],"a":0,"e":"一个最终负责人和至少一个执行人；A和R也可以是同一个人。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="复习题" data-sub="问答">
+  <h2>复习题</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>项目的形成阶段涵盖生命周期的哪一部分？</summary><p>从想法和主题，到章程获批、团队组建完毕并召开kick-off为止的部分：PMBOK中的启动，PRINCE2中的“Starting up”和“Initiating”过程。</p></details>
+    <details class="qa"><summary>项目主题来自哪些来源？</summary><p>问题或需求、组织战略、法规要求、资助征集、客户委托、技术机遇。</p></details>
+    <details class="qa"><summary>问题树是怎样构建的，又怎样转化为目标树？</summary><p>中间是核心问题，下方是原因，上方是后果。把负面句子转成正面：原因 → 任务，问题 → 项目目的，后果 → 总体目标。</p></details>
+    <details class="qa"><summary>请举例说明SMART标准。</summary><p>具体、可衡量、可实现、相关、有时限。例如：“6个月内，把大学网络中攻击的平均发现时间从72小时缩短到4小时。”</p></details>
+    <details class="qa"><summary>工作组、指导委员会和项目团队有什么区别？</summary><p>工作组把想法变成项目（构想、章程草案）；委员会批准战略决策和各阶段；团队执行已批准项目的工作。</p></details>
+    <details class="qa"><summary>组织结构如何影响项目经理的权限？</summary><p>职能型结构中几乎没有权限，矩阵型中逐级增加，项目型结构中经理完全掌控资源和预算。</p></details>
+    <details class="qa"><summary>请说出Mendelow矩阵的四种策略。</summary><p>重点管理（权力和利益都高）、令其满意（权力高、利益低）、随时告知（权力低、利益高）、监控（两者都低）。</p></details>
+    <details class="qa"><summary>对项目经理有哪些要求？</summary><p>PMI三角：工作方法、人际技能、理解业务（IPMA：Practice、People、Perspective）；领域知识；证书（PMP、PRINCE2、IPMA）为加分项；权限在章程中确定。</p></details>
+    <details class="qa"><summary>在Tuckman各阶段，经理的风格如何变化？</summary><p>Forming——指导，Storming——教练，Norming——支持，Performing——授权，Adjourning——收尾并收集经验教训。</p></details>
+    <details class="qa"><summary>形成阶段要准备哪些文件？</summary><p>构想、商业论证、项目章程、干系人登记册、关于团队的命令、RACI矩阵、NDA、kick-off纪要。</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="自主学习" data-sub="任务">
+  <h2>自主学习</h2>
+  <p>课程大纲中的自主学习主题：<b>“项目的形成阶段。国家对项目的支持与管理。”</b>（9学时）。</p>
+  <ol class="num-list">
+    <li>针对你所选方案的项目，绘制问题树（至少3个原因、2个后果），并把它转化为目标树。</li>
+    <li>写出项目主题和SMART目标；说明SMART的每个字母是如何满足的。</li>
+    <li>把至少8个干系人放入Mendelow矩阵，并为每个写一项沟通措施。</li>
+    <li>选择组织结构并写出项目经理的权限（3–5条）；编制团队构成和RACI（至少5项工作 × 5个角色）。</li>
+    <li>通过官方来源（gov.uz、lex.uz）研究乌兹别克斯坦国家支持创新项目的形式（创新发展署竞赛、IT Park入驻资格、大学孵化器等），并论证其中适合你项目的一种。数字和日期只能引自官方来源，并附上链接。</li>
+  </ol>
+  <div class="w-variant" data-title="个人作业：项目"><script type="application/json">
+  ["为大学建设安全监控中心（SOC）","在商业银行引入DLP（防数据泄露）系统","对州政府的信息系统进行安全审计","面向小微企业的云端钓鱼过滤器创业项目","面向学校的网络卫生学习平台","面向诊所的患者数据加密与访问控制系统","面向网店的支付欺诈检测（反欺诈）模块","在大学学生门户中引入双因素认证","面向物流公司的备份与灾难恢复（DR）项目","面向电信运营商的反SIM卡更换欺诈服务","为IT Park入驻企业引入安全软件开发流程（DevSecOps）","保护城市视频监控系统摄像头免受漏洞攻击的项目"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
+  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>问题树逻辑正确，并正确转化为目标树</td><td>1</td></tr>
+    <tr><td>主题和目标完全符合SMART标准</td><td>1</td></tr>
+    <tr><td>干系人分类完整正确，沟通措施明确</td><td>1</td></tr>
+    <tr><td>结构、经理权限和RACI（一个A规则）正确</td><td>1</td></tr>
+    <tr><td>国家支持形式有官方来源作为依据</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="小结" data-sub="总结">
+  <h2>小结</h2>
+  <div class="takeaways">
+    <div><b>形成阶段</b>项目的命运在最初几周决定：目标、发起人、经理、团队、文件。</div>
+    <div><b>主题</b>从问题开始；问题树 → 目标树。</div>
+    <div><b>SMART</b>具体、可衡量、可实现、相关、有时限的目标。</div>
+    <div><b>工作组</b>把想法变成项目；结构类型决定经理的权限。</div>
+    <div><b>干系人</b>权力 × 利益：管理、令其满意、告知、监控。</div>
+    <div><b>项目经理</b>管理能力 + 领域知识；权限写在章程中。</div>
+    <div><b>团队</b>Belbin角色、Tuckman阶段、RACI和心理安全。</div>
+    <div><b>文件</b>构想 → 商业论证 → 章程 → 登记册 → RACI → kick-off。</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>你的本课成绩</h2>
+  <p style="color:var(--text-2);margin:0">成绩保存在此浏览器中。请阅读所有章节，完成练习和任务。</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>我的笔记</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
+</section>
+<nav class="pager"><a class="prev" href="04_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html"><small>← 上一课</small><b>讲座 4. 创新项目与初创项目；国外：国际性、合作性项目及其对创新的影响</b></a><a class="next" href="06_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"><small>下一课 →</small><b>讲座 6. 项目的创新方法及其成果分析</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《创新与项目管理》课程大纲（ILB1204）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'il26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'il26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('il26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('il26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'章节'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' 个章节'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('标签页 '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'测试','检验你的知识');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">问题 '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>正确！</b> ':'<b>错误。</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← 上一页'); var nextBtn=el('button','btn sm primary','下一页 →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'结果':'下一页 →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'测试'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'优秀！你已经很好地掌握了本主题。':p>=71?'成绩不错。回顾一下你答错的题目。':p>=56?'及格。请再读一遍本主题。':'请重新阅读本主题，然后再做一次测试。';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' 个正确答案（共 '+data.length+' 题）</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ 重做</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='上次成绩：'+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'正确 / 错误','这个说法正确吗？');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">正确</button><button class="btn sm" type="button" data-v="0">错误</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'正确':'错误')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'正确/错误'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ 再来'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'匹配','配对');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','先点击左列中的一项，再点击右列中与之对应的一项。'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('请先从左列中选择'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太棒了！</b> 全部配对完成。错误次数：'+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'匹配'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+'JSON 错误';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">哪个键？</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>正确：<b>'+right+'</b> / '+total+'</span><span>连对：<b>'+streak+'</b></span><span>最佳：<b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'快捷键'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'界面导览','点击各个圆点进行了解');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>选择一个圆点</b><p>点击图片上带编号的圆点——每个元素的作用会显示在这里。</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' 已学习'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'个人任务','查找你的题目');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">你在点名册中的序号：</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="例如 7"><button class="btn primary sm" type="button">显示</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('请输入数字');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">你的题目 — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' 号：按列表循环，对应第 '+(k+1)+' 题。</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','已完成'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'已完成'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' 分'):(n+' / '+items.length+' 已完成'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' 分</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">开始</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='继续';return;} bs[0].textContent='暂停'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='开始';toast('⏰ 时间到！');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='开始'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='正在保存…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ 已保存'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>已读章节</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>已完成的练习</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>练习总成绩</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>已完成的实践步骤</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('要删除本课的所有成绩和标记吗？')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='已完成：<b>'+d+' / '+data.length+'</b>'+(p?' · 预测正确：<b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'实验预测'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'全部收起':'全部展开'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>实验 '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ 任务——动手完成</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ 观察</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? 先做预测</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ 结果</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 为什么会这样？——解释</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ 再试一次</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: 我的观察与结论</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 查看结果与解释</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'已完成')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('先做预测，学习效果更好。仍要打开解释吗？')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'已完成'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+
+</body>
+</html>
