@@ -614,8 +614,8 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "ilb", "title": "项目的类型及其本质，基础性项目与应用性项目", "lead": "讲座中我们学习了项目类型和 TRL 阶梯。今天动手实践：您将按多个标准对项目分类，在三重约束模拟器中找到“工期 — 预算 — 范围”的折中方案，在生成器中编制项目章程（charter），并在自动评分的任务中完成条件预算与范围计算。在 Boss 关卡中，您将编写大学 SOC 实验室项目的章程测算。", "duration": "2 个学时（80 分钟）", "goals": ["你能够同时按范围、工期、资金来源和 R&D 类型对项目分类", "你能够按目标、成果、TRL 和文件区分基础研究项目与应用项目，并用例子加以论证", "你能够用计算展示三重约束（范围、工期、成本）之间的折中", "你能够完整编制带有 SMART 目标的项目章程（charter）", "你能够编写简化预算和范围计算的程序", "你能够完成至少 7 个自动评分的任务"], "plan": ["项目的类型及其本质，基础性项目与应用性项目"], "file": "03_Loyihalarning_turlari_va_ularning_mohiyati_Fundamental_va_ama.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">IPM</span><span>创新与项目管理</span></a>
-  <span class="crumb">/ 实践课 / 实践课3</span>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>创新与项目管理</span></a>
+  <span class="crumb">/ 实践课 / 实践课 3</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -635,7 +635,7 @@ code{color:var(--accent)}
   <h1>项目的类型及其本质，基础性项目与应用性项目</h1>
   <p class="lead">讲座中我们学习了项目类型和 TRL 阶梯。今天动手实践：您将按多个标准对项目分类，在三重约束模拟器中找到“工期 — 预算 — 范围”的折中方案，在生成器中编制项目章程（charter），并在自动评分的任务中完成条件预算与范围计算。在 Boss 关卡中，您将编写大学 SOC 实验室项目的章程测算。</p>
   <div class="meta">
-    <span class="chip">:ik-kitob: <b>实践课3</b></span>
+    <span class="chip">:ik-kitob: <b>实践课 3</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">:ik-raketa: <b>创业案例</b> · 项目模拟器</span>
     <span class="chip">⚡ 分类、计算、成文</span>
@@ -647,7 +647,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"项目章程（charter）","d":"正式启动项目并授权负责人的简短文件：目标、成果、工期、预算、利益相关方、主要风险。"},
    {"t":"发起人（sponsor）","d":"为项目提供资金并在管理层面支持项目的个人或组织。"},
@@ -661,8 +661,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <div class="table-wrap"><div class="cap">表 3.1. 分类“小抄”</div>
   <table><thead><tr><th>标准</th><th>问题</th><th>回答选项</th></tr></thead><tbody>
     <tr><td>R&amp;D 类型</td><td>成果是什么？</td><td>知识 → 基础研究；方法/样品 → 应用；产品已上市/已落地 → 创新</td></tr>
@@ -672,7 +672,7 @@ code{color:var(--accent)}
     <tr><td>客户</td><td>成果给谁？</td><td>内部或外部</td></tr>
   </tbody></table></div>
   <div class="callout note"><span class="ct">条件分类（用于本课的计算）</span><p>正式的范围界限因机构和项目而异。本课采用如下<b>条件</b>规则：预算<b>达到或超过 5000 百万苏姆</b>或工期<b>超过 36 个月</b>——大型；预算<b>低于 500 百万苏姆</b>且工期<b>不超过 12 个月</b>——小型；其余——中型。</p></div>
-  <div class="w-tf" data-title="热身：4 个判断"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"同一个项目可以同时是“应用”“基金资助”和“中型”。","a":true,"e":"每个标准都是独立的：R&amp;D 类型、来源、范围。"},
    {"s":"基础研究项目的主要成果是售出的许可证数量。","a":false,"e":"基础研究的成果是知识：论文、模型、理论结果。"},
    {"s":"项目章程正式启动项目并授权负责人。","a":true,"e":"在 PMBOK 中，Project Charter 承担的正是这一职能。"},
@@ -697,7 +697,7 @@ code{color:var(--accent)}
   <table><thead><tr><th>标准</th><th>基础研究方案</th><th>应用方案</th></tr></thead><tbody>
     <tr><td>目标</td><td>建立加密恶意通信痕迹的数学模型</td><td>研发并测试企业网络中的 C2 通信检测模块</td></tr>
     <tr><td>TRL</td><td>1 → 3</td><td>3 → 6</td></tr>
-    <tr><td>工期</td><td>36 个月</td><td>18 个月</td></tr>
+    <tr><td>期限</td><td>36 个月</td><td>18 个月</td></tr>
     <tr><td>结果</td><td>论文、模型</td><td>原型、证书、应用证明</td></tr>
   </tbody></table></div>
 
@@ -811,7 +811,7 @@ code{color:var(--accent)}
       Q.push([xv.length>=2,'至少 2 项风险（'+xv.length+' 项）']);
       Q.push([v.mt.split(',').filter(function(x){return x.trim();}).length>=3,'至少 3 个利益相关方']);
       var ok=Q.filter(function(q){return q[0];}).length;
-      var rows=[['项目名称',v.nom],['发起人 / 客户',v.homiy],['项目负责人',v.rahbar],['项目类型',TN[v.tur]+' (TRL '+t1+' → '+t2+')'],['工期',v.oy+' oy'],['Byudjet',v.pul+' 百万苏姆'],['Maqsad',v.maqsad],['主要成果',nat.map(esc).join('<br>')],['主要风险',xv.map(esc).join('<br>')],['利益相关方',v.mt]];
+      var rows=[['项目名称',v.nom],['发起人 / 客户',v.homiy],['项目负责人',v.rahbar],['项目类型',TN[v.tur]+' (TRL '+t1+' → '+t2+')'],['期限',v.oy+' oy'],['Byudjet',v.pul+' 百万苏姆'],['Maqsad',v.maqsad],['主要成果',nat.map(esc).join('<br>')],['主要风险',xv.map(esc).join('<br>')],['利益相关方',v.mt]];
       w.querySelector('.a03-out').innerHTML='<div class="a03-doc"><h4>项目章程</h4><table>'+rows.map(function(r,i){ return '<tr><td>'+r[0]+'</td><td>'+(i===7||i===8?r[1]:esc(r[1]))+'</td></tr>'; }).join('')+'</table></div><ul class="a03-q">'+Q.map(function(q){ return '<li class="'+(q[0]?'ok':'no')+'">'+(q[0]?'✓ ':'✗ ')+q[1]+'</li>'; }).join('')+'</ul><p style="font-weight:700;margin-top:8px">质量： '+ok+' / '+Q.length+(ok===Q.length?' :ik-kubok: 章程已可提交批准！<span class="xp">+25 XP</span>':'')+'</p>';
     });
   })();
@@ -826,8 +826,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="独立任务" data-sub="巩固练习">
-  <h2>独立任务</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">8 个任务，由易到难。代码任务中，请不带提示文字地写 <code>input()</code>，然后点击“检查”按钮。</p>
 
   <div class="w-match" data-title="1. 项目及其 R&amp;D 类型"><script type="application/json">
@@ -902,7 +902,7 @@ print("Ustama:", ustama)
 print("Jami:", bevosita + ustama)
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="7. 三重约束计算器" data-desc="输入：分行数 f 和团队人数 n（整数）。模拟器公式：效率 = 1 − 0.04·(n − 1)；月数 = 12·f / (n·效率) / 21；成本 = n·月数·15 + 8·f。输出两行：«Muddat: X oy»（工期：X 个月）和 «Xarajat: Y mln»（成本：Y 百万），均保留 1 位小数（:.1f）。第三行：若所有条件（f ≥ 30，月数 ≤ 4，成本 ≤ 600）都满足，输出 «Mos»（合适），否则输出 «Mos emas»（不合适）。" data-stdin="30\n7">
+  <div class="w-py" id="py-4" data-title="7. 三重约束计算器" data-desc="输入分支机构数 f 和团队人数 n（整数）。模拟器公式：效率 = 1 − 0.04·(n − 1)；月数 = 12·f / (n·效率) / 21；费用 = n·月数·15 + 8·f。输出两行：«Muddat: X oy» 和 «Xarajat: Y mln»（均保留 1 位小数，:.1f）。第三行：如果条件（f ≥ 30、月数 ≤ 4、费用 ≤ 600）全部满足输出 «Mos»，否则输出 «Mos emas»。" data-stdin="30\n7">
   <script type="text/plain" class="kod">
 f = int(input())
 n = int(input())
@@ -999,7 +999,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"项目章程（charter）起什么作用？","o":["正式启动项目并授权负责人","是最终财务报告","只统计团队成员","取代合同"],"a":0,"e":"Project Charter 是项目的“出生证明”。"},
    {"q":"在模拟器中，为了在 4 个月内完成 40 家分行而扩大团队，会发生什么？","o":["工期缩短，但预算超过 6 亿","所有条件都满足","成本下降","工期不变"],"a":0,"e":"三重约束的矛盾：工期 ↓ → 成本 ↑。"},
    {"q":"哪个 TRL 区间是基础研究项目的典型区间？","o":["1–3","4–6","7–9","只有 9"],"a":0,"e":"基本原理与概念验证。"},
@@ -1065,7 +1065,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="02_Innovatsiyalar_va_strategik_rejalashtirish_Loyihalarning_mark.html"><small>← 上一课</small><b>实践课 2. 创新与战略规划；项目的营销分析</b></a><a class="next" href="04_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html"><small>下一课 →</small><b>实践课 4. 创新项目与初创项目；国外：国际性、合作性项目及其对创新的影响</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《创新与项目管理》课程大纲（ILB1204） · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《创新与项目管理》课程大纲（ILB1204） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

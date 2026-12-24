@@ -614,7 +614,7 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "ilb", "title": "Этапы подготовки проектной документации и её совершенствования", "lead": "Член грантовой комиссии «просеивает» одну заявку в среднем за несколько минут: если бюджет не сходится, цель нельзя измерить или форма заполнена не полностью, заявка остаётся непрочитанной, какой бы блестящей ни была идея. На этом занятии вы узнаете, на каких этапах готовят и совершенствуют проектные документы, как рассчитывается стоимость проекта (смета, NPV, IRR, срок окупаемости) и как без ошибок заполнять «формы» конкурсов.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете назвать, какие документы готовятся на каждом этапе жизненного цикла проекта и кто их утверждает", "вы сможете применять цепочку подготовки документа: черновик → экспертиза → утверждение → базовая версия → контроль изменений", "вы сможете составить устав проекта (project charter) со SMART-целями и чёткими границами", "вы сможете классифицировать затраты (CAPEX/OPEX, прямые/косвенные, резервы) и сформировать смету проекта", "вы сможете оценить финансовую эффективность проекта, рассчитав NPV, IRR, PI, простой и дисконтированный срок окупаемости", "вы сможете применять показатели ALE и ROSI для проектов по информационной безопасности", "вы сможете без ошибок заполнять стандартные формы грантовых и конкурсных заявок (заявка, смета, календарный план, logframe)"], "plan": ["Формирование проектных документов", "Финансовые аспекты, определение стоимости проекта", "Практика заполнения требуемых «форм»"], "file": "07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">УИП</span><span>Инновации и управление проектами</span></a>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Инновации и управление проектами</span></a>
   <span class="crumb">/ Лекция / Лекция 7</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -637,7 +637,7 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лекция 7</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · симуляторы проектов</span>
+    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · проектные симуляторы</span>
     <span class="chip">⚡ Документ — лицо проекта</span>
   </div>
   <div class="num">07</div>
@@ -648,7 +648,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
   <p class="lead-p">Сначала попробуйте вспомнить значение термина сами, затем нажмите на карточку, чтобы проверить.</p>
-  <div class="w-flip" data-title="10 ключевых терминов"><script type="application/json">
+  <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Устав проекта (Project Charter)","d":"Краткий документ, который официально запускает проект и наделяет руководителя полномочиями: цель, границы, срок, бюджет, спонсор, основные риски."},
    {"t":"Бизнес-кейс (Business case)","d":"Документ, обосновывающий, зачем нужен проект: проблема, варианты, выгоды и затраты, рекомендуемый вариант."},
@@ -714,11 +714,11 @@ code{color:var(--accent)}
 
   <div class="table-wrap"><div class="cap">Таблица 7.2. Версионирование — простое правило, которое спасает</div>
   <table><thead><tr><th>Версия</th><th>Состояние</th><th>Пример имени файла</th></tr></thead><tbody>
-    <tr><td><code>v0.1 – v0.8</code></td><td>Рабочий черновик</td><td><code>SOC_ustav_v0.3_2026-03-02.docx</code></td></tr>
-    <tr><td><code>v0.9</code></td><td>Отправлен на экспертизу</td><td><code>SOC_ustav_v0.9_review.docx</code></td></tr>
-    <tr><td><code>v1.0</code></td><td>Утверждён (базовый)</td><td><code>SOC_ustav_v1.0_utverzhden.pdf</code></td></tr>
-    <tr><td><code>v1.1</code></td><td>Небольшое утверждённое изменение</td><td><code>SOC_ustav_v1.1_CR-004.pdf</code></td></tr>
-    <tr><td><code>v2.0</code></td><td>Крупное изменение (границы, бюджет)</td><td><code>SOC_ustav_v2.0.pdf</code></td></tr>
+    <tr><td><code>v0.1 – v0.8</code></td><td>Рабочий черновик</td><td><code>SOC_nizom_v0.3_2026-03-02.docx</code></td></tr>
+    <tr><td><code>v0.9</code></td><td>Отправлен на экспертизу</td><td><code>SOC_nizom_v0.9_review.docx</code></td></tr>
+    <tr><td><code>v1.0</code></td><td>Утверждён (базовый)</td><td><code>SOC_nizom_v1.0_tasdiq.pdf</code></td></tr>
+    <tr><td><code>v1.1</code></td><td>Небольшое утверждённое изменение</td><td><code>SOC_nizom_v1.1_CR-004.pdf</code></td></tr>
+    <tr><td><code>v2.0</code></td><td>Крупное изменение (границы, бюджет)</td><td><code>SOC_nizom_v2.0.pdf</code></td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">Внимание</span><p>«итоговый.docx», «итоговый_2.docx», «итоговый_НАСТОЯЩИЙ_итоговый.docx» — самая распространённая и самая опасная привычка. Для специалиста по информационной безопасности это ещё одна проблема: если неизвестно, какая версия кому отправлена, утечку конфиденциальной информации не проконтролировать.</p></div>
 
@@ -1241,7 +1241,7 @@ for st in [0.10, 0.15, 0.20, 0.25, 0.30]:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="06_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"><small>← Предыдущее занятие</small><b>Лекция 6. Инновационный подход к проектам и анализ его результатов</b></a><a class="next" href="08_Loyihalarni_oxirgi_shakllangan_varianti_va_uni_texnik_iqtisod.html"><small>Следующее занятие →</small><b>Лекция 8. Окончательный сформированный вариант проектов и его технико-экономический и финансовый мониторинг</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

@@ -614,7 +614,7 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "ilb", "title": "Innovative and Startup Projects. Foreign: International, Collaborative Projects and Their Impact on Innovations", "lead": "Today you are a team at a university startup incubator. You build a Lean Canvas for a cybersecurity startup, estimate the market size in a TAM-SAM-SOM calculator, calculate the result of an MVP experiment, put pitch-deck slides in order, then assemble a consortium for an international grant call. In the Boss level you write a program that calculates the startup's “demo-day card”.", "duration": "2 academic hours (80 minutes)", "goals": ["you can describe a startup idea using the 9 blocks of the Lean Canvas", "you can calculate the market size bottom-up as TAM, SAM and SOM", "you can choose an MVP type and make a “continue / pivot” decision based on the experiment results (conversion, interview confirmation)", "you can put pitch-deck slides in a logical sequence", "you can assemble a consortium that meets the requirements of an international call and distribute the partners' roles", "you can support, with examples, the impact of international projects on the national innovation system"], "plan": ["Innovative and STARTUP projects", "International: international, collaborative projects and their impact on innovations"], "file": "04_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">IPM</span><span>Innovation and Project Management</span></a>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Innovation and Project Management</span></a>
   <span class="crumb">/ Practical class / Practical class 4</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -638,7 +638,7 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Practical class 4</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-raketa: <b>Startup cases</b> · project simulators</span>
-    <span class="chip">⚡ Test an idea with numbers</span>
+    <span class="chip">⚡ Test the idea with numbers</span>
   </div>
   <div class="num">04</div>
 </header>
@@ -661,8 +661,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory recap" data-sub="Repeat">
-  <h2>Theory recap</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <figure class="fig">
     <svg viewBox="0 0 520 210" role="img" aria-label="Build-Measure-Learn cycle" style="max-width:520px">
       <defs><marker id="a04-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
@@ -676,7 +676,7 @@ code{color:var(--accent)}
     </svg>
     <figcaption>Figure 4.1. The Lean Startup cycle (E. Ries): each turn tests one hypothesis.</figcaption>
   </figure>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"SOM is always larger than TAM.","a":false,"e":"TAM ⊃ SAM ⊃ SOM: SOM is the smallest, realistically obtainable part."},
    {"s":"An MVP is the first version of a product with all its features ready.","a":false,"e":"An MVP is the smallest version sufficient to test a hypothesis."},
    {"s":"In a problem interview you should praise the product and try to sell it.","a":false,"e":"The goal is to check that the problem exists, not to sell."},
@@ -934,7 +934,7 @@ else:
   <div class="boss">
     <h3>:ik-toj: Boss level: demo-day card</h3>
     <p>The incubator requires the same “card” for every startup. Input (each on a separate line, whole numbers): number of customers N, annual price P (million soum), SAM percentage s, SOM percentage o, landing visitors V, people who signed up S, interviews I, people who confirmed C.</p>
-    <p>Output (5 lines): <code>SOM: X mln</code> (:.1f); <code>Konversiya: K%</code> (:.1f); <code>Tasdiq: T%</code> (:.1f); <code>Bozor: …</code> — «yetarli» (sufficient) if SOM ≥ 1000, otherwise «kichik» (small); last line: if confirmation &lt; 40 → <code>Tavsiya: pivot</code>; otherwise if conversion ≥ 5, confirmation ≥ 60 and the market is sufficient → <code>Tavsiya: investorga chiqish</code> (go to investors); otherwise if the market is small → <code>Tavsiya: grant yoki o‘z mablag‘i</code> (grant or own funds); in the remaining case → <code>Tavsiya: qo‘shimcha tajriba</code> (additional experiment). <span class="xp">+40 XP</span></p>
+    <p>Output (5 lines): <code>SOM: X mln</code> (:.1f); <code>Konversiya: K%</code> (:.1f); <code>Tasdiq: T%</code> (:.1f); <code>Bozor: …</code> — «yetarli» if SOM ≥ 1000, otherwise «kichik»; the last line: tasdiq &lt; 40 → <code>Tavsiya: pivot</code>; otherwise konversiya ≥ 5, tasdiq ≥ 60 and the market is sufficient → <code>Tavsiya: investorga chiqish</code>; otherwise the market is small → <code>Tavsiya: grant yoki o‘z mablag‘i</code>; in the remaining case → <code>Tavsiya: qo‘shimcha tajriba</code>. <span class="xp">+40 XP</span></p>
     <div class="w-py" id="py-4" data-title="Demo-day card" data-stdin="12000\n40\n30\n5\n800\n48\n25\n18" data-rows="20">
     <script type="text/plain" class="kod">
 N = int(input())
@@ -1045,7 +1045,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="03_Loyihalarning_turlari_va_ularning_mohiyati_Fundamental_va_ama.html"><small>← Previous lesson</small><b>Practical class 3. Types of Projects and Their Essence, Fundamental and Applied Projects</b></a><a class="next" href="05_Loyihalarning_shakllanish_bosqichlari.html"><small>Next lesson →</small><b>Practical class 5. Stages of Project Formation</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · based on the “Innovation and Project Management” course syllabus (ILB1204) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Innovation and Project Management” course syllabus (ILB1204) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

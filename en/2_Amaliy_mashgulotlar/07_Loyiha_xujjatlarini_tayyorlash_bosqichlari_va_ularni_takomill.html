@@ -661,8 +661,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="table-wrap"><div class="cap">Table 7.1. Formulas and rules you will need today</div>
   <table><thead><tr><th>What</th><th>Formula or rule</th></tr></thead><tbody>
     <tr><td>PERT estimate</td><td>t<sub>e</sub> = (O + 4M + P) / 6; σ = (P − O) / 6; path σ = √Σσ²</td></tr>
@@ -672,7 +672,7 @@ code{color:var(--accent)}
     <tr><td>ALE, ROSI</td><td>ALE = AV × EF × ARO; ROSI = (ALE<sub>before</sub> − ALE<sub>after</sub> − cost) / cost</td></tr>
     <tr><td>Versioning</td><td>v0.x — draft, v0.9 — expert review, v1.0 — approval, v1.x / v2.0 — approved changes</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"In a WBS, the sum of the lower elements must cover 100% of the work of the element above.","a":true,"e":"The 100% rule: no extra work and no missing work."},
    {"s":"Insuring a risk is a “transfer” strategy.","a":true,"e":"The financial consequence passes to a third party."},
    {"s":"If the budget does not fit the limit, the most correct way is to cut the contingency reserve to zero.","a":false,"e":"The reserve is based on the risk register; deleting it does not remove the risk, it only hides it."},
@@ -981,8 +981,8 @@ print(f"ROSI: {rosi:.1f}%")
     <p>Write a program for the project office. <span class="xp">+60 XP</span> Input:</p>
     <ul>
       <li>line 1: the number of items <b>n</b>;</li>
-      <li>the next n lines: <code>TYPE AMOUNT</code>, where TYPE is <code>CAPEX</code> or <code>OPEX</code>;</li>
-      <li>last line: <code>reserve_percent management_percent limit</code> (separated by spaces).</li>
+      <li>the next n lines: <code>TUR SUMMA</code>, where TYPE is <code>CAPEX</code> or <code>OPEX</code>;</li>
+      <li>last line: <code>zaxira_foizi boshqaruv_foizi limit</code> (separated by spaces).</li>
     </ul>
     <p>Calculation: baseline plan = (CAPEX + OPEX) × (1 + reserve/100); budget = baseline plan × (1 + management/100). Output (one decimal place; the labels stay in Uzbek: Bazaviy reja = Baseline plan, Byudjet = Budget, Holat = Status):</p>
     <pre class="code">CAPEX: 720.0

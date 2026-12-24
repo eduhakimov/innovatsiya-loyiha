@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Практическое занятие 12. Виды проектов и их сущность, фундаментальные и прикладные проекты — Управление инновациями и проектами</title>
+<title>Практическое занятие 12. Виды проектов и их сущность, фундаментальные и прикладные проекты — Инновации и управление проектами</title>
 <meta name="description" content="На практическом занятии 3 мы классифицировали проекты и составили паспорт. Сегодня — второй, более глубокий этап: готовим полный пакет документов прикладного проекта. Построим структуру работ (WBS), рассчитаем календарный план с помощью диаграммы Ганта и метода критического пути (CPM), оценим неопределённость сроков с помощью PERT">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/innovatsiya-loyiha/ru/2_Amaliy_mashgulotlar/12_Loyihalarning_turlari_va_ularning_mohiyati_Fundamental_va_ama.html">
@@ -614,7 +614,7 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "ilb", "title": "Виды проектов и их сущность, фундаментальные и прикладные проекты", "lead": "На практическом занятии 3 мы классифицировали проекты и составили паспорт. Сегодня — второй, более глубокий этап: готовим <b>полный пакет документов</b> прикладного проекта. Построим структуру работ (WBS), рассчитаем календарный план с помощью диаграммы Ганта и метода критического пути (CPM), оценим неопределённость сроков с помощью PERT, приведём смету в соответствие с требованиями положения о конкурсе и в конце сами, как эксперты, оценим заявку.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете разделить результат проекта по структуре работ (WBS) до 3 уровней", "вы сможете с помощью метода критического пути (CPM) рассчитать ранние и поздние сроки работ и резерв времени", "вы сможете найти критический путь на диаграмме Ганта и выбрать верный способ сокращения проекта", "вы сможете по формуле PERT рассчитать ожидаемый срок и стандартное отклонение", "вы сможете составить смету по статьям и привести её в соответствие с ограничениями положения о конкурсе", "вы сможете оценить заявку по критериям эксперта с помощью взвешенного балла"], "plan": ["Виды проектов и их сущность, фундаментальные и прикладные проекты"], "file": "12_Loyihalarning_turlari_va_ularning_mohiyati_Fundamental_va_ama.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Управление инновациями и проектами</span></a>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Инновации и управление проектами</span></a>
   <span class="crumb">/ Практическое занятие / Практическое занятие 12</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -637,8 +637,8 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 12</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · симуляторы проектов</span>
-    <span class="chip">⚡ От заявки к полному пакету</span>
+    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · проектные симуляторы</span>
+    <span class="chip">⚡ От заявки до полного пакета</span>
   </div>
   <div class="num">12</div>
 </header>
@@ -673,7 +673,7 @@ code{color:var(--accent)}
     <tr><td>Внедрение и эффективность</td><td>Письмо партнёра, расчёт экономического эффекта</td><td>Кому и насколько нужен результат</td></tr>
     <tr><td>Команда</td><td>Исполнители, роли, квалификация</td><td>Справится ли именно эта команда</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Резерв времени работ на критическом пути равен нулю.","a":true,"e":"По определению: LS = ES."},
    {"s":"Самая длительная работа всегда лежит на критическом пути.","a":false,"e":"Длинная работа может быть в параллельной ветке и иметь резерв."},
    {"s":"В PERT вероятная оценка (m) учитывается с весом 4.","a":true,"e":"t = (o + 4m + p) / 6."},
@@ -1056,8 +1056,8 @@ print("Kritik yo‘l:", "-".join(x[0] for x in ishlar if LS[x[0]] == ES[x[0]]))
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="11_Innovatsiyalar_va_strategik_rejalashtirish_Loyihalarning_mark.html"><small>← Предыдущее занятие</small><b>Практическое занятие 11. Инновации и стратегическое планирование. Маркетинговый анализ проектов</b></a><a class="next" href="13_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html"><small>Следующее занятие →</small><b>Практическое занятие 13. Инновационные и СТАРТАП-проекты. Зарубежные: международные, совместные проекты и их влияние на инновации</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · по программе дисциплины «Управление инновациями и проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="11_Innovatsiyalar_va_strategik_rejalashtirish_Loyihalarning_mark.html"><small>← Предыдущее занятие</small><b>Практическое занятие 11. Инновации и стратегическое планирование. Маркетинговый анализ проектов</b></a><a class="next" href="13_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html"><small>Следующее занятие →</small><b>Практическое занятие 13. Инновационные и стартап-проекты. Зарубежные: международные, совместные проекты и их влияние на инновации</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

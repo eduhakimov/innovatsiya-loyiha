@@ -614,7 +614,7 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "ilb", "title": "Окончательный сформированный вариант проектов и его технико-экономический и финансовый мониторинг", "lead": "Вы — руководитель проекта в компании-интеграторе, резиденте IT Park: внедряете SIEM для банка. Итоговый план проекта утверждён, и теперь начинается его жизнь: заказчик просит сократить срок на 4 недели, каждый месяц ждёт отчёт EVM, а финансовый отдел спрашивает: «если выручка окажется на 10% ниже, окупится ли проект?» Сегодня мы сжимаем календарный план, считаем отчёты мониторинга и проверяем финансовую чувствительность.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете написать программу, вычисляющую критический путь на сетевом графике, и проверить её результат вручную", "вы сможете применять правила сокращения срока проекта с минимальными затратами (crashing)", "вы сможете по ежемесячным данным EVM вычислить CPI, SPI, EAC, VAC и статус RAG и дать рекомендацию", "вы сможете рассчитать вероятность уложиться в срок по PERT", "вы сможете определить чувствительность NPV к изменению выручки и предельное изменение", "вы сможете применять требования к техническому заданию и электронной подаче в практических ситуациях"], "plan": ["Окончательный сформированный вариант проектов и его технико-экономический и финансовый мониторинг"], "file": "08_Loyihalarni_oxirgi_shakllangan_varianti_va_uni_texnik_iqtisod.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">УИП</span><span>Инновации и управление проектами</span></a>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Инновации и управление проектами</span></a>
   <span class="crumb">/ Практическое занятие / Практическое занятие 8</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -637,8 +637,8 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 8</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · симуляторы проектов</span>
-    <span class="chip">⚡ План живёт — благодаря мониторингу</span>
+    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · проектные симуляторы</span>
+    <span class="chip">⚡ План живёт мониторингом</span>
   </div>
   <div class="num">08</div>
 </header>
@@ -661,8 +661,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Теоретическая памятка" data-sub="Повторение">
-  <h2>Теоретическая памятка</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <div class="table-wrap"><div class="cap">Таблица 8.1. Формулы и правила мониторинга</div>
   <table><thead><tr><th>Что</th><th>Формула / правило</th></tr></thead><tbody>
     <tr><td>CPM</td><td>ES = max(EF предшественников); EF = ES + d; LF = min(LS последователей); LS = LF − d; резерв = LS − ES</td></tr>
@@ -672,7 +672,7 @@ code{color:var(--accent)}
     <tr><td>PERT</td><td>t<sub>e</sub> = (O + 4M + P)/6; σ<sub>пути</sub> = √Σσ²; P(T) = Φ((T − T<sub>e</sub>)/σ)</td></tr>
     <tr><td>Чувствительность</td><td>NPV(k) = (1 + k) · ΣPV − I<sub>0</sub>; предел: k* = I<sub>0</sub>/ΣPV − 1</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Сокращение некритичной работы сокращает срок проекта.","a":false,"e":"У неё есть резерв — сокращение лишь увеличит резерв."},
    {"s":"В результате сжатия может появиться новый критический путь.","a":true,"e":"Поэтому после каждого шага выполняется пересчёт."},
    {"s":"Если CPI = 0,92 и SPI = 0,97, то по правилу этого занятия статус — ЖЁЛТЫЙ.","a":true,"e":"Оба больше 0,90, но CPI меньше 0,95."},
@@ -941,7 +941,7 @@ print(f"Chegara: {(I0 / spv - 1) * 100:.1f}%")
     <ul>
       <li>по каждому месяцу: <code>k-oy: CPI=0.95 SPI=0.95 YASHIL</code> [k-oy = k-й месяц; YASHIL = зелёный] (2 знака, RAG — правило из теоретической памятки);</li>
       <li>по последнему месяцу: <code>EAC: …</code> и <code>VAC: …</code> (1 знак);</li>
-      <li><code>Tavsiya: …</code> [рекомендация] — если TCPI &gt; 1,1 — «byudjetni qayta ko‘rib chiqish» [пересмотреть бюджет], иначе если последний месяц КРАСНЫЙ — «tuzatuvchi choralar rejasi» [план корректирующих мер], в остальных случаях — «reja bo‘yicha davom etish» [продолжать по плану].</li>
+      <li><code>Tavsiya: …</code> — если TCPI &gt; 1,1, то «byudjetni qayta ko‘rib chiqish», иначе, если последний месяц QIZIL, — «tuzatuvchi choralar rejasi», в остальных случаях — «reja bo‘yicha davom etish».</li>
     </ul>
     <div class="w-py" id="py-6" data-title="Отчёт мониторинга" data-stdin="800\n3\n100 95 100\n250 220 240\n400 340 380" data-rows="18">
     <script type="text/plain" class="kod">
@@ -1046,7 +1046,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html"><small>← Предыдущее занятие</small><b>Практическое занятие 7. Этапы подготовки проектной документации и её совершенствования</b></a><a class="next" href="09_Innovatsion_menejmentning_asosiy_tushunchalari_maqsadlari_va.html"><small>Следующее занятие →</small><b>Практическое занятие 9. Основные понятия, цели и задачи инновационного менеджмента</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

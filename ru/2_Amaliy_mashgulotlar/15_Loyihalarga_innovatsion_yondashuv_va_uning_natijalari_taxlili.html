@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Практическое занятие 15. Инновационный подход к проектам и анализ его результатов — Управление инновациями и проектами</title>
+<title>Практическое занятие 15. Инновационный подход к проектам и анализ его результатов — Инновации и управление проектами</title>
 <meta name="description" content="На практическом занятии 6 вы проанализировали один пилот. В реальной организации же десятки инновационных идей одновременно требуют денег, а результаты A/B-тестов порой оказываются случайностью. Сегодня — анализ магистерского уровня: инновационный портфель (три горизонта, 70/20/10), отбор функций по модели Кано, статистическая значимость результата A/B-теста, прогноз внедрения по модели диффузии Басса и анализ чувствительности решения.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/innovatsiya-loyiha/ru/2_Amaliy_mashgulotlar/15_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html">
@@ -614,7 +614,7 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "ilb", "title": "Инновационный подход к проектам и анализ его результатов", "lead": "На практическом занятии 6 вы проанализировали один пилот. В реальной организации же десятки инновационных идей одновременно требуют денег, а результаты A/B-тестов порой оказываются случайностью. Сегодня — анализ магистерского уровня: <b>инновационный портфель</b> (три горизонта, 70/20/10), отбор функций по <b>модели Кано</b>, <b>статистическая значимость</b> результата A/B-теста, прогноз внедрения по <b>модели диффузии Басса</b> и <b>анализ чувствительности</b> решения.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете классифицировать инновационные идеи по трём горизонтам и сравнить распределение портфеля с нормой 70/20/10", "вы сможете по ответам анкеты Кано определить категорию функции (обязательная, одномерная, привлекательная, безразличная, обратная)", "вы сможете рассчитать z-тест для двух долей и оценить статистическую значимость результата A/B-теста", "вы сможете с помощью модели Басса прогнозировать распространение инновации среди пользователей", "вы сможете проверить чувствительность решения по взвешенной оценке", "вы сможете написать алгоритм формирования инновационного портфеля при ограниченном бюджете"], "plan": ["Инновационный подход к проектам и анализ его результатов"], "file": "15_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Управление инновациями и проектами</span></a>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Инновации и управление проектами</span></a>
   <span class="crumb">/ Практическое занятие / Практическое занятие 15</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -637,7 +637,7 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 15</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · симуляторы проектов</span>
+    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · проектные симуляторы</span>
     <span class="chip">⚡ Портфель, статистика, прогноз</span>
   </div>
   <div class="num">15</div>
@@ -673,7 +673,7 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0">z-тест для двух долей</h4><p><code>p = (xA + xB) / (nA + nB)</code><br><code>SE = √( p(1 − p)(1/nA + 1/nB) )</code><br><code>z = (pB − pA) / SE</code><br>|z| ≥ 1,96 → значимо на уровне 5%. На малой выборке даже большая разница может быть незначимой.</p></div>
     <div class="card"><h4 style="margin-top:0">Модель Басса (дискретная)</h4><p><code>n(t) = (p + q · N(t−1) / m) · (m − N(t−1))</code><br>m — потенциал рынка, N — общее число принявших. В метаанализах в качестве средних значений приводят около p ≈ 0,03, q ≈ 0,38. Время пика в непрерывной модели: <code>t* = ln(q/p) / (p + q)</code>.</p></div>
   </div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"От проектов H3 ожидается быстрый и гарантированный доход.","a":false,"e":"H3 — эксперименты для будущего; риск высокий, доход далёкий и неопределённый."},
    {"s":"Если z = 1,5, разница значима на уровне 5%.","a":false,"e":"Критическое значение 1,96; 1,5 < 1,96 — незначимо."},
    {"s":"В модели Басса при большом q распространение ускоряется за счёт «из уст в уста».","a":true,"e":"q — коэффициент имитации: влияние уже пользующихся."},
@@ -1041,7 +1041,7 @@ print("Jami tanlangan:", jami)
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="14_Loyihalarning_shakllanish_bosqichlari.html"><small>← Предыдущее занятие</small><b>Практическое занятие 14. Этапы формирования проектов</b></a><span class="ph"></span></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · по программе дисциплины «Управление инновациями и проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

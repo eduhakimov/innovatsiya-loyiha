@@ -614,7 +614,7 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "ilb", "title": "The Final Formed Version of Projects and Its Technical-Economic and Financial Monitoring", "lead": "You are a project manager at an integrator company that is an IT Park resident: you are deploying a SIEM for a bank. The final project plan is approved, and now its life begins: the customer asks to shorten the deadline by 4 weeks, expects an EVM report every month, and the finance department asks, \"if revenue is 10% lower, will the project still pay off?\" Today we compress the schedule, calculate monitoring reports and test financial sensitivity.", "duration": "2 academic hours (80 minutes)", "goals": ["you can write a program that calculates the critical path on a network diagram and check its result by hand", "you can apply the rules for shortening project duration at minimum cost (crashing)", "you can calculate CPI, SPI, EAC, VAC and the RAG status from monthly EVM data and give a recommendation", "you can calculate the probability of meeting a deadline using PERT", "you can determine the sensitivity of NPV to changes in revenue and the break-even change", "you can apply the requirements for a terms of reference (TOR) and electronic submission in practical situations"], "plan": ["The Final Formed Version of Projects and Its Technical-Economic and Financial Monitoring"], "file": "08_Loyihalarni_oxirgi_shakllangan_varianti_va_uni_texnik_iqtisod.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">IPM</span><span>Innovation and Project Management</span></a>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Innovation and Project Management</span></a>
   <span class="crumb">/ Practical class / Practical class 8</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -638,7 +638,7 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Practical class 8</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-raketa: <b>Startup cases</b> · project simulators</span>
-    <span class="chip">⚡ The plan lives — through monitoring</span>
+    <span class="chip">⚡ A plan lives through monitoring</span>
   </div>
   <div class="num">08</div>
 </header>
@@ -661,8 +661,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="table-wrap"><div class="cap">Table 8.1. Monitoring formulas and rules</div>
   <table><thead><tr><th>What</th><th>Formula / rule</th></tr></thead><tbody>
     <tr><td>CPM</td><td>ES = max(EF of predecessors); EF = ES + d; LF = min(LS of successors); LS = LF − d; float = LS − ES</td></tr>
@@ -672,7 +672,7 @@ code{color:var(--accent)}
     <tr><td>PERT</td><td>t<sub>e</sub> = (O + 4M + P)/6; σ<sub>path</sub> = √Σσ²; P(T) = Φ((T − T<sub>e</sub>)/σ)</td></tr>
     <tr><td>Sensitivity</td><td>NPV(k) = (1 + k) · ΣPV − I<sub>0</sub>; break-even: k* = I<sub>0</sub>/ΣPV − 1</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"Shortening a non-critical task shortens the project duration.","a":false,"e":"It has float — shortening it only increases the float."},
    {"s":"Crashing may create a new critical path.","a":true,"e":"That is why we recalculate after every step."},
    {"s":"If CPI = 0.92 and SPI = 0.97, the status under this lesson's rule is AMBER.","a":true,"e":"Both are above 0.90, but CPI is below 0.95."},
@@ -710,7 +710,7 @@ code{color:var(--accent)}
       #a08-crash .a08c-o{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(var(--accent-rgb),.08);font-size:.93rem}
     </style>
     <h4 style="margin-top:0">:ik-tez: Crashing game: 16 weeks, minimum cost</h4>
-    <div class="a08c-w"><table><thead><tr><th>ID</th><th>Task</th><th>Predecessor</th><th>Normal</th><th>Min</th><th>mln/week</th><th>Duration</th><th>Float</th></tr></thead><tbody class="a08c-tb"></tbody></table></div>
+    <div class="a08c-w"><table><thead><tr><th>ID</th><th>Task</th><th>Predecessor</th><th>Normal</th><th>Min</th><th>mln/week</th><th>Duration</th><th>Backup</th></tr></thead><tbody class="a08c-tb"></tbody></table></div>
     <svg class="a08c-svg" viewBox="0 0 660 250" role="img" aria-label="Gantt chart"></svg>
     <div class="a08c-k"><div><small>Duration</small><b class="a08c-d">—</b></div><div><small>Extra cost</small><b class="a08c-c">—</b></div><div><small>Goal</small><b>≤ 16 weeks</b></div></div>
     <div class="a08c-o"></div>
@@ -941,7 +941,7 @@ print(f"Chegara: {(I0 / spv - 1) * 100:.1f}%")
     <ul>
       <li>for each month: <code>k-oy: CPI=0.95 SPI=0.95 YASHIL</code> [k-oy = month k; YASHIL = green] (2 decimals, RAG — the rule from the theory reminder);</li>
       <li>for the last month: <code>EAC: …</code> and <code>VAC: …</code> (1 decimal);</li>
-      <li><code>Tavsiya: …</code> [recommendation] — if TCPI &gt; 1.1 "byudjetni qayta ko‘rib chiqish" [review the budget], otherwise if the last month is RED "tuzatuvchi choralar rejasi" [corrective action plan], in the remaining case "reja bo‘yicha davom etish" [continue as planned].</li>
+      <li><code>Tavsiya: …</code> — if TCPI &gt; 1,1 then «byudjetni qayta ko‘rib chiqish», otherwise, if the last month is QIZIL, «tuzatuvchi choralar rejasi», and in the remaining case «reja bo‘yicha davom etish».</li>
     </ul>
     <div class="w-py" id="py-6" data-title="Monitoring report" data-stdin="800\n3\n100 95 100\n250 220 240\n400 340 380" data-rows="18">
     <script type="text/plain" class="kod">
@@ -1046,7 +1046,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html"><small>← Previous lesson</small><b>Practical class 7. Stages of Preparing Project Documents and Improving Them</b></a><a class="next" href="09_Innovatsion_menejmentning_asosiy_tushunchalari_maqsadlari_va.html"><small>Next lesson →</small><b>Practical class 9. Main Concepts, Goals and Tasks of Innovation Management</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the syllabus of "Innovation and Project Management" (ILB1204) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Innovation and Project Management” course syllabus (ILB1204) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

@@ -614,7 +614,7 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "ilb", "title": "Введение в дисциплину «Инновации и управление проектами»", "lead": "Сегодня вы — эксперт университетского стартап-инкубатора: сортируете поступившие идеи по типу и уровню инновации, оцениваете технологическую готовность (TRL), выполняете расчёты диффузии, балансируете сроки, бюджет и объём проекта создания SOC в симуляторе «железного треугольника», а на уровне Boss составляете <b>инновационный паспорт</b> своей идеи.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете классифицировать реальные кейсы по типам Руководства Осло и уровню новизны", "вы сможете определить уровень TRL технологии и стадию её диффузии", "вы сможете написать небольшую программу, рассчитывающую рыночные категории по модели Роджерса", "вы сможете отличать проект от операционной деятельности и знаете стандарты управления проектами", "вы сможете показать расчётом связь между сроком, бюджетом и объёмом («железный треугольник»)", "вы сможете составить инновационный паспорт для своей стартап-идеи"], "plan": ["Введение в дисциплину «Инновации и управление проектами»"], "file": "01_Innovatsiya_va_loyihalarni_boshqarish_faniga_kirish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">УИП</span><span>Инновации и управление проектами</span></a>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Инновации и управление проектами</span></a>
   <span class="crumb">/ Практическое занятие / Практическое занятие 1</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -637,8 +637,8 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 1</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · симуляторы проектов</span>
-    <span class="chip">⚡ Сортировка, оценка, паспорт</span>
+    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · проектные симуляторы</span>
+    <span class="chip">⚡ Отбор, оценка, паспорт</span>
   </div>
   <div class="num">01</div>
 </header>
@@ -647,7 +647,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Инновационный паспорт","d":"Краткое описание идеи: проблема, решение, клиент, тип и уровень инновации, TRL, основные ограничения. Первый документ, который запрашивают в инкубаторах и на грантовых конкурсах."},
    {"t":"Железный треугольник (triple constraint)","d":"Три главных ограничения проекта: объём (scope), срок (time), бюджет (cost). Если меняется одно, меняется хотя бы одно из остальных или качество."},
@@ -661,8 +661,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Теоретическая памятка" data-sub="Повторение">
-  <h2>Теоретическая памятка</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <div class="table-wrap"><div class="cap">Таблица 1.1. Правила, необходимые для практики</div>
   <table><thead><tr><th>Что?</th><th>Правило</th><th>Пример</th></tr></thead><tbody>
     <tr><td>Критерий инновации</td><td>Новое или существенно улучшенное + <b>внедрённое</b> + создавшее ценность</td><td>Прототип в лаборатории — пока изобретение</td></tr>
@@ -672,7 +672,7 @@ code{color:var(--accent)}
     <tr><td>Группы TRL</td><td>1–2 фундаментальные · 3–5 прикладные исследования · 6–7 пилот · 8–9 коммерческие</td><td>Пилот в банке — TRL 7</td></tr>
     <tr><td>Железный треугольник</td><td>Трудозатраты = команда × срок; бюджет ≈ стоимость труда + прочие расходы</td><td>6 человек × 12 недель = 72 человеко-недели</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Раннее большинство начинает присоединяться, когда совокупный охват превышает 16%.","a":true,"e":"2,5 + 13,5 = 16%. Следующие 34% — раннее большинство."},
    {"s":"Если объём не меняется, а срок сокращается вдвое, обычно нужно увеличить команду или бюджет.","a":true,"e":"Трудозатраты те же — чтобы уложить их в более короткий срок, нужно больше людей (и денег)."},
    {"s":"Изменение цвета сайта университета — радикальная инновация.","a":false,"e":"Это может не быть даже существенным улучшением; в лучшем случае — небольшое инкрементальное изменение."},
@@ -783,7 +783,7 @@ code{color:var(--accent)}
   <p class="lead-p">8 заданий: классификация, упорядочивание и 3 программы на Python (кнопка <b>Проверить</b> с тестами). Пишите <code>input()</code> без текста приглашения.</p>
 
   <div class="w-match" data-title="1. Кейс и тип инновации (Осло, 2005)"><script type="application/json">
-  [["В банковское приложение добавили вход по лицу","Mahsulot"],["Сканирование уязвимостей настроили так, чтобы оно запускалось автоматически при каждой загрузке кода разработчиками","Jarayon"],["Услугу пентеста начали продавать на условии «нет результата — нет оплаты»","Marketing"],["Отдел безопасности превратили в сеть «security champions», закреплённых за каждой ИТ-командой","Tashkiliy"],["Магазин начал продавать товары на онлайн-платформе с оплатой в рассрочку","Marketing"],["Перевод складского учёта с бумаги на сканеры штрихкодов","Jarayon"]]
+  [["В банковское приложение добавили вход по лицу","Продукт"],["Сканирование уязвимостей настроили так, чтобы оно запускалось автоматически при каждой загрузке кода разработчиками","Процесс"],["Услугу пентеста начали продавать на условии «нет результата — нет оплаты»","Marketing"],["Отдел безопасности превратили в сеть «security champions», закреплённых за каждой ИТ-командой","Tashkiliy"],["Магазин начал продавать товары на онлайн-платформе с оплатой в рассрочку","Marketing"],["Перевод складского учёта с бумаги на сканеры штрихкодов","Процесс"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Определите уровень новизны"><script type="application/json">
@@ -911,7 +911,7 @@ else:
         <label>Целевой клиент (сегмент)<input data-k="mijoz" placeholder="например: областные коммерческие банки"></label>
         <label class="a01p-w">Проблема (не менее 40 символов)<textarea data-k="muammo" placeholder="Какую боль клиента вы решаете? С цифрой или фактом."></textarea></label>
         <label class="a01p-w">Решение (не менее 40 символов)<textarea data-k="yechim" placeholder="Что вы предлагаете и чем это отличается от существующих решений?"></textarea></label>
-        <label>Тип инновации (Осло, 2005)<select data-k="tur"><option value="">— выберите —</option><option>Mahsulot</option><option>Jarayon</option><option>Marketing</option><option>Tashkiliy</option></select></label>
+        <label>Тип инновации (Осло, 2005)<select data-k="tur"><option value="">— выберите —</option><option value="Mahsulot">Продукт</option><option value="Jarayon">Процесс</option><option>Marketing</option><option>Tashkiliy</option></select></label>
         <label>Уровень новизны<select data-k="daraja"><option value="">— выберите —</option><option>Inkremental</option><option>Radikal</option><option>Buzuvchi</option></select></label>
         <label>TRL (1–9)<input data-k="trl" type="number" min="1" max="9"></label>
         <label>Подтверждение TRL (где испытано?)<input data-k="dalil" placeholder="например: 1 месяц на копии университетской почты"></label>
@@ -960,7 +960,7 @@ else:
    {"q":"Рынок — 8 000 предприятий. Сколько из них ранние последователи?","o":["1 080","200","2 720","1 280"],"a":0,"e":"8 000 × 13,5% = 1 080."},
    {"q":"Трудозатраты 70 человеко-недель, срок 10 недель. Сколько человек нужно минимум?","o":["7","6","8","10"],"a":0,"e":"70 / 10 = 7 (округлять вверх не нужно — делится нацело)."},
    {"q":"Бюджет сократили, срок не изменился. Что нужно сделать, чтобы сохранить объём?","o":["В этой модели это невозможно — нужно урезать объём или снизить качество","Увеличить команду","Ничего","Сокращение срока"],"a":0,"e":"Увеличение команды ещё больше повышает затраты."},
-   {"q":"Какой тип инновации — перевод цены на помесячную подписку?","o":["Marketing","Mahsulot","Jarayon","Tashkiliy"],"a":0,"e":"Способ установления цены — маркетинг."}]
+   {"q":"Какой тип инновации — перевод цены на помесячную подписку?","o":["Marketing","Продукт","Процесс","Tashkiliy"],"a":0,"e":"Способ установления цены — маркетинг."}]
   </script></div>
 </section>
 
@@ -1028,7 +1028,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><span class="ph"></span><a class="next" href="02_Innovatsiyalar_va_strategik_rejalashtirish_Loyihalarning_mark.html"><small>Следующее занятие →</small><b>Практическое занятие 2. Инновации и стратегическое планирование. Маркетинговый анализ проектов</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · по программе дисциплины «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

@@ -614,7 +614,7 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "ilb", "title": "An Innovative Approach to Projects and Analysis of Its Results", "lead": "A bank tested an AI-based anti-phishing email filter in two branches. Now the board asks: “Does it work? Do we roll it out to the whole bank, change the approach, or stop?” Today you will learn to answer this question <b>with numbers</b>: you will determine the project type and the approach, compare alternatives by weighted scoring, and analyze the pilot result through effect percentage, ROI, payback period and A/B comparison.", "duration": "2 academic hours (80 minutes)", "goals": ["you can determine the type of an innovative project and its Stacey zone, and justify the approach", "you can compare alternative solutions with the weighted scoring method and calculate the winner", "you can define the baseline, the success criterion and the “guard” metric for a pilot", "you can calculate effect percentage, ROI, simple payback period and A/B lift", "you can justify the decision to scale, pivot or stop based on pilot results", "you can automate the calculations as a Python program"], "plan": ["An Innovative Approach to Projects and Analysis of Its Results"], "file": "06_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">IPM</span><span>Innovation and Project Management</span></a>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Innovation and Project Management</span></a>
   <span class="crumb">/ Practical class / Practical class 6</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -661,14 +661,14 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory recap" data-sub="Review">
-  <h2>Theory recap</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="table-wrap"><div class="cap">Table 6.1. Main formulas of results analysis</div>
-  <table><thead><tr><th>Metric</th><th>Formula</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Effect percentage (lower is better)</td><td><code>(B − N) / B × 100%</code></td><td>Clicks 20 → 5: 75%</td></tr>
-    <tr><td>Effect percentage (higher is better)</td><td><code>(N − B) / B × 100%</code></td><td>Detected attacks 40 → 50: 25%</td></tr>
-    <tr><td>ROI</td><td><code>(Profit − Cost) / Cost × 100%</code></td><td>(260 − 200) / 200 = 30%</td></tr>
-    <tr><td>Simple payback period</td><td><code>Investment / monthly savings</code> (rounded up)</td><td>200 / 20 = 10 months</td></tr>
+  <table><thead><tr><th>Indicator</th><th>Formula</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Effect percentage (lower is better)</td><td><code>(B − Y) / B × 100%</code></td><td>Clicks 20 → 5: 75%</td></tr>
+    <tr><td>Effect percentage (higher is better)</td><td><code>(Y − B) / B × 100%</code></td><td>Detected attacks 40 → 50: 25%</td></tr>
+    <tr><td>ROI</td><td><code>(Foyda − Xarajat) / Xarajat × 100%</code></td><td>(260 − 200) / 200 = 30%</td></tr>
+    <tr><td>Simple payback period</td><td><code>Investitsiya / oylik tejash</code> (rounded up)</td><td>200 / 20 = 10 months</td></tr>
     <tr><td>Weighted score</td><td><code>Σ (score × weight) / Σ weight</code></td><td>4·0,3 + 5·0,7 = 4,7</td></tr>
     <tr><td>A/B lift</td><td><code>(pB − pA) / pA × 100%</code></td><td>2% → 3%: lift 50%</td></tr>
   </tbody></table></div>
@@ -676,7 +676,7 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0">Decision rule (sample)</h4><ul class="clean"><li><b>Scale:</b> effect ≥ criterion and the guard metric is within its limit</li><li><b>Pivot:</b> effect is at least half of the criterion or the guard metric is violated</li><li><b>Stop:</b> effect is less than half of the criterion</li></ul></div>
     <div class="card"><h4 style="margin-top:0">Note on Stacey</h4><ul class="clean"><li>Requirements and technology are clear → follow the plan</li><li>High uncertainty → pilot, iterate, measure</li><li>If one project has both → hybrid</li></ul></div>
   </div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"The metric fell from 50 to 15 and it is of the “lower is better” type. The effect is 70%.","a":true,"e":"(50 − 15) / 50 = 0,7."},
    {"s":"Simple payback period takes the time value of money into account.","a":false,"e":"No — that requires discounted payback period and NPV (Lecture 7)."},
    {"s":"If the guard metric is violated, scaling straight away is risky even when the main effect is high.","a":true,"e":"For example, phishing dropped, but customer emails are being blocked — adjust first (pivot)."},
@@ -793,7 +793,7 @@ code{color:var(--accent)}
   [["35 log sources were connected to the SIEM","Direct result (output)"],["Mean time to detect an attack fell from 72 hours to 6 hours","Effect (outcome)"],["Damage from incidents over the year decreased significantly","Impact (impact)"],["A slide saying “The system processed 1 billion events”","Vanity metric"],["Wrong blocking of important emails must not exceed 2%","Guard metric"]]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="3. Effect percentage" data-desc="Three lines: baseline B, new value Y and metric type («kam» — lower is better, «ko‘p» — higher is better). Print it as «Samara: X.X%» with one decimal place. If B equals zero — «Baseline 0 bo‘lishi mumkin emas» (Baseline cannot be 0)." data-stdin="72\n6\nkam">
+  <div class="w-py" id="py-1" data-title="3. Effect percentage" data-desc="Three lines: the baseline B, the new value Y and the metric type («kam» — lower is better, «ko‘p» — higher is better). Print it as «Samara: X.X%» with one decimal place. If B equals zero — «Baseline 0 bo‘lishi mumkin emas»." data-stdin="72\n6\nkam">
   <script type="text/plain" class="kod">
 b = float(input())
 y = float(input())
@@ -1036,7 +1036,7 @@ print("Qaror:", qaror)
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_Loyihalarning_shakllanish_bosqichlari.html"><small>← Previous lesson</small><b>Practical class 5. Stages of Project Formation</b></a><a class="next" href="07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html"><small>Next lesson →</small><b>Practical class 7. Stages of Preparing Project Documents and Improving Them</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Innovation and Project Management” syllabus (ILB1204) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Innovation and Project Management” course syllabus (ILB1204) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

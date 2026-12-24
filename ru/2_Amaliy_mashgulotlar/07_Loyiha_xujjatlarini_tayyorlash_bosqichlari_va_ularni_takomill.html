@@ -614,7 +614,7 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "ilb", "title": "Этапы подготовки проектной документации и её совершенствования", "lead": "Сегодня вы — сотрудник проектного офиса по проекту DLP (предотвращение утечки данных) в банке. Руководство ждёт пакет документов в течение недели: структура работ, смета и резервы, реестр рисков, финансовые показатели. Лимит бюджета — 1 000 млн сумов, а первый черновик уже превысил 1 100 млн. Мы подготовим, проверим и усовершенствуем документы.", "duration": "2 академических часа (80 минут)", "goals": ["классифицировать проектные документы по этапам и применять порядок управления изменениями", "составлять смету на основе WBS, рассчитывать CAPEX/OPEX и резервы и приводить бюджет в соответствие с лимитом", "оценивать риски на матрице «вероятность × влияние» и выбирать стратегию реагирования", "писать на Python программы для расчёта PERT, NPV, дисконтированного срока окупаемости и ROSI", "находить ошибки в черновике документа и доводить его до состояния, готового к экспертизе"], "plan": ["Этапы подготовки проектной документации и её совершенствования"], "file": "07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">УИП</span><span>Инновации и управление проектами</span></a>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Инновации и управление проектами</span></a>
   <span class="crumb">/ Практическое занятие / Практическое занятие 7</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -637,7 +637,7 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 7</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · симуляторы проектов</span>
+    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · проектные симуляторы</span>
     <span class="chip">⚡ От черновика до v1.0</span>
   </div>
   <div class="num">07</div>
@@ -647,7 +647,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"WBS (структура декомпозиции работ)","d":"Иерархическое деление результата проекта на небольшие оцениваемые пакеты работ. Правило 100%: сумма нижних уровней равна вышестоящему уровню."},
    {"t":"Пакет работ","d":"Нижний элемент WBS: его стоимость, срок и ответственный оцениваются точно."},
@@ -661,8 +661,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Теоретическое напоминание" data-sub="Повторение">
-  <h2>Теоретическое напоминание</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <div class="table-wrap"><div class="cap">Таблица 7.1. Формулы и правила, которые понадобятся сегодня</div>
   <table><thead><tr><th>Что</th><th>Формула или правило</th></tr></thead><tbody>
     <tr><td>Оценка PERT</td><td>t<sub>e</sub> = (O + 4M + P) / 6; σ = (P − O) / 6; σ пути = √Σσ²</td></tr>
@@ -672,7 +672,7 @@ code{color:var(--accent)}
     <tr><td>ALE, ROSI</td><td>ALE = AV × EF × ARO; ROSI = (ALE<sub>до</sub> − ALE<sub>после</sub> − стоимость) / стоимость</td></tr>
     <tr><td>Версионирование</td><td>v0.x — черновик, v0.9 — экспертиза, v1.0 — утверждение, v1.x / v2.0 — утверждённые изменения</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"В WBS сумма нижних элементов должна охватывать 100% работы вышестоящего элемента.","a":true,"e":"Правило 100%: ни лишней, ни недостающей работы."},
    {"s":"Страхование риска — стратегия «передача».","a":true,"e":"Финансовые последствия переходят к третьей стороне."},
    {"s":"Если бюджет не укладывается в лимит, самый правильный путь — обнулить резерв на непредвиденные расходы.","a":false,"e":"Резерв основан на реестре рисков; его удаление не устраняет риск, а лишь скрывает его."},
@@ -981,8 +981,8 @@ print(f"ROSI: {rosi:.1f}%")
     <p>Напишите программу для проектного офиса. <span class="xp">+60 XP</span> Ввод:</p>
     <ul>
       <li>1-я строка: число статей <b>n</b>;</li>
-      <li>следующие n строк: <code>ТИП СУММА</code>, где ТИП — <code>CAPEX</code> или <code>OPEX</code>;</li>
-      <li>последняя строка: <code>процент_резерва процент_управленческого лимит</code> (через пробел).</li>
+      <li>следующие n строк: <code>TUR SUMMA</code>, где ТИП — <code>CAPEX</code> или <code>OPEX</code>;</li>
+      <li>последняя строка: <code>zaxira_foizi boshqaruv_foizi limit</code> (через пробел).</li>
     </ul>
     <p>Расчёт: базовый план = (CAPEX + OPEX) × (1 + резерв/100); бюджет = базовый план × (1 + управленческий/100). Вывод (с точностью до одного знака; метки остаются на узбекском: Bazaviy reja = Базовый план, Byudjet = Бюджет, Holat = Состояние):</p>
     <pre class="code">CAPEX: 720.0
@@ -1092,7 +1092,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="06_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"><small>← Предыдущее занятие</small><b>Практическое занятие 6. Инновационный подход к проектам и анализ его результатов</b></a><a class="next" href="08_Loyihalarni_oxirgi_shakllangan_varianti_va_uni_texnik_iqtisod.html"><small>Следующее занятие →</small><b>Практическое занятие 8. Окончательный сформированный вариант проектов и его технико-экономический и финансовый мониторинг</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

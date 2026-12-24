@@ -614,7 +614,7 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "ilb", "title": "Инновационный подход к проектам и анализ его результатов", "lead": "Банк испытал почтовый фильтр на основе ИИ против фишинга в двух филиалах. Теперь правление спрашивает: «Есть ли результат? Распространяем на весь банк, меняем подход или останавливаем?» Сегодня вы научитесь отвечать на этот вопрос <b>цифрами</b>: определите тип проекта и подход, сравните альтернативы взвешенной оценкой, проанализируете результат пилота через процент эффекта, ROI, срок окупаемости и A/B-сравнение.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете определить тип инновационного проекта и зону по Стейси и обосновать подход", "вы сможете сравнить альтернативные решения методом взвешенной оценки и вычислить победителя", "вы сможете задать для пилота baseline, критерий успеха и «защитный» (guard) показатель", "вы сможете вычислить процент эффекта, ROI, простой срок окупаемости и A/B-лифт", "вы сможете обосновать решение о масштабировании, развороте (пивоте) или остановке по результатам пилота", "вы сможете автоматизировать расчёты в виде программы на Python"], "plan": ["Инновационный подход к проектам и анализ его результатов"], "file": "06_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">УИП</span><span>Инновации и управление проектами</span></a>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Инновации и управление проектами</span></a>
   <span class="crumb">/ Практическое занятие / Практическое занятие 6</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -637,8 +637,8 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 6</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">:ik-raketa: <b>Стартап-кейсы</b> · симуляторы проектов</span>
-    <span class="chip">⚡ Принимайте решения на основе цифр</span>
+    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · проектные симуляторы</span>
+    <span class="chip">⚡ Принимай решения по цифрам</span>
   </div>
   <div class="num">06</div>
 </header>
@@ -647,7 +647,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Baseline (исходное значение)","d":"Значение показателя до внедрения инновации. Без него изменение не измерить."},
    {"t":"Критерий успеха","d":"Числовое условие, которое записывают до пилота: например, «переходы по фишинговым ссылкам должны снизиться не менее чем на 60%»."},
@@ -661,14 +661,14 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Краткая теория" data-sub="Повторение">
-  <h2>Краткая теория</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <div class="table-wrap"><div class="cap">Таблица 6.1. Основные формулы анализа результатов</div>
   <table><thead><tr><th>Показатель</th><th>Формула</th><th>Пример</th></tr></thead><tbody>
-    <tr><td>Процент эффекта (меньше — лучше)</td><td><code>(B − N) / B × 100%</code></td><td>Переходы 20 → 5: 75%</td></tr>
-    <tr><td>Процент эффекта (больше — лучше)</td><td><code>(N − B) / B × 100%</code></td><td>Выявленные атаки 40 → 50: 25%</td></tr>
-    <tr><td>ROI</td><td><code>(Прибыль − Затраты) / Затраты × 100%</code></td><td>(260 − 200) / 200 = 30%</td></tr>
-    <tr><td>Простой срок окупаемости</td><td><code>Инвестиции / ежемесячная экономия</code> (округляется вверх)</td><td>200 / 20 = 10 месяцев</td></tr>
+    <tr><td>Процент эффекта (меньше — лучше)</td><td><code>(B − Y) / B × 100%</code></td><td>Переходы 20 → 5: 75%</td></tr>
+    <tr><td>Процент эффекта (больше — лучше)</td><td><code>(Y − B) / B × 100%</code></td><td>Выявленные атаки 40 → 50: 25%</td></tr>
+    <tr><td>ROI</td><td><code>(Foyda − Xarajat) / Xarajat × 100%</code></td><td>(260 − 200) / 200 = 30%</td></tr>
+    <tr><td>Простой срок окупаемости</td><td><code>Investitsiya / oylik tejash</code> (округляется вверх)</td><td>200 / 20 = 10 месяцев</td></tr>
     <tr><td>Взвешенный балл</td><td><code>Σ (оценка × вес) / Σ вес</code></td><td>4·0,3 + 5·0,7 = 4,7</td></tr>
     <tr><td>A/B-лифт</td><td><code>(pB − pA) / pA × 100%</code></td><td>2% → 3%: лифт 50%</td></tr>
   </tbody></table></div>
@@ -676,7 +676,7 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0">Правило принятия решения (образец)</h4><ul class="clean"><li><b>Масштабирование:</b> эффект ≥ критерия, а защитный показатель в пределах нормы</li><li><b>Пивот:</b> эффект не менее половины критерия или защитный показатель нарушен</li><li><b>Остановка:</b> эффект меньше половины критерия</li></ul></div>
     <div class="card"><h4 style="margin-top:0">Напоминание о Стейси</h4><ul class="clean"><li>Требования и технология ясны → по плану</li><li>Высокая неопределённость → пилот, итерации, измерение</li><li>Если в одном проекте есть и то и другое → гибрид</li></ul></div>
   </div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Показатель снизился с 50 до 15, и он типа «меньше — лучше». Эффект 70%.","a":true,"e":"(50 − 15) / 50 = 0,7."},
    {"s":"Простой срок окупаемости учитывает временну́ю стоимость денег.","a":false,"e":"Нет — для этого нужны дисконтированный срок окупаемости и NPV (Лекция 7)."},
    {"s":"Если защитный показатель нарушен, сразу масштабировать рискованно, даже когда основной эффект высок.","a":true,"e":"Например, фишинг снизился, но письма клиентов блокируются — сначала нужна донастройка (пивот)."},
@@ -793,7 +793,7 @@ code{color:var(--accent)}
   [["К SIEM подключено 35 источников логов","Непосредственный результат (output)"],["Среднее время обнаружения атаки сократилось с 72 часов до 6 часов","Эффект (outcome)"],["Ущерб от инцидентов за год заметно снизился","Влияние (impact)"],["Слайд «Система обработала 1 миллиард событий»","Vanity-метрика"],["Ошибочная блокировка важных писем не должна превышать 2%","Защитный показатель"]]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="3. Процент эффекта" data-desc="Три строки: baseline B, новое значение Y и тип показателя («kam» — меньше — лучше, «ko‘p» — больше — лучше). Выведите в виде «Samara: X.X%» с одним знаком после запятой. Если B равно нулю — «Baseline 0 bo‘lishi mumkin emas» (Baseline не может быть 0)." data-stdin="72\n6\nkam">
+  <div class="w-py" id="py-1" data-title="3. Процент эффекта" data-desc="Три строки: базовое значение B, новое значение Y и тип показателя («kam» — чем меньше, тем лучше, «ko‘p» — чем больше, тем лучше). Выведите в виде «Samara: X.X%» с одним знаком после запятой. Если B равно нулю — «Baseline 0 bo‘lishi mumkin emas»." data-stdin="72\n6\nkam">
   <script type="text/plain" class="kod">
 b = float(input())
 y = float(input())
@@ -1036,7 +1036,7 @@ print("Qaror:", qaror)
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_Loyihalarning_shakllanish_bosqichlari.html"><small>← Предыдущее занятие</small><b>Практическое занятие 5. Этапы формирования проектов</b></a><a class="next" href="07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html"><small>Следующее занятие →</small><b>Практическое занятие 7. Этапы подготовки проектной документации и её совершенствования</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

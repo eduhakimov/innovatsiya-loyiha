@@ -614,7 +614,7 @@ code{color:var(--accent)}
 <script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "ilb", "title": "Виды проектов и их сущность, фундаментальные и прикладные проекты", "lead": "На лекции мы разобрали виды проектов и шкалу TRL. Сегодня — работа руками: вы классифицируете проекты по нескольким критериям, найдёте компромисс «срок — бюджет — объём» в симуляторе тройного ограничения, составите паспорт проекта (charter) в генераторе и выполните условные расчёты сметы и объёма в автоматически проверяемых заданиях. На уровне Boss вы напишете расчёт паспорта проекта университетской SOC-лаборатории.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете одновременно классифицировать проект по объёму, срокам, источнику финансирования и типу R&D", "вы сможете отличить фундаментальный проект от прикладного по цели, результату, TRL и документам и обосновать это примерами", "вы сможете показать расчётом компромисс между элементами тройного ограничения (объём, срок, стоимость)", "вы сможете полностью составить паспорт проекта (charter) со SMART-целью", "вы сможете писать программы для упрощённого расчёта сметы и объёма", "вы сможете выполнить не менее 7 автоматически проверяемых заданий"], "plan": ["Виды проектов и их сущность, фундаментальные и прикладные проекты"], "file": "03_Loyihalarning_turlari_va_ularning_mohiyati_Fundamental_va_ama.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">УИП</span><span>Инновации и управление проектами</span></a>
+  <a class="brand" href="../index.html"><span class="logo">IL</span><span>Инновации и управление проектами</span></a>
   <span class="crumb">/ Практическое занятие / Практическое занятие 3</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -637,8 +637,8 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 3</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · симуляторы проектов</span>
-    <span class="chip">⚡ Классифицируй, рассчитай, оформи</span>
+    <span class="chip">:ik-raketa: <b>Кейсы стартапов</b> · проектные симуляторы</span>
+    <span class="chip">⚡ Классифицируй, посчитай, оформи</span>
   </div>
   <div class="num">03</div>
 </header>
@@ -647,7 +647,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
-  <div class="w-flip" data-title="8 понятий"><script type="application/json">
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Паспорт проекта (charter)","d":"Краткий документ, который официально запускает проект и наделяет руководителя полномочиями: цель, результаты, сроки, бюджет, заинтересованные стороны, основные риски."},
    {"t":"Спонсор (sponsor)","d":"Лицо или организация, которые финансируют проект и поддерживают его на уровне руководства."},
@@ -661,18 +661,18 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Краткая теория" data-sub="Повторение">
-  <h2>Краткая теория</h2>
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
   <div class="table-wrap"><div class="cap">Таблица 3.1. «Шпаргалка» для классификации</div>
   <table><thead><tr><th>Критерий</th><th>Вопрос</th><th>Варианты ответа</th></tr></thead><tbody>
     <tr><td>Тип R&amp;D</td><td>Каков результат?</td><td>Знания → фундаментальный; метод/образец → прикладной; продукт на рынке/внедрён → инновационный</td></tr>
     <tr><td>TRL</td><td>Откуда и докуда идёт технология?</td><td>1–3 фундаментальный, 4–6 прикладной, 7–9 инновационный (упрощённое правило)</td></tr>
-    <tr><td>Объём</td><td>Сколько денег и времени?</td><td>Малый, средний, крупный (на этом занятии — с условными границами)</td></tr>
+    <tr><td>Масштаб</td><td>Сколько денег и времени?</td><td>Малый, средний, крупный (на этом занятии — с условными границами)</td></tr>
     <tr><td>Источник</td><td>Кто платит?</td><td>Бюджет, грант, корпоративный, инвестиционный, международный</td></tr>
     <tr><td>Заказчик</td><td>Кому результат?</td><td>Внутренний или внешний</td></tr>
   </tbody></table></div>
   <div class="callout note"><span class="ct">Условная классификация (для расчётов на этом занятии)</span><p>Формальные границы объёма зависят от организации и программы. На этом занятии мы используем следующее <b>условное</b> правило: бюджет <b>5000 млн сум и более</b> или срок <b>более 36 месяцев</b> — крупный; бюджет <b>менее 500 млн сум</b> и срок <b>до 12 месяцев</b> — малый; остальные — средние.</p></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Один проект может быть одновременно «прикладным», «грантовым» и «средним».","a":true,"e":"Каждый критерий независим: тип R&amp;D, источник, объём."},
    {"s":"Главный результат фундаментального проекта — количество проданных лицензий.","a":false,"e":"Фундаментальный результат — знания: публикации, модели, теоретические результаты."},
    {"s":"Паспорт проекта официально запускает проект и наделяет руководителя полномочиями.","a":true,"e":"В PMBOK именно эту задачу выполняет Project Charter."},
@@ -719,7 +719,7 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-tarozi: Объём — срок — стоимость</h4>
     <div class="a03-g">
-      <div><div>Объём (число филиалов): <span class="a03-v a03-vs">30</span></div><input type="range" min="10" max="40" value="40" class="a03-s" aria-label="Объём"></div>
+      <div><div>Объём (число филиалов): <span class="a03-v a03-vs">30</span></div><input type="range" min="10" max="40" value="40" class="a03-s" aria-label="Масштаб"></div>
       <div><div>Команда (специалисты): <span class="a03-v a03-vn">4</span></div><input type="range" min="2" max="14" value="4" class="a03-n" aria-label="Команда"></div>
     </div>
     <div class="a03-m">
@@ -902,7 +902,7 @@ print("Ustama:", ustama)
 print("Jami:", bevosita + ustama)
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="7. Калькулятор тройного ограничения" data-desc="Вводятся: число филиалов f и команда n (целые). Формула симулятора: эффективность = 1 − 0.04·(n − 1); месяцы = 12·f / (n·эффективность) / 21; стоимость = n·месяцы·15 + 8·f. Две строки: «Muddat: X oy» (Срок: X мес.) и «Xarajat: Y mln» (Стоимость: Y млн), обе с точностью до 1 знака (:.1f). В третьей строке, если все условия (f ≥ 30, месяцы ≤ 4, стоимость ≤ 600) выполнены, выведите «Mos» (Подходит), иначе «Mos emas» (Не подходит)." data-stdin="30\n7">
+  <div class="w-py" id="py-4" data-title="7. Калькулятор тройного ограничения" data-desc="Вводятся число филиалов f и размер команды n (целые). Формула симулятора: эффективность = 1 − 0.04·(n − 1); месяцы = 12·f / (n·эффективность) / 21; расходы = n·месяцы·15 + 8·f. Две строки: «Muddat: X oy» и «Xarajat: Y mln» (обе с точностью до 1 знака, :.1f). В третьей строке, если выполнены все условия (f ≥ 30, месяцы ≤ 4, расходы ≤ 600), — «Mos», иначе «Mos emas»." data-stdin="30\n7">
   <script type="text/plain" class="kod">
 f = int(input())
 n = int(input())
@@ -1065,7 +1065,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="02_Innovatsiyalar_va_strategik_rejalashtirish_Loyihalarning_mark.html"><small>← Предыдущее занятие</small><b>Практическое занятие 2. Инновации и стратегическое планирование. Маркетинговый анализ проектов</b></a><a class="next" href="04_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html"><small>Следующее занятие →</small><b>Практическое занятие 4. Инновационные и стартап-проекты. Зарубежные: международные, совместные проекты и их влияние на инновации</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе рабочей программы дисциплины «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Инновации и управление проектами» (ILB1204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
