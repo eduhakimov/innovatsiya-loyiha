@@ -824,7 +824,7 @@ code{color:var(--accent)}
     ];
     var U=R.map(function(){return {p:0,i:0,s:-1};}), list=w.querySelector('.a07r-list');
     function sel(lbl,n,arr){ var h='<select data-k="'+n+'"><option value="">'+lbl+'</option>'; arr.forEach(function(v,k){ h+='<option value="'+(n==='s'?k:v)+'">'+v+'</option>'; }); return h+'</select>'; }
-    R.forEach(function(r,i){ var d=document.createElement('div'); d.className='a07r-it'; d.innerHTML='<b>'+r.id+'.</b> '+r.t+'<br>'+sel('Ehtimollik','p',[1,2,3,4,5])+sel('Влияние','i',[1,2,3,4,5])+sel('Strategiya','s',S)+'<div class="a07r-e"></div>';
+    R.forEach(function(r,i){ var d=document.createElement('div'); d.className='a07r-it'; d.innerHTML='<b>'+r.id+'.</b> '+r.t+'<br>'+sel('Ehtimollik','p',[1,2,3,4,5])+sel('Ущерб','i',[1,2,3,4,5])+sel('Strategiya','s',S)+'<div class="a07r-e"></div>';
       Array.prototype.forEach.call(d.querySelectorAll('select'),function(x){ x.addEventListener('change',function(){ var k=x.getAttribute('data-k'); U[i][k]=x.value===''?(k==='s'?-1:0):parseInt(x.value,10); mat(); }); }); list.appendChild(d); });
     function mat(){ var m=w.querySelector('.a07r-m'), h='';
       for(var p=5;p>=1;p--){ h+='<div class="ax">'+p+'</div>'; for(var i=1;i<=5;i++){ var sc=p*i, c=sc>=10?'hi':(sc>=5?'md':'lo'), ids=''; U.forEach(function(u,k){ if(u.p===p&&u.i===i) ids+='<b>'+R[k].id+'</b>'; }); h+='<div class="'+c+'" title="'+sc+'">'+ids+'</div>'; } }
