@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>按阶段对项目文件分类，并应用变更管理程序</li><li>基于WBS编制预算，计算CAPEX/OPEX和储备金，并使预算符合上限</li><li>在“概率 × 影响”矩阵上评估风险，并选择应对策略</li><li>用Python编写计算PERT、NPV、折现回收期和ROSI的程序</li><li>找出草稿文件中的错误，并将其修改到可供专家评审的状态</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>项目文件的准备阶段及其完善</li></ol></div></div><div class="pyto"><p>实践规则：一个数字只在一处计算。不要把预算中的金额手工抄进正文——由表格或程序计算，你只需取用结果。今天所有的Python练习训练的正是这条规则。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>按阶段对项目文件分类，并应用变更管理程序</li><li>基于WBS编制预算，计算CAPEX/OPEX和储备金，并使预算符合上限</li><li>在“概率 × 影响”矩阵上评估风险，并选择应对策略</li><li>用Python编写计算PERT、NPV、折现回收期和ROSI的程序</li><li>找出草稿文件中的错误，并将其修改到可供专家评审的状态</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>项目文件的准备阶段及其完善</li></ol></div></div><div class="pyto"><p>实践规则：一个数字只在一处计算。不要把预算中的金额手工抄进正文——由表格或程序计算，你只需取用结果。今天所有的Python练习训练的正是这条规则。</p></div></section>
 <div class="hook"><b class="q">如何把1 100 mln“塞进”1 000 mln——又有哪些做法不可取？</b><p>最省事的办法是删掉储备金，或把培训从预算中去掉。纸面上预算符合上限，但现实中项目一遇到意外就会停摆，未经培训的员工还会把DLP当作“监控系统”来抵制。专业的做法不同：按WBS论证每一行，谈判价格，评估风险，并让储备金<b>有据可依</b>。今天我们练的正是这个。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"WBS（工作分解结构）","d":"把项目成果分层分解为可估算的小型工作包。100%规则：下层之和等于上一层。"},
    {"t":"工作包","d":"WBS的最底层元素：其成本、工期和负责人都要精确估算。"},
@@ -685,9 +685,9 @@ code{color:var(--accent)}
   <p class="lead-p">三个示例任务：（1）WBS与预算，（2）有依据地使预算符合上限，（3）风险登记册。每个任务都是银行DLP项目文件包的一部分。</p>
 
   <h3>示例任务1. DLP项目的WBS</h3>
-  <p><b>条件：</b> 在1 500个工位上部署DLP代理，周期6个月。编制以成果为导向的WBS，并把每个工作包与预算行关联。</p>
+  <p><b>题目：</b>在 6 个月内为 1,500 个工位部署 DLP 代理。构建以成果为导向的 WBS，并把每个工作包对应到预算表的一行。</p>
   <ol class="steps">
-    <li><div class="st-title">第1层：项目成果</div><p>“在银行运行的DLP系统”——要用<b>成果</b>（名词）命名，而不是动词。</p></li>
+    <li><div class="st-title">第1层：项目成果</div><p>“银行内运行中的 DLP 系统”——不要用动词，而要用<b>成果</b>（名词）来命名。</p></li>
     <li><div class="st-title">第2层：主要成果</div><p>1.1 项目管理；1.2 需求与策略；1.3 基础设施；1.4 DLP平台；1.5 培训与沟通；1.6 试点与上线。</p></li>
     <li><div class="st-title">第3层：工作包</div><p>例如：1.4.1 采购许可证；1.4.2 部署代理；1.4.3 配置策略规则。每个工作包通常为1–2周（8–80小时），只有一个负责人——接近“8/80规则”（不少于8小时，不多于80小时——针对小型工作的常用参考）。</p></li>
     <li><div class="st-title">与预算关联</div><p>每个工作包在预算中都是单独一行或一组行。这样，面对“这笔钱用来做什么？”的问题，你就能用WBS编码回答。</p></li>
@@ -699,7 +699,7 @@ code{color:var(--accent)}
         <rect x="250" y="8" width="200" height="34" rx="10" fill="#F59E0B" fill-opacity=".18" stroke="#F59E0B"/><text x="350" y="30" fill="currentColor" font-weight="700">1. 在银行运行的DLP系统</text>
         <g stroke="currentColor" stroke-opacity=".4"><line x1="350" y1="42" x2="350" y2="60"/><line x1="60" y1="60" x2="640" y2="60"/><line x1="60" y1="60" x2="60" y2="74"/><line x1="176" y1="60" x2="176" y2="74"/><line x1="292" y1="60" x2="292" y2="74"/><line x1="408" y1="60" x2="408" y2="74"/><line x1="524" y1="60" x2="524" y2="74"/><line x1="640" y1="60" x2="640" y2="74"/></g>
         <g fill="#6366F1" fill-opacity=".14" stroke="#6366F1"><rect x="8" y="74" width="104" height="40" rx="9"/><rect x="124" y="74" width="104" height="40" rx="9"/><rect x="240" y="74" width="104" height="40" rx="9"/><rect x="356" y="74" width="104" height="40" rx="9"/><rect x="472" y="74" width="104" height="40" rx="9"/><rect x="588" y="74" width="104" height="40" rx="9"/></g>
-        <g fill="currentColor"><text x="60" y="91">1.1 项目</text><text x="60" y="106">管理</text><text x="176" y="91">1.2 需求</text><text x="176" y="106">与策略</text><text x="292" y="98">1.3 基础设施</text><text x="408" y="91">1.4 DLP</text><text x="408" y="106">平台</text><text x="524" y="91">1.5 培训与</text><text x="524" y="106">沟通</text><text x="640" y="91">1.6 试点与</text><text x="640" y="106">上线</text></g>
+        <g fill="currentColor"><text x="60" y="91">1.1 项目</text><text x="60" y="106">管理</text><text x="176" y="91">1.2 需求</text><text x="176" y="106">与策略</text><text x="292" y="98">1.3 基础设施</text><text x="408" y="91">1.4 DLP</text><text x="408" y="106">平台</text><text x="524" y="91">1.5 培训与</text><text x="524" y="106">沟通</text><text x="640" y="91">1.6 试点与</text><text x="640" y="106">上线运行</text></g>
         <g fill="currentColor" opacity=".8" font-size="10.5"><text x="408" y="134">1.4.1 许可证</text><text x="408" y="150">1.4.2 代理</text><text x="408" y="166">1.4.3 规则</text><text x="292" y="134">1.3.1 服务器</text><text x="292" y="150">1.3.2 集成</text><text x="524" y="134">1.5.1 培训班</text><text x="524" y="150">1.5.2 内部通知</text></g>
         <text x="350" y="192" fill="currentColor" opacity=".75">预算、工期和负责人在工作包层级确定</text>
       </g>
@@ -708,7 +708,7 @@ code{color:var(--accent)}
   </figure>
 
   <h3>示例任务2. 有依据地使预算符合上限</h3>
-  <p><b>条件：</b> 第一版草稿预算超过了10亿苏姆（1 000 mln）的上限。约束（谈判结果）：许可证单价不低于每个工位0.26 mln，且采购量不少于1 500个（全部工位）；为冗余至少配置2台服务器；集成商同意的固定价不低于120 mln；培训至少覆盖20名“内部培训师”；应急储备 ≥ 5%，管理储备 ≥ 3%。修改数量和单价，然后点击“检查”。</p>
+  <p><b>题目：</b>第一版预算草案超出了 10 亿苏姆的限额。约束条件（谈判结果）：每个工位的许可证价格不低于 26 万苏姆，且采购数量不少于 1,500 个（覆盖全部工位）；备份至少需要 2 台服务器；集成商同意的固定价格不低于 1.2 亿苏姆；至少培训 20 名“内部培训师”；应急储备 ≥ 5%，管理储备 ≥ 3%。修改数量和价格，然后点击“检查”。</p>
   <ol class="steps">
     <li><div class="st-title">从最大的一行入手</div><p>许可证几乎占预算的一半。如果批量折扣谈判使每个工位节省0.04 mln，那么1 500个工位就是60 mln。</p></li>
     <li><div class="st-title">避免损害安全的削减</div><p>只留一台服务器等于系统没有冗余；砍掉培训意味着用户抵触的风险（下一个任务中的R3）。</p></li>
@@ -781,7 +781,7 @@ code{color:var(--accent)}
   </script>
 
   <h3>示例任务3. 风险登记册与矩阵</h3>
-  <p><b>条件：</b> 按量表评估DLP项目的6个风险，并选择应对策略。 <b>概率：</b> 1 — &lt;10%，2 — 10–30%，3 — 30–50%，4 — 50–70%，5 — &gt;70%。 <b>影响：</b> 1 — &lt;预算的1%或&lt;延误1周；2 — 1–3%或延误1–2周；3 — 3–7%或延误2–4周；4 — 7–15%或延误1–2个月；5 — &gt;15%或&gt;2个月。</p>
+  <p><b>题目：</b>按量表评估 DLP 项目的 6 个风险，并选择应对策略。<b>可能性：</b>1——&lt;10%，2——10–30%，3——30–50%，4——50–70%，5——&gt;70%。<b>影响：</b>1——预算的 &lt;1% 或延期 &lt;1 周；2——1–3% 或 1–2 周；3——3–7% 或 2–4 周；4——7–15% 或 1–2 个月；5——&gt;15% 或 &gt;2 个月。</p>
   <ol class="steps">
     <li><div class="st-title">正确描述风险</div><p>“原因 → 事件 → 后果”：“若集成商的工程师离开（原因），配置将停止（事件），项目将延误3周（后果）”。</p></li>
     <li><div class="st-title">按量表评估</div><p>不是估摸，而是按量表：概率60% → 4；延误3周 → 3。分值 = 4 × 3 = 12 → 高风险区。</p></li>
@@ -1026,7 +1026,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"WBS的100%规则要求什么？","o":["下层元素恰好涵盖上一层元素工作的100%","每项工作不超过100小时","预算的100%为CAPEX","所有工作并行执行"],"a":0,"e":"既无多余的工作，也无遗漏的工作。"},
    {"q":"概率4，影响3。按本课量表，风险区是？","o":["高（12）","中（7）","低（4）","无法计算"],"a":0,"e":"4 × 3 = 12 ≥ 10."},
    {"q":"工作包800，应急储备10%，管理储备5%。预算？","o":["924","920","880","840"],"a":0,"e":"800 × 1,1 = 880; 880 × 1,05 = 924."},
@@ -1062,7 +1062,7 @@ else:
   ["在银行部署DLP系统（2 000个工位）","建设大学SOC中心","保护诊所网络中的电子病历","为网店部署WAF和DDoS防护","对政府部门视频监控网络进行分段","升级移动运营商的SIEM","IT Park创业项目：钓鱼模拟器服务","物流公司的PAM系统","面向学校的安全Wi-Fi网络","能源企业的SCADA监控","支付应用的反欺诈模块","大学统一身份认证（SSO）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>WBS符合100%规则，预算与其关联且算术正确</td><td>1,5</td></tr>
     <tr><td>风险登记册完整，评分符合量表，策略有依据</td><td>1,5</td></tr>
     <tr><td>储备金计算以风险为依据</td><td>1</td></tr>
@@ -1078,7 +1078,7 @@ else:
     <div><b>符合上限</b>谈判、替代方案、分阶段——而不是删除储备金。</div>
     <div><b>风险</b>原因 → 事件 → 后果，概率 × 影响，四种策略。</div>
     <div><b>变更</b>CR → 影响分析 → 决定 → 新版本 → 日志。</div>
-    <div><b>财务</b>PERT、NPV、折现回收期、ROSI——用程序计算，不出错。</div>
+    <div><b>财务</b>PERT、NPV、动态投资回收期、ROSI——用程序计算，不出差错。</div>
     <div><b>完善</b>以专家的眼光检查草稿，并做版本管理。</div>
   </div>
 </section>
