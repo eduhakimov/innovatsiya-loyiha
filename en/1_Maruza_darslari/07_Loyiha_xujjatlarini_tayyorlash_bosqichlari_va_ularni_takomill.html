@@ -1009,7 +1009,7 @@ for st in [0.10, 0.15, 0.20, 0.25, 0.30]:
   </tbody></table></div>
 
   <div class="w-quiz" data-title="Financial indicators"><script type="application/json">
-  [{"q":"Project A: NPV = +80 million, IRR = 24%. Project B: NPV = +130 million, IRR = 21%. Funds are enough for only one, and the cost of capital is 18%. Which is chosen?","o":["B — NPV is larger","A — IRR is larger","Both are rejected","No difference"],"a":0,"e":"For mutually exclusive projects, the value-creation criterion (NPV) prevails. IRR ignores scale and the shape of the cash flow."},
+  [{"q":"Project A: NPV = +80 million, IRR = 24%. Project B: NPV = +130 million, IRR = 21%. Funds are enough for only one, and the cost of capital is 18%. Which is chosen?","o":["B — NPV is larger","A — IRR is larger","Both are rejected","It makes no difference"],"a":0,"e":"For mutually exclusive projects, the value-creation criterion (NPV) prevails. IRR ignores scale and the shape of the cash flow."},
    {"q":"If the discount rate rises, how does NPV usually change?","o":["It decreases","It increases","It stays the same","It is always zero"],"a":0,"e":"Future money is discounted at a higher rate — its present value falls."},
    {"q":"What does PI = 0.92 mean?","o":["Every 1 soum invested returns 0.92 soum in present value — NPV is negative","The project gives a 92% profit","IRR is 92%","The payback period is 0.92 years"],"a":0,"e":"PI &lt; 1 ⇔ NPV &lt; 0."},
    {"q":"What is the amount set aside for a known risk (the licence price rising with the exchange rate) called?","o":["Contingency reserve","Management reserve","Indirect cost","CAPEX"],"a":0,"e":"\"Known unknowns\" — contingency; it is included in the cost baseline."}]
@@ -1121,7 +1121,7 @@ for st in [0.10, 0.15, 0.20, 0.25, 0.30]:
   <div class="callout tip"><span class="ct">Secrets of improvement</span><p>(1) Calculate all numbers in <b>a single source table</b> and copy them to the forms from it. (2) Before submitting, score yourself against the evaluation criteria. (3) Do not leave the form to the last day — portals slow down in the final hours. (4) Keep a PDF copy of the submitted version and the receipt confirmation.</p></div>
 
   <div class="w-match" data-title="Form and its content"><script type="application/json">
-  [["Annotatsiya","Problem, solution, novelty and result, briefly"],["Calendar plan","Stages, deadlines and the result of each stage"],["Cost estimate form","Cost items and their justified amounts"],["Letter of guarantee","A written commitment from a partner or customer"],["Logframe","Goal–result–activity indicators and assumptions"],["List of performers","Team, roles, share of time, CV"]]
+  [["Annotation","Problem, solution, novelty and result, briefly"],["Calendar plan","Stages, deadlines and the result of each stage"],["Cost estimate form","Cost items and their justified amounts"],["Letter of guarantee","A written commitment from a partner or customer"],["Logframe","Goal–result–activity indicators and assumptions"],["List of performers","Team, roles, share of time, CV"]]
   </script></div>
 </section>
 
@@ -1171,12 +1171,12 @@ for st in [0.10, 0.15, 0.20, 0.25, 0.30]:
   [{"q":"Which document formally launches the project and gives the manager authority?","o":["Project charter","End project report","Status report","Acceptance certificate"],"a":0,"e":"The charter is the main document of the initiating stage."},
    {"q":"What is the correct way to make a change to an approved baseline?","o":["Change request → impact analysis → decision → new version","The project manager edits the file themselves","Agree verbally at a team meeting","Mention it only in the final report"],"a":0,"e":"The change control procedure."},
    {"q":"For the goal \"by March 2027, cut incident detection time from 72 hours to 4 hours\", which SMART elements are clearly visible?","o":["Measurable and Time-bound","Only Specific","Relevant only","None of them"],"a":0,"e":"There is an indicator (72 → 4 hours) and a deadline (March 2027)."},
-   {"q":"Which method estimates each WBS work package separately and sums them?","o":["Bottom-up","Analogous","Parametrik","Delfi"],"a":0,"e":"The most accurate method, but the most labour-intensive."},
+   {"q":"Which method estimates each WBS work package separately and sums them?","o":["Bottom-up","Analogous","Parametric","Delfi"],"a":0,"e":"The most accurate method, but the most labour-intensive."},
    {"q":"In three-point estimating O = 10, M = 16, P = 28 days. What is the PERT estimate in days?","o":["17","18","16","54"],"a":0,"e":"(10 + 4·16 + 28) / 6 = 102 / 6 = 17."},
    {"q":"I₀ = 100, after one year CF = 121, r = 10%. NPV = ?","o":["10","21","0","−10"],"a":0,"e":"121 / 1,1 = 110; 110 − 100 = 10."},
    {"q":"Project IRR = 17%, cost of capital 22%. Conclusion?","o":["NPV is negative — the project does not give the required rate of return","The project is definitely profitable","PI &gt; 1","The payback period is under 1 year"],"a":0,"e":"IRR &lt; r ⇔ NPV(r) &lt; 0 (for a conventional cash flow)."},
    {"q":"SLE = 400 million, ARO = 0.5. ALE = ?","o":["200 million","800 million","400 million","0.5 million"],"a":0,"e":"ALE = SLE × ARO."},
-   {"q":"In an international grant application, which document is the \"means of verification\" column typical of?","o":["Logframe matrix","Smeta","Letter of guarantee","Annotatsiya"],"a":0,"e":"Logframe: logic, indicators, means of verification, assumptions."},
+   {"q":"In an international grant application, which document is the \"means of verification\" column typical of?","o":["Logframe matrix","Budget estimate","Letter of guarantee","Annotation"],"a":0,"e":"Logframe: logic, indicators, means of verification, assumptions."},
    {"q":"What is the safest practice when submitting a grant application?","o":["Upload ahead of the deadline and keep the confirmation of receipt","Upload in the last hour — it will be the very latest version","Name the file \"final_2.docx\"","Re-calculate the cost estimate by hand into the form"],"a":0,"e":"Portals slow down in the final hours; the confirmation is proof of submission."}]
   </script></div>
 </section>
@@ -1551,7 +1551,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

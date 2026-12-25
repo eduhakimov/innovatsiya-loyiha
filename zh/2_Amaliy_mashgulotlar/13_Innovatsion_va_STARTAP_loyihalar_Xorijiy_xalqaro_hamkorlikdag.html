@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/innovatsiya-loyiha/2_Amaliy_mashgulotlar/13_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/innovatsiya-loyiha/en/2_Amaliy_mashgulotlar/13_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/innovatsiya-loyiha/ru/2_Amaliy_mashgulotlar/13_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/innovatsiya-loyiha/zh/2_Amaliy_mashgulotlar/13_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/innovatsiya-loyiha/2_Amaliy_mashgulotlar/13_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html">
 </head>
 <body data-prog="ilb">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "ilb", "title": "创新项目与初创项目；国外：国际性、合作性项目及其对创新的影响", "lead": "在实践课4中,我们验证了创业想法并组建了联合体。今天来到投资人和国际资助方的桌前。你将在股权结构表模拟器中看到融资轮次、投前估值与投后估值、股权“稀释”(dilution),计算单位经济模型(LTV、CAC)和现金可支撑期(runway),为尽职调查准备“数据室”(data room),然后为国际项目编制逻辑框架矩阵(logframe)。在 Boss level 中,你将编写计算投资备忘录的程序。", "duration": "2 个学时（80 分钟）", "goals": ["根据阶段选择创业公司的融资来源和轮次", "计算投前估值、投后估值和投资人持股比例,并得出几轮融资后创始人的持股比例", "计算单位经济指标(LTV、CAC、LTV/CAC、回收期),评估商业模式是否健康", "依据烧钱速度(burn rate)和现金可支撑期(runway)确定下一轮融资的时间", "为尽职调查准备文件包(data room)", "为国际项目编制逻辑框架矩阵(logframe)和影响指标"], "plan": ["创新与创业(STARTAP)项目", "国际项目:国际合作项目及其对创新的影响"], "file": "13_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "ilb", "title": "创新项目与初创项目；国外：国际性、合作性项目及其对创新的影响", "lead": "在实践课4中,我们验证了创业想法并组建了联合体。今天来到投资人和国际资助方的桌前。你将在股权结构表模拟器中看到融资轮次、投前估值与投后估值、股权“稀释”(dilution),计算单位经济模型(LTV、CAC)和现金可支撑期(runway),为尽职调查准备“数据室”(data room),然后为国际项目编制逻辑框架矩阵(logframe)。在 Boss level 中,你将编写计算投资备忘录的程序。", "duration": "2课时（80分钟）", "goals": ["根据阶段选择创业公司的融资来源和轮次", "计算投前估值、投后估值和投资人持股比例,并得出几轮融资后创始人的持股比例", "计算单位经济指标(LTV、CAC、LTV/CAC、回收期),评估商业模式是否健康", "依据烧钱速度(burn rate)和现金可支撑期(runway)确定下一轮融资的时间", "为尽职调查准备文件包(data room)", "为国际项目编制逻辑框架矩阵(logframe)和影响指标"], "plan": ["创新与创业(STARTAP)项目", "国际项目:国际合作项目及其对创新的影响"], "file": "13_Innovatsion_va_STARTAP_loyihalar_Xorijiy_xalqaro_hamkorlikdag.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">IL</span><span>创新与项目管理</span></a>
@@ -741,7 +741,7 @@ code{color:var(--accent)}
       var post=[p1+i1,p1+i1,p1+i1,p2+i2,p3+i3];
       w.querySelector('.a13-bars').innerHTML=st.map(function(x,j){ return '<div><div class="a13-col">'+H.slice().reverse().map(function(h){ return x[h[0]]?'<span style="height:'+x[h[0]]+'%;background:'+h[2]+'" title="'+h[1]+': '+x[h[0]].toFixed(1)+'%"></span>':''; }).join('')+'</div><div class="a13-cap">'+ST[j]+'</div></div>'; }).join('');
       w.querySelector('.a13-lg').innerHTML=H.map(function(h){ return '<span><i style="background:'+h[2]+'"></i>'+h[1]+'</span>'; }).join('');
-      w.querySelector('.a13-tb').innerHTML='<tr><th>持有人</th>'+ST.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr>'+H.map(function(h){ return '<tr><td>'+h[1]+'</td>'+st.map(function(x){ return '<td>'+(x[h[0]]?x[h[0]].toFixed(1)+'%':'—')+'</td>'; }).join('')+'</tr>'; }).join('')+'<tr><td><b>创始人合计</b></td>'+st.map(function(x){ return '<td><b>'+(x.A+x.B).toFixed(1)+'%</b></td>'; }).join('')+'</tr>';
+      w.querySelector('.a13-tb').innerHTML='<tr><th>负责人</th>'+ST.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr>'+H.map(function(h){ return '<tr><td>'+h[1]+'</td>'+st.map(function(x){ return '<td>'+(x[h[0]]?x[h[0]].toFixed(1)+'%':'—')+'</td>'; }).join('')+'</tr>'; }).join('')+'<tr><td><b>创始人合计</b></td>'+st.map(function(x){ return '<td><b>'+(x.A+x.B).toFixed(1)+'%</b></td>'; }).join('')+'</tr>';
       var last=st[4], fj=last.A+last.B, val=fj/100*post[4];
       var loseAt=-1; for(var j=0;j<st.length;j++){ if(st[j].A+st[j].B<=50){ loseAt=j; break; } }
       w.querySelector('.a13-res').innerHTML='A轮之后的创始人:<b>'+fj.toFixed(1)+'%</b>,持股价值 ≈ <b>'+Math.round(val).toLocaleString('ru-RU')+' 百万苏姆</b>(起初 100% ×'+Math.round(p1)+' mln). '+(loseAt>=0?':ik-ogoh: 创始人在“'+ST[loseAt]+'”阶段持股降到50%以下——管理权(董事会、否决权)需要在投资条款清单(term sheet)中单独商定。':':ik-ok: 创始人在所有轮次中都保持多数股权。');
@@ -841,7 +841,7 @@ code{color:var(--accent)}
   <p class="lead-p">8道题,由易到难。代码题中,<code>input()</code> 不要带提示文字;数字格式与题目一致。</p>
 
   <div class="w-match" data-title="1. 融资来源与阶段"><script type="application/json">
-  [["自有资金与亲友","想法阶段"],["Biznes-farishta","Pre-seed / seed"],["风险投资基金(A轮)","可规模化的增长阶段"],["国家创新资助","科技风险高的研发"],["企业投资者","战略合作与技术集成"],["国际捐助方资助","基于联合体的教育或研究项目"]]
+  [["自有资金与亲友","想法阶段"],["天使投资人","Pre-seed / seed"],["风险投资基金(A轮)","可规模化的增长阶段"],["国家创新资助","科技风险高的研发"],["企业投资者","战略合作与技术集成"],["国际捐助方资助","基于联合体的教育或研究项目"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. 投后估值与投资人持股" data-desc="两行:投前估值和投资额(百万苏姆,整数)。输出:«Post-money: X mln» 和 «Investor ulushi: Y%»(:.1f)。" data-stdin="2000\n500">
@@ -930,14 +930,14 @@ else:
   </script></div>
 
   <div class="w-match" data-title="6. 逻辑框架矩阵的各列"><script type="application/json">
-  [["指标","“到2027年底,20位教师获得证书”"],["核实来源","证书复印件和进修报告"],["Faraz","设备按时通过海关"],["产出(output)","网络靶场实验室已投入运行"],["具体目标(specific objective)","在合作高校推行新的硕士项目"],["总体目标","提升本地区网络安全人才的能力"]]
+  [["指标","“到2027年底,20位教师获得证书”"],["核实来源","证书复印件和进修报告"],["假设","设备按时通过海关"],["产出(output)","网络靶场实验室已投入运行"],["具体目标(specific objective)","在合作高校推行新的硕士项目"],["总体目标","提升本地区网络安全人才的能力"]]
   </script></div>
 
   <div class="w-quiz" data-title="7. 投资条款清单与国际申请书"><script type="application/json">
   [{"q":"公司被出售时,保证投资人先于其他人收回本金的条款是?","o":["清算优先权","Vesting","Pro-rata","期权池"],"a":0,"e":"Liquidation preference。"},
    {"q":"保证创始人一年后离开时不能带走全部股权的机制是?","o":["Vesting","Pro-rata","尽职调查(due diligence)","Post-money"],"a":0,"e":"股权随时间逐步“赚取”。"},
-   {"q":"在逻辑框架中,“设备按时交付”应写在哪一列?","o":["Farazlar","指标","结果","总体目标"],"a":0,"e":"项目控制之外的条件——假设。"},
-   {"q":"“毕业生进入 SOC 工作”——属于影响链的哪个层级?","o":["成效(outcome)","Faoliyat","产出(output)","Resurs"],"a":0,"e":"用户(毕业生)状况的变化——成效。"}]
+   {"q":"在逻辑框架中,“设备按时交付”应写在哪一列?","o":["假设","指标","结果","总体目标"],"a":0,"e":"项目控制之外的条件——假设。"},
+   {"q":"“毕业生进入 SOC 工作”——属于影响链的哪个层级?","o":["成效(outcome)","活动","产出(output)","资源"],"a":0,"e":"用户(毕业生)状况的变化——成效。"}]
   </script></div>
 
   <div class="w-tf" data-title="8. 尽职调查与数据室"><script type="application/json">
@@ -981,7 +981,7 @@ cac = float(input())
 pre = int(input())
 inv = int(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"1200\n180\n60\n3\n70\n4\n12\n2000\n500","out":"Runway: 10.0 oy\nLTV/CAC: 4.38\nInvestor ulushi: 20.0%\nQaror: investitsiya qilish","nom":"oddiy"},{"in":"600\n150\n40\n3\n70\n4\n12\n4000\n1000","out":"Runway: 5.5 oy\nLTV/CAC: 4.38\nInvestor ulushi: 20.0%\nQaror: tezkor investitsiya","nom":"pul kam"},{"in":"1200\n180\n60\n1.5\n50\n10\n9\n2000\n500","out":"Runway: 10.0 oy\nLTV/CAC: 0.83\nInvestor ulushi: 20.0%\nQaror: rad etish","nom":"zarar"},{"in":"500\n90\n100\n2\n60\n8\n10\n2000\n1000","out":"Runway: cheksiz\nLTV/CAC: 1.50\nInvestor ulushi: 33.3%\nQaror: baholashni qayta ko‘rib chiqish","nom":"ulush katta"},{"in":"500\n90\n100\n2\n60\n8\n10\n3000\n500","out":"Runway: cheksiz\nLTV/CAC: 1.50\nInvestor ulushi: 14.3%\nQaror: kuzatishda qoldirish","nom":"kuzatish"}]</script>
+    <script type="application/json" class="testlar">[{"in":"1200\n180\n60\n3\n70\n4\n12\n2000\n500","out":"Runway: 10.0 oy\nLTV/CAC: 4.38\nInvestor ulushi: 20.0%\nQaror: investitsiya qilish","nom":"普通"},{"in":"600\n150\n40\n3\n70\n4\n12\n4000\n1000","out":"Runway: 5.5 oy\nLTV/CAC: 4.38\nInvestor ulushi: 20.0%\nQaror: tezkor investitsiya","nom":"资金不足"},{"in":"1200\n180\n60\n1.5\n50\n10\n9\n2000\n500","out":"Runway: 10.0 oy\nLTV/CAC: 0.83\nInvestor ulushi: 20.0%\nQaror: rad etish","nom":"亏损"},{"in":"500\n90\n100\n2\n60\n8\n10\n2000\n1000","out":"Runway: cheksiz\nLTV/CAC: 1.50\nInvestor ulushi: 33.3%\nQaror: baholashni qayta ko‘rib chiqish","nom":"份额大"},{"in":"500\n90\n100\n2\n60\n8\n10\n3000\n500","out":"Runway: cheksiz\nLTV/CAC: 1.50\nInvestor ulushi: 14.3%\nQaror: kuzatishda qoldirish","nom":"观察"}]</script>
     <script type="text/plain" class="yechim">
 pul = int(input())
 xarajat = int(input())
@@ -1024,7 +1024,7 @@ else:
    {"q":"创始人持股80%;新一轮:投前6000,投资额2000。新的持股比例?","o":["60%","70%","56%","64%"],"a":0,"e":"80 × 6000 / 8000 = 60%."},
    {"q":"ARPU 2百万,毛利率50%,流失率5%。LTV?","o":["20百万","40百万","10百万","2百万"],"a":0,"e":"2 × 0,5 / 0,05 = 20百万。"},
    {"q":"账上900百万,净支出150百万/月。Runway?","o":["6 oy","9 oy","15 oy","4 oy"],"a":0,"e":"900 / 150 = 6."},
-   {"q":"逻辑框架的哪一列说明如何得知指标确实达成?","o":["核实来源","Farazlar","Faoliyatlar","总体目标"],"a":0,"e":"Means/sources of verification(核实手段/来源)。"}]
+   {"q":"逻辑框架的哪一列说明如何得知指标确实达成?","o":["核实来源","假设","活动","总体目标"],"a":0,"e":"Means/sources of verification(核实手段/来源)。"}]
   </script></div>
 </section>
 
@@ -1250,7 +1250,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1264,7 +1264,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1273,7 +1273,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已展开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1396,7 +1396,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

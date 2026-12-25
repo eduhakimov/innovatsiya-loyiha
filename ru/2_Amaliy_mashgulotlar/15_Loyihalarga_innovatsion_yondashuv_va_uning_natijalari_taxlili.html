@@ -795,7 +795,7 @@ code{color:var(--accent)}
 
   <h3>Эксперименты: сначала прогноз, потом проверка</h3>
   <div class="w-trials" data-title="Сделайте прогноз"><script type="application/json">
-  [{"t":"Малая выборка","task":"<p>Введите в задании 3 ниже <code>40, 2, 40, 4</code>.</p>","predict":{"q":"Значима ли разница (5% и 10%)?","o":["Да, двукратная разница — безусловно значима","Нет, z ≈ 0,85 — можно объяснить случайностью","Рассчитать нельзя","Да, z ≈ 5"],"a":1},"result":"z = 0.85 → Ahamiyatsiz","why":"Выборка слишком мала: разница между 2 и 4 событиями вполне может быть случайной.","more":"Расчёт нужного объёма выборки до эксперимента (power analysis) — стандартный шаг планирования A/B-экспериментов."},
+  [{"t":"Малая выборка","task":"<p>Введите в задании 3 ниже <code>40, 2, 40, 4</code>.</p>","predict":{"q":"Значима ли разница (5% и 10%)?","o":["Да, двукратная разница — безусловно значима","Нет, z ≈ 0,85 — можно объяснить случайностью","Рассчитать нельзя","Да, z ≈ 5"],"a":1},"result":"z = 0.85 → Незначимо","why":"Выборка слишком мала: разница между 2 и 4 событиями вполне может быть случайной.","more":"Расчёт нужного объёма выборки до эксперимента (power analysis) — стандартный шаг планирования A/B-экспериментов."},
    {"t":"Распространение без имитации","task":"<p>В симуляторе Басса уменьшите q до 0.</p>","predict":{"q":"В каком периоде будет больше всего новых пользователей?","o":["В последнем периоде","В первом периоде","В середине","Никогда"],"a":1},"result":"В периоде 1, затем снижается","why":"При q = 0 в каждом периоде принимает p-я доля оставшегося рынка — убывающий ряд.","more":"Поэтому продвижение функций безопасности через пользователей-«послов» (champions) увеличивает q."},
    {"t":"Хрупкое решение","task":"<p>Введите в задании 5 <code>50 50</code>, <code>2</code>, <code>X;4;3</code>, <code>Y;3;4</code>.</p>","predict":{"q":"Каким будет результат?","o":["Устойчивое","Хрупкое: небольшое изменение веса меняет победителя","Ошибка","Проиграют оба"],"a":1},"result":"Mo‘rt: 1-mezon -10 -> Y (хрупкое решение)","why":"X и Y получили одинаковый балл: достаточно изменения веса на 10. Такое решение требует дополнительных данных.","more":"Сообщите о хрупком решении как о «близком» и предложите дополнительный критерий или пилот."}]
   </script></div>
@@ -815,7 +815,7 @@ code{color:var(--accent)}
   <script type="text/plain" class="kod">
 h = [float(input()) for _ in range(3)]
   </script>
-  <script type="application/json" class="testlar">[{"in":"720\n180\n100","out":"H1: 72.0%\nH2: 18.0%\nH3: 10.0%\nMuvozanatda"},{"in":"500\n300\n200","out":"H1: 50.0%\nH2: 30.0%\nH3: 20.0%\nOg‘ish: H1, H2, H3","nom":"juda tavakkal"},{"in":"850\n150\n0","out":"H1: 85.0%\nH2: 15.0%\nH3: 0.0%\nOg‘ish: H1, H3","nom":"kelajaksiz portfel"}]</script>
+  <script type="application/json" class="testlar">[{"in":"720\n180\n100","out":"H1: 72.0%\nH2: 18.0%\nH3: 10.0%\nMuvozanatda"},{"in":"500\n300\n200","out":"H1: 50.0%\nH2: 30.0%\nH3: 20.0%\nOg‘ish: H1, H2, H3","nom":"слишком рискованный"},{"in":"850\n150\n0","out":"H1: 85.0%\nH2: 15.0%\nH3: 0.0%\nOg‘ish: H1, H3","nom":"портфель без будущего"}]</script>
   <script type="text/plain" class="yechim">
 h = [float(input()) for _ in range(3)]
 jami = sum(h)
@@ -837,7 +837,7 @@ xA = int(input())
 nB = int(input())
 xB = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n35","out":"A: 2.0%\nB: 3.5%\nz = 2.05\nAhamiyatli"},{"in":"40\n2\n40\n4","out":"A: 5.0%\nB: 10.0%\nz = 0.85\nAhamiyatsiz","nom":"kichik namuna"},{"in":"500\n50\n500\n30","out":"A: 10.0%\nB: 6.0%\nz = -2.33\nAhamiyatli","nom":"manfiy z"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n35","out":"A: 2.0%\nB: 3.5%\nz = 2.05\nAhamiyatli"},{"in":"40\n2\n40\n4","out":"A: 5.0%\nB: 10.0%\nz = 0.85\nAhamiyatsiz","nom":"малая выборка"},{"in":"500\n50\n500\n30","out":"A: 10.0%\nB: 6.0%\nz = -2.33\nAhamiyatli","nom":"отрицательное z"}]</script>
   <script type="text/plain" class="yechim">
 import math
 nA = int(input())
@@ -860,7 +860,7 @@ print("Ahamiyatli" if abs(z) >= 1.96 else "Ahamiyatsiz")
 p, q, m, T = input().split()
 p, q, m, T = float(p), float(q), float(m), int(T)
   </script>
-  <script type="application/json" class="testlar">[{"in":"0.03 0.38 10000 6","out":"1: 300\n2: 402\n3: 527\n4: 673\n5: 828\n6: 972\nJami: 3701"},{"in":"0.1 0.1 1000 3","out":"1: 100\n2: 99\n3: 96\nJami: 295"},{"in":"0.01 0.5 5000 8","out":"1: 50\n2: 74\n3: 109\n4: 159\n5: 227\n6: 315\n7: 421\n8: 530\nJami: 1886","nom":"kuchli taqlid"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0.03 0.38 10000 6","out":"1: 300\n2: 402\n3: 527\n4: 673\n5: 828\n6: 972\nJami: 3701"},{"in":"0.1 0.1 1000 3","out":"1: 100\n2: 99\n3: 96\nJami: 295"},{"in":"0.01 0.5 5000 8","out":"1: 50\n2: 74\n3: 109\n4: 159\n5: 227\n6: 315\n7: 421\n8: 530\nJami: 1886","nom":"сильная имитация"}]</script>
   <script type="text/plain" class="yechim">
 p, q, m, T = input().split()
 p, q, m, T = float(p), float(q), float(m), int(T)
@@ -877,7 +877,7 @@ print(f"Jami: {round(N)}")
 vazn = [int(x) for x in input().split()]
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"40 25 15 20\n3\nTijorat;4;2;4;3\nOchiq;3;5;2;5\nStartap;4;4;4;4","out":"G‘olib: Startap\nBarqaror"},{"in":"30 20 50\n3\nA;1;4;5\nB;5;2;5\nC;3;5;1","out":"G‘olib: B\nBarqaror"},{"in":"50 50\n2\nX;4;3\nY;3;4","out":"G‘olib: X\nMo‘rt: 1-mezon -10 -> Y","nom":"teng ballar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"40 25 15 20\n3\nTijorat;4;2;4;3\nOchiq;3;5;2;5\nStartap;4;4;4;4","out":"G‘olib: Startap\nBarqaror"},{"in":"30 20 50\n3\nA;1;4;5\nB;5;2;5\nC;3;5;1","out":"G‘olib: B\nBarqaror"},{"in":"50 50\n2\nX;4;3\nY;3;4","out":"G‘olib: X\nMo‘rt: 1-mezon -10 -> Y","nom":"равные баллы"}]</script>
   <script type="text/plain" class="yechim">
 vazn = [int(x) for x in input().split()]
 k = int(input())
@@ -917,7 +917,7 @@ print(natija)
 
   <div class="w-quiz" data-title="7. Правильно интерпретируйте результат"><script type="application/json">
   [{"q":"A/B-тест: z = 1,7. Менеджер говорит: «Вариант B лучше на 30%, внедряем всем немедленно». Верный ответ?","o":["На уровне 5% разница незначима — нужно увеличить выборку и продолжить тест","z положительный — значит, внедрять можно","Значение z неважно, важен только лифт","Остановить тест и отключить A"],"a":0,"e":"|z| < 1,96: разница может быть случайной."},
-   {"q":"Бюджета не хватает и на «обязательную», и на «привлекательную» функцию по Кано. Какую сначала?","o":["Обязательная","Jozibador","Не нужна ни одна","Befarq"],"a":0,"e":"Без обязательной клиент недоволен; привлекательная — следующей очередью."},
+   {"q":"Бюджета не хватает и на «обязательную», и на «привлекательную» функцию по Кано. Какую сначала?","o":["Обязательная","Привлекательная","Не нужна ни одна","Безразличная"],"a":0,"e":"Без обязательной клиент недоволен; привлекательная — следующей очередью."},
    {"q":"В модели Басса p = 0,05, q = 0,05. Как выглядит распространение?","o":["Имитация слабая — кривая почти не имеет S-образной формы, число новых пользователей плавно снижается","Резкая S-кривая","Взрыв только в конце","Никто не принимает"],"a":0,"e":"При q ≈ p пик почти в самом начале (t* = ln1/(p+q) = 0)."}]
   </script></div>
 </section>
@@ -949,7 +949,7 @@ for _ in range(n):
     goyalar.append((nom, int(h), int(narx), int(ball)))
 # portfelni shakllantiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"1000\n7\nSIEM yangilash;1;300;7\nEDR filiallarga;1;350;8\nParol siyosati;1;100;6\nAntifrod SI;2;120;9\nPasskey pilot;2;90;7\nKvant-chidamli kripto;3;80;8\nGomomorf shifrlash;3;60;6","out":"H1: EDR filiallarga, SIEM yangilash (qoldiq 50)\nH2: Antifrod SI (qoldiq 80)\nH3: Kvant-chidamli kripto (qoldiq 20)\nJami tanlangan: 4","nom":"bank qo‘mitasi"},{"in":"100\n3\nA;1;50;5\nB;2;30;9\nC;3;20;4","out":"H1: A (qoldiq 20)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"sig‘maydiganlar"},{"in":"100\n3\nX;1;80;5\nY;1;10;9\nZ;3;40;8","out":"H1: Y (qoldiq 60)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"ball tartibi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"1000\n7\nSIEM yangilash;1;300;7\nEDR filiallarga;1;350;8\nParol siyosati;1;100;6\nAntifrod SI;2;120;9\nPasskey pilot;2;90;7\nKvant-chidamli kripto;3;80;8\nGomomorf shifrlash;3;60;6","out":"H1: EDR filiallarga, SIEM yangilash (qoldiq 50)\nH2: Antifrod SI (qoldiq 80)\nH3: Kvant-chidamli kripto (qoldiq 20)\nJami tanlangan: 4","nom":"банковский комитет"},{"in":"100\n3\nA;1;50;5\nB;2;30;9\nC;3;20;4","out":"H1: A (qoldiq 20)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"sig‘maydiganlar"},{"in":"100\n3\nX;1;80;5\nY;1;10;9\nZ;3;40;8","out":"H1: Y (qoldiq 60)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"порядок баллов"}]</script>
     <script type="text/plain" class="yechim">
 B = int(input())
 n = int(input())
@@ -982,7 +982,7 @@ print("Jami tanlangan:", jami)
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Бюджет 1000: H1 — 600, H2 — 250, H3 — 150. Какие горизонты вышли за норму 70/20/10 (±5 п.п.)?","o":["H1 (60%) — на 10 п.п. меньше; H2 и H3 — в пределах 5 п.п.","Ни один","Только H3","Все"],"a":0,"e":"H1 = 60% (−10), H2 = 25% (+5), H3 = 15% (+5)."},
-   {"q":"Кано: функциональный — «нравится», дисфункциональный — «безразлично». Категория?","o":["Jozibador","Обязательная","Одномерная","Обратная"],"a":0,"e":"Строка 1, столбец 3 таблицы — A."},
+   {"q":"Кано: функциональный — «нравится», дисфункциональный — «безразлично». Категория?","o":["Привлекательная","Обязательная","Одномерная","Обратная"],"a":0,"e":"Строка 1, столбец 3 таблицы — A."},
    {"q":"z = −2,4. Вывод?","o":["Разница значима; доля B ниже доли A","Разница незначима","Тест неверный, потому что z отрицательный","Доля B выше"],"a":0,"e":"|z| ≥ 1,96; знак показывает, что pB < pA."},
    {"q":"К чему приводит увеличение q в модели Басса?","o":["Распространение ускоряется, пик наступает раньше и выше","Потенциал рынка m уменьшается","Число новаторов уменьшается","Ничего не меняется"],"a":0,"e":"Чем сильнее имитация, тем круче S-кривая."},
    {"q":"В анализе чувствительности при изменении веса на ±10 победитель сменился. Какой отчёт верный?","o":["Решение хрупкое: рекомендуются дополнительные данные или пилот","Объявить победителя без изменений","Скрыть веса","Отменить анализ"],"a":0,"e":"Прозрачность — значит, показать и надёжность решения."}]
@@ -1351,7 +1351,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

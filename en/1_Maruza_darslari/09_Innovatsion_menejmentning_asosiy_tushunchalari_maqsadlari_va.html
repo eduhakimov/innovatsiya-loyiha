@@ -655,7 +655,7 @@ code{color:var(--accent)}
    {"t":"Innovation portfolio","d":"The set of innovation projects an organisation runs at the same time; they are balanced by risk, return and timing."},
    {"t":"Open innovation","d":"The purposeful use of bringing in external ideas and technologies and sending internal developments outside (H. Chesbrough, 2003)."},
    {"t":"Technology S-curve","d":"How a technology's performance depends on the effort put into it: a slow start, fast growth, then saturation near the physical limit."},
-   {"t":"Ambideksterlik","d":"An organisation's ability to run its existing business efficiently (exploitation) and, at the same time, to search for new opportunities (exploration)."},
+   {"t":"Ambidexterity","d":"An organisation's ability to run its existing business efficiently (exploitation) and, at the same time, to search for new opportunities (exploration)."},
    {"t":"Triple Helix","d":"A model of cooperation between university, industry and government in creating innovations."},
    {"t":"Ambition matrix","d":"A tool that divides innovations into core, adjacent and transformational types and allocates resources between them."},
    {"t":"RICE","d":"A formula for screening ideas: Reach × Impact × Confidence / Effort."},
@@ -739,7 +739,7 @@ code{color:var(--accent)}
       sv.innerHTML=s;
       w.querySelector('.m09s-v').textContent=y+'-yr'; w.querySelector('.m09s-kv').textContent=k+' / 10';
       var a=old(y), b=nw(y,k), o=w.querySelector('.m09s-o'), dA=old(y+1)-a;
-      var txt='Old: <b>'+a.toFixed(0)+'</b>, new: <b>'+b.toFixed(0)+'</b> pts. ';
+      var txt='Old: <b>'+a.toFixed(0)+'</b>, new: <b>'+b.toFixed(0)+'</b> points. ';
       if(b<a && dA>3) txt+='The old technology is still growing fast — investing in it pays off, but start research on the new one now.';
       else if(b<a) txt+=':ik-ogoh: The old technology is in the saturation zone (annual growth is only '+dA.toFixed(1).replace('.',',')+'). The new one is still behind, but now is exactly the time to prepare to switch — otherwise a competitor will "jump" past you.';
       else txt+=':ik-raketa: The new technology has overtaken'+(cross!==null?' ('+cross.toFixed(1).replace('.',',')+')':'')+'. A company that stays on the old curve loses the market.';
@@ -758,7 +758,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="Find Drucker's source"><script type="application/json">
-  [["Analysts are tired of manually closing the same alerts","Process need"],["A post-quantum algorithm was tested in the laboratory","New knowledge"],["An internal tool turned out to be needed by customers too","The unexpected"],["A lot of money has been spent on security, yet incidents are not falling","Nomuvofiqlik"],["People began to care more about privacy","A change in perception"],["Remote work became widespread","A change in market structure"]]
+  [["Analysts are tired of manually closing the same alerts","Process need"],["A post-quantum algorithm was tested in the laboratory","New knowledge"],["An internal tool turned out to be needed by customers too","The unexpected"],["A lot of money has been spent on security, yet incidents are not falling","Incongruity"],["People began to care more about privacy","A change in perception"],["Remote work became widespread","A change in market structure"]]
   </script></div>
 </section>
 
@@ -946,8 +946,8 @@ code{color:var(--accent)}
 
   <div class="w-quiz" data-title="Goals and indicators"><script type="application/json">
   [{"q":"Company revenue is 50 billion, R&amp;D costs are 4 billion soum. R&amp;D intensity?","o":["8%","12,5%","4%","0,8%"],"a":0,"e":"4 / 50 × 100% = 8%."},
-   {"q":"Adding a new reporting module to an existing SIEM product — which category in the ambition matrix?","o":["Core","Adjacent","Transformatsion","None of them"],"a":0,"e":"An improvement for an existing product and existing customers."},
-   {"q":"A bank's security department started selling its internal anti-fraud model to other banks as a service. Which category is this?","o":["Adjacent","Asosiy","Transformatsion","Operational"],"a":0,"e":"An existing competence was extended to a new market."},
+   {"q":"Adding a new reporting module to an existing SIEM product — which category in the ambition matrix?","o":["Core","Adjacent","Transformational","None of them"],"a":0,"e":"An improvement for an existing product and existing customers."},
+   {"q":"A bank's security department started selling its internal anti-fraud model to other banks as a service. Which category is this?","o":["Adjacent","Basic","Transformational","Operational"],"a":0,"e":"An existing competence was extended to a new market."},
    {"q":"Which is a good \"key result\" (KR) in an OKR?","o":["60% of pilot customers move to a paid subscription","Customers will be happy","We will work more","We will be innovative"],"a":0,"e":"A KR must be measurable."}]
   </script></div>
 </section>
@@ -981,7 +981,7 @@ code{color:var(--accent)}
     <div><span class="e">:ik-talaba:</span><b>University</b>An incubator, a transfer centre and a spin-off — the route to taking research to market.</div>
   </div>
   <div class="w-match" data-title="Author and idea"><script type="application/json">
-  [["P. Draker","The 7 sources of innovation"],["G. Chesbro","Open innovation"],["O’Reilly and Tushman","Ambideksterlik"],["Nagji and Tuff","Ambition matrix, 70–20–10"],["E. Ris","Lean Startup, innovation accounting"],["Etzkowitz and Leydesdorff","The Triple Helix model"]]
+  [["P. Drucker","The 7 sources of innovation"],["H. Chesbrough","Open innovation"],["O’Reilly and Tushman","Ambidexterity"],["Nagji and Tuff","Ambition matrix, 70–20–10"],["E. Ries","Lean Startup, innovation accounting"],["Etzkowitz and Leydesdorff","The Triple Helix model"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"Innovation potential and innovation activity are the same concept.","a":false,"e":"Potential is the capabilities (resources); activity is their actual use."},
@@ -998,7 +998,7 @@ code{color:var(--accent)}
   [{"q":"What is the object of innovation management?","o":["Innovation processes, the project portfolio and intellectual property","Production equipment only","Employee salaries only","Accounting"],"a":0,"e":"What is managed is innovation activity and its results."},
    {"q":"Which family of international standards is devoted to innovation management systems?","o":["ISO 56000","ISO 9001","ISO/IEC 27001","ISO 14001"],"a":0,"e":"ISO 56000 — fundamentals and vocabulary, ISO 56002 — guidance on the management system."},
    {"q":"Which of Drucker's sources counts as an \"internal\" one (inside the organisation and its industry)?","o":["Process need","Demographic changes","A change in perception","New scientific knowledge"],"a":0,"e":"Internal: the unexpected, incongruity, process need, industry structure; external: demographics, perception, new knowledge."},
-   {"q":"The risk of \"a solution looking for a problem\" is characteristic of which approach?","o":["Technology push","Market pull","Operations management","Ambideksterlik"],"a":0,"e":"First the technology, then a market is sought."},
+   {"q":"The risk of \"a solution looking for a problem\" is characteristic of which approach?","o":["Technology push","Market pull","Operations management","Ambidexterity"],"a":0,"e":"First the technology, then a market is sought."},
    {"q":"Which is an example of the inside-out form of open innovation?","o":["Licensing an unused patent to another company","Acquiring a startup","Running a hackathon","A bug bounty programme"],"a":0,"e":"An internal development is sent outside."},
    {"q":"What is the main difference between innovation management and operations management?","o":["Iterative management and tolerance for failure under high uncertainty","The strength of the hierarchy","Only cutting cost","The absence of planning"],"a":0,"e":"The essence is managing uncertainty."},
    {"q":"What is a secret innovation team that is separated from the existing business and works without bureaucracy called?","o":["Skunkworks","Spin-off","Kanban","Holding"],"a":0,"e":"From the name of a historical Lockheed unit."},
@@ -1378,7 +1378,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

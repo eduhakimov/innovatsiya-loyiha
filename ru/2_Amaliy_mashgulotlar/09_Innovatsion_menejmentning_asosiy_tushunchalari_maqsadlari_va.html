@@ -655,7 +655,7 @@ code{color:var(--accent)}
    {"t":"Критерий шлюза (gate)","d":"Условие перехода на следующий этап: например, стратегическое соответствие и RICE ≥ 200. Ответ: продолжить, остановить, подождать."},
    {"t":"Взвешенная оценка","d":"Каждому критерию присваивается вес (сумма равна 1); балл идеи по каждому критерию умножается на вес, и результаты складываются."},
    {"t":"Индекс жизнеспособности","d":"Доля выручки от продуктов и услуг, выпущенных за последние несколько лет, в общей выручке."},
-   {"t":"Tijoratlashtirish","d":"Превращение результата инновации в доход: собственный продукт, лицензия, spin-off, продажа IP, партнёрство."},
+   {"t":"Коммерциализация","d":"Превращение результата инновации в доход: собственный продукт, лицензия, spin-off, продажа IP, партнёрство."},
    {"t":"Государственная поддержка","d":"Такие инструменты, как гранты, налоговые и таможенные льготы, технопарки и инкубаторы, льготное финансирование, госзаказ."}
   ]
   </script></div>
@@ -713,7 +713,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a09-kan'); if(!w) return;
-    var COL=[{n:'Идеи',l:99},{n:'Оценка',l:3},{n:'PoC',l:2},{n:'Pilot',l:1},{n:'Yopildi',l:99}];
+    var COL=[{n:'Идеи',l:99},{n:'Оценка',l:3},{n:'PoC',l:2},{n:'Pilot',l:1},{n:'Закрыт',l:99}];
     var I0=[{n:'Сортировка фишинговых писем с помощью ИИ',f:1,r:1067},{n:'Панель рейтинга безопасности для клиентов',f:1,r:675},{n:'«Подписка на SOC» для малого бизнеса',f:1,r:240},{n:'Кофе-робот для офиса',f:0,r:900},{n:'Открытие криптобиржи',f:0,r:300},{n:'Отправка сообщений об инцидентах по факсу',f:1,r:40},{n:'VR-тренинг по безопасности для сотрудников',f:1,r:120}];
     var I;
     function msg(s){ w.querySelector('.a09k-msg').innerHTML=s; }
@@ -794,8 +794,8 @@ for nom, s in sorted(natija.items(), key=lambda x: -x[1]):
 
   <h3>Проверочные задания: сначала прогноз, потом проверка</h3>
   <div class="w-trials" data-title="Сделайте прогноз, потом проверьте"><script type="application/json">
-  [{"t":"Если веса изменятся","task":"<p>В коде Примера 2 измените веса на <code>рынок 0.3, технические 0.2, стратегическая 0.5</code>.</p>","predict":{"q":"Какая идея выйдет на первое место?","o":["Post-kvant","DLP-lite","SOC obunasi","Останется равенство"],"a":0},"result":"Постквант 4,20; DLP-lite 4,10; подписка на SOC 3,70","why":"Когда вес стратегической значимости вырос, вперёд вышла трансформационная идея. Выбор чувствителен к весам — поэтому так важно согласовывать веса заранее и открыто."},
-   {"t":"WIP limiti","task":"<p>На доске Kanban нажмите «Сначала» и попробуйте последовательно перевести 4 идеи в «Оценка».</p>","predict":{"q":"Что произойдёт с четвёртой идеей?","o":["Не пройдёт — WIP-лимит 3","Пройдёт","Автоматически закроется","Перейдёт в пилот"],"a":0},"result":"Сообщение «WIP-лимит (3) в колонке „Оценка“ исчерпан»","why":"Лимит заставляет завершить текущую работу, прежде чем начинать новую."},
+  [{"t":"Если веса изменятся","task":"<p>В коде Примера 2 измените веса на <code>рынок 0.3, технические 0.2, стратегическая 0.5</code>.</p>","predict":{"q":"Какая идея выйдет на первое место?","o":["Постквантовая","DLP-lite","Подписка на SOC","Останется равенство"],"a":0},"result":"Постквант 4,20; DLP-lite 4,10; подписка на SOC 3,70","why":"Когда вес стратегической значимости вырос, вперёд вышла трансформационная идея. Выбор чувствителен к весам — поэтому так важно согласовывать веса заранее и открыто."},
+   {"t":"лимит WIP","task":"<p>На доске Kanban нажмите «Сначала» и попробуйте последовательно перевести 4 идеи в «Оценка».</p>","predict":{"q":"Что произойдёт с четвёртой идеей?","o":["Не пройдёт — WIP-лимит 3","Сдаст","Автоматически закроется","Перейдёт в пилот"],"a":0},"result":"Сообщение «WIP-лимит (3) в колонке „Оценка“ исчерпан»","why":"Лимит заставляет завершить текущую работу, прежде чем начинать новую."},
    {"t":"Популярная, но чужая","task":"<p>Возьмите в оценку «Кофе-робот для офиса», а затем попробуйте перевести его в PoC.</p>","predict":{"q":"Что скажет шлюз?","o":["Нет стратегического соответствия — закрыть","RICE высокий — пройдёт","Перейдёт в пилот","Ничего"],"a":0},"result":"Шлюз отклоняет: нет стратегического соответствия","why":"Даже при RICE 900 идея не соответствует стратегии компании по кибербезопасности. Стратегический фильтр — первый."}]
   </script></div>
 </section>
@@ -812,7 +812,7 @@ for _ in range(n):
     nom, r, i, c, e = input().split()
     # RICE ni hisoblab, ro‘yxatga qo‘shing
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nphishing_SI 4000 2 80 6\npanel 1500 1 90 2\npostkvant 200 3 30 18\ntelegram_bot 2500 0.5 100 1","out":"1. telegram_bot: 1250.0\n2. phishing_SI: 1066.7\n3. panel: 675.0\n4. postkvant: 10.0","nom":"QalqonTech"},{"in":"3\nA 100 1 100 1\nB 50 3 50 0.5\nC 1200 0.25 80 2","out":"1. B: 150.0\n2. C: 120.0\n3. A: 100.0","nom":"3 ta g‘oya"},{"in":"2\nx 10 2 50 4\ny 20 1 100 5","out":"1. y: 4.0\n2. x: 2.5","nom":"kichik"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nphishing_SI 4000 2 80 6\npanel 1500 1 90 2\npostkvant 200 3 30 18\ntelegram_bot 2500 0.5 100 1","out":"1. telegram_bot: 1250.0\n2. phishing_SI: 1066.7\n3. panel: 675.0\n4. postkvant: 10.0","nom":"QalqonTech"},{"in":"3\nA 100 1 100 1\nB 50 3 50 0.5\nC 1200 0.25 80 2","out":"1. B: 150.0\n2. C: 120.0\n3. A: 100.0","nom":"3 идеи"},{"in":"2\nx 10 2 50 4\ny 20 1 100 5","out":"1. y: 4.0\n2. x: 2.5","nom":"маленький"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 goyalar = []
@@ -830,7 +830,7 @@ for k, (ball, nom) in enumerate(goyalar, 1):
 vaznlar = list(map(float, input().split()))
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"0.4 0.3 0.3\n3\nSOC_obuna 4 5 3\nDLP_lite 5 3 4\nPQC 3 4 5","out":"DLP_lite: 4.10\nSOC_obuna: 4.00\nPQC: 3.90\nTanlov: DLP_lite","nom":"namuna"},{"in":"0.5 0.5\n2\nA 2 4\nB 4 1","out":"A: 3.00\nB: 2.50\nTanlov: A","nom":"2 mezon"},{"in":"0.2 0.2 0.6\n3\nX 5 5 1\nY 1 1 5\nZ 3 3 3","out":"Y: 3.40\nZ: 3.00\nX: 2.60\nTanlov: Y","nom":"strategik ustun"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0.4 0.3 0.3\n3\nSOC_obuna 4 5 3\nDLP_lite 5 3 4\nPQC 3 4 5","out":"DLP_lite: 4.10\nSOC_obuna: 4.00\nPQC: 3.90\nTanlov: DLP_lite","nom":"образец"},{"in":"0.5 0.5\n2\nA 2 4\nB 4 1","out":"A: 3.00\nB: 2.50\nTanlov: A","nom":"2 критерия"},{"in":"0.2 0.2 0.6\n3\nX 5 5 1\nY 1 1 5\nZ 3 3 3","out":"Y: 3.40\nZ: 3.00\nX: 2.60\nTanlov: Y","nom":"стратегический приоритет"}]</script>
   <script type="text/plain" class="yechim">
 vaznlar = list(map(float, input().split()))
 n = int(input())
@@ -849,7 +849,7 @@ print("Tanlov:", natija[0][1])
   <script type="text/plain" class="kod">
 tushum = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"50000\n4000\n12000\n120\n9","out":"R&D intensivligi: 8.0%\nHayotiylik indeksi: 24.0%\nKonversiya: 7.5%","nom":"QalqonTech"},{"in":"8000\n200\n400\n30\n6","out":"R&D intensivligi: 2.5%\nHayotiylik indeksi: 5.0%\nKonversiya: 20.0%","nom":"kichik firma"},{"in":"1000\n150\n500\n10\n1","out":"R&D intensivligi: 15.0%\nHayotiylik indeksi: 50.0%\nKonversiya: 10.0%","nom":"startap"}]</script>
+  <script type="application/json" class="testlar">[{"in":"50000\n4000\n12000\n120\n9","out":"R&D intensivligi: 8.0%\nHayotiylik indeksi: 24.0%\nKonversiya: 7.5%","nom":"QalqonTech"},{"in":"8000\n200\n400\n30\n6","out":"R&D intensivligi: 2.5%\nHayotiylik indeksi: 5.0%\nKonversiya: 20.0%","nom":"малая фирма"},{"in":"1000\n150\n500\n10\n1","out":"R&D intensivligi: 15.0%\nHayotiylik indeksi: 50.0%\nKonversiya: 10.0%","nom":"стартап"}]</script>
   <script type="text/plain" class="yechim">
 tushum = float(input())
 rd = float(input())
@@ -866,7 +866,7 @@ print(f"Konversiya: {pilot / goyalar * 100:.1f}%")
 n = int(input())
 summa = {"core": 0, "adjacent": 0, "transf": 0}
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nsiem_v2 core 500\nhisobot core 200\nsoc_obuna adjacent 200\npqc transf 100","out":"Asosiy: 70.0% (maqsad 70%)\nQo‘shni: 20.0% (maqsad 20%)\nTransformatsion: 10.0% (maqsad 10%)\nMuvozanat: ha","nom":"ideal"},{"in":"3\nA core 900\nB adjacent 100\nC transf 0","out":"Asosiy: 90.0% (maqsad 70%)\nQo‘shni: 10.0% (maqsad 20%)\nTransformatsion: 0.0% (maqsad 10%)\nMuvozanat: yo‘q","nom":"konservativ"},{"in":"3\nA core 650\nB adjacent 230\nC transf 120","out":"Asosiy: 65.0% (maqsad 70%)\nQo‘shni: 23.0% (maqsad 20%)\nTransformatsion: 12.0% (maqsad 10%)\nMuvozanat: ha","nom":"chegarada"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nsiem_v2 core 500\nhisobot core 200\nsoc_obuna adjacent 200\npqc transf 100","out":"Asosiy: 70.0% (maqsad 70%)\nQo‘shni: 20.0% (maqsad 20%)\nTransformatsion: 10.0% (maqsad 10%)\nMuvozanat: ha","nom":"ideal"},{"in":"3\nA core 900\nB adjacent 100\nC transf 0","out":"Asosiy: 90.0% (maqsad 70%)\nQo‘shni: 10.0% (maqsad 20%)\nTransformatsion: 0.0% (maqsad 10%)\nMuvozanat: yo‘q","nom":"konservativ"},{"in":"3\nA core 650\nB adjacent 230\nC transf 120","out":"Asosiy: 65.0% (maqsad 70%)\nQo‘shni: 23.0% (maqsad 20%)\nTransformatsion: 12.0% (maqsad 10%)\nMuvozanat: ha","nom":"на границе"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 summa = {"core": 0, "adjacent": 0, "transf": 0}
@@ -888,8 +888,8 @@ print("Muvozanat:", "ha" if muvozanat else "yo‘q")
   </script></div>
 
   <div class="w-quiz" data-title="6. Матрица амбиций и OKR"><script type="application/json">
-  [{"q":"«QalqonTech» добавила новые шаблоны отчётов в свой продукт SIEM. Какая категория?","o":["Основное (core)","Смежное","Transformatsion","Ни одна"],"a":0,"e":"Существующий продукт, существующие клиенты."},
-   {"q":"Компания хочет продать платёжным системам модель борьбы с мошенничеством, созданную для банка. Какая категория?","o":["Смежное (adjacent)","Основное","Transformatsion","Операционное"],"a":0,"e":"Существующая компетенция — новый рынок."},
+  [{"q":"«QalqonTech» добавила новые шаблоны отчётов в свой продукт SIEM. Какая категория?","o":["Основное (core)","Смежное","Трансформационный","Ни одна"],"a":0,"e":"Существующий продукт, существующие клиенты."},
+   {"q":"Компания хочет продать платёжным системам модель борьбы с мошенничеством, созданную для банка. Какая категория?","o":["Смежное (adjacent)","Основное","Трансформационный","Операционное"],"a":0,"e":"Существующая компетенция — новый рынок."},
    {"q":"Какой KR хороший?","o":["≥ 60% пилотных клиентов переходят на платную подписку","Клиенты нас любят","Мы будем больше инновировать","Мы станем лучшей компанией"],"a":0,"e":"Измеримый и ограниченный по времени (в пределах квартала)."},
    {"q":"Если «увеличить число идей вдвое» — единственный KR в OKR, какой в этом риск?","o":["Качество и конверсия могут упасть — нужен уравновешивающий KR","Никакого риска нет","Это не KR, а цель","Слишком скромная цель"],"a":0,"e":"Показатели количества, качества и скорости вместе."}]
   </script></div>
@@ -939,7 +939,7 @@ for _ in range(n):
     goyalar.append([nom, tur, float(rice), float(xarajat)])
 # 1) transformatsion joy  2) qolganlari RICE bo‘yicha
     </script>
-    <script type="application/json" class="testlar">[{"in":"1000\n5\nphishing_SI core 1067 400\npanel core 675 200\npqc transf 10 300\nsoc_obuna adjacent 120 350\nbot core 1250 100","out":"Tanlandi: pqc, bot, phishing_SI, panel\nSarflandi: 1000\nQoldi: 0","nom":"QalqonTech"},{"in":"500\n3\nA core 300 200\nB transf 50 600\nC adjacent 200 250","out":"Tanlandi: A, C\nSarflandi: 450\nQoldi: 50","nom":"transf sig‘maydi"},{"in":"800\n4\nP transf 90 300\nQ transf 150 600\nR core 500 400\nS adjacent 300 200","out":"Tanlandi: Q, S\nSarflandi: 800\nQoldi: 0","nom":"katta tikish"}]</script>
+    <script type="application/json" class="testlar">[{"in":"1000\n5\nphishing_SI core 1067 400\npanel core 675 200\npqc transf 10 300\nsoc_obuna adjacent 120 350\nbot core 1250 100","out":"Tanlandi: pqc, bot, phishing_SI, panel\nSarflandi: 1000\nQoldi: 0","nom":"QalqonTech"},{"in":"500\n3\nA core 300 200\nB transf 50 600\nC adjacent 200 250","out":"Tanlandi: A, C\nSarflandi: 450\nQoldi: 50","nom":"transf не помещается"},{"in":"800\n4\nP transf 90 300\nQ transf 150 600\nR core 500 400\nS adjacent 300 200","out":"Tanlandi: Q, S\nSarflandi: 800\nQoldi: 0","nom":"крупные вложения"}]</script>
     <script type="text/plain" class="yechim">
 B = float(input())
 n = int(input())
@@ -1345,7 +1345,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

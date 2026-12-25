@@ -754,8 +754,8 @@ code{color:var(--accent)}
   <div class="callout note"><span class="ct">Important</span><p>Different parts of one project may lie in different zones. When building a SOC, buying servers and licences is a simple zone (according to plan), while writing correlation rules and reducing false alarms is a complex zone (in iterations). That is why the <b>hybrid</b> approach is the most common in practice. The 7th edition of PMBOK also singles out “tailoring” the approach as a separate principle.</p></div>
   <div class="w-quiz" data-title="Identify the type"><script type="application/json">
   [{"q":"A district administration is installing the same type of firewall in 40 schools. Which zone and approach is this?","o":["Simple — predictive","Complex — Agile","Chaotic — stabilise first","Complicated — Scrum only"],"a":0,"e":"Requirements and technology are clear, repetitive work — managing by plan is effective."},
-   {"q":"A university laboratory is studying new properties of quantum-resistant cryptography algorithms; the result is a scientific article. What is this project by degree of novelty?","o":["Research (fundamental)","Traditional","Modernizatsiya","Repeated service"],"a":0,"e":"The result is new knowledge; a commercial product is not yet the goal."},
-   {"q":"Projects on DLP, encryption and staff training at bank branches are being managed under a common \"data protection\" goal. What is this?","o":["Programme","Portfel","Monoloyiha","Operations"],"a":0,"e":"If related projects are coordinated for a common benefit, it is a programme."}]
+   {"q":"A university laboratory is studying new properties of quantum-resistant cryptography algorithms; the result is a scientific article. What is this project by degree of novelty?","o":["Research (fundamental)","Traditional","Modernisation","Repeated service"],"a":0,"e":"The result is new knowledge; a commercial product is not yet the goal."},
+   {"q":"Projects on DLP, encryption and staff training at bank branches are being managed under a common \"data protection\" goal. What is this?","o":["Programme","Portfolio","Single project","Operations"],"a":0,"e":"If related projects are coordinated for a common benefit, it is a programme."}]
   </script></div>
 </section>
 
@@ -811,9 +811,9 @@ code{color:var(--accent)}
     var w=document.getElementById('m06-talab'); if(!w) return;
     var D=['Feasibility study','Financial model (NPV, IRR)','TRL assessment','Intellectual property analysis','Pitch-deck','MVP and user metrics','Logframe (logical framework matrix)','Budget in the donor template','Partners (consortium) agreement','Risk assessment report','Compliance analysis (law, standard)','Penetration test plan'];
     var T=[
-      {n:'Investitsion',k:[0,1,9],e:'For a bank or an investor, the main things are the feasibility study and financial efficiency; risks are assessed too.'},
+      {n:'Investment',k:[0,1,9],e:'For a bank or an investor, the main things are the feasibility study and financial efficiency; risks are assessed too.'},
       {n:'Innovation (scientific and technical)',k:[2,3,9],e:'Level of novelty (TRL), intellectual property and risks; a commercialisation plan is added too.'},
-      {n:'Startap',k:[4,5],e:'The investor looks at the pitch deck and real user data.'},
+      {n:'Startup',k:[4,5],e:'The investor looks at the pitch deck and real user data.'},
       {n:'International grant',k:[6,7,8],e:'The donor requires its own templates: logframe, budget, partnership agreement.'},
       {n:'IS: state information system',k:[9,10,11],e:'Risks, regulatory compliance and a pre-launch security test.'}
     ];
@@ -946,7 +946,7 @@ code{color:var(--accent)}
     <div><span class="e">:ik-talaba:</span><b>University</b>A master's thesis is a fundamental or applied project; in cooperation with an enterprise it can turn into technology transfer.</div>
   </div>
   <div class="w-match" data-title="Project type and key document"><script type="application/json">
-  [["Investment project","Feasibility study"],["Innovation project","TRL assessment and intellectual property analysis"],["Startap","Pitch deck and MVP metrics"],["International grant","Logframe and a budget in the donor template"],["State information system","Risk assessment and compliance analysis"],["Basic research","Scientific hypothesis and methodology"]]
+  [["Investment project","Feasibility study"],["Innovation project","TRL assessment and intellectual property analysis"],["Startup","Pitch deck and MVP metrics"],["International grant","Logframe and a budget in the donor template"],["State information system","Risk assessment and compliance analysis"],["Basic research","Scientific hypothesis and methodology"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"In the complex zone of the Stacey matrix, a detailed long-term plan is the most effective method.","a":false,"e":"In the complex zone the result is unknown in advance — short iterations and experiments are needed."},
@@ -960,11 +960,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 6"><script type="application/json">
-  [{"q":"What is a group of related projects managed in a coordinated way to obtain a common benefit called?","o":["Programme","Portfel","Megaloyiha","Faza"],"a":0,"e":"A portfolio is a set selected by strategic goals, not necessarily related."},
+  [{"q":"What is a group of related projects managed in a coordinated way to obtain a common benefit called?","o":["Programme","Portfolio","Megaproject","Phase"],"a":0,"e":"A portfolio is a set selected by strategic goals, not necessarily related."},
    {"q":"What are the axes of the Stacey matrix?","o":["Agreement on requirements and technology certainty","Price and quality","Time and budget","Power and interest"],"a":0,"e":"Power and interest is the Mendelow matrix."},
    {"q":"Which approach suits a new startup product where both the requirements and the technology are highly uncertain?","o":["Adaptive (Agile, Lean Startup)","Strict waterfall","TIA only","No approach is needed"],"a":0,"e":"Complex zone: MVP, iteration, measurement."},
    {"q":"Which is the main document of an investment project?","o":["Feasibility study","Logframe","Bug bounty rules","Kick-off minutes"],"a":0,"e":"A feasibility study proves technical capability and economic viability."},
-   {"q":"Who is the author of the \"open innovation\" concept?","o":["Henry Chesbrough","Erik Ris","Bryus Takman","Obri Mendelou"],"a":0,"e":"Chesbrough, 2003."},
+   {"q":"Who is the author of the \"open innovation\" concept?","o":["Henry Chesbrough","Eric Ries","Bruce Tuckman","Aubrey Mendelow"],"a":0,"e":"Chesbrough, 2003."},
    {"q":"Which is an example of inbound open innovation?","o":["A bank taking an anti-fraud solution from a startup for a pilot","A bank turning its internal module into a separate company","A bank working only with its internal team","A bank publishing a report"],"a":0,"e":"Taking technology from outside is inbound; a spin-off is outbound."},
    {"q":"In weighted scoring, alternative A has scores 4 and 2, and weights 0.7 and 0.3. What is the weighted score?","o":["3,4","3,0","6,0","2,6"],"a":0,"e":"4·0,7 + 2·0,3 = 2,8 + 0,6 = 3,4."},
    {"q":"When is the pilot's success criterion written?","o":["Before the pilot starts","After the pilot ends, based on the result","Never","Only after scaling"],"a":0,"e":"If it is not written in advance, the result cannot be assessed objectively."},
@@ -1345,7 +1345,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

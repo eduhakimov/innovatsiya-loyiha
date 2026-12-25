@@ -773,7 +773,7 @@ code{color:var(--accent)}
 
   <h3>Practice: predict first, then check</h3>
   <div class="w-trials" data-title="Predict"><script type="application/json">
-  [{"t":"Many false blocks","task":"<p>In the simulator choose the “Many false blocks” scenario.</p>","predict":{"q":"The effect is 67% (criterion 60%). What will the recommendation be?","o":["Masshtablash","Pivot","Stop","No recommendation at all"],"a":1},"result":"Pivot","why":"The guard metric (5.5% > 2%) is violated: customers' emails are being blocked. In this case a rollout would harm the bank — tune first.","more":"Usually one main metric and 1–3 guard metrics are chosen."},
+  [{"t":"Many false blocks","task":"<p>In the simulator choose the “Many false blocks” scenario.</p>","predict":{"q":"The effect is 67% (criterion 60%). What will the recommendation be?","o":["Scaling","Pivot","Stop","No recommendation at all"],"a":1},"result":"Pivot","why":"The guard metric (5.5% > 2%) is violated: customers' emails are being blocked. In this case a rollout would harm the bank — tune first.","more":"Usually one main metric and 1–3 guard metrics are chosen."},
    {"t":"Weak result","task":"<p>Choose the “Weak result” scenario.</p>","predict":{"q":"What is the effect and what is the decision?","o":["16.7% — stop","83% — scale","16.7% — scale","50% — pivot"],"a":0},"result":"16.7% — Stop; ROI −70%","why":"(18 − 15) / 18 ≈ 16.7% — even less than half of the criterion (60%); the monthly savings are small and the investment does not pay back in 12 months.","more":"Stopping is not a failure if it is done early and with lessons learned. It saves resources."},
    {"t":"A “higher is better” metric","task":"<p>Choose the “Detection rate (higher is better)” scenario, then switch the metric type to “lower is better”.</p>","predict":{"q":"What happens if the type is chosen wrongly?","o":["The result does not change","The effect comes out negative and the decision turns into “stop”","ROI changes","The simulator gives an error"],"a":1},"result":"Effect −70%, recommendation — Stop","why":"It is good when detected attacks increase; if the formula direction is chosen wrongly, success turns into “failure”.","more":"For each metric, write the direction (lower/higher is better) clearly in the document."}]
   </script></div>
@@ -784,8 +784,8 @@ code{color:var(--accent)}
   <p class="lead-p">8 tasks: analysis and calculation. In the Python tasks write <code>input()</code> without a prompt text; the output must be exactly as in the sample.</p>
 
   <div class="w-quiz" data-title="1. Project type and approach"><script type="application/json">
-  [{"q":"A telecom operator is testing the idea of detecting DDoS attacks with machine learning; which features will work is still unknown. Stacey zone?","o":["Kompleks","Simple","Xaotik","Not complicated, simple"],"a":0,"e":"The technology is unclear, the requirements are relatively clear — complex; a pilot and iteration are needed."},
-   {"q":"A bank is updating the antivirus to a new version in all branches. By level of novelty, what kind of project is this?","o":["Traditional (repetitive) / modernization","Radically innovative","Fundamental","Startap"],"a":0,"e":"Familiar technology, repetitive work."},
+  [{"q":"A telecom operator is testing the idea of detecting DDoS attacks with machine learning; which features will work is still unknown. Stacey zone?","o":["Complex","Simple","Chaotic","Not complicated, simple"],"a":0,"e":"The technology is unclear, the requirements are relatively clear — complex; a pilot and iteration are needed."},
+   {"q":"A bank is updating the antivirus to a new version in all branches. By level of novelty, what kind of project is this?","o":["Traditional (repetitive) / modernization","Radically innovative","Fundamental","Startup"],"a":0,"e":"Familiar technology, repetitive work."},
    {"q":"Which innovation channel does a joint pilot with a startup belong to?","o":["Inbound open innovation","Outbound open innovation","Closed innovation","Internal R&D"],"a":0,"e":"An external technology is being brought into the organization."}]
   </script></div>
 
@@ -800,7 +800,7 @@ y = float(input())
 tur = input()
 # samarani hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"72\n6\nkam","out":"Samara: 91.7%","nom":"MTTD 72 → 6"},{"in":"50\n15\nkam","out":"Samara: 70.0%"},{"in":"20\n30\nko‘p","out":"Samara: 50.0%","nom":"ko‘p yaxshi"},{"in":"40\n50\nkam","out":"Samara: -25.0%","nom":"yomonlashuv"},{"in":"0\n5\nkam","out":"Baseline 0 bo‘lishi mumkin emas","nom":"B = 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"72\n6\nkam","out":"Samara: 91.7%","nom":"MTTD 72 → 6"},{"in":"50\n15\nkam","out":"Samara: 70.0%"},{"in":"20\n30\nko‘p","out":"Samara: 50.0%","nom":"much better"},{"in":"40\n50\nkam","out":"Samara: -25.0%","nom":"yomonlashuv"},{"in":"0\n5\nkam","out":"Baseline 0 bo‘lishi mumkin emas","nom":"B = 0"}]</script>
   <script type="text/plain" class="yechim">
 b = float(input())
 y = float(input())
@@ -822,7 +822,7 @@ inv = float(input())
 oylik = float(input())
 oy = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"200\n20\n13","out":"ROI: 30.0%\nOqlanish: 10 oy"},{"in":"100\n30\n12","out":"ROI: 260.0%\nOqlanish: 4 oy"},{"in":"150\n0\n12","out":"ROI: -100.0%\nOqlanish: yo‘q","nom":"tejash yo‘q"},{"in":"90\n10\n6","out":"ROI: -33.3%\nOqlanish: 9 oy","nom":"davrda oqlanmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"200\n20\n13","out":"ROI: 30.0%\nOqlanish: 10 oy"},{"in":"100\n30\n12","out":"ROI: 260.0%\nOqlanish: 4 oy"},{"in":"150\n0\n12","out":"ROI: -100.0%\nOqlanish: yo‘q","nom":"no savings"},{"in":"90\n10\n6","out":"ROI: -33.3%\nOqlanish: 9 oy","nom":"does not pay off within the period"}]</script>
   <script type="text/plain" class="yechim">
 import math
 inv = float(input())
@@ -842,7 +842,7 @@ else:
 vaznlar = [int(x) for x in input().split()]
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"30 20 50\n3\nTijorat;1;4;5\nOchiq;5;2;5\nMSSP;3;5;1","out":"Tijorat: 3.60\nOchiq: 4.40\nMSSP: 2.40\nG‘olib: Ochiq"},{"in":"1 1\n2\nA;3;5\nB;5;2","out":"A: 4.00\nB: 3.50\nG‘olib: A"},{"in":"1 1\n2\nX;4;4\nY;5;3","out":"X: 4.00\nY: 4.00\nG‘olib: X","nom":"tenglik"}]</script>
+  <script type="application/json" class="testlar">[{"in":"30 20 50\n3\nTijorat;1;4;5\nOchiq;5;2;5\nMSSP;3;5;1","out":"Tijorat: 3.60\nOchiq: 4.40\nMSSP: 2.40\nG‘olib: Ochiq"},{"in":"1 1\n2\nA;3;5\nB;5;2","out":"A: 4.00\nB: 3.50\nG‘olib: A"},{"in":"1 1\n2\nX;4;4\nY;5;3","out":"X: 4.00\nY: 4.00\nG‘olib: X","nom":"equality"}]</script>
   <script type="text/plain" class="yechim">
 vaznlar = [int(x) for x in input().split()]
 k = int(input())
@@ -866,7 +866,7 @@ ka = int(input())
 nb = int(input())
 kb = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n30","out":"A: 2.0%\nB: 3.0%\nLift: 50.0%"},{"in":"500\n50\n400\n30","out":"A: 10.0%\nB: 7.5%\nLift: -25.0%","nom":"B yaxshiroq (kam bosish)"},{"in":"200\n0\n200\n5","out":"A: 0.0%\nB: 2.5%\nLift: aniqlab bo‘lmaydi","nom":"pA = 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n30","out":"A: 2.0%\nB: 3.0%\nLift: 50.0%"},{"in":"500\n50\n400\n30","out":"A: 10.0%\nB: 7.5%\nLift: -25.0%","nom":"B is better (fewer clicks)"},{"in":"200\n0\n200\n5","out":"A: 0.0%\nB: 2.5%\nLift: aniqlab bo‘lmaydi","nom":"pA = 0"}]</script>
   <script type="text/plain" class="yechim">
 na = int(input())
 ka = int(input())
@@ -949,7 +949,7 @@ himoya = float(input())
 chegara = float(input())
 # hisob-kitob va qaror
     </script>
-    <script type="application/json" class="testlar">[{"in":"18 20 17 19\n6 5 4 5\n60\n1.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: masshtablash","nom":"muvaffaqiyat"},{"in":"18 20 17 19\n6 5 4 5\n60\n3.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: pivot","nom":"himoya buzilgan"},{"in":"10 10 10 10\n8 9 8 9\n60\n1\n2","out":"Baseline: 10.0\nPilot: 8.5\nSamara: 15.0%\nQaror: to‘xtatish","nom":"zaif natija"},{"in":"12 12 12 12\n7 8 7 8\n60\n1\n2","out":"Baseline: 12.0\nPilot: 7.5\nSamara: 37.5%\nQaror: pivot","nom":"yarim natija"}]</script>
+    <script type="application/json" class="testlar">[{"in":"18 20 17 19\n6 5 4 5\n60\n1.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: masshtablash","nom":"success"},{"in":"18 20 17 19\n6 5 4 5\n60\n3.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: pivot","nom":"protection is broken"},{"in":"10 10 10 10\n8 9 8 9\n60\n1\n2","out":"Baseline: 10.0\nPilot: 8.5\nSamara: 15.0%\nQaror: to‘xtatish","nom":"weak result"},{"in":"12 12 12 12\n7 8 7 8\n60\n1\n2","out":"Baseline: 12.0\nPilot: 7.5\nSamara: 37.5%\nQaror: pivot","nom":"half result"}]</script>
     <script type="text/plain" class="yechim">
 baseline = [int(x) for x in input().split()]
 pilot = [int(x) for x in input().split()]
@@ -979,7 +979,7 @@ print("Qaror:", qaror)
   [{"q":"Attack detection time fell from 40 hours to 10 hours. Effect?","o":["75%","30%","400%","25%"],"a":0,"e":"(40 − 10) / 40 = 0,75."},
    {"q":"Investment 120 million, monthly savings 15 million. Simple payback period?","o":["8 oy","15 oy","12 oy","1.8 months"],"a":0,"e":"120 / 15 = 8."},
    {"q":"The share rose from 4% to 5%. What is the lift?","o":["25%","1%","20%","5%"],"a":0,"e":"(5 − 4) / 4 = 0.25; the absolute growth is 1 percentage point."},
-   {"q":"The effect is above the criterion, but the guard metric is violated. By the decision rule?","o":["Pivot","Masshtablash","Stop","Change the criterion"],"a":0,"e":"First tune the solution or introduce it differently."},
+   {"q":"The effect is above the criterion, but the guard metric is violated. By the decision rule?","o":["Pivot","Scaling","Stop","Change the criterion"],"a":0,"e":"First tune the solution or introduce it differently."},
    {"q":"Which one must be written BEFORE the pilot?","o":["Success criterion and guard metric","Final ROI","Board decision","Results chart"],"a":0,"e":"A criterion not written in advance does not allow objective analysis."}]
   </script></div>
 </section>
@@ -1346,7 +1346,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

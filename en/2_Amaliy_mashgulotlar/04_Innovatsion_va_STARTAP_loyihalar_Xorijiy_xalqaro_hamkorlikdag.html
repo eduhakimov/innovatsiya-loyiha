@@ -653,9 +653,9 @@ code{color:var(--accent)}
    {"t":"TAM / SAM / SOM","d":"Total market (Total Addressable), the market that can be served (Serviceable Available) and the share you can realistically capture (Serviceable Obtainable)."},
    {"t":"Build–Measure–Learn","d":"E. Ries's Lean Startup cycle: build (MVP) → measure (data) → learn (decision) and repeat."},
    {"t":"Pivot","d":"Radically changing one part of the strategy (segment, problem, revenue model) based on the experiment result."},
-   {"t":"Konversiya","d":"The share of people who completed the action: signed up / visited the page × 100%."},
+   {"t":"Conversion","d":"The share of people who completed the action: signed up / visited the page × 100%."},
    {"t":"Problem interview","d":"A conversation held with a potential customer to check that the problem really exists — not to sell a product."},
-   {"t":"Konsortsium","d":"A group of organizations that carry out an international project together; one of them is the coordinator."},
+   {"t":"Consortium","d":"A group of organizations that carry out an international project together; one of them is the coordinator."},
    {"t":"Associated partner","d":"An organization that supports the project but usually does not receive grant funds (for example, a ministry)."}
   ]
   </script></div>
@@ -759,7 +759,7 @@ code{color:var(--accent)}
   <h3>Practice: predict first, then check</h3>
   <div class="w-trials" data-title="State the result in advance"><script type="application/json">
   [{"t":"Landing conversion","task":"<p>1200 people visited the page, 54 of them signed up for the pilot. Team criterion: at least 5%.</p>","predict":{"q":"Did the hypothesis pass?","o":["No, 4.5%","Yes, 5.4%","Yes, 54%","No, 0.45%"],"a":0},"result":"54 / 1200 = 4.5% — below the criterion","why":"Conversion = signed up / visited × 100.","more":"Decision: change the message or segment and run a new experiment (a small pivot)."},
-   {"t":"Intervyular","task":"<p>In 7 of 20 interviews the problem was confirmed as “painful”. Criterion: 60%.</p>","predict":{"q":"What should be done?","o":["Reconsider the segment or the problem (pivot)","Develop the product immediately","Raise the price","Approach an investor"],"a":0},"result":"35% — far below the criterion","why":"The problem is not strong in this segment: either the segment is wrong or the problem is different.","more":"For example, interview only companies that recently had an incident."},
+   {"t":"Interviews","task":"<p>In 7 of 20 interviews the problem was confirmed as “painful”. Criterion: 60%.</p>","predict":{"q":"What should be done?","o":["Reconsider the segment or the problem (pivot)","Develop the product immediately","Raise the price","Approach an investor"],"a":0},"result":"35% — far below the criterion","why":"The problem is not strong in this segment: either the segment is wrong or the problem is different.","more":"For example, interview only companies that recently had an incident."},
    {"t":"SOM calculation","task":"<p>12 000 customers × 40 million soum; SAM 30%; SOM — 5% of SAM.</p>","predict":{"q":"How much is SOM?","o":["7.2 billion soum","144 billion soum","43.2 billion soum","720 million soum"],"a":0},"result":"TAM 480 billion → SAM 144 billion → SOM 7.2 billion soum","why":"480 000 × 0.30 × 0.05 = 7 200 million.","more":"7.2 billion ≈ 180 customers × 40 million — this can be checked against a sales plan."}]
   </script></div>
 </section>
@@ -828,7 +828,7 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-order" data-title="2. Pitch-deck structure" data-desc="Put the slides in order based on the classic structure recommended by Sequoia Capital."><script type="application/json">
-  ["Company purpose (in one sentence)","Problem","Solution","Why now","Market potential (TAM-SAM-SOM)","Competition and alternatives","Biznes-model","Jamoa","Financials and the ask"]
+  ["Company purpose (in one sentence)","Problem","Solution","Why now","Market potential (TAM-SAM-SOM)","Competition and alternatives","Business model","Team","Financials and the ask"]
   </script></div>
 
   <div class="w-quiz" data-title="3. MVP and decisions"><script type="application/json">
@@ -885,7 +885,7 @@ else:
   </script></div>
 
   <div class="w-match" data-title="6. Consortium roles"><script type="application/json">
-  [["Koordinator","Submits the application and is mainly responsible to the grant provider"],["Work package leader","Responsible for the results and deadline of one WP"],["Industry partner","Provides practical needs, organizes student internships"],["Associated partner","Supports, usually does not receive grant funds"],["Partner mandate","Gives the coordinator authority to act on behalf of the partner"]]
+  [["Coordinator","Submits the application and is mainly responsible to the grant provider"],["Work package leader","Responsible for the results and deadline of one WP"],["Industry partner","Provides practical needs, organizes student internships"],["Associated partner","Supports, usually does not receive grant funds"],["Partner mandate","Gives the coordinator authority to act on behalf of the partner"]]
   </script></div>
 
   <div class="w-py" id="py-3" data-title="7. Consortium budget allocation" data-desc="On the first line the total budget B (thousand euros, whole number), on the second line the partners' workload shares separated by spaces (whole numbers, for example, person-months). For each partner print «Hamkor i: X» (partner i: X; X = B·share/total, :.1f); at the end, if the coordinator's (partner 1) share is more than 30%, print «Ogohlantirish: koordinator ulushi katta» (warning: the coordinator's share is large), otherwise «Taqsimot muvozanatli» (the distribution is balanced)." data-stdin="800\n30 20 20 15 15">
@@ -946,7 +946,7 @@ S = int(input())
 I = int(input())
 C = int(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"12000\n40\n30\n5\n800\n48\n25\n18","out":"SOM: 7200.0 mln\nKonversiya: 6.0%\nTasdiq: 72.0%\nBozor: yetarli\nTavsiya: investorga chiqish","nom":"kuchli"},{"in":"800\n15\n35\n3\n600\n42\n20\n15","out":"SOM: 126.0 mln\nKonversiya: 7.0%\nTasdiq: 75.0%\nBozor: kichik\nTavsiya: grant yoki o‘z mablag‘i","nom":"kichik bozor"},{"in":"12000\n40\n30\n5\n1500\n120\n20\n7","out":"SOM: 7200.0 mln\nKonversiya: 8.0%\nTasdiq: 35.0%\nBozor: yetarli\nTavsiya: pivot","nom":"pivot"},{"in":"12000\n40\n30\n5\n1200\n54\n20\n13","out":"SOM: 7200.0 mln\nKonversiya: 4.5%\nTasdiq: 65.0%\nBozor: yetarli\nTavsiya: qo‘shimcha tajriba","nom":"past konversiya"}]</script>
+    <script type="application/json" class="testlar">[{"in":"12000\n40\n30\n5\n800\n48\n25\n18","out":"SOM: 7200.0 mln\nKonversiya: 6.0%\nTasdiq: 72.0%\nBozor: yetarli\nTavsiya: investorga chiqish","nom":"strong"},{"in":"800\n15\n35\n3\n600\n42\n20\n15","out":"SOM: 126.0 mln\nKonversiya: 7.0%\nTasdiq: 75.0%\nBozor: kichik\nTavsiya: grant yoki o‘z mablag‘i","nom":"small market"},{"in":"12000\n40\n30\n5\n1500\n120\n20\n7","out":"SOM: 7200.0 mln\nKonversiya: 8.0%\nTasdiq: 35.0%\nBozor: yetarli\nTavsiya: pivot","nom":"pivot"},{"in":"12000\n40\n30\n5\n1200\n54\n20\n13","out":"SOM: 7200.0 mln\nKonversiya: 4.5%\nTasdiq: 65.0%\nBozor: yetarli\nTavsiya: qo‘shimcha tajriba","nom":"low conversion"}]</script>
     <script type="text/plain" class="yechim">
 N = int(input())
 P = int(input())
@@ -982,7 +982,7 @@ else:
   [{"q":"What is the correct relationship between TAM, SAM and SOM?","o":["TAM ≥ SAM ≥ SOM","SOM ≥ SAM ≥ TAM","SAM ≥ TAM ≥ SOM","They are unrelated"],"a":0,"e":"Each next one is a part of the previous one."},
    {"q":"What is the correct order of the Lean Startup cycle?","o":["Build → Measure → Learn","Learn → Sell → Build","Measure → Build → Sell","Plan → Build → Sell"],"a":0,"e":"Build–Measure–Learn."},
    {"q":"1000 people visited, 30 signed up. Conversion?","o":["3%","30%","0,3%","33%"],"a":0,"e":"30 / 1000 × 100 = 3%."},
-   {"q":"In a consortium, who submits the application and is mainly responsible to the grant provider?","o":["Koordinator","Associated partner","Industry partner","Ekspert"],"a":0,"e":"Coordinator."},
+   {"q":"In a consortium, who submits the application and is mainly responsible to the grant provider?","o":["Coordinator","Associated partner","Industry partner","Expert"],"a":0,"e":"Coordinator."},
    {"q":"What is the most direct impact of an international project on national innovations?","o":["Transfer of knowledge and technology, new programmes and laboratories","Only foreign trips","Only foreign currency inflow","It has no impact at all"],"a":0,"e":"The results stay in the country and become a basis for later projects."}]
   </script></div>
 </section>
@@ -1355,7 +1355,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

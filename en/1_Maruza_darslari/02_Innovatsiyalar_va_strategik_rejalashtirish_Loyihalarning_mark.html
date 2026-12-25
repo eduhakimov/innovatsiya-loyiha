@@ -653,7 +653,7 @@ code{color:var(--accent)}
    {"t":"Strategy","d":"A set of choices about allocating resources and building a competitive advantage in order to achieve long-term goals."},
    {"t":"Mission and vision","d":"Mission is why the organization exists (today); vision is what it wants to become in the future (5–10 years)."},
    {"t":"Strategic planning","d":"The process of defining long-term goals, the ways to reach them and the project portfolio, based on an analysis of the external and internal environment."},
-   {"t":"SWOT-tahlil","d":"Strengths (S) and weaknesses (W) are internal; opportunities (O) and threats (T) are factors of the external environment."},
+   {"t":"SWOT analysis","d":"Strengths (S) and weaknesses (W) are internal; opportunities (O) and threats (T) are factors of the external environment."},
    {"t":"PEST(EL)","d":"Analysis of the external macro-environment: political, economic, social, technological (+ environmental, legal) factors."},
    {"t":"Porter’s five forces","d":"The forces that determine industry competition: competitors, new entrants, substitutes, and the power of buyers and suppliers."},
    {"t":"Ansoff matrix","d":"Growth strategies: market penetration, market development, product development, diversification."},
@@ -746,8 +746,8 @@ code{color:var(--accent)}
       ['A payment app used a cashback promotion to push existing users to pay more.',0,'Increasing share in the existing product and market.']
     ];
     var i=0, ball=0, done=false;
-    function show(){ done=false; w.querySelector('.m02a-c').textContent=C[i][0]; w.querySelector('.m02a-n').textContent=(i+1)+' / '+C.length; w.querySelector('.m02a-fb').innerHTML=''; Array.prototype.forEach.call(w.querySelectorAll('.m02a-q'),function(q){ q.classList.remove('ok','no'); }); w.querySelector('.m02a-s').textContent='Score:'+ball; }
-    Array.prototype.forEach.call(w.querySelectorAll('.m02a-q'),function(q){ q.addEventListener('click',function(){ if(done) return; done=true; var k=+q.getAttribute('data-k'), good=k===C[i][1]; if(good) ball++; q.classList.add(good?'ok':'no'); if(!good) w.querySelector('.m02a-q[data-k="'+C[i][1]+'"]').classList.add('ok'); w.querySelector('.m02a-fb').innerHTML=(good?':ik-ok: Correct.':':ik-xato: This is <b>'+N[C[i][1]]+'</b>. ')+C[i][2]; w.querySelector('.m02a-s').textContent='Score:'+ball+' / '+C.length; }); });
+    function show(){ done=false; w.querySelector('.m02a-c').textContent=C[i][0]; w.querySelector('.m02a-n').textContent=(i+1)+' / '+C.length; w.querySelector('.m02a-fb').innerHTML=''; Array.prototype.forEach.call(w.querySelectorAll('.m02a-q'),function(q){ q.classList.remove('ok','no'); }); w.querySelector('.m02a-s').textContent='Score: '+ball; }
+    Array.prototype.forEach.call(w.querySelectorAll('.m02a-q'),function(q){ q.addEventListener('click',function(){ if(done) return; done=true; var k=+q.getAttribute('data-k'), good=k===C[i][1]; if(good) ball++; q.classList.add(good?'ok':'no'); if(!good) w.querySelector('.m02a-q[data-k="'+C[i][1]+'"]').classList.add('ok'); w.querySelector('.m02a-fb').innerHTML=(good?':ik-ok: Correct.':':ik-xato: This is <b>'+N[C[i][1]]+'</b>. ')+C[i][2]; w.querySelector('.m02a-s').textContent='Score: '+ball+' / '+C.length; }); });
     w.querySelector('.m02a-nx').addEventListener('click',function(){ if(i<C.length-1){ i++; show(); } else { w.querySelector('.m02a-fb').innerHTML=':ik-kubok: Result: <b>'+ball+' / '+C.length+'</b>'+(ball>=6?' <span class="xp">+20 XP</span>':' — reread the explanations of your mistakes.'); } });
     show();
   })();
@@ -834,7 +834,7 @@ code{color:var(--accent)}
     <tr><td><b>L</b> — legal</td><td>Laws, standards, licensing</td><td>The laws “On Personal Data” (2019) and “On Cybersecurity” (2022) — demand for compliance services (+)</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="PESTEL: match the factor to its group"><script type="application/json">
-  [["A state program giving grants to startups was announced","Siyosiy"],["The national currency exchange rate changed and foreign licenses became more expensive","Iqtisodiy"],["People’s trust in online payments increased","Social"],["5G and cloud services became widespread","Texnologik"],["Energy efficiency requirements were set for data centers","Ekologik"],["The rules for processing personal data were tightened","Huquqiy"]]
+  [["A state program giving grants to startups was announced","Political"],["The national currency exchange rate changed and foreign licenses became more expensive","Economic"],["People’s trust in online payments increased","Social"],["5G and cloud services became widespread","Technological"],["Energy efficiency requirements were set for data centers","Environmental"],["The rules for processing personal data were tightened","Legal"]]
   </script></div>
 
   <h3>Industry environment: Porter’s five forces</h3>
@@ -943,14 +943,14 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 2"><script type="application/json">
-  [{"q":"In the strategy pyramid, from which level does the project portfolio follow directly?","o":["Strategies and programs","Missiya","Vizyon","Operational tasks"],"a":0,"e":"Projects are the tool for carrying out the strategy."},
+  [{"q":"In the strategy pyramid, from which level does the project portfolio follow directly?","o":["Strategies and programs","Mission","Vision","Operational tasks"],"a":0,"e":"Projects are the tool for carrying out the strategy."},
    {"q":"In a cost leadership strategy, which type of innovation matters most?","o":["Process innovation","Marketing innovation","Only radical product innovation","None of them"],"a":0,"e":"Lowering cost comes from renewing processes."},
-   {"q":"A firm that quickly follows the leader and releases a better version without its mistakes follows which strategy?","o":["Himoyaviy","Hujumkor","Traditional","Qaram"],"a":0,"e":"Freeman’s classification: defensive."},
-   {"q":"Taking an existing service to a new country’s market — according to Ansoff?","o":["Market development","Diversifikatsiya","Market penetration","Product development"],"a":0,"e":"The product exists, the market is new."},
-   {"q":"In the Ansoff matrix, which path is the riskiest?","o":["Diversifikatsiya","Market penetration","Market development","Product development"],"a":0,"e":"New product and new market."},
-   {"q":"The annual R&D budget and the project list are the output of which planning level?","o":["Taktik","Strategik","Operational","Missiya"],"a":0,"e":"The horizon is about one year."},
+   {"q":"A firm that quickly follows the leader and releases a better version without its mistakes follows which strategy?","o":["Defensive","Offensive","Traditional","Dependent"],"a":0,"e":"Freeman’s classification: defensive."},
+   {"q":"Taking an existing service to a new country’s market — according to Ansoff?","o":["Market development","Diversification","Market penetration","Product development"],"a":0,"e":"The product exists, the market is new."},
+   {"q":"In the Ansoff matrix, which path is the riskiest?","o":["Diversification","Market penetration","Market development","Product development"],"a":0,"e":"New product and new market."},
+   {"q":"The annual R&D budget and the project list are the output of which planning level?","o":["Tactical","Strategic","Operational","Mission"],"a":0,"e":"The horizon is about one year."},
    {"q":"What does SAM mean?","o":["The part of the market we are able to serve","The entire market size","The share that is realistically captured","The competitors’ share"],"a":0,"e":"Serviceable Available Market."},
-   {"q":"What does the letter “L” in PESTEL stand for?","o":["Legal factors","Labour market","Logistika","License price"],"a":0,"e":"Legal — legislation and regulation."},
+   {"q":"What does the letter “L” in PESTEL stand for?","o":["Legal factors","Labour market","Logistics","License price"],"a":0,"e":"Legal — legislation and regulation."},
    {"q":"In Porter’s model, “customers are few, large and easily replace the supplier” — which force is strong?","o":["Bargaining power of buyers","Bargaining power of suppliers","Threat of substitutes","New entrants"],"a":0,"e":"The bargaining power of buyers is high."},
    {"q":"Which of the following is an internal factor that hinders innovation?","o":["A culture of punishing mistakes","The requirements of a new law","A change in the exchange rate","A competitor’s new product"],"a":0,"e":"The rest are external factors."}]
   </script></div>
@@ -1328,7 +1328,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

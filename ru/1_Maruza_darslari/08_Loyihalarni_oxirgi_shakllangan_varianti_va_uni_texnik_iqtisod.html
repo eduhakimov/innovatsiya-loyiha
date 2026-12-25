@@ -1160,7 +1160,7 @@ print(f"z = {z:.2f}; {T_reja} haftada tugash ehtimoli = {ehtimol:.1%}")
   [{"q":"Какой документ даёт техническое, экономическое и финансовое обоснование проекта?","o":["Технико-экономическое обоснование (ТЭО)","Гарантийное письмо","Отчёт о состоянии","Протокол встречи"],"a":0,"e":"ТЭО — ядро окончательной формы."},
    {"q":"PV = 500, EV = 450, AC = 500. CPI и SPI?","o":["0,9 и 0,9","1 и 0,9","0,9 и 1","1,1 и 1,1"],"a":0,"e":"CPI = 450/500; SPI = 450/500."},
    {"q":"BAC = 600, EV = 300, AC = 400. TCPI = ?","o":["1,5","0,75","1,33","0,5"],"a":0,"e":"(600 − 300) / (600 − 400) = 300 / 200."},
-   {"q":"К какому виду мониторинга относится контроль того, что грантовые средства используются по целям, указанным в смете?","o":["Moliyaviy","Texnik","Только маркетинг","Никакой"],"a":0,"e":"Целевое использование — предмет финансового мониторинга и аудита."},
+   {"q":"К какому виду мониторинга относится контроль того, что грантовые средства используются по целям, указанным в смете?","o":["Финансовый","Техническое","Только маркетинг","Никакой"],"a":0,"e":"Целевое использование — предмет финансового мониторинга и аудита."},
    {"q":"Срок на международном портале — «17:00 по брюссельскому времени». Какое действие самое правильное?","o":["Заранее посчитать разницу во времени и подать до срока","Подать в 17:00 по ташкентскому времени","После срока написать письмо и извиниться","Отправить заявку по электронной почте"],"a":0,"e":"Ошибка часового пояса — типичная причина отказа в приёме заявок."},
    {"q":"Какое требование годится для технического задания?","o":["Поиск по 1 млн записей ≤ 3 с в 95% запросов","Система работает быстро","Интерфейс красивый","Защита от всех атак"],"a":0,"e":"Измеримое и проверяемое."},
    {"q":"Что означает «Won’t» в методе MoSCoW?","o":["В этом этапе не будет выполнено","Будет выполнено обязательно","Желательно","Требование безопасности"],"a":0,"e":"Must, Should, Could, Won’t (this time)."},
@@ -1417,7 +1417,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыт';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1540,7 +1540,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

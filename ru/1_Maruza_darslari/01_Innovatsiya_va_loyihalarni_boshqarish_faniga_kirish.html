@@ -655,7 +655,7 @@ code{color:var(--accent)}
    {"t":"Руководство Осло (Oslo Manual)","d":"Международное руководство по измерению и классификации инноваций, издаваемое ОЭСР и Евростатом (3-е издание — 2005, 4-е издание — 2018)."},
    {"t":"Продуктовая инновация","d":"Вывод на рынок нового или существенно улучшенного товара или услуги. Например, биометрическое подтверждение в мобильном приложении банка."},
    {"t":"Процессная инновация","d":"Обновление способа производства или оказания услуги: автоматизированное реагирование на инциденты (SOAR), роботизированный склад."},
-   {"t":"Инкрементальная инновация","d":"Поэтапное улучшение существующего продукта или процесса. Риск низкий, результат предсказуем."},
+   {"t":"Инкрементная инновация","d":"Поэтапное улучшение существующего продукта или процесса. Риск низкий, результат предсказуем."},
    {"t":"Радикальная инновация","d":"Принципиально новое решение по технологии или принципу. Риск высокий, в случае успеха меняет рынок."},
    {"t":"Подрывная инновация (disruptive)","d":"Термин К. Кристенсена: более дешёвое и простое решение сначала занимает «нижнюю» часть рынка, а затем вытесняет лидеров."},
    {"t":"Проект (project)","d":"Временная деятельность, предпринимаемая для создания уникального продукта, услуги или результата (определение PMBOK). Имеет чёткое начало и конец."},
@@ -695,7 +695,7 @@ code{color:var(--accent)}
   <h3>По степени новизны: от инкрементальных до подрывных</h3>
   <p>Второе важное измерение — <b>насколько это ново</b>. Оно определяет уровень риска, способ финансирования и даже то, по какой методологии управлять проектом.</p>
   <div class="grid c3">
-    <div class="feature"><div class="ic">1</div><h4>Инкрементальная</h4><p>Улучшение существующего: быстрее, дешевле, удобнее. Риск низкий, результат быстрый. Например, обновление набора правил в SIEM.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>Инкрементная</h4><p>Улучшение существующего: быстрее, дешевле, удобнее. Риск низкий, результат быстрый. Например, обновление набора правил в SIEM.</p></div>
     <div class="feature"><div class="ic">2</div><h4>Радикальная</h4><p>Принципиально новая технология или принцип. Например, аутентификация без паролей (FIDO2, passkey) или квантовое распределение ключей. Риск и неопределённость высоки.</p></div>
     <div class="feature"><div class="ic">3</div><h4>Подрывная (disruptive)</h4><p>Входит в забытую часть рынка с дешёвым и простым решением и со временем вытесняет лидеров. Например, онлайн-платформы по сравнению с традиционными такси и магазинами.</p></div>
   </div>
@@ -758,7 +758,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m01-klass'); if(!w) return;
-    var TUR=['Продукт','Процесс','Marketing','Tashkiliy'], DAR=['Inkremental','Radikal','Buzuvchi'];
+    var TUR=['Товар','Процесс','Marketing','Tashkiliy'], DAR=['Inkremental','Radikal','Buzuvchi'];
     var C=[
       {t:'Подтверждение денежных переводов в мобильном приложении банка сократилось с 3 шагов до 2.',tur:0,dar:0,e:'Улучшилась услуга, которой пользуется клиент (продукт), но принцип не изменился — инкрементальная.'},
       {t:'Компания перешла от ручной сортировки инцидентов в SOC к автоматической с помощью платформы SOAR.',tur:1,dar:0,e:'Изменился внутренний способ работы — процессная инновация. Технология известна на рынке, но для компании это существенное улучшение: обычно оценивается как инкрементальная.'},
@@ -773,8 +773,8 @@ code{color:var(--accent)}
     function btns(box,arr,key){ arr.forEach(function(n,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=n; b.addEventListener('click',function(){ if(checked) return; sel[key]=k; Array.prototype.forEach.call(box.querySelectorAll('button'),function(x,j){ x.classList.toggle('on',j===k); }); }); box.appendChild(b); }); }
     btns(w.querySelector('.m01k-tur'),TUR,'tur'); btns(w.querySelector('.m01k-dar'),DAR,'dar');
     var fb=w.querySelector('.m01k-fb');
-    function show(){ var c=C[i]; checked=false; sel={tur:-1,dar:-1}; w.querySelector('.m01k-case').textContent=c.t; w.querySelector('.m01k-n').textContent=(i+1)+' / '+C.length; Array.prototype.forEach.call(w.querySelectorAll('.m01k-row button'),function(x){ x.classList.remove('on'); }); fb.className='m01k-fb'; fb.innerHTML=''; w.querySelector('.m01k-s').textContent='Баллы:'+ball+' / '+(C.length*2); }
-    w.querySelector('.m01k-chk').addEventListener('click',function(){ if(checked) return; if(sel.tur<0||sel.dar<0){ fb.className='m01k-fb no'; fb.innerHTML='Сначала выберите и вид, и степень.'; return; } checked=true; var c=C[i], a=(sel.tur===c.tur?1:0)+(sel.dar===c.dar?1:0); ball+=a; fb.className='m01k-fb '+(a===2?'ok':'no'); fb.innerHTML=(a===2?':ik-ok: Верно!':(a===1?'Частично верно.':':ik-xato: Неверно.'))+'Ответ: <b>'+TUR[c.tur]+'</b>, <b>'+DAR[c.dar]+'</b>. '+c.e; w.querySelector('.m01k-s').textContent='Баллы:'+ball+' / '+(C.length*2); });
+    function show(){ var c=C[i]; checked=false; sel={tur:-1,dar:-1}; w.querySelector('.m01k-case').textContent=c.t; w.querySelector('.m01k-n').textContent=(i+1)+' / '+C.length; Array.prototype.forEach.call(w.querySelectorAll('.m01k-row button'),function(x){ x.classList.remove('on'); }); fb.className='m01k-fb'; fb.innerHTML=''; w.querySelector('.m01k-s').textContent='Баллы: '+ball+' / '+(C.length*2); }
+    w.querySelector('.m01k-chk').addEventListener('click',function(){ if(checked) return; if(sel.tur<0||sel.dar<0){ fb.className='m01k-fb no'; fb.innerHTML='Сначала выберите и вид, и степень.'; return; } checked=true; var c=C[i], a=(sel.tur===c.tur?1:0)+(sel.dar===c.dar?1:0); ball+=a; fb.className='m01k-fb '+(a===2?'ok':'no'); fb.innerHTML=(a===2?':ik-ok: Верно!':(a===1?'Частично верно.':':ik-xato: Неверно.'))+'Ответ: <b>'+TUR[c.tur]+'</b>, <b>'+DAR[c.dar]+'</b>. '+c.e; w.querySelector('.m01k-s').textContent='Баллы: '+ball+' / '+(C.length*2); });
     w.querySelector('.m01k-nx').addEventListener('click',function(){ if(i<C.length-1){ i++; show(); } else { fb.className='m01k-fb ok'; fb.innerHTML=':ik-kubok: Все кейсы пройдены. Итоговый балл: <b>'+ball+' / '+(C.length*2)+'</b>. '+(ball>=13?'Отлично — вы умеете классифицировать инновации! <span class="xp">+30 XP</span>':'Чтобы начать заново, обновите страницу и перечитайте пояснения к своим ошибкам.'); } });
     show();
   })();
@@ -868,7 +868,7 @@ code{color:var(--accent)}
       s+='<line x1="'+X(z)+'" x2="'+X(z)+'" y1="20" y2="212" stroke="#FBBF24" stroke-width="2"/>';
       s+='<circle cx="'+X(z)+'" cy="'+Ys(z)+'" r="5" fill="#A78BFA"/>';
       s+='<line x1="30" x2="610" y1="210" y2="210" stroke="currentColor" stroke-opacity=".4"/>';
-      s+='<text x="36" y="34" font-size="11" fill="#A78BFA">S-кривая: суммарный охват</text><text x="36" y="232" font-size="11" fill="currentColor" opacity=".7">время →</text>';
+      s+='<text x="36" y="34" font-size="11" fill="#A78BFA">S-кривая: совокупный охват</text><text x="36" y="232" font-size="11" fill="currentColor" opacity=".7">время →</text>';
       g.innerHTML=s;
       var cum=cdf(z)*100, cat=K[0][0]; K.forEach(function(k){ if(z>=k[2]&&z<k[3]) cat=k[0]; }); if(z>=3) cat=K[4][0];
       w.querySelector('.m01r-out').textContent='Присоединяются сейчас:'+cat+' · суммарный охват ≈'+cum.toFixed(1)+'% ('+Math.round(n*cum/100).toLocaleString('ru-RU')+' mijoz)';
@@ -910,7 +910,7 @@ code{color:var(--accent)}
           <text x="207" y="68">Анализ</text><text x="207" y="86" font-size="11" opacity=".7">рынок, TRL, риск</text>
           <text x="347" y="68">Проект</text><text x="347" y="86" font-size="11" opacity=".7">цель, план, бюджет</text>
           <text x="487" y="68">Внедрение</text><text x="487" y="86" font-size="11" opacity=".7">разработка, испытания</text>
-          <text x="630" y="68">Ценность</text><text x="630" y="86" font-size="11" opacity=".7">рынок, прибыль, эффект</text></g>
+          <text x="630" y="68">Значение</text><text x="630" y="86" font-size="11" opacity=".7">рынок, прибыль, эффект</text></g>
         <g stroke="#FBBF24" stroke-width="2" fill="#FBBF24"><path d="M127,71 L146,71"/><path d="M267,71 L286,71"/><path d="M407,71 L426,71"/><path d="M547,71 L566,71"/></g>
         <text x="350" y="130" fill="currentColor" font-size="12" opacity=".75">«Транспортное средство» инновации — проект: за каждой стрелкой стоят конкретные задачи, сроки и ответственные</text>
       </g>
@@ -1051,7 +1051,7 @@ code{color:var(--accent)}
     <li>Стандарты: PMBOK, PRINCE2, Scrum, Kanban, ISO 21502; цикл Gartner — 5 фаз.</li>
   </ol></div>
   <div class="w-match" data-title="Автор и идея"><script type="application/json">
-  [["Y. Shumpeter","Созидательное разрушение, новые комбинации"],["K. Kristensen","Подрывная инновация"],["E. Rojers","Диффузия инноваций, 5 категорий"],["G. Chesbro","Открытая инновация"],["R. Kuper","Модель Stage-Gate"],["N. Kondratyev","Длинные волны в экономике"]]
+  [["Й. Шумпетер","Созидательное разрушение, новые комбинации"],["К. Кристенсен","Подрывная инновация"],["Э. Роджерс","Диффузия инноваций, 5 категорий"],["Г. Чесбро","Открытая инновация"],["R. Kuper","Модель Stage-Gate"],["Н. Кондратьев","Длинные волны в экономике"]]
   </script></div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
   [{"s":"Руководство Осло издают ОЭСР и Евростат.","a":true,"e":"Международная основа статистики инноваций."},
@@ -1068,7 +1068,7 @@ code{color:var(--accent)}
   [{"q":"Какой главный признак отличает инновацию от изобретения?","o":["Она внедрена на практике и создала ценность","Она запатентована","Она основана на высоких технологиях","Она создана в университете"],"a":0,"e":"Инновация — это внедрённая новинка."},
    {"q":"Сколько видов инноваций выделяет издание Руководства Осло 2005 года?","o":["4","2","5","3"],"a":0,"e":"Продуктовая, процессная, маркетинговая, организационная."},
    {"q":"Компания начала продавать услугу кибербезопасности по ежемесячной подписке вместо разовой оплаты. Какой это вид?","o":["Маркетинговая инновация","Процессная инновация","Радикальная продуктовая инновация","Организационная инновация"],"a":0,"e":"Изменился способ ценообразования и продажи."},
-   {"q":"Кто автор понятия «подрывная инновация»?","o":["K. Kristensen","Y. Shumpeter","E. Rojers","M. Porter"],"a":0,"e":"«The Innovator’s Dilemma», 1997."},
+   {"q":"Кто автор понятия «подрывная инновация»?","o":["К. Кристенсен","Й. Шумпетер","Э. Роджерс","M. Porter"],"a":0,"e":"«The Innovator’s Dilemma», 1997."},
    {"q":"Что означает понятие Шумпетера «созидательное разрушение»?","o":["Новые технологии и компании вытесняют старые, используя ресурсы эффективнее","Закрытие предприятий в период кризиса","Отмена патентов","Политика сокращения числа работников"],"a":0,"e":"Инновация как двигатель экономического роста."},
    {"q":"Какова доля «ранних последователей» в модели Роджерса?","o":["13,5%","2,5%","34%","16%"],"a":0,"e":"2,5 / 13,5 / 34 / 34 / 16."},
    {"q":"Что из перечисленного является операционной деятельностью, а не проектом?","o":["Ежедневное дежурство аналитика SOC по инцидентам","Внедрение системы SIEM","Разработка нового платёжного приложения","Подготовка к сертификату ISO/IEC 27001"],"a":0,"e":"Ежедневное дежурство повторяющееся и постоянное."},
@@ -1448,7 +1448,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/innovatsiya-loyiha/2_Amaliy_mashgulotlar/15_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/innovatsiya-loyiha/en/2_Amaliy_mashgulotlar/15_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/innovatsiya-loyiha/ru/2_Amaliy_mashgulotlar/15_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/innovatsiya-loyiha/zh/2_Amaliy_mashgulotlar/15_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/innovatsiya-loyiha/2_Amaliy_mashgulotlar/15_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html">
 </head>
 <body data-prog="ilb">
-<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "ilb", "title": "项目的创新方法及其成果分析", "lead": "在实践课 6 中，你分析了一个试点。而在真实的组织里，几十个创新创意同时要钱，A/B 结果有时只是偶然。今天做硕士层次的分析：<b>创新组合</b>（三个地平线，70/20/10）、用<b>卡诺模型</b>对功能分类、A/B 结果的<b>统计显著性</b>、用<b>巴斯扩散模型</b>预测采纳情况，以及决策的<b>敏感性分析</b>。", "duration": "2 个学时（80 分钟）", "goals": ["把创新想法按三个地平线分类,并将组合的分配与 70/20/10 的参考值比较", "依据 Kano 问卷的回答判定功能类别(必备型、一维型、魅力型、无差异型、反向型)", "对两个比例做 z 检验,评估 A/B 结果的统计显著性", "用 Bass 模型预测创新在用户中的扩散", "检验加权评估决策的敏感性", "编写算法,在预算有限的情况下构建创新组合"], "plan": ["项目的创新方法及其成果分析"], "file": "15_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "ilb", "title": "项目的创新方法及其成果分析", "lead": "在实践课 6 中，你分析了一个试点。而在真实的组织里，几十个创新创意同时要钱，A/B 结果有时只是偶然。今天做硕士层次的分析：<b>创新组合</b>（三个地平线，70/20/10）、用<b>卡诺模型</b>对功能分类、A/B 结果的<b>统计显著性</b>、用<b>巴斯扩散模型</b>预测采纳情况，以及决策的<b>敏感性分析</b>。", "duration": "2课时（80分钟）", "goals": ["把创新想法按三个地平线分类,并将组合的分配与 70/20/10 的参考值比较", "依据 Kano 问卷的回答判定功能类别(必备型、一维型、魅力型、无差异型、反向型)", "对两个比例做 z 检验,评估 A/B 结果的统计显著性", "用 Bass 模型预测创新在用户中的扩散", "检验加权评估决策的敏感性", "编写算法,在预算有限的情况下构建创新组合"], "plan": ["项目的创新方法及其成果分析"], "file": "15_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">IL</span><span>创新与项目管理</span></a>
@@ -738,8 +738,8 @@ code{color:var(--accent)}
     var tb=w.querySelector('.a15k-t');
     tb.innerHTML='<thead><tr><th></th>'+[1,2,3,4,5].map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+T.map(function(r,i){ return '<tr><th>'+(i+1)+'</th>'+r.map(function(c,j){ return '<td data-c="'+i+'-'+j+'">'+c+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody>';
     var i=0, ball=0, done=false, fb=w.querySelector('.a15k-f');
-    Object.keys(N).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=k+' — '+N[k]; b.addEventListener('click',function(){ if(done) return; done=true; var f=F[i], a=T[f.f-1][f.d-1], ok=k===a; if(ok) ball++; var c=tb.querySelector('td[data-c="'+(f.f-1)+'-'+(f.d-1)+'"]'); if(c) c.classList.add('hl'); fb.className='a15k-f '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: 正确!':':ik-xato: 答案:<b>'+a+' — '+N[a]+'</b>. ')+f.e; w.querySelector('.a15k-s').textContent='得分:'+ball+' / '+F.length; }); w.querySelector('.a15k-b').appendChild(b); });
-    function show(){ var f=F[i]; done=false; Array.prototype.forEach.call(tb.querySelectorAll('td.hl'),function(x){x.classList.remove('hl');}); w.querySelector('.a15k-c').innerHTML='<b>'+f.t+'</b><br>正向回答:<b>'+f.f+' — '+J[f.f-1]+'</b><br>反向回答:<b>'+f.d+' — '+J[f.d-1]+'</b>'; w.querySelector('.a15k-n').textContent=(i+1)+' / '+F.length; fb.className='a15k-f'; w.querySelector('.a15k-s').textContent='得分:'+ball+' / '+F.length; }
+    Object.keys(N).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=k+' — '+N[k]; b.addEventListener('click',function(){ if(done) return; done=true; var f=F[i], a=T[f.f-1][f.d-1], ok=k===a; if(ok) ball++; var c=tb.querySelector('td[data-c="'+(f.f-1)+'-'+(f.d-1)+'"]'); if(c) c.classList.add('hl'); fb.className='a15k-f '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: 正确!':':ik-xato: 答案:<b>'+a+' — '+N[a]+'</b>. ')+f.e; w.querySelector('.a15k-s').textContent='得分： '+ball+' / '+F.length; }); w.querySelector('.a15k-b').appendChild(b); });
+    function show(){ var f=F[i]; done=false; Array.prototype.forEach.call(tb.querySelectorAll('td.hl'),function(x){x.classList.remove('hl');}); w.querySelector('.a15k-c').innerHTML='<b>'+f.t+'</b><br>正向回答:<b>'+f.f+' — '+J[f.f-1]+'</b><br>反向回答:<b>'+f.d+' — '+J[f.d-1]+'</b>'; w.querySelector('.a15k-n').textContent=(i+1)+' / '+F.length; fb.className='a15k-f'; w.querySelector('.a15k-s').textContent='得分： '+ball+' / '+F.length; }
     w.querySelector('.a15k-nx').addEventListener('click',function(){ if(i<F.length-1){ i++; show(); } else { fb.className='a15k-f ok'; fb.innerHTML=':ik-kubok: 最终得分:<b>'+ball+' / '+F.length+'</b>. '+(ball>=5?'你像产品经理一样思考了!<span class="xp">+30 XP</span>':'请再看看评估表。'); } });
     show();
   })();
@@ -795,7 +795,7 @@ code{color:var(--accent)}
 
   <h3>试验:先预测,再验证</h3>
   <div class="w-trials" data-title="先做预测"><script type="application/json">
-  [{"t":"小样本","task":"<p>在下面的第3题中输入 <code>40, 2, 40, 4</code>。</p>","predict":{"q":"差异(5% 与 10%)显著吗?","o":["显著,差了一倍——当然显著","不显著,z ≈ 0,85 — 可能只是偶然","无法计算","显著,z ≈ 5"],"a":1},"result":"输出:z = 0.85,Ahamiyatsiz(不显著)","why":"样本太小:2 与 4 次事件之间的差异完全可能出于偶然。","more":"在试验之前计算所需的样本量(power analysis)——是规划 A/B 试验的标准步骤。"},
+  [{"t":"样本量小","task":"<p>在下面的第3题中输入 <code>40, 2, 40, 4</code>。</p>","predict":{"q":"差异(5% 与 10%)显著吗?","o":["显著,差了一倍——当然显著","不显著,z ≈ 0,85 — 可能只是偶然","无法计算","显著,z ≈ 5"],"a":1},"result":"z = 0.85 → 不显著","why":"样本太小:2 与 4 次事件之间的差异完全可能出于偶然。","more":"在试验之前计算所需的样本量(power analysis)——是规划 A/B 试验的标准步骤。"},
    {"t":"没有模仿的扩散","task":"<p>在 Bass 模拟器中把 q 降到0。</p>","predict":{"q":"新用户最多出现在哪个时期?","o":["最后一个时期","第一个时期","中间","永远不会"],"a":1},"result":"第1期,之后递减","why":"q = 0 时,每期采用的是剩余市场的 p 比例——一个递减的数列。","more":"因此,通过“大使”用户(champions)宣传安全功能,可以提高 q。"},
    {"t":"脆弱的决策","task":"<p>在第5题中输入 <code>50 50</code>、<code>2</code>、<code>X;4;3</code>、<code>Y;3;4</code>。</p>","predict":{"q":"结果会怎样?","o":["稳健","脆弱:权重的微小变化会改变胜出者","错误","两者都输"],"a":1},"result":"输出:Mo‘rt: 1-mezon -10 -> Y","why":"X 和 Y 得分相同:权重变化10就足够了。这样的决策需要补充信息。","more":"把脆弱的决策报告为“接近”,并建议增加标准或做试点。"}]
   </script></div>
@@ -815,7 +815,7 @@ code{color:var(--accent)}
   <script type="text/plain" class="kod">
 h = [float(input()) for _ in range(3)]
   </script>
-  <script type="application/json" class="testlar">[{"in":"720\n180\n100","out":"H1: 72.0%\nH2: 18.0%\nH3: 10.0%\nMuvozanatda"},{"in":"500\n300\n200","out":"H1: 50.0%\nH2: 30.0%\nH3: 20.0%\nOg‘ish: H1, H2, H3","nom":"juda tavakkal"},{"in":"850\n150\n0","out":"H1: 85.0%\nH2: 15.0%\nH3: 0.0%\nOg‘ish: H1, H3","nom":"kelajaksiz portfel"}]</script>
+  <script type="application/json" class="testlar">[{"in":"720\n180\n100","out":"H1: 72.0%\nH2: 18.0%\nH3: 10.0%\nMuvozanatda"},{"in":"500\n300\n200","out":"H1: 50.0%\nH2: 30.0%\nH3: 20.0%\nOg‘ish: H1, H2, H3","nom":"风险过高"},{"in":"850\n150\n0","out":"H1: 85.0%\nH2: 15.0%\nH3: 0.0%\nOg‘ish: H1, H3","nom":"没有未来的项目组合"}]</script>
   <script type="text/plain" class="yechim">
 h = [float(input()) for _ in range(3)]
 jami = sum(h)
@@ -837,7 +837,7 @@ xA = int(input())
 nB = int(input())
 xB = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n35","out":"A: 2.0%\nB: 3.5%\nz = 2.05\nAhamiyatli"},{"in":"40\n2\n40\n4","out":"A: 5.0%\nB: 10.0%\nz = 0.85\nAhamiyatsiz","nom":"kichik namuna"},{"in":"500\n50\n500\n30","out":"A: 10.0%\nB: 6.0%\nz = -2.33\nAhamiyatli","nom":"manfiy z"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n35","out":"A: 2.0%\nB: 3.5%\nz = 2.05\nAhamiyatli"},{"in":"40\n2\n40\n4","out":"A: 5.0%\nB: 10.0%\nz = 0.85\nAhamiyatsiz","nom":"小样本"},{"in":"500\n50\n500\n30","out":"A: 10.0%\nB: 6.0%\nz = -2.33\nAhamiyatli","nom":"负的 z"}]</script>
   <script type="text/plain" class="yechim">
 import math
 nA = int(input())
@@ -860,7 +860,7 @@ print("Ahamiyatli" if abs(z) >= 1.96 else "Ahamiyatsiz")
 p, q, m, T = input().split()
 p, q, m, T = float(p), float(q), float(m), int(T)
   </script>
-  <script type="application/json" class="testlar">[{"in":"0.03 0.38 10000 6","out":"1: 300\n2: 402\n3: 527\n4: 673\n5: 828\n6: 972\nJami: 3701"},{"in":"0.1 0.1 1000 3","out":"1: 100\n2: 99\n3: 96\nJami: 295"},{"in":"0.01 0.5 5000 8","out":"1: 50\n2: 74\n3: 109\n4: 159\n5: 227\n6: 315\n7: 421\n8: 530\nJami: 1886","nom":"kuchli taqlid"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0.03 0.38 10000 6","out":"1: 300\n2: 402\n3: 527\n4: 673\n5: 828\n6: 972\nJami: 3701"},{"in":"0.1 0.1 1000 3","out":"1: 100\n2: 99\n3: 96\nJami: 295"},{"in":"0.01 0.5 5000 8","out":"1: 50\n2: 74\n3: 109\n4: 159\n5: 227\n6: 315\n7: 421\n8: 530\nJami: 1886","nom":"强力模仿"}]</script>
   <script type="text/plain" class="yechim">
 p, q, m, T = input().split()
 p, q, m, T = float(p), float(q), float(m), int(T)
@@ -877,7 +877,7 @@ print(f"Jami: {round(N)}")
 vazn = [int(x) for x in input().split()]
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"40 25 15 20\n3\nTijorat;4;2;4;3\nOchiq;3;5;2;5\nStartap;4;4;4;4","out":"G‘olib: Startap\nBarqaror"},{"in":"30 20 50\n3\nA;1;4;5\nB;5;2;5\nC;3;5;1","out":"G‘olib: B\nBarqaror"},{"in":"50 50\n2\nX;4;3\nY;3;4","out":"G‘olib: X\nMo‘rt: 1-mezon -10 -> Y","nom":"teng ballar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"40 25 15 20\n3\nTijorat;4;2;4;3\nOchiq;3;5;2;5\nStartap;4;4;4;4","out":"G‘olib: Startap\nBarqaror"},{"in":"30 20 50\n3\nA;1;4;5\nB;5;2;5\nC;3;5;1","out":"G‘olib: B\nBarqaror"},{"in":"50 50\n2\nX;4;3\nY;3;4","out":"G‘olib: X\nMo‘rt: 1-mezon -10 -> Y","nom":"分数相同"}]</script>
   <script type="text/plain" class="yechim">
 vazn = [int(x) for x in input().split()]
 k = int(input())
@@ -912,12 +912,12 @@ print(natija)
   </script></div>
 
   <div class="w-match" data-title="6. 商业化路径" data-desc="请把创新成果与合适的商业化模式对应起来。"><script type="application/json">
-  [["银行内部开发的反欺诈模型按月收费提供给其他银行","订阅(SaaS)"],["大学实验室把已获专利算法的使用权授予一家公司","许可"],["内部团队带着产品分拆成独立公司","Spin-off"],["大公司整体收购创业公司的产品","退出(Exit,被收购)"],["基础功能免费,增强保护收费","Freemium"]]
+  [["银行内部开发的反欺诈模型按月收费提供给其他银行","订阅(SaaS)"],["大学实验室把已获专利算法的使用权授予一家公司","许可"],["内部团队带着产品分拆成独立公司","Spin-off"],["大公司整体收购创业公司的产品","退出(Exit,被收购)"],["基础功能免费,增强保护收费","免费增值"]]
   </script></div>
 
   <div class="w-quiz" data-title="7. 正确解读结果"><script type="application/json">
   [{"q":"A/B 测试:z = 1,7。经理说“B 方案好30%,马上全面推广”。哪个回答正确?","o":["在5%水平上差异不显著——应扩大样本、继续测试","z 为正——可以推广","z 不重要,只有提升幅度重要","停止测试,关闭 A"],"a":0,"e":"|z| < 1,96:差异可能出于偶然。"},
-   {"q":"按 Kano,“必备型”功能和“魅力型”功能的预算不够同时满足。先做哪个?","o":["必备型","Jozibador","两个都不需要","Befarq"],"a":0,"e":"没有必备型,客户会不满;魅力型排在后面。"},
+   {"q":"按 Kano,“必备型”功能和“魅力型”功能的预算不够同时满足。先做哪个?","o":["必备型","魅力型","两个都不需要","无差异型"],"a":0,"e":"没有必备型,客户会不满;魅力型排在后面。"},
    {"q":"在 Bass 模型中 p = 0,05,q = 0,05。扩散是什么样子?","o":["模仿很弱——曲线几乎没有 S 形,新用户逐渐减少","陡峭的 S 形曲线","只在最后爆发","没人采用"],"a":0,"e":"q ≈ p 时,峰值几乎在一开始(t* = ln1/(p+q) = 0)。"}]
   </script></div>
 </section>
@@ -949,7 +949,7 @@ for _ in range(n):
     goyalar.append((nom, int(h), int(narx), int(ball)))
 # portfelni shakllantiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"1000\n7\nSIEM yangilash;1;300;7\nEDR filiallarga;1;350;8\nParol siyosati;1;100;6\nAntifrod SI;2;120;9\nPasskey pilot;2;90;7\nKvant-chidamli kripto;3;80;8\nGomomorf shifrlash;3;60;6","out":"H1: EDR filiallarga, SIEM yangilash (qoldiq 50)\nH2: Antifrod SI (qoldiq 80)\nH3: Kvant-chidamli kripto (qoldiq 20)\nJami tanlangan: 4","nom":"bank qo‘mitasi"},{"in":"100\n3\nA;1;50;5\nB;2;30;9\nC;3;20;4","out":"H1: A (qoldiq 20)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"sig‘maydiganlar"},{"in":"100\n3\nX;1;80;5\nY;1;10;9\nZ;3;40;8","out":"H1: Y (qoldiq 60)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"ball tartibi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"1000\n7\nSIEM yangilash;1;300;7\nEDR filiallarga;1;350;8\nParol siyosati;1;100;6\nAntifrod SI;2;120;9\nPasskey pilot;2;90;7\nKvant-chidamli kripto;3;80;8\nGomomorf shifrlash;3;60;6","out":"H1: EDR filiallarga, SIEM yangilash (qoldiq 50)\nH2: Antifrod SI (qoldiq 80)\nH3: Kvant-chidamli kripto (qoldiq 20)\nJami tanlangan: 4","nom":"银行委员会"},{"in":"100\n3\nA;1;50;5\nB;2;30;9\nC;3;20;4","out":"H1: A (qoldiq 20)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"sig‘maydiganlar"},{"in":"100\n3\nX;1;80;5\nY;1;10;9\nZ;3;40;8","out":"H1: Y (qoldiq 60)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"分数顺序"}]</script>
     <script type="text/plain" class="yechim">
 B = int(input())
 n = int(input())
@@ -982,9 +982,9 @@ print("Jami tanlangan:", jami)
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"预算1000:H1 — 600,H2 — 250,H3 — 150。哪些地平线偏离了 70/20/10 的参考值(±5个百分点)?","o":["H1(60%)— 少10个百分点;H2 和 H3 — 在5个百分点以内","都没有","仅 H3","全部"],"a":0,"e":"H1 = 60%(−10),H2 = 25%(+5),H3 = 15%(+5)。"},
-   {"q":"Kano:正向 — “喜欢”,反向 — “无所谓”。类别是?","o":["Jozibador","必备型","一维型","反向型"],"a":0,"e":"评估表第1行、第3列 — A。"},
+   {"q":"Kano:正向 — “喜欢”,反向 — “无所谓”。类别是?","o":["魅力型","必备型","一维型","反向型"],"a":0,"e":"评估表第1行、第3列 — A。"},
    {"q":"z = −2,4。结论是?","o":["差异显著;B 的比例低于 A","差异不显著","z 为负,说明检验有误","B 的比例更高"],"a":0,"e":"|z| ≥ 1,96;符号表示 pB < pA。"},
-   {"q":"在 Bass 模型中提高 q 会怎样?","o":["扩散加快,峰值更早、更高","市场潜力 m 减小","创新者减少","什么都不变"],"a":0,"e":"模仿增强,S 形曲线就会变陡。"},
+   {"q":"在 Bass 模型中提高 q 会怎样?","o":["扩散加快,峰值更早、更高","市场潜力 m 减小","创新者减少","什么都不改变"],"a":0,"e":"模仿增强,S 形曲线就会变陡。"},
    {"q":"在敏感性分析中,把权重改变 ±10,胜出者变了。哪种报告是正确的?","o":["决策脆弱:建议补充信息或做试点","原样宣布胜出者","隐瞒权重","取消分析"],"a":0,"e":"透明——也要展示决策的可靠程度。"}]
   </script></div>
 </section>
@@ -1205,7 +1205,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1219,7 +1219,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1228,7 +1228,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已展开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1351,7 +1351,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

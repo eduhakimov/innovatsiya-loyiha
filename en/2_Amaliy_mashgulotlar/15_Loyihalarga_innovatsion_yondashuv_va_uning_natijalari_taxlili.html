@@ -738,8 +738,8 @@ code{color:var(--accent)}
     var tb=w.querySelector('.a15k-t');
     tb.innerHTML='<thead><tr><th></th>'+[1,2,3,4,5].map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+T.map(function(r,i){ return '<tr><th>'+(i+1)+'</th>'+r.map(function(c,j){ return '<td data-c="'+i+'-'+j+'">'+c+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody>';
     var i=0, ball=0, done=false, fb=w.querySelector('.a15k-f');
-    Object.keys(N).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=k+' — '+N[k]; b.addEventListener('click',function(){ if(done) return; done=true; var f=F[i], a=T[f.f-1][f.d-1], ok=k===a; if(ok) ball++; var c=tb.querySelector('td[data-c="'+(f.f-1)+'-'+(f.d-1)+'"]'); if(c) c.classList.add('hl'); fb.className='a15k-f '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: Correct!':':ik-xato: Answer: <b>'+a+' — '+N[a]+'</b>. ')+f.e; w.querySelector('.a15k-s').textContent='Score:'+ball+' / '+F.length; }); w.querySelector('.a15k-b').appendChild(b); });
-    function show(){ var f=F[i]; done=false; Array.prototype.forEach.call(tb.querySelectorAll('td.hl'),function(x){x.classList.remove('hl');}); w.querySelector('.a15k-c').innerHTML='<b>'+f.t+'</b><br>Functional answer: <b>'+f.f+' — '+J[f.f-1]+'</b><br>Dysfunctional answer: <b>'+f.d+' — '+J[f.d-1]+'</b>'; w.querySelector('.a15k-n').textContent=(i+1)+' / '+F.length; fb.className='a15k-f'; w.querySelector('.a15k-s').textContent='Score:'+ball+' / '+F.length; }
+    Object.keys(N).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=k+' — '+N[k]; b.addEventListener('click',function(){ if(done) return; done=true; var f=F[i], a=T[f.f-1][f.d-1], ok=k===a; if(ok) ball++; var c=tb.querySelector('td[data-c="'+(f.f-1)+'-'+(f.d-1)+'"]'); if(c) c.classList.add('hl'); fb.className='a15k-f '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: Correct!':':ik-xato: Answer: <b>'+a+' — '+N[a]+'</b>. ')+f.e; w.querySelector('.a15k-s').textContent='Score: '+ball+' / '+F.length; }); w.querySelector('.a15k-b').appendChild(b); });
+    function show(){ var f=F[i]; done=false; Array.prototype.forEach.call(tb.querySelectorAll('td.hl'),function(x){x.classList.remove('hl');}); w.querySelector('.a15k-c').innerHTML='<b>'+f.t+'</b><br>Functional answer: <b>'+f.f+' — '+J[f.f-1]+'</b><br>Dysfunctional answer: <b>'+f.d+' — '+J[f.d-1]+'</b>'; w.querySelector('.a15k-n').textContent=(i+1)+' / '+F.length; fb.className='a15k-f'; w.querySelector('.a15k-s').textContent='Score: '+ball+' / '+F.length; }
     w.querySelector('.a15k-nx').addEventListener('click',function(){ if(i<F.length-1){ i++; show(); } else { fb.className='a15k-f ok'; fb.innerHTML=':ik-kubok: Final score: <b>'+ball+' / '+F.length+'</b>. '+(ball>=5?'You think like a product manager! <span class="xp">+30 XP</span>':'Take another look at the evaluation table.'); } });
     show();
   })();
@@ -795,7 +795,7 @@ code{color:var(--accent)}
 
   <h3>Test runs: prediction first, then verification</h3>
   <div class="w-trials" data-title="Make a prediction"><script type="application/json">
-  [{"t":"Small sample","task":"<p>In task 3 below, enter <code>40, 2, 40, 4</code>.</p>","predict":{"q":"Is the difference (5% vs 10%) significant?","o":["Yes, a twofold difference is certainly significant","No, z ≈ 0.85 — it could be explained by chance","It cannot be calculated","Yes, z ≈ 5"],"a":1},"result":"z = 0.85 → Ahamiyatsiz","why":"The sample is very small: the difference between 2 and 4 events could be chance too.","more":"Calculating the required sample size before the test (power analysis) is a standard step in planning A/B experiments."},
+  [{"t":"Small sample","task":"<p>In task 3 below, enter <code>40, 2, 40, 4</code>.</p>","predict":{"q":"Is the difference (5% vs 10%) significant?","o":["Yes, a twofold difference is certainly significant","No, z ≈ 0.85 — it could be explained by chance","It cannot be calculated","Yes, z ≈ 5"],"a":1},"result":"z = 0.85 → Not significant","why":"The sample is very small: the difference between 2 and 4 events could be chance too.","more":"Calculating the required sample size before the test (power analysis) is a standard step in planning A/B experiments."},
    {"t":"Adoption without imitation","task":"<p>In the Bass simulator, set q to 0.</p>","predict":{"q":"In which period will there be the most new users?","o":["In the last period","In the first period","In the middle","Never"],"a":1},"result":"In period 1, then decreasing","why":"At q = 0, in each period a share p of the remaining market adopts — a decreasing series.","more":"That is why promoting security features through “ambassador” users (champions) raises q."},
    {"t":"A fragile decision","task":"<p>In task 5, enter <code>50 50</code>, <code>2</code>, <code>X;4;3</code>, <code>Y;3;4</code>.</p>","predict":{"q":"What will the result be?","o":["Stable","Fragile: a small change in a weight swaps the winner","Error","Both lose"],"a":1},"result":"Mo‘rt: 1-mezon -10 -> Y ","why":"X and Y got the same score: a change of 10 in a weight is enough. Such a decision requires additional information.","more":"Report a fragile decision as “close” and propose an additional criterion or a pilot."}]
   </script></div>
@@ -815,7 +815,7 @@ code{color:var(--accent)}
   <script type="text/plain" class="kod">
 h = [float(input()) for _ in range(3)]
   </script>
-  <script type="application/json" class="testlar">[{"in":"720\n180\n100","out":"H1: 72.0%\nH2: 18.0%\nH3: 10.0%\nMuvozanatda"},{"in":"500\n300\n200","out":"H1: 50.0%\nH2: 30.0%\nH3: 20.0%\nOg‘ish: H1, H2, H3","nom":"juda tavakkal"},{"in":"850\n150\n0","out":"H1: 85.0%\nH2: 15.0%\nH3: 0.0%\nOg‘ish: H1, H3","nom":"kelajaksiz portfel"}]</script>
+  <script type="application/json" class="testlar">[{"in":"720\n180\n100","out":"H1: 72.0%\nH2: 18.0%\nH3: 10.0%\nMuvozanatda"},{"in":"500\n300\n200","out":"H1: 50.0%\nH2: 30.0%\nH3: 20.0%\nOg‘ish: H1, H2, H3","nom":"very risky"},{"in":"850\n150\n0","out":"H1: 85.0%\nH2: 15.0%\nH3: 0.0%\nOg‘ish: H1, H3","nom":"portfolio with no future"}]</script>
   <script type="text/plain" class="yechim">
 h = [float(input()) for _ in range(3)]
 jami = sum(h)
@@ -837,7 +837,7 @@ xA = int(input())
 nB = int(input())
 xB = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n35","out":"A: 2.0%\nB: 3.5%\nz = 2.05\nAhamiyatli"},{"in":"40\n2\n40\n4","out":"A: 5.0%\nB: 10.0%\nz = 0.85\nAhamiyatsiz","nom":"kichik namuna"},{"in":"500\n50\n500\n30","out":"A: 10.0%\nB: 6.0%\nz = -2.33\nAhamiyatli","nom":"manfiy z"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n35","out":"A: 2.0%\nB: 3.5%\nz = 2.05\nAhamiyatli"},{"in":"40\n2\n40\n4","out":"A: 5.0%\nB: 10.0%\nz = 0.85\nAhamiyatsiz","nom":"small sample"},{"in":"500\n50\n500\n30","out":"A: 10.0%\nB: 6.0%\nz = -2.33\nAhamiyatli","nom":"negative z"}]</script>
   <script type="text/plain" class="yechim">
 import math
 nA = int(input())
@@ -860,7 +860,7 @@ print("Ahamiyatli" if abs(z) >= 1.96 else "Ahamiyatsiz")
 p, q, m, T = input().split()
 p, q, m, T = float(p), float(q), float(m), int(T)
   </script>
-  <script type="application/json" class="testlar">[{"in":"0.03 0.38 10000 6","out":"1: 300\n2: 402\n3: 527\n4: 673\n5: 828\n6: 972\nJami: 3701"},{"in":"0.1 0.1 1000 3","out":"1: 100\n2: 99\n3: 96\nJami: 295"},{"in":"0.01 0.5 5000 8","out":"1: 50\n2: 74\n3: 109\n4: 159\n5: 227\n6: 315\n7: 421\n8: 530\nJami: 1886","nom":"kuchli taqlid"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0.03 0.38 10000 6","out":"1: 300\n2: 402\n3: 527\n4: 673\n5: 828\n6: 972\nJami: 3701"},{"in":"0.1 0.1 1000 3","out":"1: 100\n2: 99\n3: 96\nJami: 295"},{"in":"0.01 0.5 5000 8","out":"1: 50\n2: 74\n3: 109\n4: 159\n5: 227\n6: 315\n7: 421\n8: 530\nJami: 1886","nom":"strong imitation"}]</script>
   <script type="text/plain" class="yechim">
 p, q, m, T = input().split()
 p, q, m, T = float(p), float(q), float(m), int(T)
@@ -877,7 +877,7 @@ print(f"Jami: {round(N)}")
 vazn = [int(x) for x in input().split()]
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"40 25 15 20\n3\nTijorat;4;2;4;3\nOchiq;3;5;2;5\nStartap;4;4;4;4","out":"G‘olib: Startap\nBarqaror"},{"in":"30 20 50\n3\nA;1;4;5\nB;5;2;5\nC;3;5;1","out":"G‘olib: B\nBarqaror"},{"in":"50 50\n2\nX;4;3\nY;3;4","out":"G‘olib: X\nMo‘rt: 1-mezon -10 -> Y","nom":"teng ballar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"40 25 15 20\n3\nTijorat;4;2;4;3\nOchiq;3;5;2;5\nStartap;4;4;4;4","out":"G‘olib: Startap\nBarqaror"},{"in":"30 20 50\n3\nA;1;4;5\nB;5;2;5\nC;3;5;1","out":"G‘olib: B\nBarqaror"},{"in":"50 50\n2\nX;4;3\nY;3;4","out":"G‘olib: X\nMo‘rt: 1-mezon -10 -> Y","nom":"equal scores"}]</script>
   <script type="text/plain" class="yechim">
 vazn = [int(x) for x in input().split()]
 k = int(input())
@@ -917,7 +917,7 @@ print(natija)
 
   <div class="w-quiz" data-title="7. Interpret the result correctly"><script type="application/json">
   [{"q":"A/B test: z = 1.7. The manager says “variant B is 30% better, let’s roll it out to everyone right away”. The right answer?","o":["At the 5% level the difference is insignificant — enlarge the sample and continue the test","z is positive — so we can roll out","z does not matter, only the lift matters","Stop the test and delete A"],"a":0,"e":"|z| < 1.96: the difference may be chance."},
-   {"q":"In Kano terms, the budget is not enough for both a “must-be” feature and an “attractive” feature. Which first?","o":["Must-be","Jozibador","Neither is needed","Befarq"],"a":0,"e":"Without the must-be, customers are dissatisfied; the attractive one is next in line."},
+   {"q":"In Kano terms, the budget is not enough for both a “must-be” feature and an “attractive” feature. Which first?","o":["Must-be","Attractive","Neither is needed","Indifferent"],"a":0,"e":"Without the must-be, customers are dissatisfied; the attractive one is next in line."},
    {"q":"In a Bass model p = 0.05, q = 0.05. What does the spread look like?","o":["Imitation is weak — the curve is hardly S-shaped, and new users slowly decline","A sharp S-curve","An explosion only at the end","Nobody adopts"],"a":0,"e":"If q ≈ p, the peak is almost at the start (t* = ln 1/(p+q) = 0)."}]
   </script></div>
 </section>
@@ -949,7 +949,7 @@ for _ in range(n):
     goyalar.append((nom, int(h), int(narx), int(ball)))
 # portfelni shakllantiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"1000\n7\nSIEM yangilash;1;300;7\nEDR filiallarga;1;350;8\nParol siyosati;1;100;6\nAntifrod SI;2;120;9\nPasskey pilot;2;90;7\nKvant-chidamli kripto;3;80;8\nGomomorf shifrlash;3;60;6","out":"H1: EDR filiallarga, SIEM yangilash (qoldiq 50)\nH2: Antifrod SI (qoldiq 80)\nH3: Kvant-chidamli kripto (qoldiq 20)\nJami tanlangan: 4","nom":"bank qo‘mitasi"},{"in":"100\n3\nA;1;50;5\nB;2;30;9\nC;3;20;4","out":"H1: A (qoldiq 20)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"sig‘maydiganlar"},{"in":"100\n3\nX;1;80;5\nY;1;10;9\nZ;3;40;8","out":"H1: Y (qoldiq 60)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"ball tartibi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"1000\n7\nSIEM yangilash;1;300;7\nEDR filiallarga;1;350;8\nParol siyosati;1;100;6\nAntifrod SI;2;120;9\nPasskey pilot;2;90;7\nKvant-chidamli kripto;3;80;8\nGomomorf shifrlash;3;60;6","out":"H1: EDR filiallarga, SIEM yangilash (qoldiq 50)\nH2: Antifrod SI (qoldiq 80)\nH3: Kvant-chidamli kripto (qoldiq 20)\nJami tanlangan: 4","nom":"bank committee"},{"in":"100\n3\nA;1;50;5\nB;2;30;9\nC;3;20;4","out":"H1: A (qoldiq 20)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"sig‘maydiganlar"},{"in":"100\n3\nX;1;80;5\nY;1;10;9\nZ;3;40;8","out":"H1: Y (qoldiq 60)\nH2: — (qoldiq 20)\nH3: — (qoldiq 10)\nJami tanlangan: 1","nom":"score order"}]</script>
     <script type="text/plain" class="yechim">
 B = int(input())
 n = int(input())
@@ -982,7 +982,7 @@ print("Jami tanlangan:", jami)
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"Budget 1000: H1 — 600, H2 — 250, H3 — 150. Which horizons fall outside the 70/20/10 norm (±5 p.p.)?","o":["H1 (60%) — 10 p.p. below; H2 and H3 — within 5 p.p.","None","H3 only","All"],"a":0,"e":"H1 = 60% (−10), H2 = 25% (+5), H3 = 15% (+5)."},
-   {"q":"Kano: functional — “like”, dysfunctional — “don’t care”. Category?","o":["Jozibador","Must-be","One-dimensional","Reverse"],"a":0,"e":"Row 1, column 3 of the table — A."},
+   {"q":"Kano: functional — “like”, dysfunctional — “don’t care”. Category?","o":["Attractive","Must-be","One-dimensional","Reverse"],"a":0,"e":"Row 1, column 3 of the table — A."},
    {"q":"z = −2.4. Conclusion?","o":["The difference is significant; B’s share is lower than A’s","The difference is insignificant","Because z is negative, the test is wrong","B’s share is higher"],"a":0,"e":"|z| ≥ 1.96; the sign indicates pB < pA."},
    {"q":"What does increasing q in the Bass model lead to?","o":["Adoption speeds up, and the peak comes earlier and is higher","The market potential m decreases","The number of innovators decreases","Nothing changes"],"a":0,"e":"As imitation strengthens, the S-curve becomes steeper."},
    {"q":"In a sensitivity analysis, changing a weight by ±10 swapped the winner. Which report is right?","o":["The decision is fragile: additional data or a pilot is recommended","Announce the winner unchanged","Hide the weights","Cancel the analysis"],"a":0,"e":"Transparency — also showing how reliable the decision is."}]
@@ -1351,7 +1351,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

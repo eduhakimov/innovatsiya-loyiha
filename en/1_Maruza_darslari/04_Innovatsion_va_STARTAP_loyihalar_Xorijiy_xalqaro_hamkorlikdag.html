@@ -655,7 +655,7 @@ code{color:var(--accent)}
    {"t":"Startup","d":"S. Blank's definition: a temporary organization formed to search for a repeatable and scalable business model."},
    {"t":"Feasibility study (technical and economic feasibility study)","d":"A document showing that the project is technically feasible and economically worthwhile."},
    {"t":"MVP (minimum viable product)","d":"The smallest version of a product that is sufficient to test the core hypothesis with real users."},
-   {"t":"Pitch-deck","d":"10–15 slides that present a project briefly to an investor: problem, solution, market, business model, team, finances, ask."},
+   {"t":"Pitch deck","d":"10–15 slides that present a project briefly to an investor: problem, solution, market, business model, team, finances, ask."},
    {"t":"Business Model Canvas","d":"A 9-block business model template proposed by A. Osterwalder: segments, value proposition, channels, revenue and more."},
    {"t":"NDA (non-disclosure agreement)","d":"A contract in which the parties undertake not to disclose confidential information disclosed to each other."},
    {"t":"Consortium agreement","d":"A contract that sets out, in an international project, the roles of the partner organizations, the distribution of funds, intellectual property and the decision-making procedure."},
@@ -891,7 +891,7 @@ code{color:var(--accent)}
   <h3>Pitch deck: the slide and its question</h3>
   <p>The well-known "10/20/30" rule (G. Kawasaki): <b>10 slides, 20 minutes, a font of at least 30 points</b>. Each slide answers one question from the investor.</p>
   <div class="w-match" data-title="Slide ↔ investor's question"><script type="application/json">
-  [["Problem","Whose pain is it and how bad?"],["Solution","How do you solve it?"],["Market size","How big is the opportunity?"],["Biznes-model","How do you make money?"],["Raqobat","Why will the customer choose you, not others?"],["Jamoa","Why are you the ones who can pull this off?"],["The ask","How much money is needed and what will it be spent on?"]]
+  [["Problem","Whose pain is it and how bad?"],["Solution","How do you solve it?"],["Market size","How big is the opportunity?"],["Business model","How do you make money?"],["Competition","Why will the customer choose you, not others?"],["Team","Why are you the ones who can pull this off?"],["The ask","How much money is needed and what will it be spent on?"]]
   </script></div>
 
   <h3>Business Model Canvas: a SOC service startup</h3>
@@ -979,12 +979,12 @@ code{color:var(--accent)}
    {"q":"According to S. Blank's definition, a startup is…","o":["A temporary organization searching for a repeatable and scalable business model","Any newly opened small business","Only an IT company","Any company that has taken investor money"],"a":0,"e":"The key word is \"searching\" for a business model."},
    {"q":"Which document shows that a project is technically feasible and economically effective?","o":["Feasibility study (technical and economic feasibility study)","NDA","Consortium agreement","Support letter"],"a":0,"e":"Feasibility study."},
    {"q":"What is the \"gate\" in the Stage-Gate model?","o":["The point of a decision to continue, stop or rework","The entrance of the project office","A type of financial report","A testing laboratory"],"a":0,"e":"At each gate, management decides."},
-   {"q":"Which document sets out the partners' roles, fund distribution and IP rights in an international consortium?","o":["Consortium agreement","Pitch-deck","Smeta","Annotatsiya"],"a":0,"e":"Consortium agreement."},
+   {"q":"Which document sets out the partners' roles, fund distribution and IP rights in an international consortium?","o":["Consortium agreement","Pitch deck","Budget estimate","Annotation"],"a":0,"e":"Consortium agreement."},
    {"q":"Against which three main criteria are Horizon Europe proposals evaluated?","o":["Excellence, Impact, Implementation","Price, deadline, volume","Brand, advertising, sales","Patent, license, certificate"],"a":0,"e":"Scientific quality, impact and quality of implementation."},
    {"q":"In a backward calendar, partner letters take the longest. When should they be requested?","o":["On day one, in parallel","After the budget is ready","One day before submission","Only after the proposal is accepted"],"a":0,"e":"Tasks that depend on outside parties start first."},
    {"q":"Which goal is closest to the SMART requirement?","o":["By June 2027, install DLP in 40 branches and reduce data leakage cases by 80%","Improve security with modern methods","Attract as many customers as possible","Be the best SOC"],"a":0,"e":"Specific, measurable and time-bound."},
    {"q":"Which documents are most typical for a pre-seed startup?","o":["Pitch deck, MVP description, founders' agreement","Annual audit report and bond prospectus","Only a patent","Public procurement contract"],"a":0,"e":"At this stage it is important to show the team and the solution."},
-   {"q":"Which BMC block does \"Monthly subscription for each protected device\" belong to?","o":["Revenue streams","Value proposition","Kanallar","Key resources"],"a":0,"e":"It is how money comes in (revenue streams)."}]
+   {"q":"Which BMC block does \"Monthly subscription for each protected device\" belong to?","o":["Revenue streams","Value proposition","Channels","Key resources"],"a":0,"e":"It is how money comes in (revenue streams)."}]
   </script></div>
 </section>
 
@@ -1358,7 +1358,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

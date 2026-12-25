@@ -653,7 +653,7 @@ code{color:var(--accent)}
    {"t":"Распараллеливание (fast tracking)","d":"Частично параллельное выполнение последовательных работ. Может не требовать денег, но повышает риск."},
    {"t":"Стоимость сжатия","d":"Дополнительные затраты на сокращение работы на одну единицу времени (например, 20 млн сум/неделя)."},
    {"t":"Отчёт о статусе","d":"Периодический отчёт: выполненные работы, показатели EVM, статус RAG, риски, план на следующий период."},
-   {"t":"RAG holati","d":"Зелёный / жёлтый / красный — оценка состояния по заранее согласованным порогам."},
+   {"t":"Статус RAG","d":"Зелёный / жёлтый / красный — оценка состояния по заранее согласованным порогам."},
    {"t":"Анализ чувствительности","d":"Проверка того, насколько меняется результат (NPV) при изменении одного параметра (выручки, затрат, ставки)."},
    {"t":"Предельное изменение","d":"Изменение параметра, при котором NPV обращается в ноль, — «запас прочности» проекта."},
    {"t":"Приёмочный тест","d":"Набор заранее согласованных испытаний, подтверждающих выполнение требований технического задания."}
@@ -719,7 +719,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a08-crash'); if(!w) return;
-    var T0=[{id:'A',n:'Требования и ТЗ',d:3,mn:2,c:10,p:[]},{id:'B',n:'Arxitektura',d:4,mn:3,c:15,p:['A']},{id:'C',n:'Поставка оборудования',d:6,mn:4,c:25,p:['A']},{id:'D',n:'Установка SIEM',d:5,mn:3,c:20,p:['B','C']},{id:'E',n:'Подключение источников',d:4,mn:3,c:12,p:['D']},{id:'F',n:'Правила корреляции',d:3,mn:2,c:8,p:['D']},{id:'G',n:'Обучение аналитиков',d:2,mn:2,c:0,p:['B']},{id:'H',n:'Приёмочный тест',d:2,mn:1,c:30,p:['E','F','G']}];
+    var T0=[{id:'A',n:'Требования и ТЗ',d:3,mn:2,c:10,p:[]},{id:'B',n:'Архитектура',d:4,mn:3,c:15,p:['A']},{id:'C',n:'Поставка оборудования',d:6,mn:4,c:25,p:['A']},{id:'D',n:'Установка SIEM',d:5,mn:3,c:20,p:['B','C']},{id:'E',n:'Подключение источников',d:4,mn:3,c:12,p:['D']},{id:'F',n:'Правила корреляции',d:3,mn:2,c:8,p:['D']},{id:'G',n:'Обучение аналитиков',d:2,mn:2,c:0,p:['B']},{id:'H',n:'Приёмочный тест',d:2,mn:1,c:30,p:['E','F','G']}];
     var T, log;
     function cpm(){ var M={}; T.forEach(function(t){ M[t.id]=t; }); var dur=0;
       T.forEach(function(t){ t.es=0; t.p.forEach(function(q){ t.es=Math.max(t.es,M[q].ef); }); t.ef=t.es+t.cur; dur=Math.max(dur,t.ef); });
@@ -737,9 +737,9 @@ code{color:var(--accent)}
       var sv=w.querySelector('.a08c-svg'); sv.setAttribute('viewBox','0 0 660 '+(30+T.length*rh)); sv.innerHTML=s;
       w.querySelector('.a08c-d').textContent=dur+' нед.'; w.querySelector('.a08c-c').textContent=c+' mln';
       var o=w.querySelector('.a08c-o');
-      if(dur<=16 && c<=62) o.innerHTML=':ik-kubok: Превосходно!'+dur+' нед.,'+c+' млн — это минимальные затраты. Последовательность:'+log.join(', ')+'. <span class="xp">+40 XP</span>';
+      if(dur<=16 && c<=62) o.innerHTML=':ik-kubok: Превосходно! '+dur+' нед.,'+c+' млн — это минимальные затраты. Последовательность:'+log.join(', ')+'. <span class="xp">+40 XP</span>';
       else if(dur<=16) o.innerHTML=':ik-ok: Вы достигли цели ('+dur+' нед.), но потратили'+c+' млн. Минимальные затраты для 16 недель — 62 млн (сокращение сверх цели — тоже лишние затраты). Какое сокращение ушло на некритичную или дорогую работу?';
-      else o.innerHTML='Сейчас'+dur+' нед. Критические работы (красные):'+T.filter(function(t){return t.fl===0;}).map(function(t){return t.id+' ('+t.c+')';}).join(', ')+'. В скобках — стоимость 1 недели.';
+      else o.innerHTML='Сейчас '+dur+' нед. Критические работы (красные):'+T.filter(function(t){return t.fl===0;}).map(function(t){return t.id+' ('+t.c+')';}).join(', ')+'. В скобках — стоимость 1 недели.';
     }
     function build(){ var tb=w.querySelector('.a08c-tb'); tb.innerHTML='';
       T.forEach(function(t){ var tr=document.createElement('tr'); tr.innerHTML='<td>'+t.id+'</td><td>'+t.n+'</td><td>'+(t.p.join(',')||'—')+'</td><td>'+t.d+'</td><td>'+t.mn+'</td><td>'+(t.c||'—')+'</td><td><span class="a08c-b"><button type="button" class="btn sm">−</button><b class="a08c-cur"></b><button type="button" class="btn sm">+</button></span></td><td class="a08c-fl"></td>';
@@ -794,7 +794,7 @@ print(f"Prognoz: EAC = {eac:.1f}, VAC = {BAC - eac:.1f}")
   <div class="w-trials" data-title="Сделайте прогноз, затем проверьте"><script type="application/json">
   [{"t":"Сжатие некритичной работы","task":"<p>В игре в сжатие нажмите «Сначала» и сократите только работу F с 3 до 2.</p>","predict":{"q":"Как изменится длительность проекта?","o":["Не изменится (20), 8 млн потрачены зря","19 недель","18 недель","21 неделя"],"a":0},"result":"20 недель, затраты 8 млн","why":"У F есть резерв (1 неделя). Её сокращение лишь увеличит резерв."},
    {"t":"Параллельные критические пути","task":"<p>Сократите A до 2, а E до 3 (18 недель). Теперь попробуйте сократить E ещё раз.</p>","predict":{"q":"Что произойдёт?","o":["E достигла минимума; F тоже критическая — нужно сокращать общую работу D","Проект станет 17 недель","E станет 2 недели","Ничего не изменится, но деньги уйдут"],"a":0},"result":"Кнопка «−» для E не работает (мин. 3); E и F параллельно критические","why":"E = 3 и F = 3 — оба пути равны. Сокращение их общего предшественника D повлияет на оба."},
-   {"t":"Trend","task":"<p>В коде примера 2 измените значения 3-го месяца на <code>(400, 380, 390)</code>.</p>","predict":{"q":"Каким будет статус 3-го месяца?","o":["ЗЕЛЁНЫЙ","ЖЁЛТЫЙ","КРАСНЫЙ","Рассчитать нельзя"],"a":0},"result":"CPI ≈ 0,97, SPI = 0,95 → ЗЕЛЁНЫЙ","why":"380/390 ≈ 0,974 и 380/400 = 0,95 — оба ≥ 0,95. Многие думают «ЖЁЛТЫЙ»: обращайте внимание на граничные значения — 0,95 удовлетворяет условию «≥ 0,95»."}]
+   {"t":"Тренд","task":"<p>В коде примера 2 измените значения 3-го месяца на <code>(400, 380, 390)</code>.</p>","predict":{"q":"Каким будет статус 3-го месяца?","o":["ЗЕЛЁНЫЙ","ЖЁЛТЫЙ","КРАСНЫЙ","Рассчитать нельзя"],"a":0},"result":"CPI ≈ 0,97, SPI = 0,95 → ЗЕЛЁНЫЙ","why":"380/390 ≈ 0,974 и 380/400 = 0,95 — оба ≥ 0,95. Многие думают «ЖЁЛТЫЙ»: обращайте внимание на граничные значения — 0,95 удовлетворяет условию «≥ 0,95»."}]
   </script></div>
 </section>
 
@@ -809,7 +809,7 @@ pv = float(input())
 ev = float(input())
 ac = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"800\n400\n340\n380","out":"CV: -40.0\nSV: -60.0\nCPI: 0.89\nSPI: 0.85\nEAC: 894.1\nHolat: QIZIL","nom":"DLP 6-oy"},{"in":"500\n200\n200\n190","out":"CV: 10.0\nSV: 0.0\nCPI: 1.05\nSPI: 1.00\nEAC: 475.0\nHolat: YASHIL","nom":"yaxshi"},{"in":"1000\n600\n560\n600","out":"CV: -40.0\nSV: -40.0\nCPI: 0.93\nSPI: 0.93\nEAC: 1071.4\nHolat: SARIQ","nom":"sariq"}]</script>
+  <script type="application/json" class="testlar">[{"in":"800\n400\n340\n380","out":"CV: -40.0\nSV: -60.0\nCPI: 0.89\nSPI: 0.85\nEAC: 894.1\nHolat: QIZIL","nom":"DLP 6-oy"},{"in":"500\n200\n200\n190","out":"CV: 10.0\nSV: 0.0\nCPI: 1.05\nSPI: 1.00\nEAC: 475.0\nHolat: YASHIL","nom":"хорошо"},{"in":"1000\n600\n560\n600","out":"CV: -40.0\nSV: -40.0\nCPI: 0.93\nSPI: 0.93\nEAC: 1071.4\nHolat: SARIQ","nom":"жёлтый"}]</script>
   <script type="text/plain" class="yechim">
 bac = float(input())
 pv = float(input())
@@ -839,7 +839,7 @@ for _ in range(n):
     qism = input().split()
     # qism[0] — ID, qism[1] — davomiylik, qism[2] — oldingilar
   </script>
-  <script type="application/json" class="testlar">[{"in":"8\nA 3 -\nB 4 A\nC 3 A\nD 5 B,C\nE 4 D\nF 3 B\nG 2 A\nH 2 E,F,G","out":"Davomiylik: 18\nKritik ishlar: A B D E H","nom":"SOC"},{"in":"4\nA 2 -\nB 5 -\nC 1 A\nD 3 B,C","out":"Davomiylik: 8\nKritik ishlar: B D","nom":"ikki start"},{"in":"5\nP 4 -\nQ 2 P\nR 2 P\nS 1 Q\nT 3 R,S","out":"Davomiylik: 10\nKritik ishlar: P Q S T","nom":"5 ta ish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8\nA 3 -\nB 4 A\nC 3 A\nD 5 B,C\nE 4 D\nF 3 B\nG 2 A\nH 2 E,F,G","out":"Davomiylik: 18\nKritik ishlar: A B D E H","nom":"SOC"},{"in":"4\nA 2 -\nB 5 -\nC 1 A\nD 3 B,C","out":"Davomiylik: 8\nKritik ishlar: B D","nom":"два старта"},{"in":"5\nP 4 -\nQ 2 P\nR 2 P\nS 1 Q\nT 3 R,S","out":"Davomiylik: 10\nKritik ishlar: P Q S T","nom":"5 работ"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 ids, d, oldin = [], {}, {}
@@ -868,7 +868,7 @@ print("Kritik ishlar:", " ".join(k for k in ids if ls[k] == es[k]))
 import math
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n2 3 5\n3 4 7\n3 5 10\n3 4 6\n1 2 4\n20","out":"Te: 19.33\nSigma: 1.60\nEhtimol: 66.2%","nom":"SIEM yo‘li"},{"in":"2\n4 6 8\n2 4 6\n10","out":"Te: 10.00\nSigma: 0.94\nEhtimol: 50.0%","nom":"aynan Te"},{"in":"3\n1 2 3\n2 2 2\n3 5 13\n9","out":"Te: 10.00\nSigma: 1.70\nEhtimol: 27.8%","nom":"qisqa va’da"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n2 3 5\n3 4 7\n3 5 10\n3 4 6\n1 2 4\n20","out":"Te: 19.33\nSigma: 1.60\nEhtimol: 66.2%","nom":"путь SIEM"},{"in":"2\n4 6 8\n2 4 6\n10","out":"Te: 10.00\nSigma: 0.94\nEhtimol: 50.0%","nom":"ровно Te"},{"in":"3\n1 2 3\n2 2 2\n3 5 13\n9","out":"Te: 10.00\nSigma: 1.70\nEhtimol: 27.8%","nom":"короткое обещание"}]</script>
   <script type="text/plain" class="yechim">
 import math
 n = int(input())
@@ -893,7 +893,7 @@ I0 = float(input())
 r = float(input()) / 100
 cf = list(map(float, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"-20%: -136.11\n-10%: -3.12\n+0%: 129.86\n+10%: 262.85\n+20%: 395.83\nChegara: -9.8%","nom":"SIEM"},{"in":"1000\n15\n400 400 400","out":"-20%: -269.37\n-10%: -178.04\n+0%: -86.71\n+10%: 4.62\n+20%: 95.95\nChegara: 9.5%","nom":"zararli baza"},{"in":"500\n10\n200 200 200","out":"-20%: -102.10\n-10%: -52.37\n+0%: -2.63\n+10%: 47.11\n+20%: 96.84\nChegara: 0.5%","nom":"chegarada"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"-20%: -136.11\n-10%: -3.12\n+0%: 129.86\n+10%: 262.85\n+20%: 395.83\nChegara: -9.8%","nom":"SIEM"},{"in":"1000\n15\n400 400 400","out":"-20%: -269.37\n-10%: -178.04\n+0%: -86.71\n+10%: 4.62\n+20%: 95.95\nChegara: 9.5%","nom":"убыточная база"},{"in":"500\n10\n200 200 200","out":"-20%: -102.10\n-10%: -52.37\n+0%: -2.63\n+10%: 47.11\n+20%: 96.84\nChegara: 0.5%","nom":"на границе"}]</script>
   <script type="text/plain" class="yechim">
 I0 = float(input())
 r = float(input()) / 100
@@ -909,7 +909,7 @@ print(f"Chegara: {(I0 / spv - 1) * 100:.1f}%")
   </script></div>
 
   <div class="w-match" data-title="6. Разделы и содержание технического задания"><script type="application/json">
-  [["Описание объекта","Текущая сеть: 600 рабочих мест, 25 серверов, ~40 GB журналов в сутки"],["Функциональное требование","При срабатывании правила корреляции система создаёт карточку инцидента"],["Нефункциональное требование","Поиск быстрее 3 секунд для 95% запросов"],["Порядок контроля и приёмки","Программа и методика испытаний, акт приёмки"],["Hujjatlashtirish","Руководство администратора и регламент реагирования на инциденты"],["Kafolat","12 месяцев, реакция на критический сбой в течение 4 часов"]]
+  [["Описание объекта","Текущая сеть: 600 рабочих мест, 25 серверов, ~40 GB журналов в сутки"],["Функциональное требование","При срабатывании правила корреляции система создаёт карточку инцидента"],["Нефункциональное требование","Поиск быстрее 3 секунд для 95% запросов"],["Порядок контроля и приёмки","Программа и методика испытаний, акт приёмки"],["Документирование","Руководство администратора и регламент реагирования на инциденты"],["Гарантия","12 месяцев, реакция на критический сбой в течение 4 часов"]]
   </script></div>
 
   <div class="w-quiz" data-title="7. Ситуации мониторинга и электронной подачи"><script type="application/json">
@@ -949,7 +949,7 @@ bac = float(input())
 n = int(input())
 # har oy uchun PV, EV, AC ni o‘qing va hisoblang
     </script>
-    <script type="application/json" class="testlar">[{"in":"800\n3\n100 95 100\n250 220 240\n400 340 380","out":"1-oy: CPI=0.95 SPI=0.95 YASHIL\n2-oy: CPI=0.92 SPI=0.88 QIZIL\n3-oy: CPI=0.89 SPI=0.85 QIZIL\nEAC: 894.1\nVAC: -94.1\nTavsiya: tuzatuvchi choralar rejasi","nom":"SIEM, 3 oy"},{"in":"600\n2\n100 100 95\n220 215 210","out":"1-oy: CPI=1.05 SPI=1.00 YASHIL\n2-oy: CPI=1.02 SPI=0.98 YASHIL\nEAC: 586.0\nVAC: 14.0\nTavsiya: reja bo‘yicha davom etish","nom":"yaxshi loyiha"},{"in":"1000\n1\n300 250 320","out":"1-oy: CPI=0.78 SPI=0.83 QIZIL\nEAC: 1280.0\nVAC: -280.0\nTavsiya: byudjetni qayta ko‘rib chiqish","nom":"inqiroz"}]</script>
+    <script type="application/json" class="testlar">[{"in":"800\n3\n100 95 100\n250 220 240\n400 340 380","out":"1-oy: CPI=0.95 SPI=0.95 YASHIL\n2-oy: CPI=0.92 SPI=0.88 QIZIL\n3-oy: CPI=0.89 SPI=0.85 QIZIL\nEAC: 894.1\nVAC: -94.1\nTavsiya: tuzatuvchi choralar rejasi","nom":"SIEM, 3 oy"},{"in":"600\n2\n100 100 95\n220 215 210","out":"1-oy: CPI=1.05 SPI=1.00 YASHIL\n2-oy: CPI=1.02 SPI=0.98 YASHIL\nEAC: 586.0\nVAC: 14.0\nTavsiya: reja bo‘yicha davom etish","nom":"хороший проект"},{"in":"1000\n1\n300 250 320","out":"1-oy: CPI=0.78 SPI=0.83 QIZIL\nEAC: 1280.0\nVAC: -280.0\nTavsiya: byudjetni qayta ko‘rib chiqish","nom":"кризис"}]</script>
     <script type="text/plain" class="yechim">
 bac = float(input())
 n = int(input())
@@ -1356,7 +1356,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

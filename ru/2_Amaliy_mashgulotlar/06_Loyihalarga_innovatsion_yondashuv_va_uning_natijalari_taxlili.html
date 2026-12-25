@@ -773,7 +773,7 @@ code{color:var(--accent)}
 
   <h3>Проверочные задания: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Сделайте прогноз"><script type="application/json">
-  [{"t":"Много ложных блокировок","task":"<p>В симуляторе выберите сценарий «Много ложных блокировок».</p>","predict":{"q":"Эффект 67% (критерий 60%). Какой будет рекомендация?","o":["Masshtablash","Pivot","Остановка","Никакой рекомендации нет"],"a":1},"result":"Pivot","why":"Защитный показатель (5,5% > 2%) нарушен: письма клиентов блокируются. В этом случае распространение навредит банку — сначала нужна донастройка.","more":"Обычно выбирают один основной показатель и 1–3 защитных."},
+  [{"t":"Много ложных блокировок","task":"<p>В симуляторе выберите сценарий «Много ложных блокировок».</p>","predict":{"q":"Эффект 67% (критерий 60%). Какой будет рекомендация?","o":["Масштабирование","Pivot","Остановка","Никакой рекомендации нет"],"a":1},"result":"Pivot","why":"Защитный показатель (5,5% > 2%) нарушен: письма клиентов блокируются. В этом случае распространение навредит банку — сначала нужна донастройка.","more":"Обычно выбирают один основной показатель и 1–3 защитных."},
    {"t":"Слабый результат","task":"<p>Выберите сценарий «Слабый результат».</p>","predict":{"q":"Каков эффект и каково решение?","o":["16,7% — остановка","83% — масштабирование","16,7% — масштабирование","50% — пивот"],"a":0},"result":"16,7% — Остановка; ROI −70%","why":"(18 − 15) / 18 ≈ 16,7% — меньше даже половины критерия (60%); ежемесячная экономия мала, инвестиции за 12 месяцев не окупаются.","more":"Остановка — не провал, если она сделана рано и с выводами. Она экономит ресурсы."},
    {"t":"Показатель «больше — лучше»","task":"<p>Выберите сценарий «Уровень выявления (больше — лучше)», затем смените тип показателя на «меньше — лучше».</p>","predict":{"q":"Что будет, если тип выбран неправильно?","o":["Результат не изменится","Эффект окажется отрицательным, и решение превратится в «остановку»","Изменится ROI","Симулятор выдаст ошибку"],"a":1},"result":"Эффект −70%, рекомендация — Остановка","why":"Рост числа выявленных атак — это хорошо; если направление формулы выбрано неверно, успех превращается в «неудачу».","more":"Для каждого показателя чётко записывайте в документе направление («меньше — лучше» / «больше — лучше»)."}]
   </script></div>
@@ -784,8 +784,8 @@ code{color:var(--accent)}
   <p class="lead-p">8 заданий: анализ и расчёты. В заданиях на Python пишите <code>input()</code> без текста приглашения; вывод должен быть как в образце.</p>
 
   <div class="w-quiz" data-title="1. Тип проекта и подход"><script type="application/json">
-  [{"q":"Телеком-оператор проверяет идею выявления DDoS-атак с помощью машинного обучения; какие признаки сработают, пока неизвестно. Зона по Стейси?","o":["Kompleks","Простая","Xaotik","Не сложная, а простая"],"a":0,"e":"Технология неясна, требования относительно ясны — сложная; нужны пилот и итерации."},
-   {"q":"Банк обновляет антивирус до новой версии во всех филиалах. Какой это проект по уровню новизны?","o":["Традиционный (повторяющийся) / модернизация","Радикально инновационный","Fundamental","Startap"],"a":0,"e":"Знакомая технология, повторяющаяся работа."},
+  [{"q":"Телеком-оператор проверяет идею выявления DDoS-атак с помощью машинного обучения; какие признаки сработают, пока неизвестно. Зона по Стейси?","o":["Комплексная","Простая","Хаотичная","Не сложная, а простая"],"a":0,"e":"Технология неясна, требования относительно ясны — сложная; нужны пилот и итерации."},
+   {"q":"Банк обновляет антивирус до новой версии во всех филиалах. Какой это проект по уровню новизны?","o":["Традиционный (повторяющийся) / модернизация","Радикально инновационный","Fundamental","Стартап"],"a":0,"e":"Знакомая технология, повторяющаяся работа."},
    {"q":"К какому каналу инноваций относится совместный пилот со стартапом?","o":["Открытые инновации «внутрь» (inbound)","Открытые инновации «наружу» (outbound)","Закрытые инновации","Внутренние НИОКР"],"a":0,"e":"Внешняя технология привлекается в организацию."}]
   </script></div>
 
@@ -800,7 +800,7 @@ y = float(input())
 tur = input()
 # samarani hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"72\n6\nkam","out":"Samara: 91.7%","nom":"MTTD 72 → 6"},{"in":"50\n15\nkam","out":"Samara: 70.0%"},{"in":"20\n30\nko‘p","out":"Samara: 50.0%","nom":"ko‘p yaxshi"},{"in":"40\n50\nkam","out":"Samara: -25.0%","nom":"yomonlashuv"},{"in":"0\n5\nkam","out":"Baseline 0 bo‘lishi mumkin emas","nom":"B = 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"72\n6\nkam","out":"Samara: 91.7%","nom":"MTTD 72 → 6"},{"in":"50\n15\nkam","out":"Samara: 70.0%"},{"in":"20\n30\nko‘p","out":"Samara: 50.0%","nom":"намного лучше"},{"in":"40\n50\nkam","out":"Samara: -25.0%","nom":"yomonlashuv"},{"in":"0\n5\nkam","out":"Baseline 0 bo‘lishi mumkin emas","nom":"B = 0"}]</script>
   <script type="text/plain" class="yechim">
 b = float(input())
 y = float(input())
@@ -822,7 +822,7 @@ inv = float(input())
 oylik = float(input())
 oy = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"200\n20\n13","out":"ROI: 30.0%\nOqlanish: 10 oy"},{"in":"100\n30\n12","out":"ROI: 260.0%\nOqlanish: 4 oy"},{"in":"150\n0\n12","out":"ROI: -100.0%\nOqlanish: yo‘q","nom":"tejash yo‘q"},{"in":"90\n10\n6","out":"ROI: -33.3%\nOqlanish: 9 oy","nom":"davrda oqlanmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"200\n20\n13","out":"ROI: 30.0%\nOqlanish: 10 oy"},{"in":"100\n30\n12","out":"ROI: 260.0%\nOqlanish: 4 oy"},{"in":"150\n0\n12","out":"ROI: -100.0%\nOqlanish: yo‘q","nom":"экономии нет"},{"in":"90\n10\n6","out":"ROI: -33.3%\nOqlanish: 9 oy","nom":"за период не окупается"}]</script>
   <script type="text/plain" class="yechim">
 import math
 inv = float(input())
@@ -842,7 +842,7 @@ else:
 vaznlar = [int(x) for x in input().split()]
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"30 20 50\n3\nTijorat;1;4;5\nOchiq;5;2;5\nMSSP;3;5;1","out":"Tijorat: 3.60\nOchiq: 4.40\nMSSP: 2.40\nG‘olib: Ochiq"},{"in":"1 1\n2\nA;3;5\nB;5;2","out":"A: 4.00\nB: 3.50\nG‘olib: A"},{"in":"1 1\n2\nX;4;4\nY;5;3","out":"X: 4.00\nY: 4.00\nG‘olib: X","nom":"tenglik"}]</script>
+  <script type="application/json" class="testlar">[{"in":"30 20 50\n3\nTijorat;1;4;5\nOchiq;5;2;5\nMSSP;3;5;1","out":"Tijorat: 3.60\nOchiq: 4.40\nMSSP: 2.40\nG‘olib: Ochiq"},{"in":"1 1\n2\nA;3;5\nB;5;2","out":"A: 4.00\nB: 3.50\nG‘olib: A"},{"in":"1 1\n2\nX;4;4\nY;5;3","out":"X: 4.00\nY: 4.00\nG‘olib: X","nom":"равенство"}]</script>
   <script type="text/plain" class="yechim">
 vaznlar = [int(x) for x in input().split()]
 k = int(input())
@@ -866,7 +866,7 @@ ka = int(input())
 nb = int(input())
 kb = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n30","out":"A: 2.0%\nB: 3.0%\nLift: 50.0%"},{"in":"500\n50\n400\n30","out":"A: 10.0%\nB: 7.5%\nLift: -25.0%","nom":"B yaxshiroq (kam bosish)"},{"in":"200\n0\n200\n5","out":"A: 0.0%\nB: 2.5%\nLift: aniqlab bo‘lmaydi","nom":"pA = 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n30","out":"A: 2.0%\nB: 3.0%\nLift: 50.0%"},{"in":"500\n50\n400\n30","out":"A: 10.0%\nB: 7.5%\nLift: -25.0%","nom":"B лучше (меньше нажатий)"},{"in":"200\n0\n200\n5","out":"A: 0.0%\nB: 2.5%\nLift: aniqlab bo‘lmaydi","nom":"pA = 0"}]</script>
   <script type="text/plain" class="yechim">
 na = int(input())
 ka = int(input())
@@ -949,7 +949,7 @@ himoya = float(input())
 chegara = float(input())
 # hisob-kitob va qaror
     </script>
-    <script type="application/json" class="testlar">[{"in":"18 20 17 19\n6 5 4 5\n60\n1.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: masshtablash","nom":"muvaffaqiyat"},{"in":"18 20 17 19\n6 5 4 5\n60\n3.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: pivot","nom":"himoya buzilgan"},{"in":"10 10 10 10\n8 9 8 9\n60\n1\n2","out":"Baseline: 10.0\nPilot: 8.5\nSamara: 15.0%\nQaror: to‘xtatish","nom":"zaif natija"},{"in":"12 12 12 12\n7 8 7 8\n60\n1\n2","out":"Baseline: 12.0\nPilot: 7.5\nSamara: 37.5%\nQaror: pivot","nom":"yarim natija"}]</script>
+    <script type="application/json" class="testlar">[{"in":"18 20 17 19\n6 5 4 5\n60\n1.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: masshtablash","nom":"успех"},{"in":"18 20 17 19\n6 5 4 5\n60\n3.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: pivot","nom":"защита нарушена"},{"in":"10 10 10 10\n8 9 8 9\n60\n1\n2","out":"Baseline: 10.0\nPilot: 8.5\nSamara: 15.0%\nQaror: to‘xtatish","nom":"слабый результат"},{"in":"12 12 12 12\n7 8 7 8\n60\n1\n2","out":"Baseline: 12.0\nPilot: 7.5\nSamara: 37.5%\nQaror: pivot","nom":"половинный результат"}]</script>
     <script type="text/plain" class="yechim">
 baseline = [int(x) for x in input().split()]
 pilot = [int(x) for x in input().split()]
@@ -979,7 +979,7 @@ print("Qaror:", qaror)
   [{"q":"Время обнаружения атаки сократилось с 40 часов до 10 часов. Эффект?","o":["75%","30%","400%","25%"],"a":0,"e":"(40 − 10) / 40 = 0,75."},
    {"q":"Инвестиции 120 млн, ежемесячная экономия 15 млн. Простой срок окупаемости?","o":["8 oy","15 oy","12 oy","1,8 мес."],"a":0,"e":"120 / 15 = 8."},
    {"q":"Доля выросла с 4% до 5%. Каков лифт?","o":["25%","1%","20%","5%"],"a":0,"e":"(5 − 4) / 4 = 0,25; абсолютный рост — 1 процентный пункт."},
-   {"q":"Эффект выше критерия, но защитный показатель нарушен. Что по правилу принятия решения?","o":["Pivot","Masshtablash","Остановка","Изменить критерий"],"a":0,"e":"Сначала нужно донастроить решение или внедрять иначе."},
+   {"q":"Эффект выше критерия, но защитный показатель нарушен. Что по правилу принятия решения?","o":["Pivot","Масштабирование","Остановка","Изменить критерий"],"a":0,"e":"Сначала нужно донастроить решение или внедрять иначе."},
    {"q":"Что обязательно записывается ДО пилота?","o":["Критерий успеха и защитный показатель","Итоговый ROI","Решение правления","График результатов"],"a":0,"e":"Критерий, не записанный заранее, не позволяет провести объективный анализ."}]
   </script></div>
 </section>
@@ -1346,7 +1346,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

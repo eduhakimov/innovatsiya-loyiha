@@ -649,7 +649,7 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"TOWS-matritsa","d":"Pairing SWOT factors to derive strategies: SO (use strengths to seize an opportunity), WO (fix a weakness to seize an opportunity), ST (use strengths to fend off a threat), WT (reduce losses and risk)."},
+   {"t":"TOWS matrix","d":"Pairing SWOT factors to derive strategies: SO (use strengths to seize an opportunity), WO (fix a weakness to seize an opportunity), ST (use strengths to fend off a threat), WT (reduce losses and risk)."},
    {"t":"IFE / EFE matrix","d":"Matrices for assessing Internal and External factors: the weights sum to 1, ratings are 1–4, the total score lies between 1 and 4, and the average is 2.5."},
    {"t":"BCG matrix","d":"The Boston Consulting Group model: products by market growth and relative market share — “star”, “cash cow”, “question mark”, “dog”."},
    {"t":"Relative market share","d":"The ratio of your own share to the share of the largest competitor. If it is greater than 1, you are the market leader."},
@@ -754,7 +754,7 @@ code{color:var(--accent)}
       g.innerHTML=s+(dots||'');
     }
     var g=w.querySelector('.a11b-g');
-    w.querySelector('.a11b-tb').innerHTML=P.map(function(p,i){ return '<tr data-i="'+i+'"><td>'+p[0]+'</td><td class="n">'+String(p[1]).replace('.',',')+'</td><td class="n">'+p[2]+'%</td><td><select aria-label="Toifa"><option value="-1">— choose —</option>'+K.map(function(k,j){ return '<option  value="'+j+'">'+k+'</option>'; }).join('')+'</select></td></tr>'; }).join('');
+    w.querySelector('.a11b-tb').innerHTML=P.map(function(p,i){ return '<tr data-i="'+i+'"><td>'+p[0]+'</td><td class="n">'+String(p[1]).replace('.',',')+'</td><td class="n">'+p[2]+'%</td><td><select aria-label="Toifa"><option value="-1">— select —</option>'+K.map(function(k,j){ return '<option  value="'+j+'">'+k+'</option>'; }).join('')+'</select></td></tr>'; }).join('');
     grid();
     w.querySelector('.a11b-chk').addEventListener('click',function(){
       var ok=0, dots='';
@@ -776,7 +776,7 @@ for _ in range(n):
     v, r = input().split()
     omillar.append((float(v), int(r)))
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\n0.2 4\n0.15 3\n0.15 4\n0.2 1\n0.15 2\n0.15 2","out":"Jami: 2.65\nKuchli","nom":"SafeDoc IFE"},{"in":"3\n0.3 1\n0.3 2\n0.4 2","out":"Jami: 1.70\nZaif"},{"in":"2\n0.5 4\n0.6 1","out":"Vaznlar yig‘indisi 1 emas","nom":"vaznlar 1.1"},{"in":"4\n0.25 3\n0.25 2\n0.25 3\n0.25 2","out":"Jami: 2.50\nKuchli","nom":"chegara 2.50"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\n0.2 4\n0.15 3\n0.15 4\n0.2 1\n0.15 2\n0.15 2","out":"Jami: 2.65\nKuchli","nom":"SafeDoc IFE"},{"in":"3\n0.3 1\n0.3 2\n0.4 2","out":"Jami: 1.70\nZaif"},{"in":"2\n0.5 4\n0.6 1","out":"Vaznlar yig‘indisi 1 emas","nom":"weights 1.1"},{"in":"4\n0.25 3\n0.25 2\n0.25 3\n0.25 2","out":"Jami: 2.50\nKuchli","nom":"boundary 2.50"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 omillar = []
@@ -866,8 +866,8 @@ else:
   <h3>Test runs: prediction first, then verification</h3>
   <div class="w-trials" data-title="State the result in advance"><script type="application/json">
   [{"t":"Churn doubles","task":"<p>In the calculator, raise churn from 10% <b>to 20%</b>.</p>","predict":{"q":"How will LTV change?","o":["It halves","It doubles","It stays the same","It falls by 10%"],"a":0},"result":"180 → 90 million.","why":"LTV is inversely proportional to churn: retaining customers is as important as acquiring them."},
-   {"t":"Zararsizlik","task":"<p>Fixed costs 1,800 million per year, price 24 million, variable cost per customer 6 million.</p>","predict":{"q":"How many customers are needed to break even?","o":["100","75","300","50"],"a":0},"result":"1,800 / (24 − 6) = 100 customers.","why":"Each customer contributes 18 million toward covering fixed costs (marginal revenue)."},
-   {"t":"Ssenariylar","task":"<p>Profit: pessimistic −1,200 (25%), base 2,400 (50%), optimistic 6,000 (25%) million.</p>","predict":{"q":"Expected profit?","o":["2,400 million","More than 2,400, because the optimistic case is large","1,200 million","It cannot be calculated"],"a":0},"result":"0.25·(−1,200) + 0.5·2,400 + 0.25·6,000 = 2,400 million.","why":"With symmetric scenarios the expected value equals the base case; but the probability of loss is 25% — the risk shows up in that figure."}]
+   {"t":"Harmlessness","task":"<p>Fixed costs 1,800 million per year, price 24 million, variable cost per customer 6 million.</p>","predict":{"q":"How many customers are needed to break even?","o":["100","75","300","50"],"a":0},"result":"1,800 / (24 − 6) = 100 customers.","why":"Each customer contributes 18 million toward covering fixed costs (marginal revenue)."},
+   {"t":"Scenarios","task":"<p>Profit: pessimistic −1,200 (25%), base 2,400 (50%), optimistic 6,000 (25%) million.</p>","predict":{"q":"Expected profit?","o":["2,400 million","More than 2,400, because the optimistic case is large","1,200 million","It cannot be calculated"],"a":0},"result":"0.25·(−1,200) + 0.5·2,400 + 0.25·6,000 = 2,400 million.","why":"With symmetric scenarios the expected value equals the base case; but the probability of loss is 25% — the risk shows up in that figure."}]
   </script></div>
 
   <h3>Independent tasks (marketing part)</h3>
@@ -910,7 +910,7 @@ FC = int(input())
 P = int(input())
 VC = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1800\n24\n6","out":"Zararsizlik nuqtasi: 100 mijoz\nDaromad: 2400 mln so‘m"},{"in":"1000\n24\n6","out":"Zararsizlik nuqtasi: 56 mijoz\nDaromad: 1344 mln so‘m","nom":"yuqoriga yaxlitlash"},{"in":"500\n10\n10","out":"Zararsizlikka erishib bo‘lmaydi","nom":"narx = o‘zgaruvchan xarajat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1800\n24\n6","out":"Zararsizlik nuqtasi: 100 mijoz\nDaromad: 2400 mln so‘m"},{"in":"1000\n24\n6","out":"Zararsizlik nuqtasi: 56 mijoz\nDaromad: 1344 mln so‘m","nom":"round up"},{"in":"500\n10\n10","out":"Zararsizlikka erishib bo‘lmaydi","nom":"price = variable cost"}]</script>
   <script type="text/plain" class="yechim">
 import math
 FC = int(input())
@@ -932,7 +932,7 @@ else:
   </script></div>
 
   <div class="w-match" data-title="7. The indicator and the lever to improve it"><script type="application/json">
-  [["Churn","Educating customers and fast support"],["CAC","Integrator partners and a referral program"],["ARPA","Selling additional modules (upsell)"],["Gross margin","Optimizing cloud costs and automation"],["Payback period","Collecting the annual payment in advance"],["Konversiya","A free pilot with clear success criteria"]]
+  [["Churn","Educating customers and fast support"],["CAC","Integrator partners and a referral program"],["ARPA","Selling additional modules (upsell)"],["Gross margin","Optimizing cloud costs and automation"],["Payback period","Collecting the annual payment in advance"],["Conversion","A free pilot with clear success criteria"]]
   </script></div>
 </section>
 
@@ -1389,7 +1389,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

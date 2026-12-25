@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/innovatsiya-loyiha/1_Maruza_darslari/03_Loyihalarning_turlari_va_ularning_mohiyati_Fundamental_va_ama.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/innovatsiya-loyiha/en/1_Maruza_darslari/03_Loyihalarning_turlari_va_ularning_mohiyati_Fundamental_va_ama.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/innovatsiya-loyiha/ru/1_Maruza_darslari/03_Loyihalarning_turlari_va_ularning_mohiyati_Fundamental_va_ama.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/innovatsiya-loyiha/zh/1_Maruza_darslari/03_Loyihalarning_turlari_va_ularning_mohiyati_Fundamental_va_ama.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/innovatsiya-loyiha/1_Maruza_darslari/03_Loyihalarning_turlari_va_ularning_mohiyati_Fundamental_va_ama.html">
 </head>
 <body data-prog="ilb">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "ilb", "title": "项目的类型及其本质，基础性项目与应用性项目", "lead": "大学里的 SOC 实验室、银行里的 DLP 部署、后量子密码学的科研基金——这三者都是“项目”，但它们的目标、成果和文件却截然不同。本讲将用国际标准（PMBOK、PRINCE2）的语言界定什么是项目，把项目分为不同类型，借助 TRL 量表区分<b>基础性</b>项目和<b>应用性</b>项目，学习如何“读懂”招标和基金公告，并了解基础性项目的文件集。", "duration": "2 个学时（80 分钟）", "goals": ["依据 PMBOK 和 PRINCE2 的定义，把项目与运营活动、项目集和项目组合区分开来", "按规模、领域、成果、期限和资金来源对项目进行分类", "借助《弗拉斯卡蒂手册》和 TRL 等级区分基础研究、应用研究和试验开发", "从“三重约束”和战略的角度论证项目对组织和经济的必要性", "从招标、基金或企业订单（RFP）公告中提取主要要求", "列出基础性项目申请书的组成部分和报告文件，并按正确顺序编制"], "plan": ["Loyiha", "项目类型", "项目的必要性和重要性", "企业和组织发布的项目", "与基础性项目相关的文件"], "file": "03_Loyihalarning_turlari_va_ularning_mohiyati_Fundamental_va_ama.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "ilb", "title": "项目的类型及其本质，基础性项目与应用性项目", "lead": "大学里的 SOC 实验室、银行里的 DLP 部署、后量子密码学的科研基金——这三者都是“项目”，但它们的目标、成果和文件却截然不同。本讲将用国际标准（PMBOK、PRINCE2）的语言界定什么是项目，把项目分为不同类型，借助 TRL 量表区分<b>基础性</b>项目和<b>应用性</b>项目，学习如何“读懂”招标和基金公告，并了解基础性项目的文件集。", "duration": "2课时（80分钟）", "goals": ["依据 PMBOK 和 PRINCE2 的定义，把项目与运营活动、项目集和项目组合区分开来", "按规模、领域、成果、期限和资金来源对项目进行分类", "借助《弗拉斯卡蒂手册》和 TRL 等级区分基础研究、应用研究和试验开发", "从“三重约束”和战略的角度论证项目对组织和经济的必要性", "从招标、基金或企业订单（RFP）公告中提取主要要求", "列出基础性项目申请书的组成部分和报告文件，并按正确顺序编制"], "plan": ["项目", "项目类型", "项目的必要性和重要性", "企业和组织发布的项目", "与基础性项目相关的文件"], "file": "03_Loyihalarning_turlari_va_ularning_mohiyati_Fundamental_va_ama.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">IL</span><span>创新与项目管理</span></a>
@@ -845,7 +845,7 @@ code{color:var(--accent)}
     var i=0, ball=0, lock=false, q=w.querySelector('.m03-q'), fb=w.querySelector('.m03-fb'), n=w.querySelector('.m03-n'), bar=w.querySelector('.m03-p i');
     var NOM={f:'Fundamental',a:'应用性',i:'Innovatsion'};
     function show(){ if(i>=Q.length){ q.textContent='结果：'+ball+' / '+Q.length+' 正确。'; fb.className='m03-fb '+(ball>=6?'ok':'bad'); fb.innerHTML=ball>=6?':ik-kubok: 太棒了！你已经理解了分类标准。<span class="xp">+20 XP</span>':'再试一次——看看表格中的“成果衡量标准”一行。<button class="btn sm" type="button">重来</button>'; var rb=fb.querySelector('button'); if(rb) rb.onclick=function(){ i=0; ball=0; show(); }; return; }
-      n.textContent=(i+1)+' / '+Q.length+' · 正确：'+ball; q.textContent=Q[i][0]; fb.className='m03-fb'; fb.textContent=''; bar.style.width=(i/Q.length*100)+'%'; lock=false; }
+      n.textContent=(i+1)+' / '+Q.length+' · 正确： '+ball; q.textContent=Q[i][0]; fb.className='m03-fb'; fb.textContent=''; bar.style.width=(i/Q.length*100)+'%'; lock=false; }
     [].forEach.call(w.querySelectorAll('.m03-b button'),function(b){ b.addEventListener('click',function(){ if(lock||i>=Q.length) return; lock=true;
       var ok=b.getAttribute('data-v')===Q[i][1]; if(ok) ball++;
       fb.className='m03-fb '+(ok?'ok':'bad'); fb.innerHTML=(ok?':ik-ok: 正确。':':ik-yoq: 其实是——'+NOM[Q[i][1]]+'. ')+Q[i][2];
@@ -999,10 +999,10 @@ code{color:var(--accent)}
   <h3>与应用性项目文件的区别</h3>
   <p>应用性项目除上述内容外，还需要<b>技术任务书</b>、<b>应用实施计划</b>，通常还有与客户（行业企业）的<b>合作函</b>、<b>经济效益测算</b>，以及作为结果的<b>应用证明</b>。而基础性项目中，这些由科学论著和学位论文取代。</p>
   <div class="w-order" data-title="请将科学技术论证的各部分排序" data-desc="还原专家阅读时的逻辑顺序。"><script type="application/json">
-  ["Annotatsiya","问题的必要性","世界范围的现状和空白","科学新颖性","目标和任务","研究方法论","预期成果及其应用领域","日程计划和预算"]
+  ["注解","问题的必要性","世界范围的现状和空白","科学新颖性","目标和任务","研究方法论","预期成果及其应用领域","日程计划和预算"]
   </script></div>
   <div class="w-match" data-title="文件及其作用"><script type="application/json">
-  [["Annotatsiya","项目的简要内容，不超过 1 页"],["Smeta","按项目列出的费用核算"],["日程计划","阶段、期限和阶段成果"],["担保函","组织确认支持该项目"],["中期报告","阶段结束时的成果和经费使用"],["应用证明","证明实际成果已在企业中得到应用"]]
+  [["注解","项目的简要内容，不超过 1 页"],["预算","按项目列出的费用核算"],["日程计划","阶段、期限和阶段成果"],["担保函","组织确认支持该项目"],["中期报告","阶段结束时的成果和经费使用"],["应用证明","证明实际成果已在企业中得到应用"]]
   </script></div>
 </section>
 
@@ -1047,14 +1047,14 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="第3讲结业测试"><script type="application/json">
   [{"q":"按 PMBOK，项目的两个主要特征是什么？","o":["临时性和独特的成果","长期且重复","便宜且快速","国家出资且规模大"],"a":0,"e":"Temporary endeavor, unique product/service/result."},
    {"q":"下列哪一项不是项目？","o":["在 SOC 中 7×24 小时监控告警","部署 SIEM 系统","为员工开发网络卫生课程","准备 ISO/IEC 27001 审核"],"a":0,"e":"监控是持续的运营活动。"},
-   {"q":"客户要求项目提前 2 周完成，范围不变。按三重约束，可能的后果是什么？","o":["成本上升或质量面临风险","什么都不会变","成本下降","范围自动增加"],"a":0,"e":"工期缩短时，要么增加资源（成本），要么削减质量/测试。"},
+   {"q":"客户要求项目提前 2 周完成，范围不变。按三重约束，可能的后果是什么？","o":["成本上升或质量面临风险","什么都不改变","成本下降","范围自动增加"],"a":0,"e":"工期缩短时，要么增加资源（成本），要么削减质量/测试。"},
    {"q":"“以获取新知识为目的，但针对具体实际目标”的研究是……","o":["应用研究","基础研究","试验开发工作","运营活动"],"a":0,"e":"按弗拉斯卡蒂的定义属于应用研究。"},
    {"q":"TRL 7 表示什么？","o":["原型已在真实运行环境中演示","观察到基本原理","仅在实验室中得到验证","系统已在市场上运行多年"],"a":0,"e":"TRL 7 — system prototype demonstration in operational environment."},
-   {"q":"为实现共同目标而统一管理若干相互关联的项目，这是……","o":["项目集","Portfel","Operatsiya","阶段"],"a":0,"e":"Programme — related projects managed in a coordinated way."},
+   {"q":"为实现共同目标而统一管理若干相互关联的项目，这是……","o":["项目集","项目组合","操作","阶段"],"a":0,"e":"Programme — related projects managed in a coordinated way."},
    {"q":"客户为了了解市场上的解决方案而发出的是哪种征询？","o":["RFI","RFP","RFQ","合同"],"a":0,"e":"Request for Information——信息征询。"},
    {"q":"RFP 中写明“技术方案——50%，价格——30%，经验——20%”。撰写方案时应最关注什么？","o":["技术方案的周密性","只把价格压到最低","团队的照片","银行的历史"],"a":0,"e":"权重最大的标准是技术方案。"},
    {"q":"基础性项目申请书的“科学新颖性”部分写什么？","o":["关于此前无人取得的具体科学成果的主张","组织的地址","设备的价格","员工的工作时间"],"a":0,"e":"“首次……”形式的明确主张。"},
-   {"q":"哪种文件是应用性项目的特点，而基础性项目通常不要求？","o":["应用证明","Annotatsiya","日程计划","经费预算"],"a":0,"e":"证明成果已在企业中应用的文件是应用性项目的特点。"}]
+   {"q":"哪种文件是应用性项目的特点，而基础性项目通常不要求？","o":["应用证明","注解","日程计划","经费预算"],"a":0,"e":"证明成果已在企业中应用的文件是应用性项目的特点。"}]
   </script></div>
 </section>
 
@@ -1282,7 +1282,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1296,7 +1296,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1428,7 +1428,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -828,7 +828,7 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
   [{"t":"Сокращение некритической работы","task":"<p>В конструкторе Ганта работа F (интеграция) сокращена с 10 до 5 недель.</p>","predict":{"q":"Длительность проекта?","o":["44 недели — не изменится","39 недель","40 недель","34 недели"],"a":0},"result":"44 недели","why":"Резерв F был 5 недель; её сокращение лишь увеличивает резерв. Критический путь A-D-E-G-H-I не изменился.","more":"Тратьте деньги и силы только на критические работы."},
    {"t":"Сокращение критической работы","task":"<p>Работа E (модель выявления) сокращена с 12 до 8 недель.</p>","predict":{"q":"Длительность проекта?","o":["40 недель","44 недели","36 недель","42 недели"],"a":0},"result":"40 недель","why":"E сократилась на 4 недели → G теперь начинается на 22-й неделе: max(окончание E 22, окончание F 21) = 22; итого 44 − 4 = 40.","more":"Если сократить ещё, F тоже станет критической — критический путь «переместится»."},
-   {"t":"PERT bahosi","task":"<p>Пилотные испытания: o = 4, m = 6, p = 14 недель.</p>","predict":{"q":"Ожидаемый срок t?","o":["7 недель","6 недель","8 недель","8,5 недели"],"a":0},"result":"t = (4 + 24 + 14) / 6 = 7 недель; σ ≈ 1,67","why":"Поскольку пессимистичная оценка велика, ожидаемый срок длиннее вероятного.","more":"В план реалистичнее записать не 6, а минимум 7 недель."},
+   {"t":"оценка PERT","task":"<p>Пилотные испытания: o = 4, m = 6, p = 14 недель.</p>","predict":{"q":"Ожидаемый срок t?","o":["7 недель","6 недель","8 недель","8,5 недели"],"a":0},"result":"t = (4 + 24 + 14) / 6 = 7 недель; σ ≈ 1,67","why":"Поскольку пессимистичная оценка велика, ожидаемый срок длиннее вероятного.","more":"В план реалистичнее записать не 6, а минимум 7 недель."},
    {"t":"Решение эксперта","task":"<p>Оценки: актуальность 9, новизна 9, методика 2, команда 9, бюджет 9.</p>","predict":{"q":"Решение?","o":["Отклонить","Рекомендовать к финансированию","Вернуть на доработку","Определить нельзя"],"a":0},"result":"Отклонить","why":"Даже при взвешенном балле 72,5 методика ниже 3 — критический критерий.","more":"Сильная идея не спасёт слабый план."}]
   </script></div>
 </section>
@@ -891,7 +891,7 @@ mat = int(input())
 nas = int(input())
 ust = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"600\n500\n40\n60\n30\n10","out":"Jami: 1353.0 mln\nSmeta talablarga mos","nom":"mos"},{"in":"400\n700\n20\n50\n30\n12","out":"Jami: 1344.0 mln\nXato: uskunalar ulushi 52.1%\nXato: ustama 12% (ruxsat 10%)","nom":"ikki xato"},{"in":"500\n300\n0\n100\n0\n8","out":"Jami: 972.0 mln\nXato: natijalarni rasmiylashtirish moddasi bo‘sh","nom":"nashr yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"600\n500\n40\n60\n30\n10","out":"Jami: 1353.0 mln\nSmeta talablarga mos","nom":"подходит"},{"in":"400\n700\n20\n50\n30\n12","out":"Jami: 1344.0 mln\nXato: uskunalar ulushi 52.1%\nXato: ustama 12% (ruxsat 10%)","nom":"две ошибки"},{"in":"500\n300\n0\n100\n0\n8","out":"Jami: 972.0 mln\nXato: natijalarni rasmiylashtirish moddasi bo‘sh","nom":"публикации нет"}]</script>
   <script type="text/plain" class="yechim">
 ish = int(input())
 usk = int(input())
@@ -918,7 +918,7 @@ if not xato:
 
   <div class="w-quiz" data-title="6. Прочитайте календарный план"><script type="application/json">
   [{"q":"Каков резерв работы B (анализ аналогов) в исходном плане конструктора Ганта, в неделях?","o":["5","0","3","2"],"a":0,"e":"ES = 0, LS = 5 (работа C может задержаться до 9-й недели, потому что E начинается на 14-й неделе)."},
-   {"q":"Если работа C (архитектура) задержится на 3 недели, срок проекта…","o":["Не изменится","Увеличится на 3 недели","Увеличится на 1 неделю","Qisqaradi"],"a":0,"e":"Резерв C — 3 недели: задержка ровно на столько не влияет."},
+   {"q":"Если работа C (архитектура) задержится на 3 недели, срок проекта…","o":["Не изменится","Увеличится на 3 недели","Увеличится на 1 неделю","Сокращается"],"a":0,"e":"Резерв C — 3 недели: задержка ровно на столько не влияет."},
    {"q":"Задержка какой работы сразу задержит проект?","o":["D — набор данных","B — анализ аналогов","F — модуль интеграции","C — архитектура"],"a":0,"e":"D на критическом пути (резерв 0)."},
    {"q":"Какой пример контрольной точки (milestone) самый верный?","o":["«Протокол пилотных испытаний подписан»","«Подготовка набора данных, 8 недель»","«Зарплата разработчика»","«WBS, 3-й уровень»"],"a":0,"e":"Milestone — событие без длительности."}]
   </script></div>
@@ -960,7 +960,7 @@ for _ in range(n):
     q = input().split()
     # q[0] - nom, q[1] - davomiylik, q[2] - oldingilar
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nA 3 -\nB 2 A\nC 4 A\nD 1 B,C","out":"A ES=0 EF=3 LS=0 LF=3 zaxira=0\nB ES=3 EF=5 LS=5 LF=7 zaxira=2\nC ES=3 EF=7 LS=3 LF=7 zaxira=0\nD ES=7 EF=8 LS=7 LF=8 zaxira=0\nDavomiylik: 8\nKritik yo‘l: A-C-D","nom":"kichik tarmoq"},{"in":"9\nA 6 -\nB 4 -\nC 5 A,B\nD 8 A\nE 12 C,D\nF 10 C\nG 6 E,F\nH 8 G\nI 4 H","out":"A ES=0 EF=6 LS=0 LF=6 zaxira=0\nB ES=0 EF=4 LS=5 LF=9 zaxira=5\nC ES=6 EF=11 LS=9 LF=14 zaxira=3\nD ES=6 EF=14 LS=6 LF=14 zaxira=0\nE ES=14 EF=26 LS=14 LF=26 zaxira=0\nF ES=11 EF=21 LS=16 LF=26 zaxira=5\nG ES=26 EF=32 LS=26 LF=32 zaxira=0\nH ES=32 EF=40 LS=32 LF=40 zaxira=0\nI ES=40 EF=44 LS=40 LF=44 zaxira=0\nDavomiylik: 44\nKritik yo‘l: A-D-E-G-H-I","nom":"keys loyiha"},{"in":"5\nP 2 -\nQ 3 -\nR 4 P\nS 2 Q\nT 1 R,S","out":"P ES=0 EF=2 LS=0 LF=2 zaxira=0\nQ ES=0 EF=3 LS=1 LF=4 zaxira=1\nR ES=2 EF=6 LS=2 LF=6 zaxira=0\nS ES=3 EF=5 LS=4 LF=6 zaxira=1\nT ES=6 EF=7 LS=6 LF=7 zaxira=0\nDavomiylik: 7\nKritik yo‘l: P-R-T","nom":"ikki boshlang‘ich"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nA 3 -\nB 2 A\nC 4 A\nD 1 B,C","out":"A ES=0 EF=3 LS=0 LF=3 zaxira=0\nB ES=3 EF=5 LS=5 LF=7 zaxira=2\nC ES=3 EF=7 LS=3 LF=7 zaxira=0\nD ES=7 EF=8 LS=7 LF=8 zaxira=0\nDavomiylik: 8\nKritik yo‘l: A-C-D","nom":"небольшая сеть"},{"in":"9\nA 6 -\nB 4 -\nC 5 A,B\nD 8 A\nE 12 C,D\nF 10 C\nG 6 E,F\nH 8 G\nI 4 H","out":"A ES=0 EF=6 LS=0 LF=6 zaxira=0\nB ES=0 EF=4 LS=5 LF=9 zaxira=5\nC ES=6 EF=11 LS=9 LF=14 zaxira=3\nD ES=6 EF=14 LS=6 LF=14 zaxira=0\nE ES=14 EF=26 LS=14 LF=26 zaxira=0\nF ES=11 EF=21 LS=16 LF=26 zaxira=5\nG ES=26 EF=32 LS=26 LF=32 zaxira=0\nH ES=32 EF=40 LS=32 LF=40 zaxira=0\nI ES=40 EF=44 LS=40 LF=44 zaxira=0\nDavomiylik: 44\nKritik yo‘l: A-D-E-G-H-I","nom":"проект из кейса"},{"in":"5\nP 2 -\nQ 3 -\nR 4 P\nS 2 Q\nT 1 R,S","out":"P ES=0 EF=2 LS=0 LF=2 zaxira=0\nQ ES=0 EF=3 LS=1 LF=4 zaxira=1\nR ES=2 EF=6 LS=2 LF=6 zaxira=0\nS ES=3 EF=5 LS=4 LF=6 zaxira=1\nT ES=6 EF=7 LS=6 LF=7 zaxira=0\nDavomiylik: 7\nKritik yo‘l: P-R-T","nom":"две начальные"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 ishlar = []
@@ -993,7 +993,7 @@ print("Kritik yo‘l:", "-".join(x[0] for x in ishlar if LS[x[0]] == ES[x[0]]))
   [{"q":"Каков резерв работы с ES = 6, LS = 9?","o":["3","6","9","15"],"a":0,"e":"Резерв = LS − ES."},
    {"q":"Какой работе нужно добавить ресурсы, чтобы сократить проект?","o":["Работе на критическом пути","Самой дешёвой работе","Работе с наибольшим резервом","Самой первой работе"],"a":0,"e":"Только сокращение критической работы сокращает общий срок."},
    {"q":"Каков ожидаемый срок PERT при o = 2, m = 4, p = 12?","o":["5","4","6","6,5"],"a":0,"e":"(2 + 16 + 12) / 6 = 5."},
-   {"q":"Как называется нижний элемент WBS?","o":["Пакет работ","Milestone","Критический путь","Portfel"],"a":0,"e":"Work package."},
+   {"q":"Как называется нижний элемент WBS?","o":["Пакет работ","Milestone","Критический путь","Портфель"],"a":0,"e":"Work package."},
    {"q":"В условном положении доля оборудования получилась 52%. Какое исправление самое верное?","o":["Арендовать часть оборудования или использовать базу партнёра","Увеличить накладные расходы","Уменьшить зарплату","Убрать оформление результатов"],"a":0,"e":"Нужно уменьшить сумму по оборудованию; нарушение других статей приведёт к новым ошибкам."}]
   </script></div>
 </section>
@@ -1367,7 +1367,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

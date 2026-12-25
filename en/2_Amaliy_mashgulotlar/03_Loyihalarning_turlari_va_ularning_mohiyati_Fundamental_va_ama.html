@@ -655,7 +655,7 @@ code{color:var(--accent)}
    {"t":"Person-day","d":"One person's work during one working day. 360 person-days = 6 people × 60 days or 12 people × 30 days (in theory)."},
    {"t":"Brooks's law","d":"F. Brooks: «Adding people to a late software project makes it later» — communication costs grow."},
    {"t":"Overhead","d":"General costs not tied directly to one task: management, utilities, office. Usually added to direct costs as a percentage."},
-   {"t":"Smeta","d":"A calculation of project costs by items: salaries, equipment, materials, services, overhead."},
+   {"t":"Budget estimate","d":"A calculation of project costs by items: salaries, equipment, materials, services, overhead."},
    {"t":"TRL growth","d":"How many levels the technology readiness rises during the project (for example, TRL 3 → TRL 5)."}
   ]
   </script></div>
@@ -820,8 +820,8 @@ code{color:var(--accent)}
   <h3>Experiments: first predict, then check</h3>
   <div class="w-trials" data-title="Predict the result"><script type="application/json">
   [{"t":"TRL and project type","task":"<p>In the project charter: «Type — fundamental, TRL 5 → 8».</p>","predict":{"q":"What does the expert say?","o":["TRL does not match the type","Everything is correct","Only the time is short","The budget is too low"],"a":0},"result":"TRL does not match the type","why":"TRL 5–8 is the applied development and implementation stage; a fundamental project usually works at TRL 1–3.","more":"Either change the type to «applied/innovative», or revise the TRL plan."},
-   {"t":"Growing the team","task":"<p>In the simulator: 30 branches, team of 7: 3.22 months. We grew the team to 14 people.</p>","predict":{"q":"How does the duration change?","o":["It shortens, but not by half","It shortens exactly by half","It does not change","Uzayadi"],"a":0},"result":"About 2.6 months — shorter, but not by half (efficiency fell to 48%)","why":"Efficiency 1 − 0.04·13 = 0.48; daily output 14·0.48 = 6.7 person-days, versus 5.3 with 7 people.","more":"The cost rises noticeably — that is not a compromise, it is waste."},
-   {"t":"Conditional classification by scope","task":"<p>Budget 450 million soum, duration 18 months.</p>","predict":{"q":"Which scope by the conditional rule?","o":["Medium","Small","Yirik","Cannot be determined"],"a":0},"result":"Medium","why":"To be small, both conditions (budget &lt; 500 and duration ≤ 12) must hold; the duration is 18 months.","more":"An «and» condition — both are required; an «or» condition — one is enough."},
+   {"t":"Growing the team","task":"<p>In the simulator: 30 branches, team of 7: 3.22 months. We grew the team to 14 people.</p>","predict":{"q":"How does the duration change?","o":["It shortens, but not by half","It shortens exactly by half","It does not change","It gets longer"],"a":0},"result":"About 2.6 months — shorter, but not by half (efficiency fell to 48%)","why":"Efficiency 1 − 0.04·13 = 0.48; daily output 14·0.48 = 6.7 person-days, versus 5.3 with 7 people.","more":"The cost rises noticeably — that is not a compromise, it is waste."},
+   {"t":"Conditional classification by scope","task":"<p>Budget 450 million soum, duration 18 months.</p>","predict":{"q":"Which scope by the conditional rule?","o":["Medium","Small","Large","Cannot be determined"],"a":0},"result":"Medium","why":"To be small, both conditions (budget &lt; 500 and duration ≤ 12) must hold; the duration is 18 months.","more":"An «and» condition — both are required; an «or» condition — one is enough."},
    {"t":"Operation or project","task":"<p>«Making the monthly shift schedule for SOC analysts».</p>","predict":{"q":"What is this?","o":["Operational activity","Fundamental project","Applied project","Innovative project"],"a":0},"result":"Operational activity","why":"It repeats every month and creates no unique result.","more":"Creating a system that automates the shift schedule, however, would be a project."}]
   </script></div>
 </section>
@@ -835,7 +835,7 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-quiz" data-title="2. Multi-criteria classification"><script type="application/json">
-  [{"q":"By funding source, which type does a 3-year «cybersecurity master's program» project under Erasmus+ belong to?","o":["International","Investment (venture)","Korporativ","Internal"],"a":0,"e":"A European Union program — an international source."},
+  [{"q":"By funding source, which type does a 3-year «cybersecurity master's program» project under Erasmus+ belong to?","o":["International","Investment (venture)","Corporate","Internal"],"a":0,"e":"A European Union program — an international source."},
    {"q":"A bank is implementing 2FA in its own office with its own employees. By customer, this is…","o":["An internal project","An external project","An international project","Fundamental project"],"a":0,"e":"The result is for its own organization — an internal project."},
    {"q":"A project lasting 4 years is, by duration…","o":["Long-term","Short-term","Medium-term","Operational"],"a":0,"e":"More than 3 years — long-term."},
    {"q":"«For the first time, a … model is built and its correctness is proven» — which kind of project application is this sentence typical of?","o":["Fundamental","Innovative (startup)","Public procurement","Operational plan"],"a":0,"e":"Scientific novelty and proof are signs of fundamental research."}]
@@ -850,7 +850,7 @@ code{color:var(--accent)}
 byudjet = int(input())
 oy = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"450\n18","out":"O‘rta loyiha","nom":"muddat uzun"},{"in":"300\n12","out":"Kichik loyiha","nom":"chegara 12 oy"},{"in":"500\n6","out":"O‘rta loyiha","nom":"chegara 500"},{"in":"5000\n10","out":"Yirik loyiha","nom":"chegara 5000"},{"in":"1200\n48","out":"Yirik loyiha","nom":"uzoq muddat"},{"in":"2000\n36","out":"O‘rta loyiha","nom":"chegara 36"}]</script>
+  <script type="application/json" class="testlar">[{"in":"450\n18","out":"O‘rta loyiha","nom":"long period"},{"in":"300\n12","out":"Kichik loyiha","nom":"boundary 12 months"},{"in":"500\n6","out":"O‘rta loyiha","nom":"boundary 500"},{"in":"5000\n10","out":"Yirik loyiha","nom":"boundary 5000"},{"in":"1200\n48","out":"Yirik loyiha","nom":"long term"},{"in":"2000\n36","out":"O‘rta loyiha","nom":"boundary 36"}]</script>
   <script type="text/plain" class="yechim">
 byudjet = int(input())
 oy = int(input())
@@ -963,7 +963,7 @@ t2 = int(input())
 oy = int(input())
 byudjet = int(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"SOC laboratoriyasi\n3\n6\n18\n900","out":"Loyiha: SOC laboratoriyasi\nTuri: Amaliy\nKo‘lami: O‘rta loyiha\nOylik xarajat: 50.0 mln\nTRL rejasi real","nom":"namuna"},{"in":"Post-kvant tahlil\n1\n3\n36\n400","out":"Loyiha: Post-kvant tahlil\nTuri: Fundamental\nKo‘lami: O‘rta loyiha\nOylik xarajat: 11.1 mln\nTRL rejasi real","nom":"fundamental"},{"in":"Fishing-filtr\n2\n8\n12\n450","out":"Loyiha: Fishing-filtr\nTuri: Innovatsion\nKo‘lami: Kichik loyiha\nOylik xarajat: 37.5 mln\nDiqqat: TRL o‘sishi juda katta","nom":"katta sakrash"},{"in":"X\n5\n5\n10\n100","out":"Xato: TRL noto‘g‘ri","nom":"o‘sish yo‘q"},{"in":"Y\n0\n4\n10\n100","out":"Xato: TRL noto‘g‘ri","nom":"0 TRL"},{"in":"Milliy SOC\n6\n9\n48\n12000","out":"Loyiha: Milliy SOC\nTuri: Innovatsion\nKo‘lami: Yirik loyiha\nOylik xarajat: 250.0 mln\nTRL rejasi real","nom":"yirik"}]</script>
+    <script type="application/json" class="testlar">[{"in":"SOC laboratoriyasi\n3\n6\n18\n900","out":"Loyiha: SOC laboratoriyasi\nTuri: Amaliy\nKo‘lami: O‘rta loyiha\nOylik xarajat: 50.0 mln\nTRL rejasi real","nom":"example"},{"in":"Post-kvant tahlil\n1\n3\n36\n400","out":"Loyiha: Post-kvant tahlil\nTuri: Fundamental\nKo‘lami: O‘rta loyiha\nOylik xarajat: 11.1 mln\nTRL rejasi real","nom":"fundamental"},{"in":"Fishing-filtr\n2\n8\n12\n450","out":"Loyiha: Fishing-filtr\nTuri: Innovatsion\nKo‘lami: Kichik loyiha\nOylik xarajat: 37.5 mln\nDiqqat: TRL o‘sishi juda katta","nom":"big leap"},{"in":"X\n5\n5\n10\n100","out":"Xato: TRL noto‘g‘ri","nom":"no growth"},{"in":"Y\n0\n4\n10\n100","out":"Xato: TRL noto‘g‘ri","nom":"0 TRL"},{"in":"Milliy SOC\n6\n9\n48\n12000","out":"Loyiha: Milliy SOC\nTuri: Innovatsion\nKo‘lami: Yirik loyiha\nOylik xarajat: 250.0 mln\nTRL rejasi real","nom":"large"}]</script>
     <script type="text/plain" class="yechim">
 nom = input()
 t1 = int(input())
@@ -1003,8 +1003,8 @@ else:
   [{"q":"What function does the project charter (charter) perform?","o":["Formally launches the project and gives the manager authority","Is the final financial report","Only counts the team members","Replaces the contract"],"a":0,"e":"The Project Charter is the project's «birth certificate»."},
    {"q":"In the simulator, what happens if we grow the team to do 40 branches in 4 months?","o":["The duration shrinks, but the budget exceeds 600 million","All conditions are met","The cost decreases","The duration does not change"],"a":0,"e":"Conflict of the triple constraint: time ↓ → cost ↑."},
    {"q":"Which TRL range is typical for a fundamental project?","o":["1–3","4–6","7–9","Only 9"],"a":0,"e":"Basic principles and proof of concept."},
-   {"q":"Budget 300 million, duration 14 months. Scope by the conditional rule?","o":["Medium","Small","Yirik","Mikro"],"a":0,"e":"A duration above 12 months — not small."},
-   {"q":"Which document is often required in an applied project, unlike a fundamental one?","o":["A partner enterprise letter and an implementation plan","Annotatsiya","Smeta","A list of performers"],"a":0,"e":"It must be shown where the applied result will be used."}]
+   {"q":"Budget 300 million, duration 14 months. Scope by the conditional rule?","o":["Medium","Small","Large","Micro"],"a":0,"e":"A duration above 12 months — not small."},
+   {"q":"Which document is often required in an applied project, unlike a fundamental one?","o":["A partner enterprise letter and an implementation plan","Annotation","Budget estimate","A list of performers"],"a":0,"e":"It must be shown where the applied result will be used."}]
   </script></div>
 </section>
 
@@ -1375,7 +1375,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

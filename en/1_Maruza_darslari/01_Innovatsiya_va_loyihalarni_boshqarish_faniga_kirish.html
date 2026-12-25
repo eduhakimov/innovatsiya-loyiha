@@ -773,8 +773,8 @@ code{color:var(--accent)}
     function btns(box,arr,key){ arr.forEach(function(n,k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=n; b.addEventListener('click',function(){ if(checked) return; sel[key]=k; Array.prototype.forEach.call(box.querySelectorAll('button'),function(x,j){ x.classList.toggle('on',j===k); }); }); box.appendChild(b); }); }
     btns(w.querySelector('.m01k-tur'),TUR,'tur'); btns(w.querySelector('.m01k-dar'),DAR,'dar');
     var fb=w.querySelector('.m01k-fb');
-    function show(){ var c=C[i]; checked=false; sel={tur:-1,dar:-1}; w.querySelector('.m01k-case').textContent=c.t; w.querySelector('.m01k-n').textContent=(i+1)+' / '+C.length; Array.prototype.forEach.call(w.querySelectorAll('.m01k-row button'),function(x){ x.classList.remove('on'); }); fb.className='m01k-fb'; fb.innerHTML=''; w.querySelector('.m01k-s').textContent='Score:'+ball+' / '+(C.length*2); }
-    w.querySelector('.m01k-chk').addEventListener('click',function(){ if(checked) return; if(sel.tur<0||sel.dar<0){ fb.className='m01k-fb no'; fb.innerHTML='First choose both the type and the degree.'; return; } checked=true; var c=C[i], a=(sel.tur===c.tur?1:0)+(sel.dar===c.dar?1:0); ball+=a; fb.className='m01k-fb '+(a===2?'ok':'no'); fb.innerHTML=(a===2?':ik-ok: Correct!':(a===1?'Partly correct.':':ik-xato: Incorrect.'))+'Answer: <b>'+TUR[c.tur]+'</b>, <b>'+DAR[c.dar]+'</b>. '+c.e; w.querySelector('.m01k-s').textContent='Score:'+ball+' / '+(C.length*2); });
+    function show(){ var c=C[i]; checked=false; sel={tur:-1,dar:-1}; w.querySelector('.m01k-case').textContent=c.t; w.querySelector('.m01k-n').textContent=(i+1)+' / '+C.length; Array.prototype.forEach.call(w.querySelectorAll('.m01k-row button'),function(x){ x.classList.remove('on'); }); fb.className='m01k-fb'; fb.innerHTML=''; w.querySelector('.m01k-s').textContent='Score: '+ball+' / '+(C.length*2); }
+    w.querySelector('.m01k-chk').addEventListener('click',function(){ if(checked) return; if(sel.tur<0||sel.dar<0){ fb.className='m01k-fb no'; fb.innerHTML='First choose both the type and the degree.'; return; } checked=true; var c=C[i], a=(sel.tur===c.tur?1:0)+(sel.dar===c.dar?1:0); ball+=a; fb.className='m01k-fb '+(a===2?'ok':'no'); fb.innerHTML=(a===2?':ik-ok: Correct!':(a===1?'Partly correct.':':ik-xato: Incorrect.'))+'Answer: <b>'+TUR[c.tur]+'</b>, <b>'+DAR[c.dar]+'</b>. '+c.e; w.querySelector('.m01k-s').textContent='Score: '+ball+' / '+(C.length*2); });
     w.querySelector('.m01k-nx').addEventListener('click',function(){ if(i<C.length-1){ i++; show(); } else { fb.className='m01k-fb ok'; fb.innerHTML=':ik-kubok: All cases are finished. Final score: <b>'+ball+' / '+(C.length*2)+'</b>. '+(ball>=13?'Excellent — you know how to classify innovation! <span class="xp">+30 XP</span>':'To start over, refresh the page and re-read the explanations of your mistakes.'); } });
     show();
   })();
@@ -868,7 +868,7 @@ code{color:var(--accent)}
       s+='<line x1="'+X(z)+'" x2="'+X(z)+'" y1="20" y2="212" stroke="#FBBF24" stroke-width="2"/>';
       s+='<circle cx="'+X(z)+'" cy="'+Ys(z)+'" r="5" fill="#A78BFA"/>';
       s+='<line x1="30" x2="610" y1="210" y2="210" stroke="currentColor" stroke-opacity=".4"/>';
-      s+='<text x="36" y="34" font-size="11" fill="#A78BFA">S-curve: total coverage</text><text x="36" y="232" font-size="11" fill="currentColor" opacity=".7">time →</text>';
+      s+='<text x="36" y="34" font-size="11" fill="#A78BFA">S-curve: total adoption</text><text x="36" y="232" font-size="11" fill="currentColor" opacity=".7">time →</text>';
       g.innerHTML=s;
       var cum=cdf(z)*100, cat=K[0][0]; K.forEach(function(k){ if(z>=k[2]&&z<k[3]) cat=k[0]; }); if(z>=3) cat=K[4][0];
       w.querySelector('.m01r-out').textContent='Joining now:'+cat+' · total coverage ≈'+cum.toFixed(1)+'% ('+Math.round(n*cum/100).toLocaleString('ru-RU')+' mijoz)';
@@ -1051,7 +1051,7 @@ code{color:var(--accent)}
     <li>Standards: PMBOK, PRINCE2, Scrum, Kanban, ISO 21502; the Gartner cycle has 5 phases.</li>
   </ol></div>
   <div class="w-match" data-title="Author and idea"><script type="application/json">
-  [["Y. Shumpeter","Creative destruction, new combinations"],["K. Kristensen","Disruptive innovation"],["E. Rojers","Diffusion of innovations, 5 categories"],["G. Chesbro","Open innovation"],["R. Kuper","The Stage-Gate model"],["N. Kondratyev","Long waves in the economy"]]
+  [["J. Schumpeter","Creative destruction, new combinations"],["C. Christensen","Disruptive innovation"],["E. Rogers","Diffusion of innovations, 5 categories"],["H. Chesbrough","Open innovation"],["R. Kuper","The Stage-Gate model"],["N. Kondratiev","Long waves in the economy"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"The Oslo Manual is issued by the OECD and Eurostat.","a":true,"e":"The international basis of innovation statistics."},
@@ -1068,7 +1068,7 @@ code{color:var(--accent)}
   [{"q":"What is the main feature that distinguishes innovation from invention?","o":["It has been put into practice and has created value","It has been patented","It is based on high technology","It was created at a university"],"a":0,"e":"Innovation is an implemented novelty."},
    {"q":"How many types of innovation does the 2005 edition of the Oslo Manual distinguish?","o":["4","2","5","3"],"a":0,"e":"Product, process, marketing, organizational."},
    {"q":"A company began selling its cybersecurity service on a monthly subscription instead of a one-time payment. Which type is this?","o":["Marketing innovation","Process innovation","Radical product innovation","Organizational innovation"],"a":0,"e":"The pricing and selling method changed."},
-   {"q":"Who is the author of the concept of «disruptive innovation»?","o":["K. Kristensen","Y. Shumpeter","E. Rojers","M. Porter"],"a":0,"e":"«The Innovator’s Dilemma», 1997."},
+   {"q":"Who is the author of the concept of «disruptive innovation»?","o":["C. Christensen","J. Schumpeter","E. Rogers","M. Porter"],"a":0,"e":"“The Innovator’s Dilemma”, 1997."},
    {"q":"What does Schumpeter's concept of «creative destruction» mean?","o":["New technologies and companies push out the old ones, using resources more efficiently","The closure of enterprises during a crisis","The cancellation of patents","A policy of reducing the number of workers"],"a":0,"e":"Innovation as the engine of economic growth."},
    {"q":"What is the share of «early adopters» in Rogers' model?","o":["13,5%","2,5%","34%","16%"],"a":0,"e":"2,5 / 13,5 / 34 / 34 / 16."},
    {"q":"Which of the following is operations rather than a project?","o":["A SOC analyst's daily incident on-call duty","Implementing a SIEM system","Developing a new payment app","Preparing for ISO/IEC 27001 certification"],"a":0,"e":"Daily on-call duty is repetitive and ongoing."},
@@ -1448,7 +1448,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

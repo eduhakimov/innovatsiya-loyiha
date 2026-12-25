@@ -735,7 +735,7 @@ code{color:var(--accent)}
       #a07-byd .a07b-r.no{display:block;background:rgba(251,113,133,.1);border:1px solid var(--bad)}
     </style>
     <h4 style="margin-top:0">:ik-tanga: Планировщик бюджета · Smeta_DLP_v0.3 (млн сумов)</h4>
-    <div class="a07b-w"><table><thead><tr><th>WBS / статья</th><th>Тип</th><th>Количество</th><th>Цена</th><th>Сумма</th></tr></thead><tbody class="a07b-tb"></tbody></table></div>
+    <div class="a07b-w"><table><thead><tr><th>WBS / статья</th><th>Тип</th><th>Количество</th><th>Стоимость</th><th>Сумма</th></tr></thead><tbody class="a07b-tb"></tbody></table></div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;align-items:center">
       <label>Резерв на непредвиденные расходы, % <input class="a07b-z" type="number" step="0.5" value="10"></label>
       <label>Управленческий резерв, % <input class="a07b-m" type="number" step="0.5" value="5"></label>
@@ -813,7 +813,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a07-rsk'); if(!w) return;
-    var S=['избежание','передача','kamaytirish','принятие'];
+    var S=['избежание','передача','kamaytirish','принять'];
     var R=[
       {id:'R1',t:'Цена лицензии указана в долларах; из-за изменения курса вероятность того, что смета вырастет на 5%, — около 60%.',p:4,i:3,s:[1,2],e:'4 × 3 = 12, высокий. Зафиксировать цену в сумах (передача через договор) или валютный резерв (снижение).'},
       {id:'R2',t:'Уход главного инженера интегратора из проекта — вероятность 20%, при этом задержка 3 недели.',p:2,i:3,s:[2],e:'2 × 3 = 6, средний. Резервный инженер в договоре и требование документировать знания — снижение.'},
@@ -857,7 +857,7 @@ print(f"NPV = {npv:.2f} mln so‘m")
   <p class="lead-p">От лёгких заданий к сложным. В заданиях на Python пишите <code>input()</code> без текста приглашения и оформляйте вывод как в образце — кнопка <b>Проверка</b> проверяет несколькими тестами.</p>
 
   <div class="w-match" data-title="1. Документ и этап проекта"><script type="application/json">
-  [["Biznes-keys","Tashabbus"],["Реестр рисков","Rejalashtirish"],["Протокол встречи","Ijro"],["Запрос на изменение","Мониторинг и контроль"],["Извлечённые уроки","Завершение"],["Устав проекта","Инициация (официальный старт)"]]
+  [["Бизнес-кейс","Инициатива"],["Реестр рисков","Планирование"],["Протокол встречи","Исполнение"],["Запрос на изменение","Мониторинг и контроль"],["Извлечённые уроки","Завершение"],["Устав проекта","Инициация (официальный старт)"]]
   </script></div>
 
   <div class="w-order" data-title="2. Порядок управления изменениями" data-desc="Спонсор попросил добавить в DLP ещё 300 рабочих мест. Расставьте шаги в правильном порядке."><script type="application/json">
@@ -870,7 +870,7 @@ import math
 n = int(input())
 # har bir ish uchun O, M, P ni o‘qing
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n2 4 6\n3 5 13\n1 2 3","out":"Jami: 12.0\nSigma: 1.83","nom":"3 ta ish"},{"in":"2\n5 8 17\n2 3 4","out":"Jami: 12.0\nSigma: 2.03","nom":"2 ta ish"},{"in":"4\n1 1 1\n2 3 10\n4 6 8\n3 3 9","out":"Jami: 15.0\nSigma: 1.80","nom":"4 ta ish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n2 4 6\n3 5 13\n1 2 3","out":"Jami: 12.0\nSigma: 1.83","nom":"3 работы"},{"in":"2\n5 8 17\n2 3 4","out":"Jami: 12.0\nSigma: 2.03","nom":"2 работы"},{"in":"4\n1 1 1\n2 3 10\n4 6 8\n3 3 9","out":"Jami: 15.0\nSigma: 1.80","nom":"4 работы"}]</script>
   <script type="text/plain" class="yechim">
 import math
 n = int(input())
@@ -891,7 +891,7 @@ r = float(input()) / 100
 cf = list(map(float, input().split()))
 # NPV ni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"NPV: 129.86\nQaror: qabul","nom":"SOC"},{"in":"1000\n15\n300 300 300","out":"NPV: -315.03\nQaror: rad","nom":"3 yil"},{"in":"800\n30\n-150 100 400 700 1000","out":"NPV: -159.73\nQaror: rad","nom":"startap, 30%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"NPV: 129.86\nQaror: qabul","nom":"SOC"},{"in":"1000\n15\n300 300 300","out":"NPV: -315.03\nQaror: rad","nom":"3 года"},{"in":"800\n30\n-150 100 400 700 1000","out":"NPV: -159.73\nQaror: rad","nom":"стартап, 30%"}]</script>
   <script type="text/plain" class="yechim">
 I0 = float(input())
 r = float(input()) / 100
@@ -909,7 +909,7 @@ I0 = float(input())
 r = float(input()) / 100
 cf = list(map(float, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"Qoplash: 3.55 yil","nom":"SOC"},{"in":"1000\n15\n300 300 300","out":"Qoplanmaydi","nom":"yetmaydi"},{"in":"500\n10\n200 200 200","out":"Qoplanmaydi","nom":"chegarada"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"Qoplash: 3.55 yil","nom":"SOC"},{"in":"1000\n15\n300 300 300","out":"Qoplanmaydi","nom":"не хватает"},{"in":"500\n10\n200 200 200","out":"Qoplanmaydi","nom":"на границе"}]</script>
   <script type="text/plain" class="yechim">
 I0 = float(input())
 r = float(input()) / 100
@@ -940,7 +940,7 @@ else:
 av = float(input())
 ef = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2000\n0.15\n0.6\n0.1\n100","out":"ALE oldin: 180.0\nALE keyin: 30.0\nROSI: 50.0%","nom":"DLP"},{"in":"500\n0.4\n2\n0.5\n120","out":"ALE oldin: 400.0\nALE keyin: 100.0\nROSI: 150.0%","nom":"phishing"},{"in":"1000\n0.05\n1\n0.8\n50","out":"ALE oldin: 50.0\nALE keyin: 40.0\nROSI: -80.0%","nom":"foydasiz chora"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2000\n0.15\n0.6\n0.1\n100","out":"ALE oldin: 180.0\nALE keyin: 30.0\nROSI: 50.0%","nom":"DLP"},{"in":"500\n0.4\n2\n0.5\n120","out":"ALE oldin: 400.0\nALE keyin: 100.0\nROSI: 150.0%","nom":"phishing"},{"in":"1000\n0.05\n1\n0.8\n50","out":"ALE oldin: 50.0\nALE keyin: 40.0\nROSI: -80.0%","nom":"бесполезная мера"}]</script>
   <script type="text/plain" class="yechim">
 av = float(input())
 ef = float(input())
@@ -998,7 +998,7 @@ capex = 0
 opex = 0
 # moddalarni o‘qing, so‘ng oxirgi qatorni
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\nCAPEX 450\nCAPEX 120\nCAPEX 150\nOPEX 70\nOPEX 60\nOPEX 120\n10 5 1000","out":"CAPEX: 720.0\nOPEX: 250.0\nBazaviy reja: 1067.0\nByudjet: 1120.4\nHolat: limitdan 120.4 mln oshdi","nom":"DLP v0.3"},{"in":"3\nCAPEX 300\nOPEX 200\nOPEX 100\n8 3 700","out":"CAPEX: 300.0\nOPEX: 300.0\nBazaviy reja: 648.0\nByudjet: 667.4\nHolat: limitga sig‘adi","nom":"kichik loyiha"},{"in":"2\nCAPEX 100\nOPEX 50\n0 0 150","out":"CAPEX: 100.0\nOPEX: 50.0\nBazaviy reja: 150.0\nByudjet: 150.0\nHolat: limitga sig‘adi","nom":"aniq chegarada"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\nCAPEX 450\nCAPEX 120\nCAPEX 150\nOPEX 70\nOPEX 60\nOPEX 120\n10 5 1000","out":"CAPEX: 720.0\nOPEX: 250.0\nBazaviy reja: 1067.0\nByudjet: 1120.4\nHolat: limitdan 120.4 mln oshdi","nom":"DLP v0.3"},{"in":"3\nCAPEX 300\nOPEX 200\nOPEX 100\n8 3 700","out":"CAPEX: 300.0\nOPEX: 300.0\nBazaviy reja: 648.0\nByudjet: 667.4\nHolat: limitga sig‘adi","nom":"небольшой проект"},{"in":"2\nCAPEX 100\nOPEX 50\n0 0 150","out":"CAPEX: 100.0\nOPEX: 50.0\nBazaviy reja: 150.0\nByudjet: 150.0\nHolat: limitga sig‘adi","nom":"точно на границе"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 capex = 0
@@ -1028,7 +1028,7 @@ else:
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Что требует правило 100% в WBS?","o":["Чтобы нижние элементы охватывали ровно 100% работы вышестоящего элемента","Чтобы ни одна работа не превышала 100 часов","Чтобы 100% бюджета составляли CAPEX","Чтобы все работы выполнялись параллельно"],"a":0,"e":"Ни лишней, ни недостающей работы."},
-   {"q":"Вероятность 4, влияние 3. Какая зона риска по шкале занятия?","o":["Высокая (12)","Средняя (7)","Низкая (4)","Рассчитать нельзя"],"a":0,"e":"4 × 3 = 12 ≥ 10."},
+   {"q":"Вероятность 4, влияние 3. Какая зона риска по шкале занятия?","o":["Высокий (12)","Средняя (7)","Низкая (4)","Рассчитать нельзя"],"a":0,"e":"4 × 3 = 12 ≥ 10."},
    {"q":"Пакеты работ 800, резерв на непредвиденные расходы 10%, управленческий резерв 5%. Бюджет?","o":["924","920","880","840"],"a":0,"e":"800 × 1,1 = 880; 880 × 1,05 = 924."},
    {"q":"SLE = 200, ARO снизилось с 0,5 до 0,1, стоимость меры 40. ROSI?","o":["100%","200%","50%","−20%"],"a":0,"e":"(100 − 20 − 40) / 40 = 1 = 100%."},
    {"q":"После утверждения сметы спонсор попросил дополнительный модуль. Первый шаг?","o":["Оформить запрос на изменение и проанализировать его влияние","Сразу добавить модуль","Отказать","Тихо оплатить из резерва"],"a":0,"e":"Управление изменениями."}]
@@ -1402,7 +1402,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

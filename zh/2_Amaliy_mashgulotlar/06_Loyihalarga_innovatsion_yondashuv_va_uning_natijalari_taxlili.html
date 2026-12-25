@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/innovatsiya-loyiha/2_Amaliy_mashgulotlar/06_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/innovatsiya-loyiha/en/2_Amaliy_mashgulotlar/06_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/innovatsiya-loyiha/ru/2_Amaliy_mashgulotlar/06_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/innovatsiya-loyiha/zh/2_Amaliy_mashgulotlar/06_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/innovatsiya-loyiha/2_Amaliy_mashgulotlar/06_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html">
 </head>
 <body data-prog="ilb">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "ilb", "title": "项目的创新方法及其成果分析", "lead": "某银行在两家分行试用了基于人工智能的反钓鱼邮件过滤器。现在管理委员会问：“有成效吗？是推广到全行、调整方法，还是叫停？”今天你将学会<b>用数字</b>回答这个问题：确定项目类型和实施方法，对备选方案做加权评估，并通过成效百分比、ROI、投资回收期和 A/B 对比分析试点结果。", "duration": "2 个学时（80 分钟）", "goals": ["确定创新项目的类型和斯泰西区域，并论证所选方法", "用加权评分法比较备选方案并计算出获胜者", "为试点设定baseline、成功标准和“防护”（guard）指标", "计算效果百分比、ROI、简单回收期和A/B提升率", "根据试点结果论证扩大推广、转向（pivot）或终止的决定", "把计算过程自动化为Python程序"], "plan": ["项目的创新方法及其成果分析"], "file": "06_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "ilb", "title": "项目的创新方法及其成果分析", "lead": "某银行在两家分行试用了基于人工智能的反钓鱼邮件过滤器。现在管理委员会问：“有成效吗？是推广到全行、调整方法，还是叫停？”今天你将学会<b>用数字</b>回答这个问题：确定项目类型和实施方法，对备选方案做加权评估，并通过成效百分比、ROI、投资回收期和 A/B 对比分析试点结果。", "duration": "2课时（80分钟）", "goals": ["确定创新项目的类型和斯泰西区域，并论证所选方法", "用加权评分法比较备选方案并计算出获胜者", "为试点设定baseline、成功标准和“防护”（guard）指标", "计算效果百分比、ROI、简单回收期和A/B提升率", "根据试点结果论证扩大推广、转向（pivot）或终止的决定", "把计算过程自动化为Python程序"], "plan": ["项目的创新方法及其成果分析"], "file": "06_Loyihalarga_innovatsion_yondashuv_va_uning_natijalari_taxlili.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">IL</span><span>创新与项目管理</span></a>
@@ -773,7 +773,7 @@ code{color:var(--accent)}
 
   <h3>检验练习：先预测，再验证</h3>
   <div class="w-trials" data-title="先预测"><script type="application/json">
-  [{"t":"大量误拦截","task":"<p>在模拟器中选择“大量误拦截”场景。</p>","predict":{"q":"效果为67%（标准60%）。建议会是什么？","o":["Masshtablash","Pivot","终止","没有任何建议"],"a":1},"result":"Pivot","why":"防护指标（5.5% > 2%）被突破：客户的邮件正在被拦截。这种情况下推广会给银行带来损害——必须先调优。","more":"通常选择一个主要指标和1–3个防护指标。"},
+  [{"t":"大量误拦截","task":"<p>在模拟器中选择“大量误拦截”场景。</p>","predict":{"q":"效果为67%（标准60%）。建议会是什么？","o":["扩展性","Pivot","终止","没有任何建议"],"a":1},"result":"Pivot","why":"防护指标（5.5% > 2%）被突破：客户的邮件正在被拦截。这种情况下推广会给银行带来损害——必须先调优。","more":"通常选择一个主要指标和1–3个防护指标。"},
    {"t":"效果不佳","task":"<p>选择“效果不佳”场景。</p>","predict":{"q":"效果是多少，决策是什么？","o":["16.7% —— 终止","83% —— 扩大推广","16.7% —— 扩大推广","50% —— 转向"],"a":0},"result":"16.7% —— 终止；ROI −70%","why":"(18 − 15) / 18 ≈ 16.7% —— 连标准（60%）的一半都不到；每月节省很少，投资在12个月内无法收回。","more":"如果终止得早并总结了经验，那就不是失败。它节省了资源。"},
    {"t":"“越大越好”的指标","task":"<p>选择“检出率（越大越好）”场景，然后把指标类型改为“越小越好”。</p>","predict":{"q":"如果类型选错会怎样？","o":["结果不变","效果变为负数，决策变成“终止”","ROI发生变化","模拟器报错"],"a":1},"result":"效果 −70%，建议——终止","why":"检出的攻击增多是好事；如果公式方向选错，成功就会变成“失败”。","more":"请在文档中为每个指标明确写出方向（越小越好/越大越好）。"}]
   </script></div>
@@ -784,8 +784,8 @@ code{color:var(--accent)}
   <p class="lead-p">8道题：分析与计算。Python题中请不带提示文字地写 <code>input()</code>；输出要与示例完全一致。</p>
 
   <div class="w-quiz" data-title="1. 项目类型与方法"><script type="application/json">
-  [{"q":"一家电信运营商正在试验用机器学习检测DDoS攻击的想法；哪些特征有效尚不清楚。斯泰西区域是？","o":["Kompleks","简单","Xaotik","不复杂，简单"],"a":0,"e":"技术不明确，需求相对明确——复杂；需要试点和迭代。"},
-   {"q":"某银行正在把所有分行的杀毒软件升级到新版本。按新颖程度，这是哪类项目？","o":["传统（重复性）/ 现代化改造","颠覆性创新","Fundamental","Startap"],"a":0,"e":"技术熟悉，工作重复。"},
+  [{"q":"一家电信运营商正在试验用机器学习检测DDoS攻击的想法；哪些特征有效尚不清楚。斯泰西区域是？","o":["复杂","简单","混乱","不复杂，简单"],"a":0,"e":"技术不明确，需求相对明确——复杂；需要试点和迭代。"},
+   {"q":"某银行正在把所有分行的杀毒软件升级到新版本。按新颖程度，这是哪类项目？","o":["传统（重复性）/ 现代化改造","颠覆性创新","Fundamental","初创"],"a":0,"e":"技术熟悉，工作重复。"},
    {"q":"与创业公司的联合试点属于哪种创新渠道？","o":["入向开放式创新（inbound）","出向开放式创新（outbound）","封闭式创新","内部研发"],"a":0,"e":"外部技术被引入组织。"}]
   </script></div>
 
@@ -800,7 +800,7 @@ y = float(input())
 tur = input()
 # samarani hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"72\n6\nkam","out":"Samara: 91.7%","nom":"MTTD 72 → 6"},{"in":"50\n15\nkam","out":"Samara: 70.0%"},{"in":"20\n30\nko‘p","out":"Samara: 50.0%","nom":"ko‘p yaxshi"},{"in":"40\n50\nkam","out":"Samara: -25.0%","nom":"yomonlashuv"},{"in":"0\n5\nkam","out":"Baseline 0 bo‘lishi mumkin emas","nom":"B = 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"72\n6\nkam","out":"Samara: 91.7%","nom":"MTTD 72 → 6"},{"in":"50\n15\nkam","out":"Samara: 70.0%"},{"in":"20\n30\nko‘p","out":"Samara: 50.0%","nom":"好很多"},{"in":"40\n50\nkam","out":"Samara: -25.0%","nom":"yomonlashuv"},{"in":"0\n5\nkam","out":"Baseline 0 bo‘lishi mumkin emas","nom":"B = 0"}]</script>
   <script type="text/plain" class="yechim">
 b = float(input())
 y = float(input())
@@ -822,7 +822,7 @@ inv = float(input())
 oylik = float(input())
 oy = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"200\n20\n13","out":"ROI: 30.0%\nOqlanish: 10 oy"},{"in":"100\n30\n12","out":"ROI: 260.0%\nOqlanish: 4 oy"},{"in":"150\n0\n12","out":"ROI: -100.0%\nOqlanish: yo‘q","nom":"tejash yo‘q"},{"in":"90\n10\n6","out":"ROI: -33.3%\nOqlanish: 9 oy","nom":"davrda oqlanmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"200\n20\n13","out":"ROI: 30.0%\nOqlanish: 10 oy"},{"in":"100\n30\n12","out":"ROI: 260.0%\nOqlanish: 4 oy"},{"in":"150\n0\n12","out":"ROI: -100.0%\nOqlanish: yo‘q","nom":"没有节省"},{"in":"90\n10\n6","out":"ROI: -33.3%\nOqlanish: 9 oy","nom":"期内无法收回成本"}]</script>
   <script type="text/plain" class="yechim">
 import math
 inv = float(input())
@@ -842,7 +842,7 @@ else:
 vaznlar = [int(x) for x in input().split()]
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"30 20 50\n3\nTijorat;1;4;5\nOchiq;5;2;5\nMSSP;3;5;1","out":"Tijorat: 3.60\nOchiq: 4.40\nMSSP: 2.40\nG‘olib: Ochiq"},{"in":"1 1\n2\nA;3;5\nB;5;2","out":"A: 4.00\nB: 3.50\nG‘olib: A"},{"in":"1 1\n2\nX;4;4\nY;5;3","out":"X: 4.00\nY: 4.00\nG‘olib: X","nom":"tenglik"}]</script>
+  <script type="application/json" class="testlar">[{"in":"30 20 50\n3\nTijorat;1;4;5\nOchiq;5;2;5\nMSSP;3;5;1","out":"Tijorat: 3.60\nOchiq: 4.40\nMSSP: 2.40\nG‘olib: Ochiq"},{"in":"1 1\n2\nA;3;5\nB;5;2","out":"A: 4.00\nB: 3.50\nG‘olib: A"},{"in":"1 1\n2\nX;4;4\nY;5;3","out":"X: 4.00\nY: 4.00\nG‘olib: X","nom":"相等"}]</script>
   <script type="text/plain" class="yechim">
 vaznlar = [int(x) for x in input().split()]
 k = int(input())
@@ -866,7 +866,7 @@ ka = int(input())
 nb = int(input())
 kb = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n30","out":"A: 2.0%\nB: 3.0%\nLift: 50.0%"},{"in":"500\n50\n400\n30","out":"A: 10.0%\nB: 7.5%\nLift: -25.0%","nom":"B yaxshiroq (kam bosish)"},{"in":"200\n0\n200\n5","out":"A: 0.0%\nB: 2.5%\nLift: aniqlab bo‘lmaydi","nom":"pA = 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n20\n1000\n30","out":"A: 2.0%\nB: 3.0%\nLift: 50.0%"},{"in":"500\n50\n400\n30","out":"A: 10.0%\nB: 7.5%\nLift: -25.0%","nom":"B 更好（点击更少）"},{"in":"200\n0\n200\n5","out":"A: 0.0%\nB: 2.5%\nLift: aniqlab bo‘lmaydi","nom":"pA = 0"}]</script>
   <script type="text/plain" class="yechim">
 na = int(input())
 ka = int(input())
@@ -949,7 +949,7 @@ himoya = float(input())
 chegara = float(input())
 # hisob-kitob va qaror
     </script>
-    <script type="application/json" class="testlar">[{"in":"18 20 17 19\n6 5 4 5\n60\n1.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: masshtablash","nom":"muvaffaqiyat"},{"in":"18 20 17 19\n6 5 4 5\n60\n3.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: pivot","nom":"himoya buzilgan"},{"in":"10 10 10 10\n8 9 8 9\n60\n1\n2","out":"Baseline: 10.0\nPilot: 8.5\nSamara: 15.0%\nQaror: to‘xtatish","nom":"zaif natija"},{"in":"12 12 12 12\n7 8 7 8\n60\n1\n2","out":"Baseline: 12.0\nPilot: 7.5\nSamara: 37.5%\nQaror: pivot","nom":"yarim natija"}]</script>
+    <script type="application/json" class="testlar">[{"in":"18 20 17 19\n6 5 4 5\n60\n1.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: masshtablash","nom":"成功"},{"in":"18 20 17 19\n6 5 4 5\n60\n3.5\n2","out":"Baseline: 18.5\nPilot: 5.0\nSamara: 73.0%\nQaror: pivot","nom":"防护被破坏"},{"in":"10 10 10 10\n8 9 8 9\n60\n1\n2","out":"Baseline: 10.0\nPilot: 8.5\nSamara: 15.0%\nQaror: to‘xtatish","nom":"结果较弱"},{"in":"12 12 12 12\n7 8 7 8\n60\n1\n2","out":"Baseline: 12.0\nPilot: 7.5\nSamara: 37.5%\nQaror: pivot","nom":"结果减半"}]</script>
     <script type="text/plain" class="yechim">
 baseline = [int(x) for x in input().split()]
 pilot = [int(x) for x in input().split()]
@@ -979,7 +979,7 @@ print("Qaror:", qaror)
   [{"q":"攻击检测时间从40小时缩短到10小时。效果是多少？","o":["75%","30%","400%","25%"],"a":0,"e":"(40 − 10) / 40 = 0,75."},
    {"q":"投资1.2亿，每月节省1500万。简单回收期是多少？","o":["8 oy","15 oy","12 oy","1.8个月"],"a":0,"e":"120 / 15 = 8."},
    {"q":"占比从4%上升到5%。提升率是多少？","o":["25%","1%","20%","5%"],"a":0,"e":"(5 − 4) / 4 = 0.25；绝对增长为1个百分点。"},
-   {"q":"效果高于标准，但防护指标被突破。按决策规则怎么办？","o":["Pivot","Masshtablash","终止","修改标准"],"a":0,"e":"需要先调优方案，或换一种方式引入。"},
+   {"q":"效果高于标准，但防护指标被突破。按决策规则怎么办？","o":["Pivot","扩展性","终止","修改标准"],"a":0,"e":"需要先调优方案，或换一种方式引入。"},
    {"q":"下面哪项必须在试点之前写下？","o":["成功标准和防护指标","最终ROI","董事会决议","结果图表"],"a":0,"e":"没有事先写好的标准，就无法进行客观分析。"}]
   </script></div>
 </section>
@@ -1200,7 +1200,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1214,7 +1214,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1346,7 +1346,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

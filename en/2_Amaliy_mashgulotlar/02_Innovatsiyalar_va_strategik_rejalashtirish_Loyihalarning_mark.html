@@ -649,11 +649,11 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"SWOT-doska","d":"Four quadrants: S (strengths) and W (weaknesses) are internal; O (opportunities) and T (threats) are external factors. Every factor must be based on facts."},
+   {"t":"SWOT board","d":"Four quadrants: S (strengths) and W (weaknesses) are internal; O (opportunities) and T (threats) are external factors. Every factor must be based on facts."},
    {"t":"ARPA / ARPU","d":"The average annual (or monthly) revenue brought in by one customer (account) or user. The main multiplier in a market size calculation."},
    {"t":"Top-down","d":"Calculating market size by starting from overall statistics and splitting it into shares: “the whole market × shares”."},
    {"t":"Bottom-up","d":"Calculating market size by building it up from the number of customers × price. Usually more convincing for investors."},
-   {"t":"Segmentatsiya","d":"Dividing the market into groups of customers with similar needs, behavior or characteristics: industry, company size, region, IT maturity."},
+   {"t":"Segmentation","d":"Dividing the market into groups of customers with similar needs, behavior or characteristics: industry, company size, region, IT maturity."},
    {"t":"Competitor matrix","d":"A table that compares your product and your competitors on the same criteria (price, features, support…)."},
    {"t":"Sales funnel","d":"The stages from a potential customer (lead) to a real customer. Conversion is the share of those who move on to the next stage."},
    {"t":"Value proposition","d":"Saying in one sentence why a customer should choose you in particular: which pain you solve, how, and why better than others."}
@@ -747,12 +747,12 @@ code{color:var(--accent)}
 
   <h3>Independent tasks (strategy part)</h3>
   <div class="w-match" data-title="1. PESTEL: factor type for SafeDoc"><script type="application/json">
-  [["Developing the digital economy has been declared a state priority","Siyosiy"],["Banks’ IT budgets have been cut","Iqtisodiy"],["Customers have become more sensitive to data leaks","Social"],["AI models for classifying documents have become cheaper","Texnologik"],["Requirements for the energy consumption of servers have tightened","Ekologik"],["The requirement to store personal databases within the country","Huquqiy"]]
+  [["Developing the digital economy has been declared a state priority","Political"],["Banks’ IT budgets have been cut","Economic"],["Customers have become more sensitive to data leaks","Social"],["AI models for classifying documents have become cheaper","Technological"],["Requirements for the energy consumption of servers have tightened","Environmental"],["The requirement to store personal databases within the country","Legal"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Strategic choice for SafeDoc"><script type="application/json">
-  [{"q":"SafeDoc now wants to sell its existing bank customers an anti-phishing training module for employees as well. According to Ansoff, what is this?","o":["Product development","Market development","Diversifikatsiya","Market penetration"],"a":0,"e":"The customers are the same, the product is new."},
-   {"q":"SafeDoc also offers its DLP system to insurance companies and microfinance organizations.","o":["Market development","Product development","Diversifikatsiya","Market penetration"],"a":0,"e":"The product is the same, the segment is new."},
+  [{"q":"SafeDoc now wants to sell its existing bank customers an anti-phishing training module for employees as well. According to Ansoff, what is this?","o":["Product development","Market development","Diversification","Market penetration"],"a":0,"e":"The customers are the same, the product is new."},
+   {"q":"SafeDoc also offers its DLP system to insurance companies and microfinance organizations.","o":["Market development","Product development","Diversification","Market penetration"],"a":0,"e":"The product is the same, the segment is new."},
    {"q":"According to Porter, which strategy is competition based on “fit with the local language and legislation”?","o":["Differentiation (or focus on the financial sector)","Cost leadership","Traditional strategy","Imitation strategy"],"a":0,"e":"Unique value — localization."},
    {"q":"If a global vendor releases a cheaper package, which of Porter’s forces gets stronger?","o":["Rivalry among competitors","Bargaining power of suppliers","Bargaining power of buyers","Substitutes"],"a":0,"e":"Competition within the same product category."}]
   </script></div>
@@ -814,7 +814,7 @@ code{color:var(--accent)}
       var R=118, r2=Math.max(4,R*Math.sqrt(S/T)), r3=Math.max(3,R*Math.sqrt(O/T));
       g('.a02t-g').innerHTML='<circle cx="150" cy="130" r="'+R+'" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA"/><circle cx="150" cy="'+(248-r2-2)+'" r="'+r2.toFixed(1)+'" fill="#A78BFA" fill-opacity=".28" stroke="#A78BFA"/><circle cx="150" cy="'+(248-r3-4)+'" r="'+r3.toFixed(1)+'" fill="#FBBF24" fill-opacity=".7" stroke="#FBBF24"/><text x="150" y="34" text-anchor="middle" font-size="13" fill="currentColor">TAM</text><text x="150" y="'+(248-2*r2+16).toFixed(0)+'" text-anchor="middle" font-size="12" fill="currentColor">SAM</text>';
       var msg='SOM: '+mij.toLocaleString('ru-RU')+' customers. The area of the circles is proportional to the market size.';
-      if(u>10) msg+=' <b style="color:var(--warn)">Warning:</b> for a new startup, capturing more than 10% of SAM within a few years is very optimistic — an investor will question this assumption.';
+      if(u>10) msg+=' <b style="color:var(--warn)">Warning:</b> capturing more than 10% of the SAM within a few years is very optimistic for a new startup — an investor will question this assumption.';
       if(O>=20&&u<=10&&s<=50) msg+=' :ik-ok: Mission accomplished: SOM ≥ 20 billion soum and the assumptions are within a realistic range (share ≤ 10%, segment ≤ 50%). <span class="xp">+20 XP</span>';
       else msg+=' <i>Mission: bring SOM to at least 20 billion soum without letting the share exceed 10% or the segment exceed 50% — which parameter has the strongest effect?</i>';
       g('.a02t-m').innerHTML=msg;
@@ -839,7 +839,7 @@ arpa = float(input())
 s = int(input())
 u = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"50000\n24\n30\n5","out":"TAM: 1200.0 mlrd so‘m\nSAM: 360.0 mlrd so‘m\nSOM: 18.0 mlrd so‘m"},{"in":"12000\n7.5\n40\n8","out":"TAM: 90.0 mlrd so‘m\nSAM: 36.0 mlrd so‘m\nSOM: 2.9 mlrd so‘m","nom":"kasr ARPA"},{"in":"3000\n60\n100\n10","out":"TAM: 180.0 mlrd so‘m\nSAM: 180.0 mlrd so‘m\nSOM: 18.0 mlrd so‘m","nom":"segment 100%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"50000\n24\n30\n5","out":"TAM: 1200.0 mlrd so‘m\nSAM: 360.0 mlrd so‘m\nSOM: 18.0 mlrd so‘m"},{"in":"12000\n7.5\n40\n8","out":"TAM: 90.0 mlrd so‘m\nSAM: 36.0 mlrd so‘m\nSOM: 2.9 mlrd so‘m","nom":"fractional ARPA"},{"in":"3000\n60\n100\n10","out":"TAM: 180.0 mlrd so‘m\nSAM: 180.0 mlrd so‘m\nSOM: 18.0 mlrd so‘m","nom":"segment 100%"}]</script>
   <script type="text/plain" class="yechim">
 N = int(input())
 arpa = float(input())
@@ -854,7 +854,7 @@ print(f"SOM: {som:.1f} mlrd so‘m")
   </script></div>
 
   <div class="w-match" data-title="5. Segmentation criterion and example"><script type="application/json">
-  [["Geografik","Organizations in the city of Tashkent and regional centers"],["Firmographic (industry)","Banks, insurance and microfinance organizations"],["Firmographic (size)","Companies with more than 250 employees"],["Technological maturity","Organizations that have their own SOC or security department"],["Xulq-atvor","Those that suffered an incident in the last year and are looking for a solution"],["Regulatory pressure","Those that process large databases of personal data"]]
+  [["Geographic","Organizations in the city of Tashkent and regional centers"],["Firmographic (industry)","Banks, insurance and microfinance organizations"],["Firmographic (size)","Companies with more than 250 employees"],["Technological maturity","Organizations that have their own SOC or security department"],["Behavioural","Those that suffered an incident in the last year and are looking for a solution"],["Regulatory pressure","Those that process large databases of personal data"]]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="6. Competitor matrix" data-desc="Three lines, each with: «nom narx funksiya qollab integratsiya» (name price features support integration) — the name has no spaces, ratings are 1–5 (integers). Weights: 30, 25, 25, 20 (%). For each product print «nom: X.XX» (name: X.XX) (score = Σ weight·rating / 100) in the order entered, and at the end «Yetakchi: nom» (Leader: name) (in a tie — the first one)." data-stdin="SafeDoc 5 3 5 3\nGlobalDLP 2 5 3 4\nOpenSource 5 2 1 2">
@@ -863,7 +863,7 @@ natija = []
 for _ in range(3):
     qism = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"SafeDoc 5 3 5 3\nGlobalDLP 2 5 3 4\nOpenSource 5 2 1 2","out":"SafeDoc: 4.10\nGlobalDLP: 3.40\nOpenSource: 2.65\nYetakchi: SafeDoc"},{"in":"A 3 3 3 3\nB 2 4 4 2\nC 4 2 2 4","out":"A: 3.00\nB: 3.00\nC: 3.00\nYetakchi: A","nom":"teng ball"},{"in":"X 1 1 1 1\nY 1 5 5 5\nZ 5 1 1 1","out":"X: 1.00\nY: 3.80\nZ: 2.20\nYetakchi: Y"}]</script>
+  <script type="application/json" class="testlar">[{"in":"SafeDoc 5 3 5 3\nGlobalDLP 2 5 3 4\nOpenSource 5 2 1 2","out":"SafeDoc: 4.10\nGlobalDLP: 3.40\nOpenSource: 2.65\nYetakchi: SafeDoc"},{"in":"A 3 3 3 3\nB 2 4 4 2\nC 4 2 2 4","out":"A: 3.00\nB: 3.00\nC: 3.00\nYetakchi: A","nom":"equal score"},{"in":"X 1 1 1 1\nY 1 5 5 5\nZ 5 1 1 1","out":"X: 1.00\nY: 3.80\nZ: 2.20\nYetakchi: Y"}]</script>
   <script type="text/plain" class="yechim">
 vaznlar = [30, 25, 25, 20]
 natija = []
@@ -883,7 +883,7 @@ print("Yetakchi:", eng[0])
 
   <div class="w-quiz" data-title="7. Top-down or bottom-up?"><script type="application/json">
   [{"q":"“There are 3,000 schools in the country, and each pays 6 million soum a year for a DNS filter” — which method?","o":["Bottom-up","Top-down","Neither","Competitor matrix"],"a":0,"e":"Number of customers × price."},
-   {"q":"“According to the report, the regional cybersecurity market is X dollars, and 2% of it will be ours” — which method?","o":["Top-down","Bottom-up","Voronka","SWOT"],"a":0,"e":"Taking a share from the overall market."},
+   {"q":"“According to the report, the regional cybersecurity market is X dollars, and 2% of it will be ours” — which method?","o":["Top-down","Bottom-up","Funnel","SWOT"],"a":0,"e":"Taking a share from the overall market."},
    {"q":"Which method is usually more convincing for an investor, and why?","o":["Bottom-up — customers, price and channel are clearly visible","Top-down — the number comes out bigger","Both are the same","Neither, only intuition"],"a":0,"e":"Every multiplier can be checked."},
    {"q":"The two methods gave results that differ by a factor of 5. What is the right move?","o":["Review the assumptions and find the reason for the difference","Put the bigger one on the slide","Hide the smaller one","Take the average and leave it unexplained"],"a":0,"e":"Two methods are a tool for cross-checking (triangulation)."}]
   </script></div>
@@ -931,7 +931,7 @@ Y = int(input())
 k = int(input())
 # hisoblang
     </script>
-    <script type="application/json" class="testlar">[{"in":"50000\n24\n30\n5\n3\n5","out":"TAM: 1200000 mln so‘m\nSAM: 360000 mln so‘m\nSOM: 18000 mln so‘m\nSOM mijozlari: 750\nYiliga yangi mijozlar: 250\nYiliga lidlar: 5000","nom":"SafeDoc"},{"in":"3000\n6\n60\n15\n4\n8","out":"TAM: 18000 mln so‘m\nSAM: 10800 mln so‘m\nSOM: 1620 mln so‘m\nSOM mijozlari: 270\nYiliga yangi mijozlar: 68\nYiliga lidlar: 850","nom":"maktablar uchun DNS-filtr"},{"in":"777\n100\n33\n7\n2\n3","out":"TAM: 77700 mln so‘m\nSAM: 25600 mln so‘m\nSOM: 1700 mln so‘m\nSOM mijozlari: 17\nYiliga yangi mijozlar: 9\nYiliga lidlar: 300","nom":"butun bo‘lish va yaxlitlash"}]</script>
+    <script type="application/json" class="testlar">[{"in":"50000\n24\n30\n5\n3\n5","out":"TAM: 1200000 mln so‘m\nSAM: 360000 mln so‘m\nSOM: 18000 mln so‘m\nSOM mijozlari: 750\nYiliga yangi mijozlar: 250\nYiliga lidlar: 5000","nom":"SafeDoc"},{"in":"3000\n6\n60\n15\n4\n8","out":"TAM: 18000 mln so‘m\nSAM: 10800 mln so‘m\nSOM: 1620 mln so‘m\nSOM mijozlari: 270\nYiliga yangi mijozlar: 68\nYiliga lidlar: 850","nom":"DNS filter for schools"},{"in":"777\n100\n33\n7\n2\n3","out":"TAM: 77700 mln so‘m\nSAM: 25600 mln so‘m\nSOM: 1700 mln so‘m\nSOM mijozlari: 17\nYiliga yangi mijozlar: 9\nYiliga lidlar: 300","nom":"integer division and rounding"}]</script>
     <script type="text/plain" class="yechim">
 import math
 N = int(input())
@@ -1340,7 +1340,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

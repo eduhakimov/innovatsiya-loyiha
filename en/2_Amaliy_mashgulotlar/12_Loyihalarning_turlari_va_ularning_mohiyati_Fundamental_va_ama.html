@@ -728,7 +728,7 @@ code{color:var(--accent)}
       #a12-gantt .a12-lg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
     </style>
     <h4 style="margin-top:0">:ik-grafik: Gantt + CPM builder</h4>
-    <div class="table-wrap" style="margin:0"><table class="a12-tb"><thead><tr><th>Task</th><th>Weeks</th><th>Predecessors</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Backup</th></tr></thead><tbody></tbody></table></div>
+    <div class="table-wrap" style="margin:0"><table class="a12-tb"><thead><tr><th>Task</th><th>Weeks</th><th>Predecessors</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Reserve</th></tr></thead><tbody></tbody></table></div>
     <svg class="a12-svg" viewBox="0 0 760 260" role="img" aria-label="Gantt chart"></svg>
     <div class="a12-lg"><span><i style="background:var(--bad)"></i>critical task</span><span><i style="background:var(--accent)"></i>non-critical task</span><span><i style="background:rgba(var(--accent-rgb),.22)"></i>slack</span><span><i style="background:var(--accent-2)"></i>40-week limit</span></div>
     <div class="row" style="margin-top:8px"><button class="btn sm a12-rst" type="button">Restore the original plan</button></div>
@@ -828,7 +828,7 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="State the result in advance"><script type="application/json">
   [{"t":"Shortening a non-critical task","task":"<p>In the Gantt builder, F (integration) was changed from 10 → 5 weeks.</p>","predict":{"q":"Project duration?","o":["44 weeks — unchanged","39 weeks","40 weeks","34 weeks"],"a":0},"result":"44 weeks","why":"F’s slack was 5 weeks; shortening it only increases the slack. The critical path A-D-E-G-H-I did not change.","more":"Spend money and effort only on critical tasks."},
    {"t":"Shortening a critical task","task":"<p>E (detection model) was changed from 12 → 8 weeks.</p>","predict":{"q":"Project duration?","o":["40 weeks","44 weeks","36 weeks","42 weeks"],"a":0},"result":"40 weeks","why":"E shortened by 4 weeks → G now starts at max(E finish 22, F finish 21) = week 22; total 44 − 4 = 40.","more":"If you shorten it further, F also becomes critical — the critical path “shifts”."},
-   {"t":"PERT bahosi","task":"<p>Pilot test: o = 4, m = 6, p = 14 weeks.</p>","predict":{"q":"Expected duration t?","o":["7 weeks","6 weeks","8 weeks","8.5 weeks"],"a":0},"result":"t = (4 + 24 + 14) / 6 = 7 weeks; σ ≈ 1.67","why":"Because the pessimistic estimate is large, the expected duration is longer than the most likely one.","more":"It is more realistic to put at least 7 weeks in the plan, not 6."},
+   {"t":"PERT estimate","task":"<p>Pilot test: o = 4, m = 6, p = 14 weeks.</p>","predict":{"q":"Expected duration t?","o":["7 weeks","6 weeks","8 weeks","8.5 weeks"],"a":0},"result":"t = (4 + 24 + 14) / 6 = 7 weeks; σ ≈ 1.67","why":"Because the pessimistic estimate is large, the expected duration is longer than the most likely one.","more":"It is more realistic to put at least 7 weeks in the plan, not 6."},
    {"t":"Expert decision","task":"<p>Scores: relevance 9, novelty 9, methodology 2, team 9, budget 9.</p>","predict":{"q":"Decision?","o":["Reject","Recommend funding","Revise","Cannot be determined"],"a":0},"result":"Reject","why":"Even if the weighted score is 72.5, methodology below 3 is a critical criterion.","more":"A strong idea does not rescue a weak plan."}]
   </script></div>
 </section>
@@ -891,7 +891,7 @@ mat = int(input())
 nas = int(input())
 ust = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"600\n500\n40\n60\n30\n10","out":"Jami: 1353.0 mln\nSmeta talablarga mos","nom":"mos"},{"in":"400\n700\n20\n50\n30\n12","out":"Jami: 1344.0 mln\nXato: uskunalar ulushi 52.1%\nXato: ustama 12% (ruxsat 10%)","nom":"ikki xato"},{"in":"500\n300\n0\n100\n0\n8","out":"Jami: 972.0 mln\nXato: natijalarni rasmiylashtirish moddasi bo‘sh","nom":"nashr yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"600\n500\n40\n60\n30\n10","out":"Jami: 1353.0 mln\nSmeta talablarga mos","nom":"match"},{"in":"400\n700\n20\n50\n30\n12","out":"Jami: 1344.0 mln\nXato: uskunalar ulushi 52.1%\nXato: ustama 12% (ruxsat 10%)","nom":"two errors"},{"in":"500\n300\n0\n100\n0\n8","out":"Jami: 972.0 mln\nXato: natijalarni rasmiylashtirish moddasi bo‘sh","nom":"no publication"}]</script>
   <script type="text/plain" class="yechim">
 ish = int(input())
 usk = int(input())
@@ -918,7 +918,7 @@ if not xato:
 
   <div class="w-quiz" data-title="6. Read the calendar plan"><script type="application/json">
   [{"q":"In the original plan in the Gantt builder, what is the slack of task B (analog analysis) in weeks?","o":["5","0","3","2"],"a":0,"e":"ES = 0, LS = 5 (task C may be delayed until week 9, because E starts in week 14)."},
-   {"q":"If task C (architecture) is delayed by 3 weeks, the project duration…","o":["Does not change","Extends by 3 weeks","Extends by 1 week","Qisqaradi"],"a":0,"e":"C’s slack is 3 weeks — a delay of exactly that size has no effect."},
+   {"q":"If task C (architecture) is delayed by 3 weeks, the project duration…","o":["Does not change","Extends by 3 weeks","Extends by 1 week","It gets shorter"],"a":0,"e":"C’s slack is 3 weeks — a delay of exactly that size has no effect."},
    {"q":"A delay in which task delays the project immediately?","o":["D — dataset","B — analog analysis","F — integration module","C — architecture"],"a":0,"e":"D is on the critical path (slack 0)."},
    {"q":"The best example of a milestone?","o":["“Pilot test report signed”","“Preparing the dataset, 8 weeks”","“Developer salary”","“WBS level 3”"],"a":0,"e":"A milestone is an event with no duration."}]
   </script></div>
@@ -960,7 +960,7 @@ for _ in range(n):
     q = input().split()
     # q[0] - nom, q[1] - davomiylik, q[2] - oldingilar
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nA 3 -\nB 2 A\nC 4 A\nD 1 B,C","out":"A ES=0 EF=3 LS=0 LF=3 zaxira=0\nB ES=3 EF=5 LS=5 LF=7 zaxira=2\nC ES=3 EF=7 LS=3 LF=7 zaxira=0\nD ES=7 EF=8 LS=7 LF=8 zaxira=0\nDavomiylik: 8\nKritik yo‘l: A-C-D","nom":"kichik tarmoq"},{"in":"9\nA 6 -\nB 4 -\nC 5 A,B\nD 8 A\nE 12 C,D\nF 10 C\nG 6 E,F\nH 8 G\nI 4 H","out":"A ES=0 EF=6 LS=0 LF=6 zaxira=0\nB ES=0 EF=4 LS=5 LF=9 zaxira=5\nC ES=6 EF=11 LS=9 LF=14 zaxira=3\nD ES=6 EF=14 LS=6 LF=14 zaxira=0\nE ES=14 EF=26 LS=14 LF=26 zaxira=0\nF ES=11 EF=21 LS=16 LF=26 zaxira=5\nG ES=26 EF=32 LS=26 LF=32 zaxira=0\nH ES=32 EF=40 LS=32 LF=40 zaxira=0\nI ES=40 EF=44 LS=40 LF=44 zaxira=0\nDavomiylik: 44\nKritik yo‘l: A-D-E-G-H-I","nom":"keys loyiha"},{"in":"5\nP 2 -\nQ 3 -\nR 4 P\nS 2 Q\nT 1 R,S","out":"P ES=0 EF=2 LS=0 LF=2 zaxira=0\nQ ES=0 EF=3 LS=1 LF=4 zaxira=1\nR ES=2 EF=6 LS=2 LF=6 zaxira=0\nS ES=3 EF=5 LS=4 LF=6 zaxira=1\nT ES=6 EF=7 LS=6 LF=7 zaxira=0\nDavomiylik: 7\nKritik yo‘l: P-R-T","nom":"ikki boshlang‘ich"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nA 3 -\nB 2 A\nC 4 A\nD 1 B,C","out":"A ES=0 EF=3 LS=0 LF=3 zaxira=0\nB ES=3 EF=5 LS=5 LF=7 zaxira=2\nC ES=3 EF=7 LS=3 LF=7 zaxira=0\nD ES=7 EF=8 LS=7 LF=8 zaxira=0\nDavomiylik: 8\nKritik yo‘l: A-C-D","nom":"small network"},{"in":"9\nA 6 -\nB 4 -\nC 5 A,B\nD 8 A\nE 12 C,D\nF 10 C\nG 6 E,F\nH 8 G\nI 4 H","out":"A ES=0 EF=6 LS=0 LF=6 zaxira=0\nB ES=0 EF=4 LS=5 LF=9 zaxira=5\nC ES=6 EF=11 LS=9 LF=14 zaxira=3\nD ES=6 EF=14 LS=6 LF=14 zaxira=0\nE ES=14 EF=26 LS=14 LF=26 zaxira=0\nF ES=11 EF=21 LS=16 LF=26 zaxira=5\nG ES=26 EF=32 LS=26 LF=32 zaxira=0\nH ES=32 EF=40 LS=32 LF=40 zaxira=0\nI ES=40 EF=44 LS=40 LF=44 zaxira=0\nDavomiylik: 44\nKritik yo‘l: A-D-E-G-H-I","nom":"case project"},{"in":"5\nP 2 -\nQ 3 -\nR 4 P\nS 2 Q\nT 1 R,S","out":"P ES=0 EF=2 LS=0 LF=2 zaxira=0\nQ ES=0 EF=3 LS=1 LF=4 zaxira=1\nR ES=2 EF=6 LS=2 LF=6 zaxira=0\nS ES=3 EF=5 LS=4 LF=6 zaxira=1\nT ES=6 EF=7 LS=6 LF=7 zaxira=0\nDavomiylik: 7\nKritik yo‘l: P-R-T","nom":"two starting ones"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 ishlar = []
@@ -993,7 +993,7 @@ print("Kritik yo‘l:", "-".join(x[0] for x in ishlar if LS[x[0]] == ES[x[0]]))
   [{"q":"What is the slack of a task with ES = 6, LS = 9?","o":["3","6","9","15"],"a":0,"e":"Slack = LS − ES."},
    {"q":"Which task should receive resources to shorten the project?","o":["A task on the critical path","The cheapest task","The task with the largest slack","The very first task"],"a":0,"e":"Only shortening a critical task shortens the total duration."},
    {"q":"If o = 2, m = 4, p = 12, what is the PERT expected duration?","o":["5","4","6","6,5"],"a":0,"e":"(2 + 16 + 12) / 6 = 5."},
-   {"q":"What is the lowest element of a WBS called?","o":["Work package","Milestone","Critical path","Portfel"],"a":0,"e":"Work package."},
+   {"q":"What is the lowest element of a WBS called?","o":["Work package","Milestone","Critical path","Portfolio"],"a":0,"e":"Work package."},
    {"q":"In the illustrative regulation the equipment share came out at 52%. What is the most correct fix?","o":["Rent some of the equipment or use the partner’s facilities","Raise the overhead","Reduce salaries","Remove result formalization"],"a":0,"e":"The equipment amount must be reduced; breaking other items leads to new errors."}]
   </script></div>
 </section>
@@ -1367,7 +1367,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

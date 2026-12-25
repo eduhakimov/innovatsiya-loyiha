@@ -783,14 +783,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 заданий: классификация, упорядочивание и 3 программы на Python (кнопка <b>Проверить</b> с тестами). Пишите <code>input()</code> без текста приглашения.</p>
 
   <div class="w-match" data-title="1. Кейс и тип инновации (Осло, 2005)"><script type="application/json">
-  [["В банковское приложение добавили вход по лицу","Продукт"],["Сканирование уязвимостей настроили так, чтобы оно запускалось автоматически при каждой загрузке кода разработчиками","Процесс"],["Услугу пентеста начали продавать на условии «нет результата — нет оплаты»","Marketing"],["Отдел безопасности превратили в сеть «security champions», закреплённых за каждой ИТ-командой","Tashkiliy"],["Магазин начал продавать товары на онлайн-платформе с оплатой в рассрочку","Marketing"],["Перевод складского учёта с бумаги на сканеры штрихкодов","Процесс"]]
+  [["В банковское приложение добавили вход по лицу","Товар"],["Сканирование уязвимостей настроили так, чтобы оно запускалось автоматически при каждой загрузке кода разработчиками","Процесс"],["Услугу пентеста начали продавать на условии «нет результата — нет оплаты»","Маркетинг"],["Отдел безопасности превратили в сеть «security champions», закреплённых за каждой ИТ-командой","Организационное"],["Магазин начал продавать товары на онлайн-платформе с оплатой в рассрочку","Маркетинг"],["Перевод складского учёта с бумаги на сканеры штрихкодов","Процесс"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Определите уровень новизны"><script type="application/json">
-  [{"q":"Скорость обновления базы угроз антивирусной программы увеличили вдвое.","o":["Inkremental","Radikal","Buzuvchi","Не инновация"],"a":0,"e":"Существующий продукт улучшен, принцип тот же."},
-   {"q":"Внедрён вход без пароля, основанный на паре криптографических ключей вместо пароля (passkey).","o":["Radikal","Inkremental","Marketing","Buzuvchi"],"a":0,"e":"Принцип аутентификации меняется кардинально."},
-   {"q":"Дешёвый облачный сервис сначала обслуживал небольшие фирмы, а затем начал вытеснять дорогие аппаратные решения крупных компаний.","o":["Buzuvchi","Inkremental","Tashkiliy","Радикальная, но не подрывная"],"a":0,"e":"Классическая подрывная инновация по определению Кристенсена."},
-   {"q":"Стартап покрасил внутреннюю электронную таблицу в более красивый цвет.","o":["Не инновация (нет существенного улучшения)","Radikal","Buzuvchi","Продуктовая инновация"],"a":0,"e":"Руководство Осло требует «существенного» улучшения."}]
+  [{"q":"Скорость обновления базы угроз антивирусной программы увеличили вдвое.","o":["Инкрементная","Радикальная","Ломающее","Не инновация"],"a":0,"e":"Существующий продукт улучшен, принцип тот же."},
+   {"q":"Внедрён вход без пароля, основанный на паре криптографических ключей вместо пароля (passkey).","o":["Радикальная","Инкрементная","Маркетинг","Ломающее"],"a":0,"e":"Принцип аутентификации меняется кардинально."},
+   {"q":"Дешёвый облачный сервис сначала обслуживал небольшие фирмы, а затем начал вытеснять дорогие аппаратные решения крупных компаний.","o":["Ломающее","Инкрементная","Организационное","Радикальная, но не подрывная"],"a":0,"e":"Классическая подрывная инновация по определению Кристенсена."},
+   {"q":"Стартап покрасил внутреннюю электронную таблицу в более красивый цвет.","o":["Не инновация (нет существенного улучшения)","Радикальная","Ломающее","Продуктовая инновация"],"a":0,"e":"Руководство Осло требует «существенного» улучшения."}]
   </script></div>
 
   <div class="w-order" data-title="3. Путь DLP-системы: упорядочите по TRL" data-desc="Расположите этапы развития местного DLP-продукта в порядке возрастания TRL."><script type="application/json">
@@ -803,7 +803,7 @@ N = int(input())
 print("Innovatorlar:", N * 25 // 1000)
 # qolgan to‘rt qatorni yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"40000","out":"Innovatorlar: 1000\nErta qabul qiluvchilar: 5400\nErta ko‘pchilik: 13600\nKech ko‘pchilik: 13600\nOrqada qoluvchilar: 6400"},{"in":"1234","out":"Innovatorlar: 30\nErta qabul qiluvchilar: 166\nErta ko‘pchilik: 419\nKech ko‘pchilik: 419\nOrqada qoluvchilar: 197","nom":"kasr qismi tashlanadi"},{"in":"100","out":"Innovatorlar: 2\nErta qabul qiluvchilar: 13\nErta ko‘pchilik: 34\nKech ko‘pchilik: 34\nOrqada qoluvchilar: 16"}]</script>
+  <script type="application/json" class="testlar">[{"in":"40000","out":"Innovatorlar: 1000\nErta qabul qiluvchilar: 5400\nErta ko‘pchilik: 13600\nKech ko‘pchilik: 13600\nOrqada qoluvchilar: 6400"},{"in":"1234","out":"Innovatorlar: 30\nErta qabul qiluvchilar: 166\nErta ko‘pchilik: 419\nKech ko‘pchilik: 419\nOrqada qoluvchilar: 197","nom":"дробная часть отбрасывается"},{"in":"100","out":"Innovatorlar: 2\nErta qabul qiluvchilar: 13\nErta ko‘pchilik: 34\nKech ko‘pchilik: 34\nOrqada qoluvchilar: 16"}]</script>
   <script type="text/plain" class="yechim">
 N = int(input())
 print("Innovatorlar:", N * 25 // 1000)
@@ -830,7 +830,7 @@ print("Orqada qoluvchilar:", N * 160 // 1000)
 p = float(input())
 # chegaralarni tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"30","out":"Erta ko‘pchilik"},{"in":"2.5","out":"Innovatorlar","nom":"chegara 2.5"},{"in":"2.6","out":"Erta qabul qiluvchilar"},{"in":"16","out":"Erta qabul qiluvchilar","nom":"chegara 16"},{"in":"50","out":"Erta ko‘pchilik","nom":"chegara 50"},{"in":"84.1","out":"Orqada qoluvchilar"},{"in":"84","out":"Kech ko‘pchilik"},{"in":"120","out":"Noto‘g‘ri qiymat"},{"in":"-1","out":"Noto‘g‘ri qiymat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"30","out":"Erta ko‘pchilik"},{"in":"2.5","out":"Innovatorlar","nom":"граница 2.5"},{"in":"2.6","out":"Erta qabul qiluvchilar"},{"in":"16","out":"Erta qabul qiluvchilar","nom":"граница 16"},{"in":"50","out":"Erta ko‘pchilik","nom":"граница 50"},{"in":"84.1","out":"Orqada qoluvchilar"},{"in":"84","out":"Kech ko‘pchilik"},{"in":"120","out":"Noto‘g‘ri qiymat"},{"in":"-1","out":"Noto‘g‘ri qiymat"}]</script>
   <script type="text/plain" class="yechim">
 p = float(input())
 if p < 0 or p > 100:
@@ -854,7 +854,7 @@ S = int(input())
 W = int(input())
 L = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"20\n12\n400","out":"Jamoa: 6 kishi\nXarajat: 338 mln so‘m\nByudjetga sig‘adi"},{"in":"30\n10\n400","out":"Jamoa: 10 kishi\nXarajat: 450 mln so‘m\nByudjetga sig‘maydi"},{"in":"10\n4\n200","out":"Jamoa: 10 kishi\nXarajat: 210 mln so‘m\nByudjetga sig‘maydi","nom":"qisqa muddat"},{"in":"10\n10\n210","out":"Jamoa: 4 kishi\nXarajat: 210 mln so‘m\nByudjetga sig‘adi","nom":"limitga teng"}]</script>
+  <script type="application/json" class="testlar">[{"in":"20\n12\n400","out":"Jamoa: 6 kishi\nXarajat: 338 mln so‘m\nByudjetga sig‘adi"},{"in":"30\n10\n400","out":"Jamoa: 10 kishi\nXarajat: 450 mln so‘m\nByudjetga sig‘maydi"},{"in":"10\n4\n200","out":"Jamoa: 10 kishi\nXarajat: 210 mln so‘m\nByudjetga sig‘maydi","nom":"короткий срок"},{"in":"10\n10\n210","out":"Jamoa: 4 kishi\nXarajat: 210 mln so‘m\nByudjetga sig‘adi","nom":"равно лимиту"}]</script>
   <script type="text/plain" class="yechim">
 import math
 S = int(input())
@@ -911,8 +911,8 @@ else:
         <label>Целевой клиент (сегмент)<input data-k="mijoz" placeholder="например: областные коммерческие банки"></label>
         <label class="a01p-w">Проблема (не менее 40 символов)<textarea data-k="muammo" placeholder="Какую боль клиента вы решаете? С цифрой или фактом."></textarea></label>
         <label class="a01p-w">Решение (не менее 40 символов)<textarea data-k="yechim" placeholder="Что вы предлагаете и чем это отличается от существующих решений?"></textarea></label>
-        <label>Тип инновации (Осло, 2005)<select data-k="tur"><option value="">— выберите —</option><option value="Mahsulot">Продукт</option><option value="Jarayon">Процесс</option><option>Marketing</option><option>Tashkiliy</option></select></label>
-        <label>Уровень новизны<select data-k="daraja"><option value="">— выберите —</option><option>Inkremental</option><option>Radikal</option><option>Buzuvchi</option></select></label>
+        <label>Тип инновации (Осло, 2005)<select data-k="tur"><option value="">— выберите —</option><option value="Mahsulot">Товар</option><option value="Jarayon">Процесс</option><option>Marketing</option><option value="Tashkiliy">Организационная</option></select></label>
+        <label>Уровень новизны<select data-k="daraja"><option value="">— выберите —</option><option value="Inkremental">Инкрементная</option><option value="Radikal">Радикальная</option><option value="Buzuvchi">Подрывная</option></select></label>
         <label>TRL (1–9)<input data-k="trl" type="number" min="1" max="9"></label>
         <label>Подтверждение TRL (где испытано?)<input data-k="dalil" placeholder="например: 1 месяц на копии университетской почты"></label>
         <label class="a01p-w">SMART-цель (с цифрой и сроком)<input data-k="smart" placeholder="например: до июня 2027 года пилот в 3 банках, ложные срабатывания менее 5%"></label>
@@ -942,7 +942,7 @@ else:
           ['Не менее 3 заинтересованных сторон',v('mt').split(',').filter(function(x){ return x.trim().length>1; }).length>=3],
           ['Срок и бюджет указаны цифрами',(v('mb').match(/\d+/g)||[]).length>=2]
         ], n=0;
-        w.querySelector('.a01p-r').innerHTML=R.map(function(r){ if(r[1]) n++; return '<li class="'+(r[1]?'ok':'no')+'">'+(r[1]?'✓ ':'✗ ')+r[0]+'</li>'; }).join('')+'<li><b>Результат:'+n+' / '+R.length+'</b></li>';
+        w.querySelector('.a01p-r').innerHTML=R.map(function(r){ if(r[1]) n++; return '<li class="'+(r[1]?'ok':'no')+'">'+(r[1]?'✓ ':'✗ ')+r[0]+'</li>'; }).join('')+'<li><b>Результат: '+n+' / '+R.length+'</b></li>';
         var c=w.querySelector('.a01p-card');
         if(n===R.length){ c.style.display='block'; c.innerHTML='<h4>:ik-hujjat: Инновационный паспорт —'+esc(v('nom'))+'</h4><table>'+[['Mijoz',v('mijoz')],['Проблема',v('muammo')],['Решение',v('yechim')],['Тип / уровень',v('tur')+' / '+v('daraja')],['TRL',t+' — '+v('dalil')],['SMART-цель',v('smart')],['Заинтересованные стороны',v('mt')],['Срок и бюджет',v('mb')]].map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>'; }).join('')+'</table><p style="margin:10px 0 0;font-weight:600">:ik-kubok: Паспорт соответствует требованиям эксперта. <span class="xp">+60 XP</span></p>'; }
         else { c.style.display='none'; }
@@ -960,7 +960,7 @@ else:
    {"q":"Рынок — 8 000 предприятий. Сколько из них ранние последователи?","o":["1 080","200","2 720","1 280"],"a":0,"e":"8 000 × 13,5% = 1 080."},
    {"q":"Трудозатраты 70 человеко-недель, срок 10 недель. Сколько человек нужно минимум?","o":["7","6","8","10"],"a":0,"e":"70 / 10 = 7 (округлять вверх не нужно — делится нацело)."},
    {"q":"Бюджет сократили, срок не изменился. Что нужно сделать, чтобы сохранить объём?","o":["В этой модели это невозможно — нужно урезать объём или снизить качество","Увеличить команду","Ничего","Сокращение срока"],"a":0,"e":"Увеличение команды ещё больше повышает затраты."},
-   {"q":"Какой тип инновации — перевод цены на помесячную подписку?","o":["Marketing","Продукт","Процесс","Tashkiliy"],"a":0,"e":"Способ установления цены — маркетинг."}]
+   {"q":"Какой тип инновации — перевод цены на помесячную подписку?","o":["Маркетинг","Товар","Процесс","Организационное"],"a":0,"e":"Способ установления цены — маркетинг."}]
   </script></div>
 </section>
 
@@ -1338,7 +1338,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/innovatsiya-loyiha/2_Amaliy_mashgulotlar/07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/innovatsiya-loyiha/en/2_Amaliy_mashgulotlar/07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/innovatsiya-loyiha/ru/2_Amaliy_mashgulotlar/07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/innovatsiya-loyiha/zh/2_Amaliy_mashgulotlar/07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/innovatsiya-loyiha/2_Amaliy_mashgulotlar/07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html">
 </head>
 <body data-prog="ilb">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "ilb", "title": "项目文件的准备阶段及其完善", "lead": "今天你是银行DLP（数据防泄漏）项目的项目办公室员工。领导要求一周内交付文件包：工作分解结构、预算与储备金、风险登记册、财务指标。预算上限为10亿苏姆（1 000 mln），而第一版草稿已超过11亿（1 100 mln）。我们将编制、检查并完善这些文件。", "duration": "2 个学时（80 分钟）", "goals": ["按阶段对项目文件分类，并应用变更管理程序", "基于WBS编制预算，计算CAPEX/OPEX和储备金，并使预算符合上限", "在“概率 × 影响”矩阵上评估风险，并选择应对策略", "用Python编写计算PERT、NPV、折现回收期和ROSI的程序", "找出草稿文件中的错误，并将其修改到可供专家评审的状态"], "plan": ["项目文件的准备阶段及其完善"], "file": "07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "ilb", "title": "项目文件的准备阶段及其完善", "lead": "今天你是银行DLP（数据防泄漏）项目的项目办公室员工。领导要求一周内交付文件包：工作分解结构、预算与储备金、风险登记册、财务指标。预算上限为10亿苏姆（1 000 mln），而第一版草稿已超过11亿（1 100 mln）。我们将编制、检查并完善这些文件。", "duration": "2课时（80分钟）", "goals": ["按阶段对项目文件分类，并应用变更管理程序", "基于WBS编制预算，计算CAPEX/OPEX和储备金，并使预算符合上限", "在“概率 × 影响”矩阵上评估风险，并选择应对策略", "用Python编写计算PERT、NPV、折现回收期和ROSI的程序", "找出草稿文件中的错误，并将其修改到可供专家评审的状态"], "plan": ["项目文件的准备阶段及其完善"], "file": "07_Loyiha_xujjatlarini_tayyorlash_bosqichlari_va_ularni_takomill.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">IL</span><span>创新与项目管理</span></a>
@@ -735,7 +735,7 @@ code{color:var(--accent)}
       #a07-byd .a07b-r.no{display:block;background:rgba(251,113,133,.1);border:1px solid var(--bad)}
     </style>
     <h4 style="margin-top:0">:ik-tanga: 预算规划器 · Smeta_DLP_v0.3（mln 苏姆）</h4>
-    <div class="a07b-w"><table><thead><tr><th>WBS / 项目</th><th>类型</th><th>数量</th><th>单价</th><th>金额</th></tr></thead><tbody class="a07b-tb"></tbody></table></div>
+    <div class="a07b-w"><table><thead><tr><th>WBS / 项目</th><th>类型</th><th>数量</th><th>成本</th><th>金额</th></tr></thead><tbody class="a07b-tb"></tbody></table></div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;align-items:center">
       <label>应急储备，% <input class="a07b-z" type="number" step="0.5" value="10"></label>
       <label>管理储备，% <input class="a07b-m" type="number" step="0.5" value="5"></label>
@@ -763,7 +763,7 @@ code{color:var(--accent)}
     w.querySelector('.a07b-chk').addEventListener('click',function(){
       var bu=calc(), e=[];
       L.forEach(function(l){ var bq=l.q<l.qm, bp=l.p<l.pm-1e-9; l.tr.querySelectorAll('input')[0].classList.toggle('bad',bq); l.tr.querySelectorAll('input')[1].classList.toggle('bad',bp);
-        if(bq) e.push(l.n+'：数量 '+l.qm+' 不得少于。'); if(bp) e.push(l.n+'：单价 '+l.pm+' 不得低于（谈判底线）。'); });
+        if(bq) e.push(l.n+'：数量 '+l.qm+' 不得少于。'); if(bp) e.push(l.n+'：价格 '+l.pm+' 不得低于（谈判底线）。'); });
       var z=parseFloat(Z.value)||0, m=parseFloat(M.value)||0;
       Z.classList.toggle('bad',z<5); M.classList.toggle('bad',m<3);
       if(z<5) e.push('应急储备不得低于5%——风险登记册中有3个高风险。');
@@ -857,7 +857,7 @@ print(f"NPV = {npv:.2f} mln so‘m")
   <p class="lead-p">由易到难。Python题中，<code>input()</code> 不要写提示文字，并按示例格式化输出——<b>检查</b>按钮会用多组测试来验证。</p>
 
   <div class="w-match" data-title="1. 文件与项目阶段"><script type="application/json">
-  [["Biznes-keys","Tashabbus"],["风险登记册","Rejalashtirish"],["会议纪要","Ijro"],["变更请求","监控"],["经验教训","收尾"],["项目章程","启动（正式开始）"]]
+  [["商业案例","倡议"],["风险登记册","计划"],["会议纪要","执行"],["变更请求","监控"],["经验教训","收尾"],["项目章程","启动（正式开始）"]]
   </script></div>
 
   <div class="w-order" data-title="2. 变更管理程序" data-desc="发起人要求给DLP再增加300个工位。请把步骤排成正确顺序。"><script type="application/json">
@@ -870,7 +870,7 @@ import math
 n = int(input())
 # har bir ish uchun O, M, P ni o‘qing
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n2 4 6\n3 5 13\n1 2 3","out":"Jami: 12.0\nSigma: 1.83","nom":"3 ta ish"},{"in":"2\n5 8 17\n2 3 4","out":"Jami: 12.0\nSigma: 2.03","nom":"2 ta ish"},{"in":"4\n1 1 1\n2 3 10\n4 6 8\n3 3 9","out":"Jami: 15.0\nSigma: 1.80","nom":"4 ta ish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n2 4 6\n3 5 13\n1 2 3","out":"Jami: 12.0\nSigma: 1.83","nom":"3 项活动"},{"in":"2\n5 8 17\n2 3 4","out":"Jami: 12.0\nSigma: 2.03","nom":"2 项活动"},{"in":"4\n1 1 1\n2 3 10\n4 6 8\n3 3 9","out":"Jami: 15.0\nSigma: 1.80","nom":"4 项活动"}]</script>
   <script type="text/plain" class="yechim">
 import math
 n = int(input())
@@ -891,7 +891,7 @@ r = float(input()) / 100
 cf = list(map(float, input().split()))
 # NPV ni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"NPV: 129.86\nQaror: qabul","nom":"SOC"},{"in":"1000\n15\n300 300 300","out":"NPV: -315.03\nQaror: rad","nom":"3 yil"},{"in":"800\n30\n-150 100 400 700 1000","out":"NPV: -159.73\nQaror: rad","nom":"startap, 30%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"NPV: 129.86\nQaror: qabul","nom":"SOC"},{"in":"1000\n15\n300 300 300","out":"NPV: -315.03\nQaror: rad","nom":"3 年"},{"in":"800\n30\n-150 100 400 700 1000","out":"NPV: -159.73\nQaror: rad","nom":"初创企业，30%"}]</script>
   <script type="text/plain" class="yechim">
 I0 = float(input())
 r = float(input()) / 100
@@ -909,7 +909,7 @@ I0 = float(input())
 r = float(input()) / 100
 cf = list(map(float, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"Qoplash: 3.55 yil","nom":"SOC"},{"in":"1000\n15\n300 300 300","out":"Qoplanmaydi","nom":"yetmaydi"},{"in":"500\n10\n200 200 200","out":"Qoplanmaydi","nom":"chegarada"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1200\n20\n450 500 550 600","out":"Qoplash: 3.55 yil","nom":"SOC"},{"in":"1000\n15\n300 300 300","out":"Qoplanmaydi","nom":"不足"},{"in":"500\n10\n200 200 200","out":"Qoplanmaydi","nom":"处于边界值"}]</script>
   <script type="text/plain" class="yechim">
 I0 = float(input())
 r = float(input()) / 100
@@ -940,7 +940,7 @@ else:
 av = float(input())
 ef = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2000\n0.15\n0.6\n0.1\n100","out":"ALE oldin: 180.0\nALE keyin: 30.0\nROSI: 50.0%","nom":"DLP"},{"in":"500\n0.4\n2\n0.5\n120","out":"ALE oldin: 400.0\nALE keyin: 100.0\nROSI: 150.0%","nom":"phishing"},{"in":"1000\n0.05\n1\n0.8\n50","out":"ALE oldin: 50.0\nALE keyin: 40.0\nROSI: -80.0%","nom":"foydasiz chora"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2000\n0.15\n0.6\n0.1\n100","out":"ALE oldin: 180.0\nALE keyin: 30.0\nROSI: 50.0%","nom":"DLP"},{"in":"500\n0.4\n2\n0.5\n120","out":"ALE oldin: 400.0\nALE keyin: 100.0\nROSI: 150.0%","nom":"phishing"},{"in":"1000\n0.05\n1\n0.8\n50","out":"ALE oldin: 50.0\nALE keyin: 40.0\nROSI: -80.0%","nom":"无效措施"}]</script>
   <script type="text/plain" class="yechim">
 av = float(input())
 ef = float(input())
@@ -998,7 +998,7 @@ capex = 0
 opex = 0
 # moddalarni o‘qing, so‘ng oxirgi qatorni
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\nCAPEX 450\nCAPEX 120\nCAPEX 150\nOPEX 70\nOPEX 60\nOPEX 120\n10 5 1000","out":"CAPEX: 720.0\nOPEX: 250.0\nBazaviy reja: 1067.0\nByudjet: 1120.4\nHolat: limitdan 120.4 mln oshdi","nom":"DLP v0.3"},{"in":"3\nCAPEX 300\nOPEX 200\nOPEX 100\n8 3 700","out":"CAPEX: 300.0\nOPEX: 300.0\nBazaviy reja: 648.0\nByudjet: 667.4\nHolat: limitga sig‘adi","nom":"kichik loyiha"},{"in":"2\nCAPEX 100\nOPEX 50\n0 0 150","out":"CAPEX: 100.0\nOPEX: 50.0\nBazaviy reja: 150.0\nByudjet: 150.0\nHolat: limitga sig‘adi","nom":"aniq chegarada"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\nCAPEX 450\nCAPEX 120\nCAPEX 150\nOPEX 70\nOPEX 60\nOPEX 120\n10 5 1000","out":"CAPEX: 720.0\nOPEX: 250.0\nBazaviy reja: 1067.0\nByudjet: 1120.4\nHolat: limitdan 120.4 mln oshdi","nom":"DLP v0.3"},{"in":"3\nCAPEX 300\nOPEX 200\nOPEX 100\n8 3 700","out":"CAPEX: 300.0\nOPEX: 300.0\nBazaviy reja: 648.0\nByudjet: 667.4\nHolat: limitga sig‘adi","nom":"小型项目"},{"in":"2\nCAPEX 100\nOPEX 50\n0 0 150","out":"CAPEX: 100.0\nOPEX: 50.0\nBazaviy reja: 150.0\nByudjet: 150.0\nHolat: limitga sig‘adi","nom":"恰在边界值上"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 capex = 0
@@ -1256,7 +1256,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1270,7 +1270,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1279,7 +1279,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已展开';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1402,7 +1402,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

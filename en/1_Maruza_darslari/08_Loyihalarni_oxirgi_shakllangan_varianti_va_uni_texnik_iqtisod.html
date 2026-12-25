@@ -1031,7 +1031,7 @@ Then:   the system creates a "high" severity incident and, within 60 seconds,
       #m08-gnt .m08g-sum{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(var(--accent-rgb),.08);font-size:.93rem}
     </style>
     <h4 style="margin-top:0">:ik-kalendar: Gantt + CPM</h4>
-    <div class="m08g-tw"><table><thead><tr><th>ID</th><th>Task</th><th>d</th><th>Predecessors</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Backup</th></tr></thead><tbody class="m08g-tb"></tbody></table></div>
+    <div class="m08g-tw"><table><thead><tr><th>ID</th><th>Task</th><th>d</th><th>Predecessors</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Reserve</th></tr></thead><tbody class="m08g-tb"></tbody></table></div>
     <svg class="m08g-svg" viewBox="0 0 660 260" role="img" aria-label="Gantt chart"></svg>
     <div class="m08g-sum"></div>
     <div style="margin-top:8px"><button type="button" class="btn sm m08g-rs">Reset</button></div>
@@ -1160,7 +1160,7 @@ print(f"z = {z:.2f}; {T_reja} haftada tugash ehtimoli = {ehtimol:.1%}")
   [{"q":"Which document gives the technical, economic and financial justification of a project?","o":["Feasibility study (technical and economic feasibility study)","Letter of guarantee","Status report","Meeting minutes"],"a":0,"e":"The feasibility study is the core of the final form."},
    {"q":"PV = 500, EV = 450, AC = 500. CPI and SPI?","o":["0.9 and 0.9","1 and 0.9","0.9 and 1","1.1 and 1.1"],"a":0,"e":"CPI = 450/500; SPI = 450/500."},
    {"q":"BAC = 600, EV = 300, AC = 400. TCPI = ?","o":["1,5","0,75","1,33","0,5"],"a":0,"e":"(600 − 300) / (600 − 400) = 300 / 200."},
-   {"q":"Which type of monitoring covers checking that grant funds are used for the purposes stated in the cost estimate?","o":["Moliyaviy","Texnik","Marketing only","None of them"],"a":0,"e":"Using funds for the intended purpose is a subject of financial monitoring and audit."},
+   {"q":"Which type of monitoring covers checking that grant funds are used for the purposes stated in the cost estimate?","o":["Financial","Technical","Marketing only","None of them"],"a":0,"e":"Using funds for the intended purpose is a subject of financial monitoring and audit."},
    {"q":"An international portal's deadline is \"17:00 Brussels time\". Which action is best?","o":["Work out the time difference in advance and submit before the deadline","Submit at 17:00 Tashkent time","Write after the deadline and apologise","Send the application by email"],"a":0,"e":"A time zone error is a typical reason applications are not accepted."},
    {"q":"Which requirement is suitable for terms of reference?","o":["Search in 1 million records ≤ 3 s for 95% of queries","The system works fast","The interface is beautiful","Protection against all attacks"],"a":0,"e":"Measurable and verifiable."},
    {"q":"What does \"Won’t\" mean in the MoSCoW method?","o":["It will not be done at this stage","It will definitely be done","Nice to have","A security requirement"],"a":0,"e":"Must, Should, Could, Won’t (this time)."},
@@ -1540,7 +1540,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

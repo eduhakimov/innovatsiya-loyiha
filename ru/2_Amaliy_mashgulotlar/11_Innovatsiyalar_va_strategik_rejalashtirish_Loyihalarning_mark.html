@@ -649,7 +649,7 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"TOWS-matritsa","d":"Составление стратегий путём попарного сочетания факторов SWOT: SO (силой взять возможность), WO (исправить слабость и взять возможность), ST (силой отразить угрозу), WT (уменьшить потери и риск)."},
+   {"t":"TOWS-матрица","d":"Составление стратегий путём попарного сочетания факторов SWOT: SO (силой взять возможность), WO (исправить слабость и взять возможность), ST (силой отразить угрозу), WT (уменьшить потери и риск)."},
    {"t":"Матрица IFE / EFE","d":"Матрицы оценки внутренних (Internal) и внешних (External) факторов: сумма весов 1, рейтинг 1–4, итоговый балл в диапазоне 1–4, среднее значение 2,5."},
    {"t":"Матрица BCG","d":"Модель Boston Consulting Group: продукты по росту рынка и относительной доле рынка — «звезда», «дойная корова», «знак вопроса», «собака»."},
    {"t":"Относительная доля рынка","d":"Отношение вашей доли к доле крупнейшего конкурента. Если больше 1 — вы лидер рынка."},
@@ -734,7 +734,7 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-grafik: Матрица BCG</h4>
     <svg viewBox="0 0 600 270" aria-label="Матрица BCG"><g class="a11b-g"></g></svg>
-    <div class="table-wrap" style="margin:0"><table><thead><tr><th>Продукт</th><th>Относительная доля</th><th>Рост рынка</th><th>Категория</th></tr></thead><tbody class="a11b-tb"></tbody></table></div>
+    <div class="table-wrap" style="margin:0"><table><thead><tr><th>Товар</th><th>Относительная доля</th><th>Рост рынка</th><th>Категория</th></tr></thead><tbody class="a11b-tb"></tbody></table></div>
     <p style="margin:10px 0 0"><button type="button" class="btn sm primary a11b-chk">Проверить</button> <span class="a11b-r" style="font-weight:600;margin-left:8px"></span></p>
     <p class="a11b-e" style="margin:6px 0 0;font-size:.9rem"></p>
   </div>
@@ -776,7 +776,7 @@ for _ in range(n):
     v, r = input().split()
     omillar.append((float(v), int(r)))
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\n0.2 4\n0.15 3\n0.15 4\n0.2 1\n0.15 2\n0.15 2","out":"Jami: 2.65\nKuchli","nom":"SafeDoc IFE"},{"in":"3\n0.3 1\n0.3 2\n0.4 2","out":"Jami: 1.70\nZaif"},{"in":"2\n0.5 4\n0.6 1","out":"Vaznlar yig‘indisi 1 emas","nom":"vaznlar 1.1"},{"in":"4\n0.25 3\n0.25 2\n0.25 3\n0.25 2","out":"Jami: 2.50\nKuchli","nom":"chegara 2.50"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\n0.2 4\n0.15 3\n0.15 4\n0.2 1\n0.15 2\n0.15 2","out":"Jami: 2.65\nKuchli","nom":"SafeDoc IFE"},{"in":"3\n0.3 1\n0.3 2\n0.4 2","out":"Jami: 1.70\nZaif"},{"in":"2\n0.5 4\n0.6 1","out":"Vaznlar yig‘indisi 1 emas","nom":"веса 1.1"},{"in":"4\n0.25 3\n0.25 2\n0.25 3\n0.25 2","out":"Jami: 2.50\nKuchli","nom":"граница 2.50"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 omillar = []
@@ -866,8 +866,8 @@ else:
   <h3>Эксперименты: сначала прогноз, потом проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
   [{"t":"Churn вдвое выше","task":"<p>В калькуляторе увеличьте churn с 10% до <b>20%</b>.</p>","predict":{"q":"Как изменится LTV?","o":["Уменьшится вдвое","Увеличится вдвое","Не изменится","Уменьшится на 10%"],"a":0},"result":"180 → 90 млн.","why":"LTV обратно пропорционален churn: удержание клиентов (retention) так же важно, как привлечение."},
-   {"t":"Zararsizlik","task":"<p>Постоянные расходы 1 800 в год, цена 24 млн, переменные расходы на одного клиента 6 млн.</p>","predict":{"q":"Сколько клиентов нужно для безубыточности?","o":["100","75","300","50"],"a":0},"result":"1 800 / (24 − 6) = 100 клиентов.","why":"Каждый клиент вносит «вклад» 18 млн в покрытие постоянных расходов (маржинальный доход)."},
-   {"t":"Ssenariylar","task":"<p>Прибыль: пессимистичный −1 200 (25%), базовый 2 400 (50%), оптимистичный 6 000 (25%) млн.</p>","predict":{"q":"Ожидаемая прибыль?","o":["2 400 млн","Больше 2 400, потому что оптимистичный сценарий велик","1 200 млн","Рассчитать нельзя"],"a":0},"result":"0,25·(−1 200) + 0,5·2 400 + 0,25·6 000 = 2 400 млн.","why":"При симметричных сценариях ожидаемое значение равно базовому; но вероятность убытка — 25%: риск виден именно в этом числе."}]
+   {"t":"Безвредность","task":"<p>Постоянные расходы 1 800 в год, цена 24 млн, переменные расходы на одного клиента 6 млн.</p>","predict":{"q":"Сколько клиентов нужно для безубыточности?","o":["100","75","300","50"],"a":0},"result":"1 800 / (24 − 6) = 100 клиентов.","why":"Каждый клиент вносит «вклад» 18 млн в покрытие постоянных расходов (маржинальный доход)."},
+   {"t":"Сценарии","task":"<p>Прибыль: пессимистичный −1 200 (25%), базовый 2 400 (50%), оптимистичный 6 000 (25%) млн.</p>","predict":{"q":"Ожидаемая прибыль?","o":["2 400 млн","Больше 2 400, потому что оптимистичный сценарий велик","1 200 млн","Рассчитать нельзя"],"a":0},"result":"0,25·(−1 200) + 0,5·2 400 + 0,25·6 000 = 2 400 млн.","why":"При симметричных сценариях ожидаемое значение равно базовому; но вероятность убытка — 25%: риск виден именно в этом числе."}]
   </script></div>
 
   <h3>Самостоятельные задания (маркетинговая часть)</h3>
@@ -910,7 +910,7 @@ FC = int(input())
 P = int(input())
 VC = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1800\n24\n6","out":"Zararsizlik nuqtasi: 100 mijoz\nDaromad: 2400 mln so‘m"},{"in":"1000\n24\n6","out":"Zararsizlik nuqtasi: 56 mijoz\nDaromad: 1344 mln so‘m","nom":"yuqoriga yaxlitlash"},{"in":"500\n10\n10","out":"Zararsizlikka erishib bo‘lmaydi","nom":"narx = o‘zgaruvchan xarajat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1800\n24\n6","out":"Zararsizlik nuqtasi: 100 mijoz\nDaromad: 2400 mln so‘m"},{"in":"1000\n24\n6","out":"Zararsizlik nuqtasi: 56 mijoz\nDaromad: 1344 mln so‘m","nom":"округление вверх"},{"in":"500\n10\n10","out":"Zararsizlikka erishib bo‘lmaydi","nom":"цена = переменные затраты"}]</script>
   <script type="text/plain" class="yechim">
 import math
 FC = int(input())
@@ -932,7 +932,7 @@ else:
   </script></div>
 
   <div class="w-match" data-title="7. Показатель и рычаг его улучшения"><script type="application/json">
-  [["Churn","Обучение клиентов и быстрая поддержка"],["CAC","Партнёры-интеграторы и реферальная программа (referral)"],["ARPA","Продажа дополнительных модулей (upsell)"],["Валовая маржа","Оптимизация и автоматизация облачных расходов"],["Срок окупаемости","Получение годовой оплаты авансом"],["Konversiya","Бесплатный пилот и чёткие критерии успеха"]]
+  [["Churn","Обучение клиентов и быстрая поддержка"],["CAC","Партнёры-интеграторы и реферальная программа (referral)"],["ARPA","Продажа дополнительных модулей (upsell)"],["Валовая маржа","Оптимизация и автоматизация облачных расходов"],["Срок окупаемости","Получение годовой оплаты авансом"],["Конверсия","Бесплатный пилот и чёткие критерии успеха"]]
   </script></div>
 </section>
 
@@ -1389,7 +1389,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

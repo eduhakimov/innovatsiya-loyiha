@@ -841,7 +841,7 @@ code{color:var(--accent)}
   <p class="lead-p">8 tasks, easy → hard. In code tasks, write <code>input()</code> without a prompt; number formats as in the statement (the output texts are given in Uzbek and must be reproduced exactly).</p>
 
   <div class="w-match" data-title="1. Funding source and stage"><script type="application/json">
-  [["Own funds and family and friends","Idea stage"],["Biznes-farishta","Pre-seed / seed"],["Venture fund (Series A)","Scalable growth stage"],["State innovation grant","Development with high scientific and technical risk"],["Corporate investor","Strategic partnership and technology integration"],["International donor grant","A consortium-based education or research project"]]
+  [["Own funds and family and friends","Idea stage"],["Business angel","Pre-seed / seed"],["Venture fund (Series A)","Scalable growth stage"],["State innovation grant","Development with high scientific and technical risk"],["Corporate investor","Strategic partnership and technology integration"],["International donor grant","A consortium-based education or research project"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. Post-money and the investor’s share" data-desc="Two lines: pre-money and investment (million soum, integer). Print: “Post-money: X mln” and “Investor ulushi: Y%” (:.1f)." data-stdin="2000\n500">
@@ -930,14 +930,14 @@ else:
   </script></div>
 
   <div class="w-match" data-title="6. Logframe columns"><script type="application/json">
-  [["Characteristic","“By the end of 2027, 20 teachers receive a certificate”"],["Source of verification","Copies of certificates and internship reports"],["Faraz","Equipment clears customs on time"],["Result (output)","The cyber-range laboratory has been launched"],["Specific objective","Introducing a new master’s program at partner universities"],["Overall goal","Increase the capacity of cybersecurity personnel in the region"]]
+  [["Characteristic","“By the end of 2027, 20 teachers receive a certificate”"],["Source of verification","Copies of certificates and internship reports"],["Hypothesis","Equipment clears customs on time"],["Result (output)","The cyber-range laboratory has been launched"],["Specific objective","Introducing a new master’s program at partner universities"],["Overall goal","Increase the capacity of cybersecurity personnel in the region"]]
   </script></div>
 
   <div class="w-quiz" data-title="7. Term sheet and an international application"><script type="application/json">
   [{"q":"The condition that guarantees that, when the company is sold, the investor gets their money back before others?","o":["Liquidation preference","Vesting","Pro-rata","Option pool"],"a":0,"e":"Liquidation preference."},
    {"q":"The mechanism that ensures a founder who leaves after 1 year does not take their whole share?","o":["Vesting","Pro-rata","Due diligence","Post-money"],"a":0,"e":"The share is gradually “earned” over time."},
-   {"q":"In a logframe, in which column is “Equipment is delivered on time” written?","o":["Farazlar","Metrics","Results","Overall goal"],"a":0,"e":"A condition outside the project’s control is an assumption."},
-   {"q":"“Graduates get jobs in SOCs” — which level of the impact chain?","o":["Outcome","Faoliyat","Result (output)","Resurs"],"a":0,"e":"A change in the state of users (graduates) is an outcome."}]
+   {"q":"In a logframe, in which column is “Equipment is delivered on time” written?","o":["Hypotheses","Metrics","Results","Overall goal"],"a":0,"e":"A condition outside the project’s control is an assumption."},
+   {"q":"“Graduates get jobs in SOCs” — which level of the impact chain?","o":["Outcome","Activity","Result (output)","Resource"],"a":0,"e":"A change in the state of users (graduates) is an outcome."}]
   </script></div>
 
   <div class="w-tf" data-title="8. Due diligence and the data room"><script type="application/json">
@@ -981,7 +981,7 @@ cac = float(input())
 pre = int(input())
 inv = int(input())
     </script>
-    <script type="application/json" class="testlar">[{"in":"1200\n180\n60\n3\n70\n4\n12\n2000\n500","out":"Runway: 10.0 oy\nLTV/CAC: 4.38\nInvestor ulushi: 20.0%\nQaror: investitsiya qilish","nom":"oddiy"},{"in":"600\n150\n40\n3\n70\n4\n12\n4000\n1000","out":"Runway: 5.5 oy\nLTV/CAC: 4.38\nInvestor ulushi: 20.0%\nQaror: tezkor investitsiya","nom":"pul kam"},{"in":"1200\n180\n60\n1.5\n50\n10\n9\n2000\n500","out":"Runway: 10.0 oy\nLTV/CAC: 0.83\nInvestor ulushi: 20.0%\nQaror: rad etish","nom":"zarar"},{"in":"500\n90\n100\n2\n60\n8\n10\n2000\n1000","out":"Runway: cheksiz\nLTV/CAC: 1.50\nInvestor ulushi: 33.3%\nQaror: baholashni qayta ko‘rib chiqish","nom":"ulush katta"},{"in":"500\n90\n100\n2\n60\n8\n10\n3000\n500","out":"Runway: cheksiz\nLTV/CAC: 1.50\nInvestor ulushi: 14.3%\nQaror: kuzatishda qoldirish","nom":"kuzatish"}]</script>
+    <script type="application/json" class="testlar">[{"in":"1200\n180\n60\n3\n70\n4\n12\n2000\n500","out":"Runway: 10.0 oy\nLTV/CAC: 4.38\nInvestor ulushi: 20.0%\nQaror: investitsiya qilish","nom":"ordinary"},{"in":"600\n150\n40\n3\n70\n4\n12\n4000\n1000","out":"Runway: 5.5 oy\nLTV/CAC: 4.38\nInvestor ulushi: 20.0%\nQaror: tezkor investitsiya","nom":"too little money"},{"in":"1200\n180\n60\n1.5\n50\n10\n9\n2000\n500","out":"Runway: 10.0 oy\nLTV/CAC: 0.83\nInvestor ulushi: 20.0%\nQaror: rad etish","nom":"loss"},{"in":"500\n90\n100\n2\n60\n8\n10\n2000\n1000","out":"Runway: cheksiz\nLTV/CAC: 1.50\nInvestor ulushi: 33.3%\nQaror: baholashni qayta ko‘rib chiqish","nom":"large share"},{"in":"500\n90\n100\n2\n60\n8\n10\n3000\n500","out":"Runway: cheksiz\nLTV/CAC: 1.50\nInvestor ulushi: 14.3%\nQaror: kuzatishda qoldirish","nom":"monitoring"}]</script>
     <script type="text/plain" class="yechim">
 pul = int(input())
 xarajat = int(input())
@@ -1024,7 +1024,7 @@ else:
    {"q":"The founder holds 80%; new round: pre 6000, investment 2000. New share?","o":["60%","70%","56%","64%"],"a":0,"e":"80 × 6000 / 8000 = 60%."},
    {"q":"ARPU 2 million, margin 50%, churn 5%. LTV?","o":["20 million","40 million","10 million","2 million"],"a":0,"e":"2 × 0.5 / 0.05 = 20 million."},
    {"q":"Cash 900 million, net burn 150 million/month. Runway?","o":["6 oy","9 oy","15 oy","4 oy"],"a":0,"e":"900 / 150 = 6."},
-   {"q":"Which logframe column shows where to learn that an indicator was actually met?","o":["Source of verification","Farazlar","Faoliyatlar","Overall goal"],"a":0,"e":"Means/sources of verification."}]
+   {"q":"Which logframe column shows where to learn that an indicator was actually met?","o":["Source of verification","Hypotheses","Activities","Overall goal"],"a":0,"e":"Means/sources of verification."}]
   </script></div>
 </section>
 
@@ -1396,7 +1396,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

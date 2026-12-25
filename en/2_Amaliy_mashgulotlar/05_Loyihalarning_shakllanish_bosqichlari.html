@@ -745,7 +745,7 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="Make a prediction"><script type="application/json">
   [{"t":"If the team grows","task":"<p>The team had 5 people, and the sponsor proposed adding 4 more. Check it by entering <code>5</code> and <code>4</code> in the “Communication channels” task below.</p>","predict":{"q":"Roughly how many times does the number of channels grow?","o":["Twice as few","3.6 times (10 → 36)","1.8 times (like 5 → 9)","It does not change"],"a":1},"result":"10 → 36 channels","why":"The number of channels depends quadratically on the number of members: n(n−1)/2. The people grew 1.8 times, the channels — 3.6 times.","more":"That is why large teams are split into small groups and each group appoints one communication representative."},
    {"t":"Two A’s","task":"<p>In the RACI trainer, in the “Portal integration” row, put <b>A</b> for both the IT department and the security engineer, and check.</p>","predict":{"q":"What does the trainer say?","o":["All correct — more reliable","There must be exactly one A","No A is needed at all","Only C can be used"],"a":1},"result":"there must be exactly one A (now 2)","why":"Two finally accountable people means divided responsibility. When a problem appears, each points at the other.","more":"If the work really belongs to two departments, split it into two smaller tasks."},
-   {"t":"The number in the goal","task":"<p>In the “SMART checker” task below, enter <code>Make the portal more secure</code>.</p>","predict":{"q":"What result does the program give?","o":["Close to SMART","Rewrite: no measure and no deadline","Only the deadline is missing","It gives an error"],"a":1},"result":"M: yo‘q, T: yo‘q → Qayta yozing","why":"The text has neither a number nor a deadline — the goal can be neither measured nor controlled.","more":"The formal check sees only the minimal conditions; specificity and achievability are still judged by a person."}]
+   {"t":"The number in the goal","task":"<p>In the “SMART checker” task below, enter <code>Make the portal more secure</code>.</p>","predict":{"q":"What result does the program give?","o":["Close to SMART","Rewrite: no measure and no deadline","Only the deadline is missing","It gives an error"],"a":1},"result":"M: no, T: no → Rewrite","why":"The text has neither a number nor a deadline — the goal can be neither measured nor controlled.","more":"The formal check sees only the minimal conditions; specificity and achievability are still judged by a person."}]
   </script></div>
 </section>
 
@@ -754,7 +754,7 @@ code{color:var(--accent)}
   <p class="lead-p">8 tasks from easy to hard. Case: <b>“Introducing an access control system for patients’ electronic records in a regional hospital”</b>. All tasks are checked automatically.</p>
 
   <div class="w-match" data-title="1. Elements of the problem tree" data-desc="Match each sentence to its place in the problem tree."><script type="application/json">
-  [["Cases of unauthorized access to patient data are not being detected","Core problem"],["All doctors sign in with one shared login","Cause"],["Patient data leaks and trust in the hospital falls","Oqibat"],["Give each employee a personal login and role-based rights","Task (from the cause)"],["95% of unauthorized access cases are detected within 24 hours","Project goal (from the problem)"]]
+  [["Cases of unauthorized access to patient data are not being detected","Core problem"],["All doctors sign in with one shared login","Cause"],["Patient data leaks and trust in the hospital falls","Consequence"],["Give each employee a personal login and role-based rights","Task (from the cause)"],["95% of unauthorized access cases are detected within 24 hours","Project goal (from the problem)"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. SMART analysis" data-desc="Which criterion is missing in each goal?"><script type="application/json">
@@ -773,8 +773,8 @@ code{color:var(--accent)}
 
   <div class="w-quiz" data-title="4. Choose the organizational structure"><script type="application/json">
   [{"q":"The project involves the IT, security, legal and medical departments; staff stay in their own departments and give half of their time to the project; the manager needs control over the budget. Which structure fits?","o":["Strong matrix","Functional","Weak matrix","None of them"],"a":0,"e":"Many departments + manager with budget authority → strong matrix."},
-   {"q":"The project is done entirely within the IT department, with 2 people, in 1 month. Which structure is enough?","o":["Functional","Loyihaviy","Strong matrix","Balanced matrix"],"a":0,"e":"A small task within one department — the department head manages it."},
-   {"q":"The hospital is forming a separate 2-year unit to fully replace its medical information system; staff are fully transferred to this unit. Which structure is this?","o":["Loyihaviy","Functional","Weak matrix","Balanced matrix"],"a":0,"e":"Staff fully report to the project — a projectized structure."}]
+   {"q":"The project is done entirely within the IT department, with 2 people, in 1 month. Which structure is enough?","o":["Functional","Project-based","Strong matrix","Balanced matrix"],"a":0,"e":"A small task within one department — the department head manages it."},
+   {"q":"The hospital is forming a separate 2-year unit to fully replace its medical information system; staff are fully transferred to this unit. Which structure is this?","o":["Project-based","Functional","Weak matrix","Balanced matrix"],"a":0,"e":"Staff fully report to the project — a projectized structure."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. Communication channels" data-desc="The first line gives the number of team members n, the second the number of members to be added k. Compute the number of channels with the formula n(n−1)/2 and print three lines as in the sample: «Oldin: …» (Before), «Keyin: …» (After), «O‘sish: …» (Growth). Write input() without a prompt." data-stdin="5\n4">
@@ -783,7 +783,7 @@ n = int(input())
 k = int(input())
 # kanallar sonini hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n4","out":"Oldin: 10\nKeyin: 36\nO‘sish: 26","nom":"5 + 4"},{"in":"4\n1","out":"Oldin: 6\nKeyin: 10\nO‘sish: 4","nom":"4 + 1"},{"in":"9\n0","out":"Oldin: 36\nKeyin: 36\nO‘sish: 0","nom":"o‘zgarishsiz"},{"in":"1\n11","out":"Oldin: 0\nKeyin: 66\nO‘sish: 66","nom":"1 + 11"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n4","out":"Oldin: 10\nKeyin: 36\nO‘sish: 26","nom":"5 + 4"},{"in":"4\n1","out":"Oldin: 6\nKeyin: 10\nO‘sish: 4","nom":"4 + 1"},{"in":"9\n0","out":"Oldin: 36\nKeyin: 36\nO‘sish: 0","nom":"unchanged"},{"in":"1\n11","out":"Oldin: 0\nKeyin: 66\nO‘sish: 66","nom":"1 + 11"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 k = int(input())
@@ -800,7 +800,7 @@ print("O‘sish:", keyin - oldin)
 matn = input()
 # M va T shartlarini tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"6 oy ichida ruxsatsiz kirishlarni 70% ga kamaytirish","out":"M: ha\nT: ha\nNatija: SMART ga yaqin","nom":"to‘liq"},{"in":"Portalni xavfsizroq qilish","out":"M: yo‘q\nT: yo‘q\nNatija: qayta yozing","nom":"noaniq"},{"in":"Loyiha jamoasini kuchaytirish va 3 ta xodim yollash","out":"M: ha\nT: yo‘q\nNatija: qayta yozing","nom":"«loyiha» so‘zi muddat emas"},{"in":"Kelasi Yilgacha tizimni joriy etish","out":"M: yo‘q\nT: ha\nNatija: qayta yozing","nom":"katta harf"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6 oy ichida ruxsatsiz kirishlarni 70% ga kamaytirish","out":"M: ha\nT: ha\nNatija: SMART ga yaqin","nom":"full"},{"in":"Portalni xavfsizroq qilish","out":"M: yo‘q\nT: yo‘q\nNatija: qayta yozing","nom":"unclear"},{"in":"Loyiha jamoasini kuchaytirish va 3 ta xodim yollash","out":"M: ha\nT: yo‘q\nNatija: qayta yozing","nom":"the word “loyiha” is not a deadline"},{"in":"Kelasi Yilgacha tizimni joriy etish","out":"M: yo‘q\nT: ha\nNatija: qayta yozing","nom":"capital letter"}]</script>
   <script type="text/plain" class="yechim">
 matn = input()
 m = any(ch.isdigit() or ch == "%" for ch in matn)
@@ -815,7 +815,7 @@ print("Natija:", "SMART ga yaqin" if m and t else "qayta yozing")
   </script></div>
 
   <div class="w-match" data-title="8. Charter section and its content" data-desc="Match the sentences in the hospital project charter to their sections."><script type="application/json">
-  [["Maqsad","Within 9 months, detect 95% of unauthorized accesses to patient records within 24 hours"],["Key results","Role-based access system, access log analysis, guide for staff"],["Not included in the project","Replacing the software of laboratory equipment"],["Manager’s authority","Make purchases within the set budget and propose the team composition"],["Success criterion","In the pilot department, all sign-ins go through a personal login for 1 month"],["High-level risk","Doctors’ resistance to the new system"]]
+  [["Goal","Within 9 months, detect 95% of unauthorized accesses to patient records within 24 hours"],["Key results","Role-based access system, access log analysis, guide for staff"],["Not included in the project","Replacing the software of laboratory equipment"],["Manager’s authority","Make purchases within the set budget and propose the team composition"],["Success criterion","In the pilot department, all sign-ins go through a personal login for 1 month"],["High-level risk","Doctors’ resistance to the new system"]]
   </script></div>
 </section>
 
@@ -1280,7 +1280,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
