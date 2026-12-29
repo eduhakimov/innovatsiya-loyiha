@@ -2,7 +2,7 @@
 
 Innovatsiya va loyihalarni boshqarish – interaktiv darslik
 
-**Ochish:** https://eduhakimov.github.io/innovatsiya-loyiha/
+**Ochish:** https://eduhakimov.uz/innovatsiya-loyiha/
 
 O'rnatish talab qilinmaydi: brauzerda ishlaydi.
 
